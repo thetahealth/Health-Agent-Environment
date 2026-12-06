@@ -26,7 +26,7 @@ import threading
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-GITHUB = "git@github.com:thetahealth/mirobody-env.git"
+GITHUB = "git@github.com:thetahealth/Health-Agent-Environment.git"
 #: The released public commit used as the pack-equivalence reference.
 BASELINE = "8dca0a79342f5df965e82f5a718d1400d53ddc7a"
 BASELINE_VERSION = "1.6.0"

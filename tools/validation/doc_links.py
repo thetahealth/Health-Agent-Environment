@@ -37,7 +37,7 @@ import subprocess
 import sys
 
 ROOT = _repository_root(__file__)
-REPO = "thetahealth/mirobody-env"
+REPO = "thetahealth/Health-Agent-Environment"
 
 #: Superseded records keep the links of the layout they were written in, on purpose:
 #: repointing them would rewrite history. Counted and reported, never read as clean.

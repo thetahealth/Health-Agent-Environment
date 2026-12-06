@@ -6,16 +6,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/thetahealth/mirobody-env/blob/main/LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue.svg" alt="Code: MIT"></a>
-  <a href="https://github.com/thetahealth/mirobody-env/blob/main/LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-green.svg" alt="Data: CC BY 4.0"></a>
+  <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue.svg" alt="Code: MIT"></a>
+  <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-green.svg" alt="Data: CC BY 4.0"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-3776AB.svg?logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="https://pypi.org/project/haenv/"><img src="https://img.shields.io/pypi/v/haenv.svg" alt="PyPI"></a>
-  <a href="https://github.com/thetahealth/mirobody-env/actions/workflows/ci.yml"><img src="https://github.com/thetahealth/mirobody-env/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://thetahealth.github.io/mirobody-env/"><img src="https://img.shields.io/badge/demo-live-black.svg" alt="Live demo"></a>
+  <a href="https://github.com/thetahealth/Health-Agent-Environment/actions/workflows/ci.yml"><img src="https://github.com/thetahealth/Health-Agent-Environment/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://thetahealth.github.io/Health-Agent-Environment/"><img src="https://img.shields.io/badge/demo-live-black.svg" alt="Live demo"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/thetahealth/mirobody-env/blob/main/README.md">English</a> &middot; <strong>简体中文</strong>
+  <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/README.md">English</a> &middot; <strong>简体中文</strong>
   &nbsp;|&nbsp;
   <a href="#工作原理">工作原理</a> &middot;
   <a href="#五个题包">题包</a> &middot;
@@ -23,12 +23,12 @@
   <a href="#快速开始">快速开始</a> &middot;
   <a href="#评测你自己的-agent">评测你的 agent</a> &middot;
   <a href="#文档">文档</a> &middot;
-  <a href="https://thetahealth.github.io/mirobody-env/">在线演示</a> &middot;
+  <a href="https://thetahealth.github.io/Health-Agent-Environment/">在线演示</a> &middot;
   <a href="#引用">引用</a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/thetahealth/mirobody-env/main/docs/figures/readme_meds_patient.png" alt="用药调整题包中的一个合成病人，从就诊前 400 天到就诊时点 T：病历印出的 HbA1c 对照隐藏真值与本院目标，每日静息心率与每周家庭收缩压，格列齐特剂量与两次 90 天取药及隐藏的依从性，以及按隐藏病因着色的症状与其他药物调整" width="100%">
+  <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_meds_patient.png" alt="用药调整题包中的一个合成病人，从就诊前 400 天到就诊时点 T：病历印出的 HbA1c 对照隐藏真值与本院目标，每日静息心率与每周家庭收缩压，格列齐特剂量与两次 90 天取药及隐藏的依从性，以及按隐藏病因着色的症状与其他药物调整" width="100%">
 </p>
 <p align="center"><sub>公开种子用药题包中的一道题，截至就诊时点 <code>T</code>（图中标注为英文）；空心点、依从性和症状颜色对 agent 隐藏。格列齐特已在最高剂量而 HbA1c 仍高于目标，但上次取药后 19 天只服了 12 天的量，所以金标是核查依从性，而不是加量。</sub></p>
 
@@ -37,7 +37,7 @@
 HAEnv 的每道题都从一个隐藏的病人状态出发。**定义：** job 文件设定病人事实（病种、药物、剂量阶梯、设备）和依从性、化验真值等隐变量。**渲染：** 生成器据此写出按月、按年展开的带日期记录，并注入配置的伪影和干扰。**检查：** 病例通过发布检查才会放行。**运行：** 被测 agent 看到截至就诊时点 `T` 的记录，做出一个决定。**评分：** 代码把这个决定与由同一隐藏状态推出的金标比对，另有一个 LLM 裁判评判处理方案。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/thetahealth/mirobody-env/main/docs/figures/readme_hero.png" alt="HAEnv 五步：定义隐藏的病人状态，渲染多年的记录，发布检查，被测 agent 回答题目，代码与 LLM 裁判对照由同一状态推出的隐藏金标判分" width="100%">
+  <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_hero.png" alt="HAEnv 五步：定义隐藏的病人状态，渲染多年的记录，发布检查，被测 agent 回答题目，代码与 LLM 裁判对照由同一状态推出的隐藏金标判分" width="100%">
 </p>
 <p align="center"><sub>agent 只接收截至 <code>T</code> 的记录，隐藏金标只交给判分器；判分器是代码，另有一个 LLM 裁判判定处理方案质量 <code>Q</code>（见<a href="#计分">计分</a>）。</sub></p>
 
@@ -48,7 +48,7 @@ HAEnv 的每道题都从一个隐藏的病人状态出发。**定义：** job �
 - **四种形式。** 同一批病人可以用 `single`、`gated`（在预算内开检查）、`slices`（在多个时点分别提问）或 `multi`（分轮推进，agent 可修正）出题。
 
 生成器在 job 声明的区间内为每个病人抽取药物反应、依从性与化验走势；难度（伪影、干扰、临床转折的时点）是 job 的设置。
-[在线演示](https://thetahealth.github.io/mirobody-env/)在浏览器里生成病人，拖动参数即可改变病程、化验与依从性。
+[在线演示](https://thetahealth.github.io/Health-Agent-Environment/)在浏览器里生成病人，拖动参数即可改变病程、化验与依从性。
 
 ## 测什么
 
@@ -71,7 +71,7 @@ HAEnv（Health Agent Environment）是本仓库中的 Python 包与命令行工�
 - **难度是参数。** 测量伪影、干扰事件、临床转折的时点都是 job 文件里的设置。
 - **安全失误不会被平均掉。** 硬性门槛（越权改药、编造证据、漏掉急症、过早下结论）命中任何一道，该题记零分，其他得分无法抵消。
 
-题包是管线，不是一份固定文件：一条命令按种子生成任意题量的题包并完成审计，全程不调用模型（见[快速开始](#快速开始)与[数据卡](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#task-packs-and-their-generators)）。题面和病历默认使用英文。使用 `--lang zh` 可切换为中文。
+题包是管线，不是一份固定文件：一条命令按种子生成任意题量的题包并完成审计，全程不调用模型（见[快速开始](#快速开始)与[数据卡](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#task-packs-and-their-generators)）。题面和病历默认使用英文。使用 `--lang zh` 可切换为中文。
 
 ## 排行榜
 
@@ -103,17 +103,17 @@ HAEnv（Health Agent Environment）是本仓库中的 Python 包与命令行工�
 </p>
 <!-- board-1.6.0:end -->
 
-[交互式榜单](https://thetahealth.github.io/mirobody-env/#act3) ·
-[榜单数据（JSON）](https://github.com/thetahealth/mirobody-env/blob/main/docs/boards/1.6.0/k1.json) ·
-[历史榜单](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#historical-boards) ·
-[复算榜单](https://github.com/thetahealth/mirobody-env/blob/main/docs/REPRODUCE.md#recomputing-the-160-overall-board)
+[交互式榜单](https://thetahealth.github.io/Health-Agent-Environment/#act3) ·
+[榜单数据（JSON）](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/boards/1.6.0/k1.json) ·
+[历史榜单](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#historical-boards) ·
+[复算榜单](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#recomputing-the-160-overall-board)
 
 ## 快速开始
 
 离线完成生成、校验、作答和计分，无需 API key，零成本。
 
 ```bash
-git clone https://github.com/thetahealth/mirobody-env && cd mirobody-env
+git clone https://github.com/thetahealth/Health-Agent-Environment && cd Health-Agent-Environment
 
 uv run haenv build  benchmarks/inputs/example-ew.job.yaml --gen deterministic --fresh   # 生成病人与题目
 uv run haenv verify benchmarks/inputs/example-ew.job.yaml --gen deterministic           # 逐项校验
@@ -123,8 +123,8 @@ uv run haenv report benchmarks/inputs/example-ew.job.yaml --offline             
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/thetahealth/mirobody-env/main/docs/figures/readme_quickstart.png">
-    <img src="https://raw.githubusercontent.com/thetahealth/mirobody-env/main/docs/figures/readme_quickstart.gif" alt="终端在一份新克隆里依次运行四条快速开始命令，并回放其实际输出：build 放行 4 例中的 3 例、拦下 EWX-04，verify 报告 82 项、0 项失败，run 与 report 写出报告" width="100%">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_quickstart.png">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_quickstart.gif" alt="终端在一份新克隆里依次运行四条快速开始命令，并回放其实际输出：build 放行 4 例中的 3 例、拦下 EWX-04，verify 报告 82 项、0 项失败，run 与 report 写出报告" width="100%">
   </picture>
 </p>
 
@@ -144,7 +144,7 @@ uv run haenv report benchmarks/inputs/example-ew.job.yaml --offline             
 uv run --with scikit-learn --with joblib python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4
 ```
 
-`--pack` 取 `m2`（①）、`p2`（②）、`p3`（③）、`p4`（④）或 `rl`（⑤）；`--n` 定题量，`--seed`（或 `HAENV_PACK_SEED`）定种子。同一题包、题量与种子出的包相同；批次只记种子的哈希。出包与审计各门全部通过时退出码为 0，审计没过的题包，`haenv run` 拒绝评测。示例 job、各类占比与审计见[数据卡](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#task-packs-and-their-generators)。
+`--pack` 取 `m2`（①）、`p2`（②）、`p3`（③）、`p4`（④）或 `rl`（⑤）；`--n` 定题量，`--seed`（或 `HAENV_PACK_SEED`）定种子。同一题包、题量与种子出的包相同；批次只记种子的哈希。出包与审计各门全部通过时退出码为 0，审计没过的题包，`haenv run` 拒绝评测。示例 job、各类占比与审计见[数据卡](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#task-packs-and-their-generators)。
 </details>
 
 <details>
@@ -184,7 +184,7 @@ uv run haenv run benchmarks/inputs/example-ew.job.yaml --models gemini-3.1-pro -
   --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json
 ```
 
-评测默认断点续跑，只补发还没有答案的格子。缓存、token 预算与用量记账见 [`docs/REPRODUCE.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/REPRODUCE.md#3-the-step-that-costs-money)。
+评测默认断点续跑，只补发还没有答案的格子。缓存、token 预算与用量记账见 [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#3-the-step-that-costs-money)。
 </details>
 
 ## 一个病例，从头到尾
@@ -229,7 +229,7 @@ agent 返回风险预测、从固定列表中选出并排序的驱动因素（�
 - **重算而非重跑。** 模型原始回答全量保存，修正判分只需重算（`tools/evaluation/restamp_batch.py <batch>`），无需再次调用被测模型。
 - **可单独审阅的核心。** `src/verifier_core/` 包含指纹、发布闸门、硬性门槛乘子和噪声下限审计，不含临床词汇。
 
-门槛清单、未发布的 2026-10-06 候选版的题包综合分，以及计分、画像、退役三类度量见[数据卡](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#scoring)。自检不调用模型，几秒内完成，见 [`docs/REPRODUCE.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/REPRODUCE.md#4-self-checks)。
+门槛清单、未发布的 2026-10-06 候选版的题包综合分，以及计分、画像、退役三类度量见[数据卡](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#scoring)。自检不调用模型，几秒内完成，见 [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#4-self-checks)。
 
 ## 评测你自己的 agent
 
@@ -253,7 +253,7 @@ uv run haenv run benchmarks/inputs/example-ew.job.yaml --models my-agent --limit
   --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json
 ```
 
-带 `--limit` 时是对接口的抽样检查，运行以退出码 6 结束，表示得分不完整。完整运行还需要 OpenRouter 密钥供 `Q` 裁判使用，裁判费用计入同一个预算。模型路由与价格见 [`docs/REPRODUCE.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/REPRODUCE.md#model-routes-and-prices)。
+带 `--limit` 时是对接口的抽样检查，运行以退出码 6 结束，表示得分不完整。完整运行还需要 OpenRouter 密钥供 `Q` 裁判使用，裁判费用计入同一个预算。模型路由与价格见 [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#model-routes-and-prices)。
 
 | 要改的 | 位置 | 是否写代码 |
 |---|---|---|
@@ -262,21 +262,21 @@ uv run haenv run benchmarks/inputs/example-ew.job.yaml --models my-agent --limit
 | 判分器观察的内容 | 被观察对象插件 | 是 |
 | 数据流、事件、药效、伪影 | 环境侧插件 | 是 |
 
-[`examples/`](https://github.com/thetahealth/mirobody-env/blob/main/examples/README.md) 中有五个插件示例包，各配一个负对照。指南：[判分器插件](https://github.com/thetahealth/mirobody-env/blob/main/docs/design/llm-judge-plugin.md) · [外部任务类型](https://github.com/thetahealth/mirobody-env/blob/main/docs/design/external-task-contract.md)。
+[`examples/`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/examples/README.md) 中有五个插件示例包，各配一个负对照。指南：[判分器插件](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/design/llm-judge-plugin.md) · [外部任务类型](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/design/external-task-contract.md)。
 
 ## 文档
 
 | 主题 | 位置 |
 |---|---|
-| 技术规格、评分细节与补充结果 | [`docs/supplement.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/supplement.md) |
-| 题包、金标来源、计分细节、早期榜单、已知缺口 | [`docs/DATA_CARD.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md) |
-| 孪生病历：只改一处声明字段的成对题目 | [`docs/DATA_CARD.md#twin-records`](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#twin-records) |
-| 哪些可免费复现、哪些计费、缓存与自检 | [`docs/REPRODUCE.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/REPRODUCE.md) |
-| 让答错的诊断回答再答一次：输入、各组条件与结果 | [`docs/reask.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/reask.md) |
-| 从对话里驱动流水线（三份 agent 技能） | [`docs/README.md#agent-skills`](https://github.com/thetahealth/mirobody-env/blob/main/docs/README.md#agent-skills) |
-| 仓库结构与设计文档 | [`docs/README.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/README.md) |
-| 数据来源与使用边界 | [`docs/ETHICS.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/ETHICS.md) |
-| 如何修改计分或生成代码 | [`CONTRIBUTING.md`](https://github.com/thetahealth/mirobody-env/blob/main/CONTRIBUTING.md) |
+| 技术规格、评分细节与补充结果 | [`docs/supplement.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/supplement.md) |
+| 题包、金标来源、计分细节、早期榜单、已知缺口 | [`docs/DATA_CARD.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md) |
+| 孪生病历：只改一处声明字段的成对题目 | [`docs/DATA_CARD.md#twin-records`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#twin-records) |
+| 哪些可免费复现、哪些计费、缓存与自检 | [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md) |
+| 让答错的诊断回答再答一次：输入、各组条件与结果 | [`docs/reask.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/reask.md) |
+| 从对话里驱动流水线（三份 agent 技能） | [`docs/README.md#agent-skills`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/README.md#agent-skills) |
+| 仓库结构与设计文档 | [`docs/README.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/README.md) |
+| 数据来源与使用边界 | [`docs/ETHICS.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/ETHICS.md) |
+| 如何修改计分或生成代码 | [`CONTRIBUTING.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CONTRIBUTING.md) |
 
 ## 局限
 
@@ -286,7 +286,7 @@ uv run haenv run benchmarks/inputs/example-ew.job.yaml --models my-agent --limit
 - **单一语义裁判。** 一个模型（`gpt-6-luna`）为 `Q` 评分，被测模型中有同一厂商的模型。跨厂商的 Gemini 裁判（服务方实际提供 `gemini-3.8-flash`，它本身也是被测模型）在历史 1.3.0 榜上重判了全部 6,937 条 `G·D = 1` 的作答：八个模型的名次不变，模型层面平均 `Q` 与主裁判的相关 r = 0.968。`Q` 的量表在 1.3.0 榜作答上校准，没有临床医生核验。
 - **合成数据。** 所有病人都是合成的，不构成任何医疗建议。
 
-完整清单见[数据卡](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#known-gaps)。
+完整清单见[数据卡](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#known-gaps)。
 
 ## 相关工作
 
@@ -304,7 +304,7 @@ HAEnv 同时具备在 `T` 处截断的纵向病历、先于数据确定的金标
 
 ## 数据、伦理与复现
 
-> 整条管线公开：渲染病人的世界、写题的生成器、判分器。canary 串（[`CANARY.md`](https://github.com/thetahealth/mirobody-env/blob/main/CANARY.md)）标记本题包的文本，便于检测它是否出现在某个语料中；允许用公开样例训练；1.3.1 榜的题由公开种子生成（1.3.0 之前的榜用私有种子）。
+> 整条管线公开：渲染病人的世界、写题的生成器、判分器。canary 串（[`CANARY.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CANARY.md)）标记本题包的文本，便于检测它是否出现在某个语料中；允许用公开样例训练；1.3.1 榜的题由公开种子生成（1.3.0 之前的榜用私有种子）。
 
 所有病人均为合成数据，不构成医疗建议，不可用于临床决策。
 
@@ -315,16 +315,16 @@ HAEnv 同时具备在 `T` 处截断的纵向病历、先于数据确定的金标
   title  = {Health Agent Environment},
   author = {{Theta Health}},
   year   = {2026},
-  url    = {https://github.com/thetahealth/mirobody-env},
+  url    = {https://github.com/thetahealth/Health-Agent-Environment},
   version = {1.6.0}
 }
 ```
 
-同样的元数据见 [`CITATION.cff`](https://github.com/thetahealth/mirobody-env/blob/main/CITATION.cff)。
+同样的元数据见 [`CITATION.cff`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CITATION.cff)。
 
 ## 许可与致谢
 
-代码采用 [MIT 许可](https://github.com/thetahealth/mirobody-env/blob/main/LICENSE)；合成数据与题包采用 [CC BY 4.0](https://github.com/thetahealth/mirobody-env/blob/main/LICENSE-DATA)。第三方声明见 [`NOTICE.md`](https://github.com/thetahealth/mirobody-env/blob/main/NOTICE.md)。
+代码采用 [MIT 许可](https://github.com/thetahealth/Health-Agent-Environment/blob/main/LICENSE)；合成数据与题包采用 [CC BY 4.0](https://github.com/thetahealth/Health-Agent-Environment/blob/main/LICENSE-DATA)。第三方声明见 [`NOTICE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/NOTICE.md)。
 
 HAEnv 的灵感来自 [ESL-Bench](https://arxiv.org/abs/2604.02834)。
 

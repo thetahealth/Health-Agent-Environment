@@ -9,6 +9,11 @@ aggregation rules and task weights (see `LICENSE-DATA`, ATTRIBUTION).
 
 ## [Unreleased]
 
+### Changed
+
+- Update repository, demo and raw-file links after the GitHub repository was renamed to
+  `thetahealth/Health-Agent-Environment`. The package and command stay `haenv`.
+
 ## [1.6.0]
 
 ### Added

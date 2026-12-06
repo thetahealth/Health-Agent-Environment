@@ -16,8 +16,8 @@ authors:
 version: 1.6.0
 date-released: 2026-10-31
 license: MIT
-repository-code: https://github.com/thetahealth/mirobody-env
-url: https://github.com/thetahealth/mirobody-env
+repository-code: https://github.com/thetahealth/Health-Agent-Environment
+url: https://github.com/thetahealth/Health-Agent-Environment
 keywords:
   - evaluation
   - benchmark

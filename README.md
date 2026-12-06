@@ -6,16 +6,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/thetahealth/mirobody-env/blob/main/LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue.svg" alt="Code: MIT"></a>
-  <a href="https://github.com/thetahealth/mirobody-env/blob/main/LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-green.svg" alt="Data: CC BY 4.0"></a>
+  <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue.svg" alt="Code: MIT"></a>
+  <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-green.svg" alt="Data: CC BY 4.0"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-3776AB.svg?logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="https://pypi.org/project/haenv/"><img src="https://img.shields.io/pypi/v/haenv.svg" alt="PyPI"></a>
-  <a href="https://github.com/thetahealth/mirobody-env/actions/workflows/ci.yml"><img src="https://github.com/thetahealth/mirobody-env/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://thetahealth.github.io/mirobody-env/"><img src="https://img.shields.io/badge/demo-live-black.svg" alt="Live demo"></a>
+  <a href="https://github.com/thetahealth/Health-Agent-Environment/actions/workflows/ci.yml"><img src="https://github.com/thetahealth/Health-Agent-Environment/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://thetahealth.github.io/Health-Agent-Environment/"><img src="https://img.shields.io/badge/demo-live-black.svg" alt="Live demo"></a>
 </p>
 
 <p align="center">
-  <strong>English</strong> &middot; <a href="https://github.com/thetahealth/mirobody-env/blob/main/README.zh-CN.md">简体中文</a>
+  <strong>English</strong> &middot; <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/README.zh-CN.md">简体中文</a>
   &nbsp;|&nbsp;
   <a href="#how-it-works">How it works</a> &middot;
   <a href="#the-five-packs">Packs</a> &middot;
@@ -23,12 +23,12 @@
   <a href="#quick-start">Quick start</a> &middot;
   <a href="#evaluate-your-own-agent">Your agent</a> &middot;
   <a href="#documentation">Docs</a> &middot;
-  <a href="https://thetahealth.github.io/mirobody-env/">Live demo</a> &middot;
+  <a href="https://thetahealth.github.io/Health-Agent-Environment/">Live demo</a> &middot;
   <a href="#citation">Cite</a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/thetahealth/mirobody-env/main/docs/figures/readme_meds_patient.png" alt="One synthetic patient from the medication-adjustment pack, from 400 days before the visit T to T: HbA1c as printed in the record against the hidden true values and the clinic target, daily resting heart rate and weekly home systolic blood pressure, the gliclazide dose with two 90-day fills and the hidden adherence, and symptoms and other-drug changes coloured by their hidden cause" width="100%">
+  <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_meds_patient.png" alt="One synthetic patient from the medication-adjustment pack, from 400 days before the visit T to T: HbA1c as printed in the record against the hidden true values and the clinic target, daily resting heart rate and weekly home systolic blood pressure, the gliclazide dose with two 90-day fills and the hidden adherence, and symptoms and other-drug changes coloured by their hidden cause" width="100%">
 </p>
 <p align="center"><sub>One item of the public-seed medication pack, up to the visit <code>T</code>; hollow markers, adherence and symptom colours are hidden from the agent. HbA1c is above target at the top dose, but only 12 of 19 doses were taken since the last fill, so the gold is to check adherence, not to raise the dose.</sub></p>
 
@@ -43,7 +43,7 @@ artifacts and distractors. **Check:** a case ships only if it passes the release
 LLM judge rates the management plan.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/thetahealth/mirobody-env/main/docs/figures/readme_hero.png" alt="HAEnv in five steps: define a hidden patient state, render years of records, run release checks, run the agent under test on the questions, and score its answer with code and an LLM judge against hidden gold derived from the same state" width="100%">
+  <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_hero.png" alt="HAEnv in five steps: define a hidden patient state, render years of records, run release checks, run the agent under test on the questions, and score its answer with code and an LLM judge against hidden gold derived from the same state" width="100%">
 </p>
 <p align="center"><sub>The agent sees records up to <code>T</code>; hidden gold goes only to the judges, which are code plus one LLM judge for management-plan quality <code>Q</code> (see <a href="#scoring">Scoring</a>).</sub></p>
 
@@ -61,7 +61,7 @@ distractors by their data footprint. The simulation kernel lives in `src/haenv_k
 
 The generator draws each patient's drug response, adherence and lab course from the bands its job
 declares, and difficulty (artifacts, distractors, the timing of the clinical turn) is a setting of
-the job. The [live demo](https://thetahealth.github.io/mirobody-env/) renders a patient in the browser;
+the job. The [live demo](https://thetahealth.github.io/Health-Agent-Environment/) renders a patient in the browser;
 its knobs change the course, the labs and adherence.
 
 ## What it measures
@@ -95,7 +95,7 @@ Packs ①–④ check decisions against the world's truth. Pack ⑤ checks both 
 
 A pack is a pipeline, not a fixed file: one command builds a pack of any size from a seed and
 audits it, with no model call (see [Quick start](#quick-start) and the
-[data card](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#task-packs-and-their-generators)).
+[data card](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#task-packs-and-their-generators)).
 Prompts and record text are in English by default. Use `--lang zh` for Chinese.
 
 ## Leaderboard
@@ -129,17 +129,17 @@ equal weight. The 95% paired bootstrap intervals resample the same items for eve
 </p>
 <!-- board-1.6.0:end -->
 
-[Interactive board](https://thetahealth.github.io/mirobody-env/#act3) ·
-[Board data (JSON)](https://github.com/thetahealth/mirobody-env/blob/main/docs/boards/1.6.0/k1.json) ·
-[Earlier boards](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#historical-boards) ·
-[Recomputing the board](https://github.com/thetahealth/mirobody-env/blob/main/docs/REPRODUCE.md#recomputing-the-160-overall-board)
+[Interactive board](https://thetahealth.github.io/Health-Agent-Environment/#act3) ·
+[Board data (JSON)](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/boards/1.6.0/k1.json) ·
+[Earlier boards](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#historical-boards) ·
+[Recomputing the board](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#recomputing-the-160-overall-board)
 
 ## Quick start
 
 Generate, verify, answer and score offline. No API keys, no cost.
 
 ```bash
-git clone https://github.com/thetahealth/mirobody-env && cd mirobody-env
+git clone https://github.com/thetahealth/Health-Agent-Environment && cd Health-Agent-Environment
 
 uv run haenv build  benchmarks/inputs/example-ew.job.yaml --gen deterministic --fresh   # generate patients and cases
 uv run haenv verify benchmarks/inputs/example-ew.job.yaml --gen deterministic           # verify every item
@@ -149,8 +149,8 @@ uv run haenv report benchmarks/inputs/example-ew.job.yaml --offline             
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/thetahealth/mirobody-env/main/docs/figures/readme_quickstart.png">
-    <img src="https://raw.githubusercontent.com/thetahealth/mirobody-env/main/docs/figures/readme_quickstart.gif" alt="A terminal running the four quick-start commands in a fresh clone, with their recorded output: build emits 3 of 4 cases and blocks EWX-04, verify reports 82 items with 0 failures, run and report write the report" width="100%">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_quickstart.png">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_quickstart.gif" alt="A terminal running the four quick-start commands in a fresh clone, with their recorded output: build emits 3 of 4 cases and blocks EWX-04, verify reports 82 items with 0 failures, run and report write the report" width="100%">
   </picture>
 </p>
 
@@ -177,7 +177,7 @@ uv run --with scikit-learn --with joblib python tools/generation/make_pack.py --
 `HAENV_PACK_SEED`) the seed. The same pack, size and seed give the same pack; a batch records only
 the seed's hash. The command exits 0 when the build and every audit gate pass, and `haenv run`
 refuses a pack's items without a passing audit. Example jobs, class shares and the audit are in the
-[data card](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#task-packs-and-their-generators).
+[data card](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#task-packs-and-their-generators).
 </details>
 
 <details>
@@ -221,7 +221,7 @@ uv run haenv run benchmarks/inputs/example-ew.job.yaml --models gemini-3.1-pro -
 ```
 
 Runs resume by default and resend only cells without an answer. Caching, token budgets and
-accounting: [`docs/REPRODUCE.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/REPRODUCE.md#3-the-step-that-costs-money).
+accounting: [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#3-the-step-that-costs-money).
 </details>
 
 ## One case, end to end
@@ -275,8 +275,8 @@ to keep monitoring.
   hard-gate multiplier and the noise-floor audit, with no clinical vocabulary.
 
 Gate lists, the pack composites of the unreleased 2026-10-06 candidate and the scored, profile and retired measures are in the
-[data card](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#scoring). Self-checks
-run in seconds without model calls: [`docs/REPRODUCE.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/REPRODUCE.md#4-self-checks).
+[data card](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#scoring). Self-checks
+run in seconds without model calls: [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#4-self-checks).
 
 ## Evaluate your own agent
 
@@ -307,7 +307,7 @@ uv run haenv run benchmarks/inputs/example-ew.job.yaml --models my-agent --limit
 With `--limit` the run checks the endpoint on a sample and exits 6 to say the scores are incomplete.
 A full run also needs an OpenRouter key for the `Q` judge, whose cost counts against the same
 budget. Model routes and prices:
-[`docs/REPRODUCE.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/REPRODUCE.md#model-routes-and-prices).
+[`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#model-routes-and-prices).
 
 | To change | Where | Code |
 |---|---|---|
@@ -316,24 +316,24 @@ budget. Model routes and prices:
 | what the judges observe | subject plugin | yes |
 | streams, events, drug effects, artifacts | world plugin | yes |
 
-[`examples/`](https://github.com/thetahealth/mirobody-env/blob/main/examples/README.md) has five
+[`examples/`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/examples/README.md) has five
 plugin packages, each with a negative control. Guides:
-[judge plugins](https://github.com/thetahealth/mirobody-env/blob/main/docs/design/llm-judge-plugin.md) ·
-[external task types](https://github.com/thetahealth/mirobody-env/blob/main/docs/design/external-task-contract.md).
+[judge plugins](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/design/llm-judge-plugin.md) ·
+[external task types](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/design/external-task-contract.md).
 
 ## Documentation
 
 | Topic | Where |
 |---|---|
-| Specifications, scoring details and additional results | [`docs/supplement.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/supplement.md) |
-| Packs, gold provenance, scoring details, earlier boards, known gaps | [`docs/DATA_CARD.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md) |
-| Twin records: paired items that change one declared field | [`docs/DATA_CARD.md#twin-records`](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#twin-records) |
-| What is free to reproduce, what is billed, caching and self-checks | [`docs/REPRODUCE.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/REPRODUCE.md) |
-| Re-asking a failed diagnosis response: inputs, arms and outputs | [`docs/reask.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/reask.md) |
-| Driving the pipeline from a conversation (three agent skills) | [`docs/README.md#agent-skills`](https://github.com/thetahealth/mirobody-env/blob/main/docs/README.md#agent-skills) |
-| Repository layout and design documents | [`docs/README.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/README.md) |
-| Data sources and limits of use | [`docs/ETHICS.md`](https://github.com/thetahealth/mirobody-env/blob/main/docs/ETHICS.md) |
-| Changing scoring or generation code | [`CONTRIBUTING.md`](https://github.com/thetahealth/mirobody-env/blob/main/CONTRIBUTING.md) |
+| Specifications, scoring details and additional results | [`docs/supplement.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/supplement.md) |
+| Packs, gold provenance, scoring details, earlier boards, known gaps | [`docs/DATA_CARD.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md) |
+| Twin records: paired items that change one declared field | [`docs/DATA_CARD.md#twin-records`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#twin-records) |
+| What is free to reproduce, what is billed, caching and self-checks | [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md) |
+| Re-asking a failed diagnosis response: inputs, arms and outputs | [`docs/reask.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/reask.md) |
+| Driving the pipeline from a conversation (three agent skills) | [`docs/README.md#agent-skills`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/README.md#agent-skills) |
+| Repository layout and design documents | [`docs/README.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/README.md) |
+| Data sources and limits of use | [`docs/ETHICS.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/ETHICS.md) |
+| Changing scoring or generation code | [`CONTRIBUTING.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CONTRIBUTING.md) |
 
 ## Limitations
 
@@ -350,7 +350,7 @@ plugin packages, each with a negative control. Guides:
   The `Q` rubric is calibrated on the 1.3.0 board answers, without clinician validation.
 - **Synthetic data.** All patients are synthetic; nothing here is medical advice.
 
-The full list is in the [data card](https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#known-gaps).
+The full list is in the [data card](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#known-gaps).
 
 ## Related work
 
@@ -370,7 +370,7 @@ of decisions and gates with one LLM judge for plan quality, and regenerable synt
 ## Data, ethics and reproduction
 
 > The whole pipeline is public: the world that renders the patients, the generators that write
-> the questions, and the judges. The canary string ([`CANARY.md`](https://github.com/thetahealth/mirobody-env/blob/main/CANARY.md))
+> the questions, and the judges. The canary string ([`CANARY.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CANARY.md))
 > marks this pack's text so its presence in a corpus can be detected; training on the public
 > sample is permitted; the 1.3.1 board is built from the public seed (boards before 1.3.0 used private seeds).
 
@@ -383,17 +383,17 @@ All patients are synthetic. Nothing here is medical advice or suitable for clini
   title  = {Health Agent Environment},
   author = {{Theta Health}},
   year   = {2026},
-  url    = {https://github.com/thetahealth/mirobody-env},
+  url    = {https://github.com/thetahealth/Health-Agent-Environment},
   version = {1.6.0}
 }
 ```
 
-The same metadata is in [`CITATION.cff`](https://github.com/thetahealth/mirobody-env/blob/main/CITATION.cff).
+The same metadata is in [`CITATION.cff`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CITATION.cff).
 
 ## License and acknowledgements
 
-Code is under the [MIT License](https://github.com/thetahealth/mirobody-env/blob/main/LICENSE); the synthetic data and question packs are under
-[CC BY 4.0](https://github.com/thetahealth/mirobody-env/blob/main/LICENSE-DATA). Third-party notices are in [`NOTICE.md`](https://github.com/thetahealth/mirobody-env/blob/main/NOTICE.md).
+Code is under the [MIT License](https://github.com/thetahealth/Health-Agent-Environment/blob/main/LICENSE); the synthetic data and question packs are under
+[CC BY 4.0](https://github.com/thetahealth/Health-Agent-Environment/blob/main/LICENSE-DATA). Third-party notices are in [`NOTICE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/NOTICE.md).
 
 HAEnv is inspired by [ESL-Bench](https://arxiv.org/abs/2604.02834).
 

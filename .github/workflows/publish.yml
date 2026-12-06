@@ -25,8 +25,8 @@ jobs:
         env:
           TAG: ${{ github.event.release.tag_name }}
         run: |
-          sed -i -E "s#/thetahealth/mirobody-env/((blob|tree|raw)/)?main/#/thetahealth/mirobody-env/\\1${TAG}/#g" README.md
-          test "$(grep -c -E '/thetahealth/mirobody-env/((blob|tree|raw)/)?main/' README.md)" = 0
+          sed -i -E "s#/thetahealth/Health-Agent-Environment/((blob|tree|raw)/)?main/#/thetahealth/Health-Agent-Environment/\\1${TAG}/#g" README.md
+          test "$(grep -c -E '/thetahealth/Health-Agent-Environment/((blob|tree|raw)/)?main/' README.md)" = 0
       - run: uv build
       - name: Check the built distributions
         run: |

@@ -2,7 +2,7 @@
 #
 # `web/demo/index.html` is a single self-contained page: its data and generator are inlined,
 # it makes no network requests, and it also opens from `file://`. This workflow checks it and
-# publishes it at https://thetahealth.github.io/mirobody-env/.
+# publishes it at https://thetahealth.github.io/Health-Agent-Environment/.
 #
 # The page recomputes patients in the browser (`web/demo/gen.mjs`) and compares them point
 # for point with golden vectors from `src/haenv/world/generation/build.py`. Two checks gate every publish:

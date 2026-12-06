@@ -350,10 +350,10 @@ footer p{margin:.6em 0 0}
   <!-- Outbound links carry `data-cta`; the click handler below dispatches a `haenv:track`
        event for the host page to count. Absolute URLs, so they work on Pages and from file://. -->
   <p class="cta-row">
-    <a class="pill primary" data-cta="github" href="https://github.com/thetahealth/mirobody-env">GitHub ↗</a>
-    <a class="pill" data-cta="datacard" href="https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md" id="lnk-datacard">Data card</a>
-    <a class="pill" data-cta="reproduce" href="https://github.com/thetahealth/mirobody-env/blob/main/docs/REPRODUCE.md" id="lnk-reproduce">How to reproduce</a>
-    <a class="pill" data-cta="contributing" href="https://github.com/thetahealth/mirobody-env/blob/main/CONTRIBUTING.md" id="lnk-contributing">How to contribute</a>
+    <a class="pill primary" data-cta="github" href="https://github.com/thetahealth/Health-Agent-Environment">GitHub ↗</a>
+    <a class="pill" data-cta="datacard" href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md" id="lnk-datacard">Data card</a>
+    <a class="pill" data-cta="reproduce" href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md" id="lnk-reproduce">How to reproduce</a>
+    <a class="pill" data-cta="contributing" href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/CONTRIBUTING.md" id="lnk-contributing">How to contribute</a>
   </p>
   <p id="footer-disclaimer">Synthetic data. For model evaluation only — not medical advice.</p>
   <p id="prov"></p>
@@ -1424,7 +1424,7 @@ function sAct3(s){
     + '<div class="card insight"><h3>' + esc(T("costTitle")) + '</h3><p class="note">' + esc(T("costSub", BD.spend.judge.usd.toFixed(2))) + '</p><div id="cost"></div></div></div>'
     + '<div class="card history-card"><h3>' + esc(T("historyTitle")) + '</h3><p class="note">' + esc(T("historySub")) + '</p><div class="legend"><span><i class="ld" style="background:var(--card);border:2px solid var(--accent)"></i>' + esc(T("histOrdinary")) + '</span><span><i class="ld"></i>' + esc(T("histHistory")) + '</span></div><div class="history-grid" id="history-grid"></div></div>' : '')
     + '<div class="card mp" id="mpanel"></div>'
-    + '<p class="note"><a class="pill" href="https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#historical-boards">' + esc(T("boardHistory")) + '</a></p>'
+    + '<p class="note"><a class="pill" href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#historical-boards">' + esc(T("boardHistory")) + '</a></p>'
     + '<details><summary>' + esc(T("techSummary")) + '</summary><div class="body">' + ttech("tech3", (BD.source || {}).boot) + "</div></details></div>";
   boardPaint(); insightPaint(); modelPanel();
 }
@@ -1452,9 +1452,9 @@ function overallPlot(top, rows, selected, label, onSelect, extra = () => []){
 
 function releaseBoard(section, readout){
   const { version, status, packs } = readout;
-  const links = '<p class="note"><a class="pill" href="https://github.com/thetahealth/mirobody-env/blob/main/docs/boards/'
+  const links = '<p class="note"><a class="pill" href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/boards/'
     + esc(version) + '/k1.json">' + esc(T("releaseBoardData")) + '</a> '
-    + '<a class="pill" href="https://github.com/thetahealth/mirobody-env/blob/main/docs/DATA_CARD.md#historical-boards">'
+    + '<a class="pill" href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#historical-boards">'
     + esc(T("boardHistory")) + '</a></p>';
   const heading = '<div class="wrap"><p class="actnum">' + esc(T("act", 3)) + '</p><h2>'
     + esc(T("a3H")) + '</h2>';
@@ -1735,7 +1735,7 @@ function sHero(s){
   s.innerHTML = '<div class="wrap hero"><p class="kicker">' + esc(T("heroKicker")) + "</p><h1>" + esc(T("heroH1")) + '</h1><p class="lede">' + T("heroLede") + "</p>"
     + '<div class="chips"><span class="chip"><span class="mono">pip install haenv</span></span><span class="chip">' + esc(T("chipPacks", CURRENT_BOARD?.packs.length ?? PACK_KEYS.length, CURRENT_BOARD?.items_per_pack ?? p0.n_cases))
     + '</span><span class="chip">' + esc(T("chipModels", CURRENT_BOARD?.model_count ?? ORDER.length, CURRENT_BOARD ? 1 : p0.n_rounds)) + '</span><span class="chip">' + esc(T("chipSynthetic")) + "</span></div>"
-    + '<p class="cta-row"><a class="pill primary" data-cta="build-patient" href="#act1">' + esc(T("ctaBuild")) + '</a><a class="pill" data-cta="quickstart" href="https://github.com/thetahealth/mirobody-env#quick-start">' + esc(T("ctaQuick")) + "</a></p></div>";
+    + '<p class="cta-row"><a class="pill primary" data-cta="build-patient" href="#act1">' + esc(T("ctaBuild")) + '</a><a class="pill" data-cta="quickstart" href="https://github.com/thetahealth/Health-Agent-Environment#quick-start">' + esc(T("ctaQuick")) + "</a></p></div>";
 }
 const SECS = [{ id: "s0", draw: sHero }, { id: "act1", draw: sAct1, nav: "nav1" }, { id: "act2", draw: sAct2, nav: "nav2" }, { id: "act3", draw: sAct3, nav: "nav3" }];
 const main = $("#main");

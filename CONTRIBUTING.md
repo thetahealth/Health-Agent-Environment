@@ -3,7 +3,7 @@
 ## 1. Getting it running
 
 ```bash
-git clone <repo> mirobody-env && cd mirobody-env
+git clone <repo> Health-Agent-Environment && cd Health-Agent-Environment
 uv run haenv --help                 # uv sets up the environment on first run; the only runtime dependency is pyyaml
 ```
 
