@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/thetahealth"><img src="https://img.shields.io/badge/Theta%20Health-1f2328.svg" alt="Theta Health"></a>
   <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue.svg" alt="Code: MIT"></a>
   <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-green.svg" alt="Data: CC BY 4.0"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-3776AB.svg?logo=python&logoColor=white" alt="Python 3.10+"></a>
