@@ -22,8 +22,8 @@ page is visibly broken:
 | `console` | the console shows an error, or the page throws |
 
 Every configuration is checked as first rendered, with every `<details>` opened, with both chart
-layers of the first act switched, on each of the four packs of the second act, and with another
-model selected in the third act.
+layers of the first act switched, on each of the four packs of the second act, and with the
+leaderboard's pack columns in view. Earlier boards also exercise selection of an archived model.
 
     python web/demo/layout_check.py                  # 28 configurations, exit 1 on any failure
     python web/demo/layout_check.py --shots DIR      # also save a full-page PNG per configuration
@@ -144,7 +144,7 @@ AUDIT_JS = r"""
   });
 
   // text rectangles, one entry per line box of every visible text node
-  const CHART = ".fig, .legend";
+  const CHART = ".fig, .legend, .lb-axis";
   const texts = [];
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = tw.nextNode(); n; n = tw.nextNode()) {
@@ -212,7 +212,7 @@ AUDIT_JS = r"""
   });
 
   // wrapped-number
-  document.querySelectorAll("td.cell, .knob b, .gold b").forEach(e => {
+  document.querySelectorAll("td.cell:not(:has(.lb-value)), .lb-value, .lb-score, .lb-rank, .knob b, .gold b").forEach(e => {
     if (!shown(e) || !e.textContent.trim()) return;
     const lh = parseFloat(getComputedStyle(e).lineHeight) || 20;
     const rg = document.createRange(); rg.selectNodeContents(e);
@@ -279,13 +279,13 @@ def audit(browser, page_path: pathlib.Path, width: int, lang: str, scheme: str,
     initial = pg.evaluate("""() => ({theme: document.documentElement.getAttribute('data-theme'),
         background: getComputedStyle(document.body).backgroundColor})""")
     theme_fails = []
-    if initial != {"theme": "light", "background": "rgb(249, 249, 247)"}:
+    if initial != {"theme": "light", "background": "rgb(255, 255, 255)"}:
         theme_fails.append({"kind": "theme", "detail": f"initial {scheme}: {initial}"})
     if scheme == "dark":
         pg.evaluate("() => document.documentElement.setAttribute('data-theme', 'dark')")
         actual = pg.evaluate("""() => ({theme: document.documentElement.getAttribute('data-theme'),
             background: getComputedStyle(document.body).backgroundColor})""")
-        if actual != {"theme": "dark", "background": "rgb(13, 13, 13)"}:
+        if actual != {"theme": "dark", "background": "rgb(13, 17, 23)"}:
             theme_fails.append({"kind": "theme", "detail": f"manual dark: {actual}"})
     pg.wait_for_timeout(500)
     pg.evaluate("() => window.scrollTo(0, 0)")
@@ -310,9 +310,18 @@ def audit(browser, page_path: pathlib.Path, width: int, lang: str, scheme: str,
         c.checked = true; c.dispatchEvent(new Event('change', {bubbles: true})); }""")
     for key in ("pack2", "p3", "p4", "m2"):
         again(f"() => document.querySelector('#tabs .tab[data-p=\"{key}\"]').click()")
-    again("""() => { const s = document.querySelector('#mp-model'); if (!s) return; s.value = s.options[s.options.length - 1].value;
-        s.dispatchEvent(new Event('change', {bubbles: true}));
-        document.querySelectorAll('details').forEach(d => d.open = true); }""")
+    archived = pg.locator("#board0 .archive-model")
+    if archived.count():
+        archived.last.click()
+        again("() => document.querySelectorAll('details').forEach(d => d.open = true)")
+    elif pg.locator("#board0 .leaderboard tbody th").count():
+        pg.locator("#board0 .leaderboard tbody th").last.hover()
+        if pg.locator("#tip").evaluate("(tip) => Number(tip.style.opacity)") != 1:
+            fails.append({"kind": "board-hover", "detail": "leaderboard row did not show its interval"})
+        pg.mouse.move(0, 0)
+        again("() => document.querySelectorAll('details').forEach(d => d.open = true)")
+    again("""() => { const scroller = document.querySelector('#board0 .tablewrap');
+        if (scroller) scroller.scrollLeft = scroller.scrollWidth; }""")
     fails += [{"kind": "console", "detail": e[:200]} for e in errs]
     ctx.close()
     return fails

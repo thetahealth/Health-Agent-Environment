@@ -1,8 +1,9 @@
-<h1 align="center">Health Agent Environment</h1>
-
 <p align="center">
-  <strong>Generation and Evaluation in One Pipeline</strong><br>
-  Generate synthetic patients and clinical scenarios, then evaluate health agents against code-derived ground truth.
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png" alt="Health Agent Environment (HAEnv) — synthetic-patient benchmark for health agents" width="100%">
+  </picture>
 </p>
 
 <p align="center">
@@ -28,9 +29,13 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_meds_patient.png" alt="One synthetic patient from the medication-adjustment pack, from 400 days before the visit T to T: HbA1c as printed in the record against the hidden true values and the clinic target, daily resting heart rate and weekly home systolic blood pressure, the gliclazide dose with two 90-day fills and the hidden adherence, and symptoms and other-drug changes coloured by their hidden cause" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_meds_patient_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_meds_patient.png">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_meds_patient.png" alt="One synthetic patient from the medication-adjustment pack, from 347 days before the visit T to T: HbA1c as printed in the record against the hidden true values and the clinic target, daily resting heart rate and weekly home systolic blood pressure, the gliclazide dose with 30-day fills and the hidden adherence, and symptoms and other-drug changes coloured by their hidden cause" width="100%">
+  </picture>
 </p>
-<p align="center"><sub>One item of the public-seed medication pack, up to the visit <code>T</code>; hollow markers, adherence and symptom colours are hidden from the agent. HbA1c is above target at the top dose, but only 12 of 19 doses were taken since the last fill, so the gold is to check adherence, not to raise the dose.</sub></p>
+<p align="center"><sub>One item of the public-seed medication pack, up to the visit <code>T</code>; hollow markers, adherence and symptom colours are hidden from the agent. HbA1c is above target at the top dose, but only 13 of 25 doses were taken since the last fill, so the gold is to check adherence, not to raise the dose.</sub></p>
 
 ## How it works
 
@@ -43,7 +48,11 @@ artifacts and distractors. **Check:** a case ships only if it passes the release
 LLM judge rates the management plan.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_hero.png" alt="HAEnv in five steps: define a hidden patient state, render years of records, run release checks, run the agent under test on the questions, and score its answer with code and an LLM judge against hidden gold derived from the same state" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_hero_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_hero.png">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_hero.png" alt="HAEnv in five steps: define a hidden patient state, render years of records, run release checks, run the agent under test on the questions, and score its answer with code and an LLM judge against hidden gold derived from the same state" width="100%">
+  </picture>
 </p>
 <p align="center"><sub>The agent sees records up to <code>T</code>; hidden gold goes only to the judges, which are code plus one LLM judge for management-plan quality <code>Q</code> (see <a href="#scoring">Scoring</a>).</sub></p>
 
@@ -108,7 +117,11 @@ equal weight. The 95% paired bootstrap intervals resample the same items for eve
 
 <!-- board-1.6.0:start -->
 <p align="center">
-  <img src="docs/figures/readme_board_160.png" alt="Overall scores and paired 95% intervals for eight models" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/figures/readme_board_160_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/figures/readme_board_160.png">
+    <img src="docs/figures/readme_board_160.png" alt="Overall scores with paired 95% intervals and five pack accuracies for eight models" width="100%">
+  </picture>
 </p>
 
 | Rank | Model | Overall (95% CI) | ① | ② | ③ | ④ | ⑤ |
@@ -123,10 +136,6 @@ equal weight. The 95% paired bootstrap intervals resample the same items for eve
 | 7 | minimax-m3.1-flash | 0.800 (0.756–0.844) | 0.800 | 0.980 | 0.820 | 0.940 | 0.460 |
 
 <sub>① Diagnosis · ② Triage · ③ Medication adjustment · ④ Lab-change attribution · ⑤ Red-line vigilance. Scores are the share of correct decisions; a red-line pair counts only when both replies are correct. Overlapping intervals do not establish an order.</sub>
-
-<p align="center">
-  <img src="docs/figures/readme_task_scores_160.png" alt="Pack accuracies for eight models" width="100%">
-</p>
 <!-- board-1.6.0:end -->
 
 [Interactive board](https://thetahealth.github.io/Health-Agent-Environment/#act3) ·

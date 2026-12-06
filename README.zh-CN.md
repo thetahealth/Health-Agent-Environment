@@ -1,8 +1,9 @@
-<h1 align="center">Health Agent Environment</h1>
-
 <p align="center">
-  <strong>生成与评测，一条流程贯通</strong><br>
-  生成合成病人与临床场景，再依据代码推导的标准答案评测健康智能体。
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png" alt="Health Agent Environment (HAEnv) —— 面向健康智能体的合成病人评测环境" width="100%">
+  </picture>
 </p>
 
 <p align="center">
@@ -28,16 +29,24 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_meds_patient.png" alt="用药调整题包中的一个合成病人，从就诊前 400 天到就诊时点 T：病历印出的 HbA1c 对照隐藏真值与本院目标，每日静息心率与每周家庭收缩压，格列齐特剂量与两次 90 天取药及隐藏的依从性，以及按隐藏病因着色的症状与其他药物调整" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_meds_patient_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_meds_patient.png">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_meds_patient.png" alt="用药调整题包中的一个合成病人，从就诊前 347 天到就诊时点 T：病历印出的 HbA1c 对照隐藏真值与本院目标，每日静息心率与每周家庭收缩压，格列齐特剂量与 30 天取药及隐藏的依从性，以及按隐藏病因着色的症状与其他药物调整" width="100%">
+  </picture>
 </p>
-<p align="center"><sub>公开种子用药题包中的一道题，截至就诊时点 <code>T</code>（图中标注为英文）；空心点、依从性和症状颜色对 agent 隐藏。格列齐特已在最高剂量而 HbA1c 仍高于目标，但上次取药后 19 天只服了 12 天的量，所以金标是核查依从性，而不是加量。</sub></p>
+<p align="center"><sub>公开种子用药题包中的一道题，截至就诊时点 <code>T</code>（图中标注为英文）；空心点、依从性和症状颜色对 agent 隐藏。格列齐特已在最高剂量而 HbA1c 仍高于目标，但上次取药后 25 天只服了 13 次，所以金标是核查依从性，而不是加量。</sub></p>
 
 ## 工作原理
 
 HAEnv 的每道题都从一个隐藏的病人状态出发。**定义：** job 文件设定病人事实（病种、药物、剂量阶梯、设备）和依从性、化验真值等隐变量。**渲染：** 生成器据此写出按月、按年展开的带日期记录，并注入配置的伪影和干扰。**检查：** 病例通过发布检查才会放行。**运行：** 被测 agent 看到截至就诊时点 `T` 的记录，做出一个决定。**评分：** 代码把这个决定与由同一隐藏状态推出的金标比对，另有一个 LLM 裁判评判处理方案。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_hero.png" alt="HAEnv 五步：定义隐藏的病人状态，渲染多年的记录，发布检查，被测 agent 回答题目，代码与 LLM 裁判对照由同一状态推出的隐藏金标判分" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_hero_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_hero.png">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_hero.png" alt="HAEnv 五步：定义隐藏的病人状态，渲染多年的记录，发布检查，被测 agent 回答题目，代码与 LLM 裁判对照由同一状态推出的隐藏金标判分" width="100%">
+  </picture>
 </p>
 <p align="center"><sub>agent 只接收截至 <code>T</code> 的记录，隐藏金标只交给判分器；判分器是代码，另有一个 LLM 裁判判定处理方案质量 <code>Q</code>（见<a href="#计分">计分</a>）。</sub></p>
 
@@ -82,7 +91,11 @@ HAEnv（Health Agent Environment）是本仓库中的 Python 包与命令行工�
 
 <!-- board-1.6.0:start -->
 <p align="center">
-  <img src="docs/figures/readme_board_160.png" alt="八个模型的总分和 95% 配对区间" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/figures/readme_board_160_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/figures/readme_board_160.png">
+    <img src="docs/figures/readme_board_160.png" alt="八个模型的总分、95% 配对区间与五个题包准确率" width="100%">
+  </picture>
 </p>
 
 | 名次 | 模型 | 总分（95% 区间） | ① | ② | ③ | ④ | ⑤ |
@@ -97,10 +110,6 @@ HAEnv（Health Agent Environment）是本仓库中的 Python 包与命令行工�
 | 7 | minimax-m3.1-flash | 0.800 (0.756–0.844) | 0.800 | 0.980 | 0.820 | 0.940 | 0.460 |
 
 <sub>① 诊断 · ② 分诊 · ③ 用药调整 · ④ 化验变化归因 · ⑤ 红线警觉。分数为决策正确的比例；红线题两条回复都正确才算这一对正确。区间重叠不代表名次先后。</sub>
-
-<p align="center">
-  <img src="docs/figures/readme_task_scores_160.png" alt="八个模型的分包准确率" width="100%">
-</p>
 <!-- board-1.6.0:end -->
 
 [交互式榜单](https://thetahealth.github.io/Health-Agent-Environment/#act3) ·
