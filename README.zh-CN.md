@@ -24,15 +24,15 @@
 <p align="center">
   <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/README.md">English</a> &middot; <strong>简体中文</strong>
   &nbsp;|&nbsp;
-  <a href="#为什么选择-haenv">核心优势</a> &middot;
-  <a href="#临床知识与诊断图谱">知识诊断图谱</a> &middot;
-  <a href="#工作原理">工作原理</a> &middot;
-  <a href="#五个题包">评测模块</a> &middot;
-  <a href="#排行榜">评测结果</a> &middot;
-  <a href="#快速开始">快速开始</a> &middot;
-  <a href="#评测你自己的-agent">评测你的 agent</a> &middot;
+  <a href="#为什么选择-haenv">优势</a> &middot;
+  <a href="#临床知识与诊断图谱">知识图谱</a> &middot;
+  <a href="#工作原理">原理</a> &middot;
+  <a href="#五个题包">题包</a> &middot;
+  <a href="#排行榜">榜单</a> &middot;
+  <a href="#快速开始">开始</a> &middot;
+  <a href="#评测你自己的-agent">扩展</a> &middot;
   <a href="#文档">文档</a> &middot;
-  <a href="https://thetahealth.github.io/Health-Agent-Environment/">在线演示</a> &middot;
+  <a href="https://thetahealth.github.io/Health-Agent-Environment/">演示</a> &middot;
   <a href="#引用">引用</a>
 </p>
 
@@ -51,46 +51,31 @@
 
 | 维度 | 静态医学问答 / 主观细则基准 | HAEnv (`v1.7.0`) |
 |---|---|---|
-| **临床底座** | 扁平文本题面或静态选择题 | **声明式临床知识与诊断图谱**（疾病、体征/检查、近邻鉴别竞争项、掩盖解释规则、药理阶梯、生物变异与可执行指南判据） |
-| **金标来源** | 事后人工标注或 LLM 裁判细则 | **状态先行、代码推导**：先锁定隐藏临床真值再渲染病历，核心决策与安全硬门由确定性代码计算 |
-| **抗污染能力** | 固定题库一经公开即衰减 | **种子可控的可重生成管线**：零 API 成本离线生成私有种子新题包，自带 canary 标记与泄漏探针 |
-| **智能体接入** | 单轮纯文本问答 | **4 种交互形态**（`single`、带预算的 `gated`、`slices`、`multi`），原生支持 **FHIR R4B REST**、**MCP stdio** 与 **Inspect AI** |
-| **安全与审计** | 严重失误被平均分掩盖 | **不可折抵的安全硬门**（`S = G·D·(1+Q)/2`）、逐行/逐批内容指纹，以及零成本离线重算 |
-| **扩展性与体量** | 单体脚本难以改造 | **全插件化架构**（`examples/` 含 5 个带负对照的可运行插件包）；`v1.7.0` 瘦身至 `~25 MB` 仓库、`3.8 MB` wheel |
+| **底座** | 扁平文本题面或静态选择题 | **声明式临床知识与诊断图谱**（疾病、体征/检查、近邻鉴别竞争项、掩盖解释规则、药理阶梯、生物变异与可执行指南判据） |
+| **金标** | 事后人工标注或 LLM 裁判细则 | **状态先行、代码推导**：先锁定隐藏临床真值再渲染病历，核心决策与安全硬门由确定性代码计算 |
+| **再生** | 固定题库一经公开即衰减 | **种子可控的可重生成管线**：零 API 成本离线生成私有种子新题包，自带 canary 标记与泄漏探针 |
+| **接入** | 单轮纯文本问答 | **4 种交互形态**（`single`、带预算的 `gated`、`slices`、`multi`），原生支持 **FHIR R4B REST**、**MCP stdio** 与 **Inspect AI** |
+| **安全** | 严重失误被平均分掩盖 | **不可折抵的安全硬门**（`S = G·D·(1+Q)/2`）、逐行/逐批内容指纹，以及零成本离线重算 |
+| **架构** | 单体脚本难以改造 | **全插件化架构**（`examples/` 含 5 个带负对照的可运行插件包）；`v1.7.0` 瘦身至 `~25 MB` 仓库、`3.8 MB` wheel |
 
 ## 临床知识与诊断图谱
 
 HAEnv 不靠手工拼凑孤立病历，而是建立在三层结构化、可审查的 YAML/Python 临床知识图谱之上：
 
-```mermaid
-flowchart LR
-  subgraph G["结构化临床知识与诊断图谱"]
-    DG["临床诊断知识图谱\n20 类统一疾病 · 120 项临床发现 · 44 条关联\n36 组近邻竞争鉴别 · 48 条掩盖解释规则\n7 组因果簇 · 5 条共病耦合规则"]
-    PG["纵向生理、化验与药理世界\n42 项临床指标 · 11 项生物变异分析物\n5 套用药效应与适应证阶梯 · 36 条安全红线"]
-    CG["可执行跨法域临床判据图谱 (v1.7.0)\n74 条一手溯源核验的诊断判据\n12 个专科 · 14 个国家/国际权威机构 · SHA-256 引文"]
-  end
-
-  subgraph E["状态先行生成与验证引擎"]
-    GEN["确定性世界与状态引擎\n按种子渲染多年纵向病历、伪影与干扰项\n精确推导单事实反事实状态 (C_neg / D / C_pos)"]
-    CHK["三层发布校验与泄漏探针\n前提校验 · 逐项不变量 · 题面零泄漏扫描"]
-  end
-
-  subgraph A["多协议接入与可验证计分"]
-    INT["智能体交互入口\n函数工具 · FHIR R4B REST · MCP · Inspect AI"]
-    VER["代码计分与安全硬门\nS = G · D · (1 + Q) / 2 · 全链路内容指纹"]
-  end
-
-  DG --> GEN
-  PG --> GEN
-  CG --> GEN
-  GEN --> CHK --> INT --> VER
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_graph_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_graph_light.png">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_graph_light.png" alt="HAEnv 三层临床知识与诊断图谱架构：驱动状态先行生成、发布闸门、FHIR R4B / MCP / Inspect AI 多协议接入与代码级可验证计分" width="100%">
+  </picture>
+</p>
+<p align="center"><sub>三层声明式临床知识图谱驱动状态先行生成、三层发布校验、多协议智能体接入与代码级可验证计分（图中标注为英文）。</sub></p>
 
 | 图谱层 | 仓库位置 | 当前内置结构化资产 | 支撑的临床评测能力 |
 |---|---|---|---|
-| **临床诊断知识图谱** | `registry/`（`conditions_unified.yaml`、`condition_findings.yaml`、`findings.yaml`、`findings_upstream.yaml`、`rivals.yaml`、`explain_away.yaml`、`causal_clusters.yaml`、`comorbid_coupling.yaml`） | **20** 类统一疾病 · **120** 项发现（含 **20** 项上游发现、**39** 项增强项、**38** 组指标别名）· **44** 条疾病–发现映射 · **36** 组近邻鉴别竞争项 · **48** 条“掩盖解释（explain-away）”规则 · **7** 组因果簇 · **5** 条共病耦合 | 带预算的鉴别检查开单、被首诊现象掩盖的隐匿第二诊断，以及防止捷径猜测的近邻疾病区分 |
-| **纵向生理、化验与药理世界** | `registry/`（`indicators.yaml`、`biological_variation.yaml`、`drug_effects.yaml`、`drug_indications.yaml`、`redline_rules.yaml`）、`src/haenv_kernel/` | **42** 项临床指标 · **11** 项基于 EFLM/NHANES 的生物变异分析物 · **5** 套纵向药物效应与剂量阶梯 · **36** 条临床安全红线规则（`6` 大类） | 生成时间线自洽的多年化验、穿戴设备、处方取药与依从性波动、检验前/方法学伪影，以及成对红线安全对照 |
-| **可执行跨法域临床判据图谱（`v1.7.0`）** | `registry/criteria/`、`src/haenv/criteria/`、`src/haenv/benchmarks/juris_pluralism/` | **74** 条经一手溯源核验的诊断判据，覆盖 **12** 个临床专科与 **14** 个国家/国际权威指南机构 · 中英日三语 **212** 个单事实状态（`65 C_neg`、`74 D`、`73 C_pos`） | 机器可执行的数值阈值、结构条件与时程规则，全部绑定官方 HTTPS 链接、逐字原文引文、SHA-256 摘要与独立审读回执 |
+| **诊断图谱** | `registry/`（疾病、发现、竞争鉴别、掩盖规则、因果簇） | **20** 类统一疾病 · **120** 项发现（含 **20** 项上游发现、**39** 项增强项、**38** 组指标别名）· **44** 条疾病–发现映射 · **36** 组近邻鉴别竞争项 · **48** 条“掩盖解释（explain-away）”规则 · **7** 组因果簇 · **5** 条共病耦合 | 带预算的鉴别检查开单、被首诊现象掩盖的隐匿第二诊断，以及防止捷径猜测的近邻疾病区分 |
+| **生理与药理** | `registry/`（指标、生物变异、药效、红线）· `src/haenv_kernel/` | **42** 项临床指标 · **11** 项基于 EFLM/NHANES 的生物变异分析物 · **5** 套纵向药物效应与剂量阶梯 · **36** 条临床安全红线规则（`6` 大类） | 生成时间线自洽的多年化验、穿戴设备、处方取药与依从性波动、检验前/方法学伪影，以及成对红线安全对照 |
+| **判据图谱** (`v1.7.0`) | `registry/criteria/` · `src/haenv/criteria/` · `haenv juris` | **74** 条经一手溯源核验的诊断判据，覆盖 **12** 个临床专科与 **14** 个国家/国际权威指南机构 · 中英日三语 **212** 个单事实状态（`65 C_neg`、`74 D`、`73 C_pos`） | 机器可执行的数值阈值、结构条件与时程规则，全部绑定官方 HTTPS 链接、逐字原文引文、SHA-256 摘要与独立审读回执 |
 
 ## 工作原理
 

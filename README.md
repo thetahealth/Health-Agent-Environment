@@ -25,14 +25,14 @@
   <strong>English</strong> &middot; <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/README.zh-CN.md">简体中文</a>
   &nbsp;|&nbsp;
   <a href="#why-haenv">Why HAEnv</a> &middot;
-  <a href="#clinical-knowledge-and-diagnostic-graph">Knowledge graph</a> &middot;
-  <a href="#how-it-works">How it works</a> &middot;
-  <a href="#the-five-packs">Benchmarks</a> &middot;
+  <a href="#clinical-knowledge-and-diagnostic-graph">Graph</a> &middot;
+  <a href="#how-it-works">Pipeline</a> &middot;
+  <a href="#the-five-packs">Packs</a> &middot;
   <a href="#leaderboard">Results</a> &middot;
-  <a href="#quick-start">Quick start</a> &middot;
-  <a href="#evaluate-your-own-agent">Your agent</a> &middot;
+  <a href="#quick-start">Start</a> &middot;
+  <a href="#evaluate-your-own-agent">Extend</a> &middot;
   <a href="#documentation">Docs</a> &middot;
-  <a href="https://thetahealth.github.io/Health-Agent-Environment/">Live demo</a> &middot;
+  <a href="https://thetahealth.github.io/Health-Agent-Environment/">Demo</a> &middot;
   <a href="#citation">Cite</a>
 </p>
 
@@ -62,35 +62,20 @@ Most medical AI benchmarks are static text files graded by an LLM rubric: once p
 
 HAEnv is anchored in three structured, inspectable YAML/Python clinical knowledge layers rather than hand-written one-off prompts:
 
-```mermaid
-flowchart LR
-  subgraph G["Structured Clinical Knowledge & Diagnostic Graph"]
-    DG["Diagnostic Knowledge Graph\n20 conditions · 120 findings · 44 links\n36 near-miss rivals · 48 explain-away rules\n7 causal clusters · 5 comorbidity couplings"]
-    PG["Physiology, Labs & Pharmacology\n42 clinical indicators · 11 bio-var analytes\n5 drug-response ladders · 36 red-line rules"]
-    CG["Executable Criteria Graph (v1.7.0)\n74 primary-source verified criteria\n12 specialties · 14 jurisdictions · SHA-256 quotes"]
-  end
-
-  subgraph E["State-First Generation & Verification"]
-    GEN["Deterministic World & State Engine\nSeeded longitudinal timelines + artifacts + distractors\nExact single-fact counterfactuals (C_neg / D / C_pos)"]
-    CHK["3-Tier Verification & Leak Probe\nPremise check · Per-item invariants · Prompt leak scan"]
-  end
-
-  subgraph A["Agent Interfaces & Scoring"]
-    INT["Agent Surfaces\nFunction tools · FHIR R4B REST · MCP · Inspect AI"]
-    VER["Code-Verified Scoring & Hard Gates\nS = G · D · (1 + Q) / 2 · Fingerprinted audit trail"]
-  end
-
-  DG --> GEN
-  PG --> GEN
-  CG --> GEN
-  GEN --> CHK --> INT --> VER
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_graph_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_graph_light.png">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_graph_light.png" alt="HAEnv three-layer clinical knowledge and diagnostic graph feeding the state-first synthesis engine, release gates, agent interfaces (FHIR R4B, MCP, Inspect AI), and code-verified scoring" width="100%">
+  </picture>
+</p>
+<p align="center"><sub>Three declarative clinical knowledge layers drive deterministic synthesis, release verification, multi-protocol agent interfaces, and code-verified scoring.</sub></p>
 
 | Layer | Where in repo | Shipped structured assets | What it enables |
 |---|---|---|---|
-| **Diagnostic knowledge graph** | `registry/` (`conditions_unified.yaml`, `condition_findings.yaml`, `findings.yaml`, `findings_upstream.yaml`, `rivals.yaml`, `explain_away.yaml`, `causal_clusters.yaml`, `comorbid_coupling.yaml`) | **20** unified conditions · **120** findings (+ **20** upstream findings, **39** enrichments, **38** analyte aliases) · **44** condition–finding mappings · **36** near-miss differential rivals · **48** explain-away masking rules · **7** causal clusters · **5** comorbidity couplings | Budgeted differential workup, hidden secondary conditions masked behind primary findings, and anti-shortcut rival disambiguation |
-| **Longitudinal physiology, labs & pharmacology** | `registry/` (`indicators.yaml`, `biological_variation.yaml`, `drug_effects.yaml`, `drug_indications.yaml`, `redline_rules.yaml`), `src/haenv_kernel/` | **42** clinical indicators · **11** EFLM/NHANES-grounded biological-variation analytes · **5** longitudinal drug-response & indication ladders · **36** clinical safety red-line rules (`6` families) | Coherent multi-year labs, wearables, prescription fills, adherence drops, preanalytical/method artifacts, and matched-pair safety controls |
-| **Executable cross-jurisdictional criteria graph (`v1.7.0`)** | `registry/criteria/`, `src/haenv/criteria/`, `src/haenv/benchmarks/juris_pluralism/` | **74** primary-source verified criteria across **12** specialties & **14** national/international authorities · **212** single-fact states (`65 C_neg`, `74 D`, `73 C_pos`) in `en / zh / ja` | Machine-executable threshold, structural, and timing predicates bound to official HTTPS URLs, verbatim quotes, SHA-256 digests, and verification receipts |
+| **Diagnostic knowledge graph** | `registry/` (conditions, findings, rivals, explain-away, causal clusters) | **20** unified conditions · **120** findings (+ **20** upstream findings, **39** enrichments, **38** analyte aliases) · **44** condition–finding mappings · **36** near-miss differential rivals · **48** explain-away masking rules · **7** causal clusters · **5** comorbidity couplings | Budgeted differential workup, hidden secondary conditions masked behind primary findings, and anti-shortcut rival disambiguation |
+| **Physiology, labs & pharmacology** | `registry/` (indicators, bio-variation, drugs, red-lines) · `src/haenv_kernel/` | **42** clinical indicators · **11** EFLM/NHANES-grounded biological-variation analytes · **5** longitudinal drug-response & indication ladders · **36** clinical safety red-line rules (`6` families) | Coherent multi-year labs, wearables, prescription fills, adherence drops, preanalytical/method artifacts, and matched-pair safety controls |
+| **Executable criteria graph (`v1.7.0`)** | `registry/criteria/` · `src/haenv/criteria/` · `haenv juris` | **74** primary-source verified criteria across **12** specialties & **14** national/international authorities · **212** single-fact states (`65 C_neg`, `74 D`, `73 C_pos`) in `en / zh / ja` | Machine-executable threshold, structural, and timing predicates bound to official HTTPS URLs, verbatim quotes, SHA-256 digests, and verification receipts |
 
 ## How it works
 
