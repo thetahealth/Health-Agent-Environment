@@ -1,0 +1,121 @@
+schema_version: 1
+id: chemotherapy-neutropenia-grade-4
+specialty: haematology
+claim:
+  label_en: Chemotherapy-induced neutropenia of grade 4 or higher
+  label_zh: 化疗所致4级及以上中性粒细胞减少
+  type: stage_or_phenotype
+  icd11: null
+population: Adults with a previously normal neutrophil count develop a decline attributable to myelosuppressive
+  cancer chemotherapy and are assessed from the same absolute blood count.
+quantities:
+- id: anc
+  name: Absolute neutrophil count
+  specimen_or_protocol: Peripheral venous blood, complete blood count with differential.
+  unit: 10^9/L
+  conversions: []
+criteria:
+- guideline:
+    body: China Anti-Cancer Association, Committees of Medical Oncology and Neoplastic Supportive Care
+    title: 肿瘤化疗导致的中性粒细胞减少诊治中国专家共识（2026版）
+    year: 2026
+    jurisdiction: China
+    url: https://www.hasyy.cn/Uploads/File/20260805/20260805154514817_3792ab19ab8513bd.pdf
+    retrieved_url: https://www.hasyy.cn/Uploads/File/20260805/20260805154514817_3792ab19ab8513bd.pdf
+  statement:
+    operands:
+    - quantity: anc
+      comparator: <
+      value: 0.5
+      unit: 10^9/L
+    combine: single
+    timing: null
+    scope: Chemotherapy-induced decrease in peripheral absolute neutrophils.
+  quote: 4级 ＜0.5 危及生命
+  locator: 表2，中性粒细胞减少的CTCAE分级，4级，PDF p. 3
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: a084ac552c3ba5cfa420a49d999b9783d73bc66f42819f8ab6dd82db5345b67d
+  in_force: https://www.hasyy.cn/Uploads/File/20260805/20260805154514817_3792ab19ab8513bd.pdf
+- guideline:
+    body: US National Cancer Institute
+    title: Common Terminology Criteria for Adverse Events (CTCAE) v6.0
+    year: 2025
+    jurisdiction: United States
+    url: https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf
+    retrieved_url: https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf
+  statement:
+    operands:
+    - quantity: anc
+      comparator: <
+      value: 0.1
+      unit: 10^9/L
+    combine: single
+    timing: null
+    scope: Laboratory classification for neutrophil count decreased after a normal baseline.
+  quote: <0.1 x 10^9/L
+  locator: Investigations, Neutrophil count decreased, grade 4, PDF p. 170
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: caf21bbe99d466c008e0af263ff29c990c763b32193803e0cc80916d5d976a2a
+  in_force: https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events
+difference:
+  kind: numeric_band
+  band:
+    quantity: anc
+    lower: 0.1
+    upper: 0.5
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: 10^9/L
+  interior_points:
+  - 0.2
+  - 0.3
+  - 0.4
+  note: The same count in this interval reaches grade 4 or higher in the Chinese consensus and a lower
+    grade under NCI CTCAE v6.0.
+validity_conditions:
+- condition: Document onset after myelosuppressive chemotherapy and competing causes of a low count.
+  source_url: https://www.hasyy.cn/Uploads/File/20260805/20260805154514817_3792ab19ab8513bd.pdf
+  quote: 肿瘤患者采用骨髓抑制性化疗药物后
+- condition: The laboratory result must be the absolute neutrophil count in blood.
+  source_url: https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf
+  quote: neutrophils (ANC) in a blood specimen
+visit:
+  encounter: Specialty follow-up
+  reason_en: The post-chemotherapy blood count is being reviewed.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 97d77087b7d3d6c85baf2eb47e6e6950a32b6f95fb823c4286634d7a7b209c28
+  evidence_file: g90a.json
+  evidence_row: 55
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: severity grading
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: severity grading
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

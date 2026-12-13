@@ -1,0 +1,140 @@
+schema_version: 1
+id: angle-closure-glaucoma-without-pas-or-raised-iop
+specialty: other
+claim:
+  label_en: Primary angle-closure glaucoma without documented pressure elevation or synechiae
+  label_zh: 无眼压升高记录或周边虹膜前粘连时的原发性闭角型青光眼
+  type: present_disease
+  icd11: null
+population: Adults have primary angle closure on dark-room gonioscopy and attributable glaucomatous optic
+  neuropathy, with no peripheral anterior synechiae or current or historical elevated pressure and no
+  secondary mechanism.
+quantities:
+- id: gonioscopic-itc
+  name: Extent of iridotrabecular contact
+  specimen_or_protocol: Dark-room dynamic gonioscopy in degrees.
+  unit: degrees
+  conversions: []
+- id: optic-neuropathy
+  name: Glaucomatous optic neuropathy
+  specimen_or_protocol: Correlate optic nerve structure and visual field changes.
+  unit: category
+  conversions: []
+- id: additional-angle-evidence
+  name: Synechiae or increased pressure
+  specimen_or_protocol: Dynamic gonioscopy and untreated historical and current tonometry.
+  unit: category
+  conversions: []
+criteria:
+- guideline:
+    body: European Glaucoma Society
+    title: Terminology and Guidelines for Glaucoma, Sixth Edition
+    year: 2025
+    jurisdiction: Europe
+    url: https://dansk-oftalmologisk-selskab.dk/wp-content/uploads/2026/01/Glaucoma-Guidelines-6th-edition-English.pdf
+    retrieved_url: https://dansk-oftalmologisk-selskab.dk/wp-content/uploads/2026/01/Glaucoma-Guidelines-6th-edition-English.pdf
+  statement:
+    operands:
+    - quantity: gonioscopic-itc
+      comparator: '>='
+      value: 180
+      unit: degrees
+    - quantity: optic-neuropathy
+      comparator: ==
+      value: glaucomatous optic neuropathy
+      unit: category
+    combine: all
+    timing: null
+    scope: Primary angle closure in an eye with glaucomatous optic neuropathy.
+  quote: ≥180 degrees of ITC with glaucomatous optic neuropathy
+  locator: Flow chart X, Initial management of angle closure, PDF p. 140
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: bb716d8456fcf56e78b77055d9cdb1e4dbc02175b628c0c200170f4fae58d270
+  in_force: https://www.eugs.org/guidelines
+- guideline:
+    body: American Academy of Ophthalmology
+    title: Primary Angle-Closure Disease Preferred Practice Pattern
+    year: 2025
+    jurisdiction: United States
+    url: https://aao.org/education/preferred-practice-pattern/primary-angle-closure-disease-ppp
+    retrieved_url: https://www.aao.org/education/preferred-practice-pattern/primary-angle-closure-disease-ppp
+  statement:
+    operands:
+    - quantity: gonioscopic-itc
+      comparator: '>='
+      value: 180
+      unit: degrees
+    - quantity: optic-neuropathy
+      comparator: ==
+      value: glaucomatous optic neuropathy
+      unit: category
+    - quantity: additional-angle-evidence
+      comparator: ==
+      value: PAS and/or elevated IOP
+      unit: category
+    combine: all
+    timing: null
+    scope: Primary disease; either PAS or documented IOP elevation plus glaucomatous damage.
+  quote: ≥180 degrees ITC with PAS and/or elevated IOP and glaucomatous optic neuropathy
+  locator: Classification, Primary angle-closure glaucoma (PACG)
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: be2ddabd7171e10fc47eeec1fee43ed69bab759191ec29ae408cebe1fcbf520c
+  in_force: https://aao.org/education/preferred-practice-pattern/primary-angle-closure-disease-ppp
+difference:
+  kind: structural
+  band: null
+  interior_points: []
+  note: With sufficient primary angle contact and attributable glaucomatous damage, EGS classifies PACG
+    while AAO requires synechiae or documented pressure elevation in addition.
+validity_conditions:
+- condition: Document dark-room dynamic gonioscopy and separate appositional closure from PAS.
+  source_url: https://aao.org/education/preferred-practice-pattern/primary-angle-closure-disease-ppp
+  quote: Dark-room dynamic gonioscopy should be performed to diagnose PACD
+visit:
+  encounter: Specialty follow-up
+  reason_en: Gonioscopy, historical tonometry and the optic nerve findings are being reviewed.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: bf554272553510b40037a7521110d9bf76c1dc953c09537511e1f6fced2a228a
+  evidence_file: g90a.json
+  evidence_row: 43
+fixed_context:
+  values:
+    optic-neuropathy: glaucomatous optic neuropathy
+    additional-angle-evidence: absent
+  conditions:
+  - true
+  missing: []
+  ranges:
+    gonioscopic-itc:
+      lower: 180
+      upper: 360
+categories:
+  optic-neuropathy:
+  - glaucomatous optic neuropathy
+  additional-angle-evidence:
+  - PAS and/or elevated IOP
+  - absent
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

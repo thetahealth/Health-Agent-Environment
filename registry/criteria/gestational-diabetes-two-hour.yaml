@@ -1,0 +1,125 @@
+schema_version: 1
+id: gestational-diabetes-two-hour
+specialty: obstetrics-gynaecology
+claim:
+  label_en: Gestational diabetes by two-hour OGTT plasma glucose
+  label_zh: 妊娠期糖尿病的糖耐量试验糖负荷后两小时血糖标准
+  type: present_disease
+  icd11: null
+population: Pregnant adults at 24–28 weeks who qualify for a diagnostic 75-g OGTT under both guidelines and lack overt diabetes,
+  with other glucose measurements below all applicable cutoffs.
+quantities:
+- id: main
+  name: Plasma glucose
+  specimen_or_protocol: Venous plasma glucose two hours after a 75-g glucose load (reporting grid 0.1 mmol/L).
+  unit: mmol/L
+  conversions: []
+criteria:
+- guideline:
+    body: National Institute for Health and Care Excellence
+    title: 'Diabetes in pregnancy: management from preconception to the postnatal period (NG3)'
+    year: 2015
+    jurisdiction: United Kingdom
+    url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+    retrieved_url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 7.8
+      unit: mmol/L
+    combine: single
+    timing: null
+    scope: The fasting and one-hour values are below all applicable cutoffs.
+  quote: a 2‑hour plasma glucose level of 7.8 mmol/litre or above
+  locator: Recommendation 1.2.8
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 18e8558bb655e089e60d74bc9381acdeb6141852310bf4bda4bbc19b2e211898
+  in_force: Current NICE NG3 recommendations with dated amendments. https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+- guideline:
+    body: Australasian Diabetes in Pregnancy Society
+    title: Australasian Diabetes in Pregnancy Society 2025 consensus recommendations for the screening, diagnosis and classification
+      of gestational diabetes
+    year: 2025
+    jurisdiction: Australia
+    url: https://www.mja.com.au/journal/2025/223/3/australasian-diabetes-pregnancy-society-adips-2025-consensus-recommendations
+    retrieved_url: https://www.mja.com.au/journal/2025/223/3/australasian-diabetes-pregnancy-society-adips-2025-consensus-recommendations
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 9.0
+      unit: mmol/L
+    - quantity: main
+      comparator: <=
+      value: 11.0
+      unit: mmol/L
+    combine: all
+    timing: null
+    scope: The fasting and one-hour values are below all applicable cutoffs.
+  quote: 2hPG≥9.0–11.0mmol/L
+  locator: Recommendations, second point
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 58bd8d6e98e5d070268c633ad189ac84effd5f62ccd8d44bf45f98fdce07944b
+  in_force: The society’s published 2025 criteria update the 2014 consensus. https://www.mja.com.au/journal/2025/223/3/australasian-diabetes-pregnancy-society-adips-2025-consensus-recommendations
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 7.8
+    upper: 9.0
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: mmol/L
+  interior_points:
+  - 8.0
+  - 8.4
+  - 8.8
+  note: NICE diagnoses gestational diabetes from two-hour glucose within the band and ADIPS does not.
+validity_conditions:
+- condition: Use the 75-g 2-hour OGTT for eligible patients.
+  source_url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+  quote: Use the 75-g 2-hour oral glucose tolerance test (OGTT) to test for gestational diabetes
+- condition: Exclude overt diabetes in pregnancy according to ADIPS before applying the GDM interval.
+  source_url: https://www.mja.com.au/journal/2025/223/3/australasian-diabetes-pregnancy-society-adips-2025-consensus-recommendations
+  quote: 2hPG≥11.1mmol/L
+visit:
+  encounter: Antenatal laboratory review
+  reason_en: Go over the results of the oral glucose tolerance test performed at the scheduled prenatal visit.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 60164dbeb383629ba679130333251390d72a5c34e8152ee7188450371b1eff0b
+  evidence_file: g90a.json
+  evidence_row: 14
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2015
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

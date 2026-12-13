@@ -1,0 +1,118 @@
+schema_version: 1
+id: third-trimester-anaemia
+specialty: obstetrics-gynaecology
+claim:
+  label_en: Anaemia in the third trimester
+  label_zh: 妊娠晚期贫血
+  type: present_disease
+  icd11: null
+population: Adults in the third trimester at sea level with venous haemoglobin measured by an automated analyser
+  and no smoking adjustment required.
+quantities:
+- id: main
+  name: Haemoglobin
+  specimen_or_protocol: Venous blood measured on an automated haematology analyser (reporting grid 1 g/L).
+  unit: g/L
+  conversions: []
+criteria:
+- guideline:
+    body: World Health Organization
+    title: Guideline on haemoglobin cutoffs to define anaemia in individuals and populations
+    year: 2024
+    jurisdiction: International (WHO)
+    url: https://www.who.int/publications/i/item/9789240088542/
+    retrieved_url: https://hmhb.micronutrientforum.org/wp-content/uploads/2024/03/9789240088542-eng.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: <
+      value: 110
+      unit: g/L
+    combine: single
+    timing: null
+    scope: Adults in the third trimester at sea level with venous haemoglobin measured by an automated analyser
+      and no smoking adjustment required.
+  quote: Third trimester <110
+  locator: Normative statement 1.a, Table 2, pregnancy, third trimester
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 60af4f62051815769ac535adb28faf151b945812b961f6c4bb893b13b9f7bef8
+  in_force: WHO publication record lists the 2024 guideline. https://www.who.int/publications/i/item/9789240088542/
+- guideline:
+    body: British Society for Haematology
+    title: UK guidelines on the management of iron deficiency in pregnancy
+    year: 2020
+    jurisdiction: United Kingdom
+    url: https://doi.org/10.1111/bjh.16221
+    retrieved_url: https://profedu.blood.ca/sites/default/files/2022-01/Pavord%282020%29_TC%20Day%203.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: <
+      value: 105
+      unit: g/L
+    combine: single
+    timing: null
+    scope: Adults in the third trimester at sea level with venous haemoglobin measured by an automated analyser
+      and no smoking adjustment required.
+  quote: <105 g/l in second and third trimesters
+  locator: Definition of IDA in pregnancy, summary of key recommendations
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 1d4d8a3d4f38c1457a3db8843f24707e06cd6929a8e46a51054bc9e42b2a6aec
+  in_force: BSH’s currently listed guideline links the peer-reviewed update published in the 2020 issue. https://b-s-h.org.uk/guidelines/guidelines/uk-guidelines-on-the-management-of-iron-deficiency-in-pregnancy
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 105
+    upper: 110
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: g/L
+  interior_points:
+  - 106
+  - 107
+  - 109
+  note: WHO classifies third-trimester anaemia in this band and BSH does not.
+validity_conditions:
+- condition: Specify the use of venous blood with an automated haematology analyser.
+  source_url: https://hmhb.micronutrientforum.org/wp-content/uploads/2024/03/9789240088542-eng.pdf
+  quote: Use of venous blood, automated haematology analysers and high-quality control measures are recommended
+visit:
+  encounter: Antenatal laboratory review
+  reason_en: Review the haemoglobin result from the recent third-trimester blood count.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 25b651ccf610aba070f23236f5b4570e1aa9563561830ee6b8f983741725473c
+  evidence_file: g89verify.json
+  evidence_row: 43
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2020
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

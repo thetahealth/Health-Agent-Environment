@@ -1,0 +1,136 @@
+schema_version: 1
+id: acute-rheumatic-fever-temperature-low-risk
+specialty: infectious-disease
+claim:
+  label_en: Definite acute rheumatic fever by fever in a low-risk adult
+  label_zh: 低风险成人按发热界值判定确诊急性风湿热
+  type: present_disease
+  icd11: null
+population: Adults in a low-risk population by the Australian definition with a first suspected episode, documented
+  preceding group A streptococcal infection, qualifying polyarthritis, and CRP clearly above both guidelines’
+  cutoffs as the only other minor manifestation. Fix serologic evidence of preceding Strep A infection from
+  elevated or rising streptococcal antibody titres, and exclude more likely diagnoses. Fix CRP at or above
+  30 mg/L and use measured temperature during the same episode.
+quantities:
+- id: temperature
+  name: Highest reliable measured body temperature
+  specimen_or_protocol: Same acute illness with a documented reliable temperature before antipyretics, reporting
+    to one decimal place.
+  unit: °C
+  conversions: []
+criteria:
+- guideline:
+    body: Health New Zealand | Te Whatu Ora
+    title: Aotearoa New Zealand Guidelines for the Prevention, Diagnosis, and Management of Acute Rheumatic
+      Fever and Rheumatic Heart Disease, 2024 update
+    year: 2024
+    jurisdiction: New Zealand
+    url: https://www.healthnz.govt.nz/health-professionals/guidance-standards/topic/conditions/acute-rheumatic-fever-and-rheumatic-heart-disease/acute-rheumatic-fever-and-rheumatic-heart-disease-guidelines
+    retrieved_url: https://www.csanz.edu.au/Common/Uploaded%20files/Smart%20Suite/Smart%20Library/862f5626-c013-4299-bf8b-dae2d8c7f554/Aotearoa-New-Zealand-Guidelines-for-the-Prevention-Diagnosis-and-Management-of-Acute-Rheumatic-Fever-and-Rheumatic-Heart-Disease%20%28004%29.pdf
+  statement:
+    operands:
+    - quantity: temperature
+      comparator: '>='
+      value: 38
+      unit: °C
+    combine: single
+    timing: null
+    scope: Adults in a low-risk population by the Australian definition with a first suspected episode, documented
+      preceding group A streptococcal infection, qualifying polyarthritis, and CRP clearly above both guidelines’
+      cutoffs as the only other minor manifestation. Fix serologic evidence of preceding Strep A infection
+      from elevated or rising streptococcal antibody titres, and exclude more likely diagnoses. Fix CRP at
+      or above 30 mg/L and use measured temperature during the same episode.
+  quote: Fever ≥38°C
+  locator: Table 6.1, minor manifestations
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: ad11f4de1d481a8906898587ac869271223c40d3266c343c806c6dc5cfbbda9c
+  in_force: https://www.healthnz.govt.nz/health-professionals/guidance-standards/topic/conditions/acute-rheumatic-fever-and-rheumatic-heart-disease/acute-rheumatic-fever-and-rheumatic-heart-disease-guidelines
+- guideline:
+    body: RHD Australia / Menzies School of Health Research
+    title: Australian guideline for the prevention, diagnosis and management of acute rheumatic fever and rheumatic
+      heart disease, edition 3.4
+    year: 2026
+    jurisdiction: Australia
+    url: https://www.rhdaustralia.org.au/wp-content/uploads/2026/11/Aust-ARFRHD-Guideline-Oct-2026.pdf
+    retrieved_url: https://www.rhdaustralia.org.au/wp-content/uploads/2026/11/Aust-ARFRHD-Guideline-Oct-2026.pdf
+  statement:
+    operands:
+    - quantity: temperature
+      comparator: '>='
+      value: 38.5
+      unit: °C
+    combine: single
+    timing: null
+    scope: Adults in a low-risk population by the Australian definition with a first suspected episode, documented
+      preceding group A streptococcal infection, qualifying polyarthritis, and CRP clearly above both guidelines’
+      cutoffs as the only other minor manifestation. Fix serologic evidence of preceding Strep A infection
+      from elevated or rising streptococcal antibody titres, and exclude more likely diagnoses. Fix CRP at
+      or above 30 mg/L and use measured temperature during the same episode.
+  quote: Fever ≥38.5°C
+  locator: Table 6.3, low-risk minor manifestations
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 6cf4422f3c2ba271eae0ad2b97a79d892569fe07f67959836d637a18ac855f32
+  in_force: https://rhdaustralia.org.au/arf-rhd-guidelines/
+difference:
+  kind: numeric_band
+  band:
+    quantity: temperature
+    lower: 38
+    upper: 38.5
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: °C
+  interior_points:
+  - 38.1
+  - 38.2
+  - 38.4
+  note: With one other minor and one major manifestation, the New Zealand temperature criterion makes the case
+    definite while Australia’s low-risk fever criterion is unmet.
+validity_conditions:
+- condition: Confirm preceding group A streptococcal evidence and exclude competing diagnoses.
+  source_url: https://www.csanz.edu.au/Common/Uploaded%20files/Smart%20Suite/Smart%20Library/862f5626-c013-4299-bf8b-dae2d8c7f554/Aotearoa-New-Zealand-Guidelines-for-the-Prevention-Diagnosis-and-Management-of-Acute-Rheumatic-Fever-and-Rheumatic-Heart-Disease%20%28004%29.pdf
+  quote: All categories assume that other more likely diagnoses have been excluded.
+- condition: Use evidence acceptable under both guidelines. Fix the other manifestations as specified in the
+    population.
+  source_url: https://www.csanz.edu.au/Common/Uploaded%20files/Smart%20Suite/Smart%20Library/862f5626-c013-4299-bf8b-dae2d8c7f554/Aotearoa-New-Zealand-Guidelines-for-the-Prevention-Diagnosis-and-Management-of-Acute-Rheumatic-Fever-and-Rheumatic-Heart-Disease%20%28004%29.pdf
+  quote: Elevated or rising antistreptolysin O or other streptococcal antibody
+visit:
+  encounter: Outpatient diagnostic review
+  reason_en: Recorded temperature is reviewed with the other rheumatic fever findings.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g92verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 750f8c92bf561611b7b3b8e8a135bce2716ff3ad8d9000aadeebc6a43300a404
+  evidence_file: g92verify.json
+  evidence_row: 24
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

@@ -1,0 +1,153 @@
+schema_version: 1
+id: obesity-with-central-adiposity-china-ada
+specialty: endocrine
+claim:
+  label_en: Obesity diagnosis in an adult with elevated waist-to-height ratio
+  label_zh: 腰高比升高成人的肥胖症诊断（中美）
+  type: present_disease
+  icd11: null
+population: Adults of Chinese background with central adiposity by waist-to-height ratio. Waist-to-height ratio is fixed
+  at 0.52.
+quantities:
+- id: bmi
+  name: Body mass index
+  specimen_or_protocol: Scale-measured weight and stadiometer-measured height
+  unit: kg/m²
+  reporting_step: 0.1
+  conversions: []
+- id: waist-to-height
+  name: Waist circumference to height ratio
+  specimen_or_protocol: Tape at midpoint between the lower rib and iliac crest after a normal exhalation, divided by measured
+    height
+  unit: ratio
+  reporting_step: 0.01
+  conversions: []
+criteria:
+- guideline:
+    body: American Diabetes Association
+    title: 'Screening, Diagnosis, Evaluation, and Staging of Obesity in Adults: Standards of Care in Overweight and Obesity—2026'
+    year: 2026
+    jurisdiction: US
+    url: https://doi.org/10.2337/doci26-0003
+    retrieved_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13266248/fullTextXML
+  statement:
+    operands:
+    - quantity: bmi
+      comparator: '>='
+      value: 23
+      unit: kg/m²
+    - quantity: waist-to-height
+      comparator: '>='
+      value: 0.5
+      unit: ratio
+    combine: all
+    timing: null
+    scope: Nonpregnant adult with clinically confirmed excess adiposity, assessed on the fixed elevated waist-to-height-ratio
+      route
+  quote: BMI≥23 kg/m 2 and waist-to-height ratio≥0.5
+  locator: Recommendations 3.3a–b, Table 1 and Figure 1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 780900c3cd117e48e2e51e90f9a799a0fe8e0db2af233a999c447fb12e6c62b5
+  in_force: 'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13266248/fullTextXML The ADA''s 2026 Standards of Care
+    issued this diagnostic chapter, with identical recommendation, table and Figure 1 on the WHtR branch. Diagnostic purpose
+    quote: "Diagnose obesity in adults".'
+- guideline:
+    body: 中华人民共和国国家卫生健康委员会
+    title: 肥胖症诊疗指南（2024年版）
+    year: 2024
+    jurisdiction: China
+    url: https://www.nhc.gov.cn/wjw/c100378/202410/bcf804e19e0c4246b5aea6cd338b55e1/files/1732873189749_61795.pdf
+    retrieved_url: https://www.nhc.gov.cn/wjw/c100378/202410/bcf804e19e0c4246b5aea6cd338b55e1/files/1732873189749_61795.pdf
+  statement:
+    operands:
+    - quantity: bmi
+      comparator: '>='
+      value: 28
+      unit: kg/m²
+    combine: single
+    timing: null
+    scope: General adult BMI-based obesity diagnosis. In this fixed case the independent NHC waist, waist-to-hip and body
+      fat findings do not qualify.
+  quote: 达到或超过 28kg/m2 为肥 胖症
+  locator: 四（二）1–3，官方 PDF 第 5–7 页；成人 BMI 诊断在第 5 页（四（二）1）。引文中“肥 胖”“定义 为”处的空格是 PDF 文字层的换行
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: 8d7c5c87f8e58f56231e251b1aa588b9d640e74d32dbec2a45e68dcf141274c3
+  in_force: 'https://app.www.gov.cn/govdata/gov/202410/21/520851/article.html 国家卫生健康委办公厅国卫办医政函〔2024〕382号印发，确立成人肥胖症的临床诊断标准；正文 PDF 由国家卫生健康委网站发布（与中国政府网原附件 P020241020715873679737.pdf 字节相同）。2026 年合并症指南由其他团体制定，未取代这份诊疗指南。
+    Diagnostic purpose quote: "肥胖症的诊断标准".'
+difference:
+  kind: numeric_band
+  band:
+    quantity: bmi
+    lower: 23
+    upper: 28
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: kg/m²
+  interior_points:
+  - 23.5
+  - 25
+  - 27
+  note: American Diabetes Association confirms and 中华人民共和国国家卫生健康委员会 does not confirm adult obesity in the interval with
+    the elevated waist-to-height ratio and the other NHC routes fixed negative.
+validity_conditions:
+- condition: A 40-year-old nonpregnant adult woman of Chinese background has a measured height of 150 cm, waist of 78 cm,
+    and hip circumference of 100 cm, giving WHtR 0.52 and WHR 0.78. DXA total body fat is 29%. The ADA Asian-background
+    diagnostic route identifies excess adiposity from the swept BMI together with the elevated WHtR. The other NHC anthropometric
+    or body-fat routes do not qualify. There is no clinical evidence of disproportionate muscularity or oedema.
+  source_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13266248/fullTextXML
+  quote: BMI≥23 kg/m 2 and waist-to-height ratio≥0.5
+- condition: A 40-year-old nonpregnant adult woman of Chinese background has a measured height of 150 cm, waist of 78 cm,
+    and hip circumference of 100 cm, giving WHtR 0.52 and WHR 0.78. DXA total body fat is 29%. The ADA Asian-background
+    diagnostic route identifies excess adiposity from the swept BMI together with the elevated WHtR. The other NHC anthropometric
+    or body-fat routes do not qualify. There is no clinical evidence of disproportionate muscularity or oedema.
+  source_url: https://www.nhc.gov.cn/wjw/c100378/202410/bcf804e19e0c4246b5aea6cd338b55e1/files/1732873189749_61795.pdf
+  quote: 达到或超过 28kg/m2 为肥 胖症
+- condition: For the negative NHC alternatives, waist is below 85 cm and WHR is below 0.85 for women.
+  source_url: https://www.nhc.gov.cn/wjw/c100378/202410/bcf804e19e0c4246b5aea6cd338b55e1/files/1732873189749_61795.pdf
+  quote: 和≥85cm（女性）即可诊断为中心性肥 胖
+- condition: Directly measured total body fat is 29%, below the stated female excess-fat criterion.
+  source_url: https://www.nhc.gov.cn/wjw/c100378/202410/bcf804e19e0c4246b5aea6cd338b55e1/files/1732873189749_61795.pdf
+  quote: 比超过 25%（男性）或者 30%（女性）定义 为体脂过
+visit:
+  encounter: Primary care assessment
+  reason_en: The clinician is reviewing today's anthropometric measurements.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g110verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: 6e4be9b116a182aff07c20d6fc257b2a16a57c062afdfd9345cf48e8c8db4bbf
+  evidence_file: g110verify.json
+  evidence_row: 11
+fixed_context:
+  values:
+    waist-to-height: 0.52
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

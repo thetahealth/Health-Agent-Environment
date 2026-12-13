@@ -1,0 +1,120 @@
+schema_version: 1
+id: polycystic-ovary-syndrome-feature-count
+specialty: obstetrics-gynaecology
+claim:
+  label_en: Polyendocrine metabolic ovarian syndrome (PMOS, formerly PCOS) with exactly two defining feature groups
+  label_zh: 两项特征组阳性的多内分泌代谢性卵巢综合征（旧称多囊卵巢综合征）
+  type: present_disease
+  icd11: null
+population: Reproductive-age adults beyond the adolescent diagnostic window with PCOS mimics excluded and technically adequate
+  modern transvaginal ultrasound, with ovulatory dysfunction and clinical or biochemical hyperandrogenism, low AMH and no
+  polycystic morphology by either guideline.
+quantities:
+- id: main
+  name: Number of positive diagnostic feature groups
+  specimen_or_protocol: Count ovulatory dysfunction, hyperandrogenism and qualifying polycystic ovarian morphology under
+    the shared case scope
+  unit: feature groups
+  conversions: []
+criteria:
+- guideline:
+    body: International Evidence-based PCOS Guideline Group (Monash / ESHRE / ASRM and partners)
+    title: Recommendations From the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic
+      Ovary Syndrome
+    year: 2023
+    jurisdiction: International
+    url: https://doi.org/10.1210/clinem/dgad463
+    retrieved_url: https://oup.silverchair-cdn.com/article-minimal/7242360
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 2
+      unit: feature groups
+    combine: single
+    timing: null
+    scope: Reproductive-age adults beyond the adolescent diagnostic window with PCOS mimics excluded and technically adequate
+      modern transvaginal ultrasound, with ovulatory dysfunction and clinical or biochemical hyperandrogenism, low AMH and
+      no polycystic morphology by either guideline.
+  quote: 'requires the presence of two of the following: i) clinical/biochemical hyperandrogenism; ii) ovulatory dysfunction'
+  locator: Clinical algorithms, Interpretation and conclusion
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: c745f850666d6d8f33acd5b45d869740321b0ff30d937a9696f90e649393f8d7
+  in_force: The guidelines group’s current 2023 edition updates its 2018 recommendations. https://oup.silverchair-cdn.com/article-minimal/7242360
+- guideline:
+    body: Japan Society of Obstetrics and Gynecology
+    title: 多囊胞性卵巣症候群の診断基準（2024）
+    year: 2024
+    jurisdiction: Japan
+    url: https://www.jsog.or.jp/news/pdf/PCOS2_20231204.pdf
+    retrieved_url: https://www.jsog.or.jp/news/pdf/PCOS2_20231204.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 3
+      unit: feature groups
+    combine: single
+    timing: null
+    scope: Reproductive-age adults beyond the adolescent diagnostic window with PCOS mimics excluded and technically adequate
+      modern transvaginal ultrasound, with ovulatory dysfunction and clinical or biochemical hyperandrogenism, low AMH and
+      no polycystic morphology by either guideline.
+  quote: 以下の１〜３の全てを満たすものを多囊胞性卵巣症候群とする
+  locator: 表1，現行PCOS診断基準
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 47d984f266fefb48aa76a12116c864a1865cf79b3db998f7265c8e95df6c3e6f
+  in_force: 'The current JSOG 2024 diagnostic table explicitly distinguishes it from its 2007 predecessor. https://www.jsog.or.jp/news/pdf/PCOS2_20231204.pdf
+    2026 nomenclature statement: https://www.j-endo.jp/modules/news/index.php?content_id=319'
+difference:
+  kind: structural
+  band: null
+  interior_points: []
+  note: With qualifying ovulatory dysfunction and hyperandrogenism but neither qualifying ovarian morphology nor elevated
+    AMH, the international guideline classifies PMOS (formerly PCOS), while JSOG requires all three feature groups.
+validity_conditions:
+- condition: Exclude other aetiologies before applying the diagnostic algorithm.
+  source_url: https://oup.silverchair-cdn.com/article-minimal/7242360
+  quote: Exclusion of other causes
+- condition: Record AMH if used in place of ovarian morphology.
+  source_url: https://www.jsog.or.jp/news/pdf/PCOS2_20231204.pdf
+  quote: AMH高値を多囊胞卵巣所見の代わりに用いることができる
+visit:
+  encounter: Gynaecology assessment
+  reason_en: Review the ovarian imaging, menstrual history and endocrine test results.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: fc89f9d08934375e9dbfb3675e21220a53863f14fa30c5b808223cf8592eef47
+  evidence_file: g90a.json
+  evidence_row: 23
+fixed_context:
+  values:
+    main: 2
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

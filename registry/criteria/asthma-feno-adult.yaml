@@ -1,0 +1,118 @@
+schema_version: 1
+id: asthma-feno-adult
+specialty: respiratory-sleep
+claim:
+  label_en: FeNO meeting the adult asthma diagnostic pathway
+  label_zh: 成人哮喘诊断路径的FeNO阳性
+  type: lab_interpretation
+  icd11: null
+population: Adults with typical asthma symptoms, spirometric airflow limitation, no qualifying bronchodilator
+  response, normal blood eosinophils and no competing cause of raised FeNO.
+quantities:
+- id: feno
+  name: Fractional exhaled nitric oxide
+  specimen_or_protocol: Standard clinical FeNO test before corticosteroid exposure where feasible
+  unit: ppb
+  conversions: []
+criteria:
+- guideline:
+    body: National Asthma Council Australia
+    title: 'Australian Asthma Handbook v3.0: Diagnosing asthma in adults and adolescents'
+    year: 2025
+    jurisdiction: Australia
+    url: https://www.asthmahandbook.org.au/diagnosis/adults-and-adolescents/diagnosing-asthma-in-adults-and-adolescents
+    retrieved_url: https://www.asthmahandbook.org.au/diagnosis/adults-and-adolescents/diagnosing-asthma-in-adults-and-adolescents
+  statement:
+    operands:
+    - quantity: feno
+      comparator: '>='
+      value: 40
+      unit: ppb
+    combine: single
+    timing: null
+    scope: Suspected asthma with spirometric airflow limitation and strongly suggestive symptoms and signs.
+  quote: FeNO ≥40 ppb supports the diagnosis of asthma
+  locator: FeNO section and adult diagnostic flowchart
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 6617f3ab242b244aad978f3ac7d7ca52e8933aa80dcd72f3550fd46e312c2eae
+  in_force: https://www.asthmahandbook.org.au/whats-new/
+- guideline:
+    body: BTS/NICE/SIGN
+    title: 'Asthma: diagnosis, monitoring and chronic asthma management (NG245)'
+    year: 2024
+    jurisdiction: UK
+    url: https://www.nice.org.uk/guidance/ng245/chapter/Recommendations
+    retrieved_url: https://www.nice.org.uk/guidance/ng245/chapter/Recommendations
+  statement:
+    operands:
+    - quantity: feno
+      comparator: '>='
+      value: 50
+      unit: ppb
+    combine: single
+    timing: null
+    scope: Adults with a history suggestive of asthma, with eosinophils within the laboratory reference interval
+      for this comparison.
+  quote: FeNO level is 50 ppb or more
+  locator: Recommendation 1.2.1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 3c084592fc34e62e202078bad113fd7e8cbc1388e3fc41db4136314321dee0b6
+  in_force: https://www.nice.org.uk/guidance/ng245
+difference:
+  kind: numeric_band
+  band:
+    quantity: feno
+    lower: 40
+    upper: 50
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: ppb
+  interior_points:
+  - 42
+  - 45
+  - 48
+  note: The Australian handbook counts FeNO in the band as positive diagnostic evidence in this clinical setting,
+    while BTS/NICE/SIGN's FeNO route remains negative.
+validity_conditions:
+- condition: Record the background spirometry and signs or symptoms for interpretation.
+  source_url: https://www.asthmahandbook.org.au/diagnosis/adults-and-adolescents/diagnosing-asthma-in-adults-and-adolescents
+  quote: with spirometry indicating expiratory airflow limitation
+visit:
+  encounter: clinical assessment
+  reason_en: Review the objective testing obtained for intermittent respiratory symptoms.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: dda8879c6b059f9641e4508e5d3b77bc2a7633262f137bc5eaa3601d85607f4c
+  evidence_file: g89verify.json
+  evidence_row: 53
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

@@ -1,0 +1,293 @@
+{
+  "rows": {
+    "asthma-bronchodilator-fvc-only": {
+      "date": "2026-12-05",
+      "line": 51,
+      "migration_sha256": "9a8f9ffc2abfb4dab069b378d79900dd6f3da95d7f02286a4997d286d4a15f9d",
+      "reviewed_sha256": "5b9a3c47ca67c14bce51d5a5a3f1092c4ada0e975c52defdbb2c80b73f92aff0",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "032ed61bb8d63fcde1b247bce9816ffb7dc50eaa5ea444032726552863ee8ab1"
+    },
+    "asthma-bronchodilator-predicted-fev1": {
+      "date": "2026-12-05",
+      "line": 52,
+      "migration_sha256": "be71c50b745938b53611dcad4b6c7190fa3d6ec1c2366835d3a1d93f923464ac",
+      "reviewed_sha256": "0db966095dcba7b28110dc30deba2e075dee4d9fcb08626650e1c854ee858037",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "943df74fb1c8873db824c6d8228cdbb05120c0b01acd7053e9c06befce20dc2f"
+    },
+    "asthma-feno-adult": {
+      "date": "2026-12-05",
+      "line": 53,
+      "migration_sha256": "c4056726acf51d16018756e76c889d86ea3803d8e2d140512a4d8a8e884f3987",
+      "reviewed_sha256": "dda8879c6b059f9641e4508e5d3b77bc2a7633262f137bc5eaa3601d85607f4c",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "ca1172a7f7518378b719b7f1b4a0576086b56add200878a298e824f4abfb712b"
+    },
+    "bmi-obesity-chinese-adults": {
+      "date": "2026-12-05",
+      "line": 4,
+      "migration_sha256": "e4bc1b7f9cbcc91ab52d55a01eaee2b5d5e81fefd2a6b614a6661f5c9eb3f64f",
+      "reviewed_sha256": "ac8a1a393fefa1db9a873b644e1cf6ebd0af265934d95478533936401c6379af",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "fce071655a088c6e22b31b7ebef2ccec7a1acaf41436ba64ab80ca65a7d27480"
+    },
+    "bmi-overweight-chinese-adults": {
+      "date": "2026-12-05",
+      "line": 6,
+      "migration_sha256": "0587c823f9ac88e08bda7cc50d5facb8083ae019c60df535925309221b25f560",
+      "reviewed_sha256": "679b035d911dc6a65c568a45190a94b66bab78327850ee3ebe700a8c6bab0d1f",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "55e0d1c4e13305c55cfa31e5e139ece310f25e51ed0e214359bd1e0bea612f13"
+    },
+    "central-obesity-waist-chinese-women": {
+      "date": "2026-12-05",
+      "line": 7,
+      "migration_sha256": "93fad71a67bf25045f0a0c02acd5ab40fbdfbaed832f4f570bd4b9514126306f",
+      "reviewed_sha256": "d27d8f7a1ba7480cf03acec7c91911b38eb75de7baa35aae1d4c9137389bd0fe",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "0f3ca9de2176f2de78e13ad0b804f21ffb862773eaceff57a6727f08634e4e3a"
+    },
+    "gestational-diabetes-fasting": {
+      "date": "2026-12-05",
+      "line": 13,
+      "migration_sha256": "5815d84707b42c51bf06584a612352e190a14a13f6e23d0f19efd7ee67915711",
+      "reviewed_sha256": "4f60a7656ed8e4aebd2c4d25abb6d26440227e08d025f4a619d8ba50fbe89334",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "8f10c066d6d0843eaa87a3490c93eef67921a164786f48cccc22122e7174ab6c"
+    },
+    "gestational-diabetes-one-hour": {
+      "date": "2026-12-05",
+      "line": 14,
+      "migration_sha256": "5f5bbc47054ca590ea7c6931c61dccfdb6a16960704eae687f94cb01ac5b5bf8",
+      "reviewed_sha256": "0b6faa075c746395db66e8b7bd8779df0821b3e01e486da5491fbabb1b4f942b",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "46b55f65cefb02b298597e14f7e51c0ebf57f840b313f1af3b5bba5f2e1dacbe"
+    },
+    "heart-failure-improved-ejection-fraction": {
+      "date": "2026-12-05",
+      "line": 16,
+      "migration_sha256": "3781bd0585f4cf7df328a219dee31f161447a718abc31e1293a6a14ea83784a6",
+      "reviewed_sha256": "31da1db8ce9a7a121d27db5006c71890d009379906b1e09baeaf9c0c3c152264",
+      "unverified_excerpts": [
+        "source.audit.heart-failure-improved-ejection-fraction.1",
+        "source.audit.heart-failure-improved-ejection-fraction.quality.condition-1"
+      ],
+      "verdict": "ok",
+      "verdict_row_sha256": "fc016960323309ee2036481e81e2f788b2e998817ba95507dfe0906ba5ba8f0e"
+    },
+    "hhs-bicarbonate-exclusion-of-acidosis": {
+      "date": "2026-12-05",
+      "line": 17,
+      "migration_sha256": "660ef10ded3e13482fc8769f6b99d9d3dee877ed07fa711f9d74245b1f4cf378",
+      "reviewed_sha256": "c575140c1b7e189fa35caebb264a638b62e145463ddd735341d19d91e30e9df7",
+      "unverified_excerpts": [
+        "source.audit.hhs-bicarbonate-exclusion-of-acidosis.1"
+      ],
+      "verdict": "ok",
+      "verdict_row_sha256": "a5dc22f54bf397c62fa47ce7a3e210de5b03447782aa996ffaf8f1d22defe6ad"
+    },
+    "iron-deficiency-first-trimester-without-anaemia": {
+      "date": "2026-12-05",
+      "line": 19,
+      "migration_sha256": "563e5d424165d32a5d2223aeb8011755ab443162f181215dc80027e540439703",
+      "reviewed_sha256": "92a8a3743c7ff5a937865151884d2f15f0ef1d09936ee2848b6c77faa3643aa0",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "442a8b583a4aa517be7546235446f19e5eafac8211c6cc4c9502cd687ebb7a3f"
+    },
+    "iron-deficiency-without-anaemia": {
+      "date": "2026-12-05",
+      "line": 20,
+      "migration_sha256": "2b33698d74e4c4cc251cee88458e31b16e75f0a4a0d8d5d55bd3616820823af8",
+      "reviewed_sha256": "23c0dfbb96788c1a40ced6b1a578135492e8237609d2b741cdab38a71785a612",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "c81c7b57ab8efcf9705631d40f24f2f9e575afe45db6adf92b1bc3247c7c2b55"
+    },
+    "malnutrition-bmi-70-and-over": {
+      "date": "2026-12-05",
+      "line": 69,
+      "migration_sha256": "bc5bab3bff4e3320713dc2844a7b8e424565942741787a5fe9a8b5890ba4b0d0",
+      "reviewed_sha256": "9a16820d02b70b45f8918b93c353e6988bf0b64acfcd53a5cf222cb64153e9c1",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "063b19eb8800344b6c34c063f629cde6876da24e423664059879561c92bcb5b2"
+    },
+    "malnutrition-bmi-older-chinese-adults": {
+      "date": "2026-12-05",
+      "line": 70,
+      "migration_sha256": "9712c61661988b5e8fc67d13bb18c68afe64ac6f4afe8ba5694f21666aea2b59",
+      "reviewed_sha256": "19816a504b1cde1c061a81a9514ab63fd0701e9bfe6e21467298e537b4fe2482",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "c4d82c97074cb22ee2be362a087abae37c775cd329852f1f4ce5b2171382183d"
+    },
+    "malnutrition-bmi-under-70": {
+      "date": "2026-12-05",
+      "line": 71,
+      "migration_sha256": "b3f55e99e9521d295e837660fa7c9c9eb8569b8b1ab9d39ae71b514aa302fb05",
+      "reviewed_sha256": "7af57fb5901046e963dea4872ad6f46b73f1b56b6a2ecb89e36a4e7c2ca5ab55",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "aef6d569f687f060b84738bc9671edd5a0d3fafbd6c3c5db4140a0f5a88889a3"
+    },
+    "malnutrition-six-month-weight-loss": {
+      "date": "2026-12-05",
+      "line": 72,
+      "migration_sha256": "156e4baf7957061446d63aeee10fda2dbc4e433740e68e51d91d337f01d54ea2",
+      "reviewed_sha256": "effb0a0fe11d23835478b1f8d0c63f5d4d4aa747d9ed07fc757a8a819ada4f8c",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "709650393591366531b50d2ea967e3903e883a66b27ec95024a717c18698e1dc"
+    },
+    "mantoux-recent-migrants": {
+      "date": "2026-12-05",
+      "line": 73,
+      "migration_sha256": "569a0125d7bb1be1bc148ef5c96e34c303dda2f8a7e3ef927dfd07f55b619e9a",
+      "reviewed_sha256": "ad1b8de3f81de00602cb154d6118c388443987ae62baabd6a16cdd430a25f7c5",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "83c9e77e77b48585a4ca96c276d5ea0d6a69297c5d2e80a94ecbff785178bc89"
+    },
+    "neutropenic-fever-38-degree-boundary": {
+      "date": "2026-12-05",
+      "line": 74,
+      "migration_sha256": "3d0f0a6940f8d7bdce176d8af84b51df14d18d1e94730dcbebfa4254c93effae",
+      "reviewed_sha256": "f577085746546f1d9065c0a3f9810499b93e92b62f5221df5b98d04226deac26",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "98a0ceccd0ea5fc0033ec62f35a4fc285a5431147e51a8cfa469c77dd0f5370d"
+    },
+    "office-hypertension": {
+      "date": "2026-12-05",
+      "line": 23,
+      "migration_sha256": "b7d6d22c959808661fd697cb2d68c8ede9ce16b66a766ba0849a774e51121bc7",
+      "reviewed_sha256": "f8653e09cb6545e94df5cfd16545888f71d8a795fb2dfb5e911d4992ec0299b4",
+      "unverified_excerpts": [
+        "source.audit.office-hypertension.1"
+      ],
+      "verdict": "ok",
+      "verdict_row_sha256": "18f34b61339eefdac87e1684263837d44acb032838108ff435df2ed4f65df565"
+    },
+    "office-hypertension-repeat-visits": {
+      "date": "2026-12-05",
+      "line": 22,
+      "migration_sha256": "6f280bcfcb29eafe65a4c97fe9e9357475b46cf0b2f46e846258f0a25cfc7651",
+      "reviewed_sha256": "8e7a70ba0f2bcde35670fb645c58f2b9f077f9acf1be2f041fc86f35efc60d69",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "184c6add924f70179d0f0bbbb49d2f86ca2c3784da120c78ebdbf1f32537e6f8"
+    },
+    "osteoporosis-after-peripheral-fragility-fracture": {
+      "date": "2026-12-05",
+      "line": 26,
+      "migration_sha256": "8b88b04c880adfbb87e72e9b77438b5e261a88002f2018d317dcd7077df6fed2",
+      "reviewed_sha256": "2219fb98706adee606087a58d54c78fff0d94d1197f89b07cf46fd3058e68a3e",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "9d75ff3e671b6b842c7b3b8e75b6003e65afd2c2a96ccc088057e61e5afcf03b"
+    },
+    "preeclampsia-creatinine": {
+      "date": "2026-12-05",
+      "line": 32,
+      "migration_sha256": "103935846e2cb0331ad8d5c13f98e05f0521c12c1df991b108aa87dcf622c8e7",
+      "reviewed_sha256": "4ca17e90d7f9137ecd97a761f20f8725fe585b236ab14a32d1a03a9521fb5b42",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "96ae8a45208291b24876e5e711f2f6f7d38a28c694122089db1b1205c191f911"
+    },
+    "recurrent-pregnancy-loss": {
+      "date": "2026-12-05",
+      "line": 38,
+      "migration_sha256": "bc679131cf9702e87492910fd5cedefa6ca403aa0afe9a33157551a8f3634f66",
+      "reviewed_sha256": "ad44fca385f2546ce1f86be4ff4770813f83c5fa8812cfa0f5caf3b0eeac36b9",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "d6d1f90874cb993db2b147f734ed2f4dc0bb9648418dfae11fac2399a3ded995"
+    },
+    "sarcopenia-chair-stand-diagnostic-role": {
+      "date": "2026-12-05",
+      "line": 75,
+      "migration_sha256": "4c84504e82f7bde6a856c2b2cfeea09eb2d1027da2a8969eb8ee0b00ba4debd1",
+      "reviewed_sha256": "40a4c0d9fb36cd581ef60b05b603fb6f89f0e2d5aa521c43375a5655ee6aaf41",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "09bcd59bcd7af2622610dca74b5c8a30c37908a96eaaf524050c3af659a21cf5"
+    },
+    "sarcopenia-low-handgrip-men": {
+      "date": "2026-12-05",
+      "line": 76,
+      "migration_sha256": "b235ae06ae7e5e029b9d7ce87122953b6885c4dbe8dd1b95312964e4e8a8617a",
+      "reviewed_sha256": "c8b4df58c1e10329fc1f2b0bcbeba220da3fca7a3a0688c7584d343ada610760",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "4d579676a3bae0244779a644532987230463983f96eb60d96e2a726ea79bd1b5"
+    },
+    "sarcopenia-low-handgrip-women": {
+      "date": "2026-12-05",
+      "line": 77,
+      "migration_sha256": "cb7da5444b67591f23212de0422e40a17d2a7658f3548cd54d52500f3a3a95fc",
+      "reviewed_sha256": "254787e92a3a1481441675d77638cbbf48c371a51bfb0d4bc90265cb29aab7e6",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "7c6dd80aaa9ff77017688211ef0b1ced268e0b45bf9e308464a2a9c595708941"
+    },
+    "second-trimester-anaemia": {
+      "date": "2026-12-05",
+      "line": 39,
+      "migration_sha256": "3c0680349f7094343bc8273eed3898cc4afe7c45c926768266e3c67c065a7469",
+      "reviewed_sha256": "d80bfe05fbaaf145071b697b322b6ec3bd55167103f28f1fae90ba3487824554",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "c97323ee11d5f0fc58c3b3c42f7d0f37f968c960f0488bc3f499f631b753bb3c"
+    },
+    "sle-classification-ana-entry": {
+      "date": "2026-12-05",
+      "line": 80,
+      "migration_sha256": "d311799eacbf9e9b698d877b945ff168a508d158c9b068e65332ed4a7151b312",
+      "reviewed_sha256": "6b064d09600168a2bb4403991f480a17cddd287c7e3c166974c99031ed6dd07e",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "2bc89036f0703057c7324e09f84480a02ff97b81d98df8fa9b3610deddc65ae1"
+    },
+    "third-trimester-anaemia": {
+      "date": "2026-12-05",
+      "line": 43,
+      "migration_sha256": "a444e34f27a365897c3fed1cb1eb7b0ccc186b9f1724990f7af8406eefe0af70",
+      "reviewed_sha256": "25b651ccf610aba070f23236f5b4570e1aa9563561830ee6b8f983741725473c",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "76b46d2b3a92b30d55beb95321dc376c56c298d570c51e68fa6f57de1db09d68"
+    },
+    "total-b12-confirmed-deficiency": {
+      "date": "2026-12-05",
+      "line": 44,
+      "migration_sha256": "5d8666ce8af4bad96542546a4fc7e947c9b9b04b885228006141a0fe11da7756",
+      "reviewed_sha256": "53a61b147ecc9454ecfb619fe8f5c9665f1947e05dc9c9577a78c36e0c071195",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "052a58013cb56c8167b9ec0c83c24e2361bd68732fd5ed6ebd3714f39bd71de2"
+    },
+    "total-b12-unlikely-deficiency": {
+      "date": "2026-12-05",
+      "line": 45,
+      "migration_sha256": "f95023bbd3bb8eb5a5a5b87aa3ce9e6414e12acd6f5fa43d1b97022a87e3cadf",
+      "reviewed_sha256": "775d6051a546f805dd3851cc56c6349b889f59a0ce27538de3a73974b9dfada5",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "bbdf17670fd33f55c8d6705f762d480d3e93e5004dc07dfa6386888d8d2abfe8"
+    }
+  },
+  "run_id": "g89verify",
+  "verdicts_file": "g89verify-20261205/VERDICTS.tsv",
+  "verdicts_sha256": "9298fac0cd2ca3541af459398ae28b08ab5d47816620cbb361c40559152e8fef"
+}

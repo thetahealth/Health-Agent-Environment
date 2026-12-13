@@ -1,0 +1,121 @@
+schema_version: 1
+id: gestational-diabetes-fasting
+specialty: obstetrics-gynaecology
+claim:
+  label_en: Gestational diabetes by fasting OGTT plasma glucose
+  label_zh: 妊娠期糖尿病的糖耐量试验空腹血糖标准
+  type: present_disease
+  icd11: null
+population: Pregnant adults at 24–28 weeks who qualify for a diagnostic 75-g OGTT under both guidelines and lack
+  overt diabetes, with other glucose measurements below all applicable cutoffs.
+quantities:
+- id: main
+  name: Plasma glucose
+  specimen_or_protocol: Fasting venous plasma glucose before a 75-g OGTT (reporting grid 0.1 mmol/L).
+  unit: mmol/L
+  conversions: []
+criteria:
+- guideline:
+    body: National Health Commission of the People’s Republic of China
+    title: 妊娠期糖尿病妇女体重增长推荐值标准（WS/T 828—2023）
+    year: 2023
+    jurisdiction: China
+    url: https://www.nhc.gov.cn/cms-search/downFiles/0a3f6e226b7c47089cf40eb54b7554a7.pdf
+    retrieved_url: https://www.nhc.gov.cn/cms-search/downFiles/0a3f6e226b7c47089cf40eb54b7554a7.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 5.1
+      unit: mmol/L
+    combine: single
+    timing: null
+    scope: The one- and two-hour values are below all applicable cutoffs.
+  quote: 任何一项血糖值达到或超 过5.1 mmol/L、10.0 mmol/L、8.5 mmol/L
+  locator: §3.1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 00f3244f099e131ac83c4df705267407083526540624230731bb2e0ea4ec6de2
+  in_force: Issuer-published national health standard with its effective date and operative diagnostic definition
+    in §3.1. https://www.nhc.gov.cn/cms-search/downFiles/0a3f6e226b7c47089cf40eb54b7554a7.pdf
+- guideline:
+    body: National Institute for Health and Care Excellence
+    title: 'Diabetes in pregnancy: management from preconception to the postnatal period (NG3)'
+    year: 2015
+    jurisdiction: United Kingdom
+    url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+    retrieved_url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 5.6
+      unit: mmol/L
+    combine: single
+    timing: null
+    scope: The one- and two-hour values are below all applicable cutoffs.
+  quote: a fasting plasma glucose level of 5.6 mmol/litre or above
+  locator: Recommendation 1.2.8
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 18e8558bb655e089e60d74bc9381acdeb6141852310bf4bda4bbc19b2e211898
+  in_force: Current NICE NG3 recommendations with dated amendments. https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 5.1
+    upper: 5.6
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: mmol/L
+  interior_points:
+  - 5.2
+  - 5.3
+  - 5.5
+  note: The Chinese standard diagnoses gestational diabetes from fasting glucose within the band and NICE does not.
+validity_conditions:
+- condition: Use the 75-g 2-hour OGTT for eligible patients.
+  source_url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+  quote: Use the 75-g 2-hour oral glucose tolerance test (OGTT) to test for gestational diabetes
+- condition: The Chinese standard uses the one-step test at 24–28 weeks.
+  source_url: https://www.nhc.gov.cn/cms-search/downFiles/0a3f6e226b7c47089cf40eb54b7554a7.pdf
+  quote: 孕妇在妊娠24周～28周行75 g葡萄糖耐量试验
+visit:
+  encounter: Antenatal laboratory review
+  reason_en: Go over the results of the oral glucose tolerance test performed at the scheduled prenatal visit.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 4f60a7656ed8e4aebd2c4d25abb6d26440227e08d025f4a619d8ba50fbe89334
+  evidence_file: g89verify.json
+  evidence_row: 13
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2015
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

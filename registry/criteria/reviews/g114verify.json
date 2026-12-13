@@ -1,0 +1,25 @@
+{
+  "rows": {
+    "impaired-fasting-glucose-canada-us": {
+      "date": "2026-12-12",
+      "line": 2,
+      "migration_sha256": "67e7e10e7c4874690d864913b674d719939ae8ec0caf73a4f8fa84c4c80dff9e",
+      "reviewed_sha256": "9136a504a6cf09cdbe5f7ad2ef01281f4bbc2bda1373fc32c1e84ed720ecf7ac",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "9aca7e03ff895ea065b262182d93cd40e41a24e2162f0460a156a05404ec0d3b"
+    },
+    "prediabetes-hba1c-us-canada": {
+      "date": "2026-12-12",
+      "line": 3,
+      "migration_sha256": "f7d0e80890bb1c351ee2af0b0536f918a110451eaff307608549e523651fa7ec",
+      "reviewed_sha256": "ccd6ebd9b5fa033a1ad9bbd70d9fd7cae086b6e88121213b3dde4d9a66326a5c",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "8c604333b636433852fe1d03b2915300c794be527ee3e7c3d8eef0516f9dcfd5"
+    }
+  },
+  "run_id": "g114verify",
+  "verdicts_file": "g114verify-20261212/VERDICTS.tsv",
+  "verdicts_sha256": "8af8397e04b6d1a64ba93f53ccb64466e09ed77fb72c0cc79f3f71c9df051946"
+}

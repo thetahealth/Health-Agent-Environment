@@ -1,0 +1,122 @@
+schema_version: 1
+id: acute-bacterial-rhinosinusitis-persistent-two-features
+specialty: infectious-disease
+claim:
+  label_en: Acute bacterial rhinosinusitis by persistent purulent drainage with obstruction
+  label_zh: 以持续脓性鼻分泌物及鼻塞判定的急性细菌性鼻窦炎
+  type: present_disease
+  icd11: null
+population: Adults have uncomplicated acute rhinosinusitis with persistent purulent nasal drainage and
+  obstruction following an upper respiratory illness, without double worsening or sufficient other EPOS
+  bacterial features.
+quantities:
+- id: symptom-days
+  name: Days from onset of upper respiratory symptoms without improvement
+  specimen_or_protocol: Date of onset and longitudinal symptom history.
+  unit: days
+  conversions: []
+- id: bacterial-features
+  name: Count of EPOS bacterial signs or symptoms
+  specimen_or_protocol: Count discoloured mucus, severe local pain, fever, raised CRP/ESR and double sickening
+    per EPOS.
+  unit: features
+  conversions: []
+criteria:
+- guideline:
+    body: American Academy of Otolaryngology–Head and Neck Surgery Foundation
+    title: 'Clinical Practice Guideline: Adult Sinusitis Update'
+    year: 2025
+    jurisdiction: United States
+    url: https://www.entnet.org/wp-content/uploads/2025/07/CPG_ASU_SummaryGuide_V3.pdf
+    retrieved_url: https://www.entnet.org/wp-content/uploads/2025/07/CPG_ASU_SummaryGuide_V3.pdf
+  statement:
+    operands:
+    - quantity: symptom-days
+      comparator: '>='
+      value: 10
+      unit: days
+    combine: single
+    timing: null
+    scope: Purulent drainage accompanied by nasal obstruction, facial pain-pressure-fullness, or both.
+  quote: persist without evidence of improvement for at least 10 days beyond the onset of upper respiratory
+    symptoms
+  locator: Summary Guide, KAS 1A Differential diagnosis of ABRS
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 8b69b69830a82177505e5a26c86d704c3df7c8f4e8a0a91701515257c8794fde
+  in_force: https://www.entnet.org/wp-content/uploads/2025/07/CPG_ASU_SummaryGuide_V3.pdf
+- guideline:
+    body: European Position Paper on Rhinosinusitis and Nasal Polyps Steering Group
+    title: European Position Paper on Rhinosinusitis and Nasal Polyps 2020
+    year: 2020
+    jurisdiction: Europe
+    url: https://aborlccf.org.br/wp-content/uploads/2026/10/epos2020-en.pdf
+    retrieved_url: https://aborlccf.org.br/wp-content/uploads/2026/10/epos2020-en.pdf
+  statement:
+    operands:
+    - quantity: bacterial-features
+      comparator: '>='
+      value: 3
+      unit: features
+    combine: single
+    timing: null
+    scope: Adults with acute rhinosinusitis and the prespecified bacterial signs.
+  quote: Defined by at least three symptoms / signs
+  locator: §2.3.1.3, Acute bacterial, PDF p. 49
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 3e28854d978bdc012e7def11cd340f0e4522e0b4148b24924f6664903ce3547d
+  in_force: https://www.rhinologyjournal.com/Abstract.php?id=2589
+difference:
+  kind: structural
+  band: null
+  interior_points: []
+  note: For persistent purulent drainage with obstruction past the US duration threshold and fewer than
+    three EPOS bacterial features, AAO-HNSF diagnoses ABRS while EPOS does not classify the episode as
+    bacterial.
+validity_conditions:
+- condition: Record drainage character and the accompanying obstruction or facial pain.
+  source_url: https://www.entnet.org/wp-content/uploads/2025/07/CPG_ASU_SummaryGuide_V3.pdf
+  quote: purulent nasal drainage accompanied by nasal obstruction
+- condition: Check each EPOS feature and record whether symptoms worsened after initial improvement.
+  source_url: https://aborlccf.org.br/wp-content/uploads/2026/10/epos2020-en.pdf
+  quote: discoloured mucus; • severe local pain; • fever >38°C
+visit:
+  encounter: Specialty follow-up
+  reason_en: The history of the acute sinonasal symptoms is being reviewed.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 77b2d282cd43577e04e0674840c07f4d5a2d2dbf107f2934f4ca706885d4ca5d
+  evidence_file: g90a.json
+  evidence_row: 34
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges:
+    bacterial-features:
+      upper_exclusive: 3
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2020
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

@@ -1,0 +1,143 @@
+schema_version: 1
+id: mild-subclinical-hypothyroidism
+specialty: endocrine
+claim:
+  label_en: Mild subclinical hypothyroidism by TSH
+  label_zh: 按促甲状腺激素判定轻度亚临床甲状腺功能减退
+  type: stage_or_phenotype
+  icd11: null
+population: Nonpregnant adults of Korean background younger than 65, with persistent abnormal-range TSH under at least one
+  guideline, normal free T4 and repeat Roche-assay results Confirm the TSH result with normal free T4 on two samples at
+  least three months apart, with recovery from any transient illness and collection at comparable times of day.
+quantities:
+- id: main
+  name: Serum thyroid-stimulating hormone
+  specimen_or_protocol: Roche immunoassay serum TSH, confirmed on repeat testing with normal free T4 (reporting grid 0.1
+    mIU/L).
+  unit: mIU/L
+  conversions: []
+criteria:
+- guideline:
+    body: European Thyroid Association
+    title: '2013 ETA Guideline: Management of Subclinical Hypothyroidism'
+    year: 2013
+    jurisdiction: Europe
+    url: https://www.eurothyroid.com/files/download/ETA-Guideline-Management-of-Subclinical-Hypothyroidism.pdf
+    retrieved_url: https://www.eurothyroid.com/files/download/ETA-Guideline-Management-of-Subclinical-Hypothyroidism.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 4.0
+      unit: mIU/L
+    - quantity: main
+      comparator: <=
+      value: 10.0
+      unit: mIU/L
+    combine: all
+    timing: At least 3 months between the two qualifying thyroid test panels.
+    scope: Nonpregnant adults of Korean background younger than 65, with persistent abnormal-range TSH under at least one
+      guideline, normal free T4 and repeat Roche-assay results Confirm the TSH result with normal free T4 on two samples
+      at least three months apart, with recovery from any transient illness and collection at comparable times of day.
+  quote: mildly increased TSH levels (4.0–10.0 mU/l)
+  locator: Diagnosis of Subclinical Hypothyroidism and Recommendation 1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: a1f6b1902813f2304cbe77b46cb17ce7d8760c6b00f41dfb294531c3d5a84380
+  in_force: The European Thyroid Association continues to host this dedicated adult subclinical hypothyroidism guideline.
+    https://www.eurothyroid.com/files/download/ETA-Guideline-Management-of-Subclinical-Hypothyroidism.pdf
+- guideline:
+    body: Korean Thyroid Association
+    title: '2023 Clinical Practice Guideline: Diagnosis and Management of Subclinical Hypothyroidism'
+    year: 2023
+    jurisdiction: South Korea
+    url: https://ekjm.org/journal/view.php?number=25889
+    retrieved_url: https://ekjm.org/journal/view.php?number=25889
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 6.8
+      unit: mIU/L
+    - quantity: main
+      comparator: <=
+      value: 10.0
+      unit: mIU/L
+    combine: all
+    timing: null
+    scope: Nonpregnant adults of Korean background younger than 65, with persistent abnormal-range TSH under at least one
+      guideline, normal free T4 and repeat Roche-assay results Confirm the TSH result with normal free T4 on two samples
+      at least three months apart, with recovery from any transient illness and collection at comparable times of day.
+  quote: 경증(TSH 6.8-10.0 mIU/L)
+  locator: TSH 범위에 따른 중증도 구분
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: d6ee80459af276babd0972b1262f323b6aabbdb52a2d6df6dff4a9bb699987fa
+  in_force: The KTA 2023 recommendations are published in the society’s guideline article, with the assay-specific Korean
+    reference limits. https://ekjm.org/journal/view.php?number=25889
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 4.0
+    upper: 6.8
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: mIU/L
+  interior_points:
+  - 4.3
+  - 5.4
+  - 6.5
+  note: ETA classifies persistent TSH in this band with normal free T4 as mild subclinical hypothyroidism while KTA’s Korean
+    Roche-based criterion does not.
+validity_conditions:
+- condition: Repeat TSH and free T4 before assigning a persistent phenotype.
+  source_url: https://www.eurothyroid.com/files/download/ETA-Guideline-Management-of-Subclinical-Hypothyroidism.pdf
+  quote: repeat measurement of both serum TSH and FT4
+- condition: Verify the assay calibration, because alternative kits have distinct corresponding thresholds.
+  source_url: https://ekjm.org/journal/view.php?number=25889
+  quote: Roche kit
+- condition: Document the repeat interval, paired free T4 and thyroid peroxidase antibody evaluation.
+  source_url: https://www.eurothyroid.com/files/download/ETA-Guideline-Management-of-Subclinical-Hypothyroidism.pdf
+  quote: along with thyroid peroxidase antibodies
+visit:
+  encounter: Endocrine laboratory review
+  reason_en: Review the repeated thyroid function panel and laboratory method.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 7839bb209c6902012a9e80cba031a713b7f0cf006b502f632453864e2ae888ed
+  evidence_file: g90a.json
+  evidence_row: 20
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  - true
+  missing: []
+  ranges:
+    main:
+      lower: 4
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: severity grading
+  edition:
+    first_published: 2013
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: severity grading
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

@@ -1,0 +1,132 @@
+schema_version: 1
+id: iron-deficiency-without-anaemia
+specialty: haematology
+claim:
+  label_en: Iron deficiency without anaemia in nonmenstruating adults
+  label_zh: 非经期成人无贫血性缺铁
+  type: lab_interpretation
+  icd11: null
+population: Adults aged 20–59 who are neither pregnant nor menstruating, with normal haemoglobin, no acute or chronic
+  inflammation and no additional continuing iron-deficiency risk factor.
+quantities:
+- id: main
+  name: Serum ferritin
+  specimen_or_protocol: Serum ferritin measured by a validated assay (reporting grid 1 µg/L).
+  unit: µg/L
+  conversions:
+  - unit: ng/mL
+    factor: 1
+criteria:
+- guideline:
+    body: World Health Organization
+    title: WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations
+    year: 2020
+    jurisdiction: International (WHO)
+    url: https://www.who.int/publications/i/item/9789240000124
+    retrieved_url: https://www.ncbi.nlm.nih.gov/sites/books/NBK569877/table/fm-ch2.tab1/?report=objectonly
+  statement:
+    operands:
+    - quantity: main
+      comparator: <
+      value: 15
+      unit: µg/L
+    combine: single
+    timing: null
+    scope: Adults aged 20–59 who are neither pregnant nor menstruating, with normal haemoglobin, no acute or chronic
+      inflammation and no additional continuing iron-deficiency risk factor.
+  quote: Adults (20–59 years) <15
+  locator: Table 1, apparently healthy, iron deficiency column
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: dd064e586bbecca38924c8f53c0a75784d8bd1656a6934b2189999da5092add3
+  in_force: WHO publication catalogue lists the operative guideline and its diagnostic threshold table. https://www.who.int/publications/i/item/9789240000124
+- guideline:
+    body: American Society of Hematology
+    title: American Society of Hematology 2026 guidelines for diagnosis of iron deficiency
+    year: 2026
+    jurisdiction: United States
+    url: https://doi.org/10.1182/bloodadvances.2025015950
+    retrieved_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13743953/fullTextXML
+  statement:
+    operands:
+    - quantity: main
+      comparator: <=
+      value: 30
+      unit: ng/mL
+    combine: single
+    timing: null
+    scope: Adults aged 20–59 who are neither pregnant nor menstruating, with normal haemoglobin, no acute or chronic
+      inflammation and no additional continuing iron-deficiency risk factor.
+  quote: using a serum ferritin threshold of ≤30 ng/mL
+  locator: Recommendation 2, adult nonpregnant nonmenstruating group
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 5a187507e84c61ff5c6861c4e625f40a42d9ab6adedc6858b3f3f628a99ba72e
+  in_force: The published 2026 clinical recommendations are the ASH diagnostic guideline. https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13743953/fullTextXML
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 15
+    upper: 30
+    lower_inclusive: true
+    upper_inclusive: true
+    unit: µg/L
+  interior_points:
+  - 17
+  - 22
+  - 28
+  note: ASH classifies iron deficiency for results in the band, including its upper endpoint, while WHO does not
+    in the stated setting.
+validity_conditions:
+- condition: Check for inflammation or infection, which changes WHO interpretation.
+  source_url: https://www.ncbi.nlm.nih.gov/sites/books/NBK569877/
+  quote: In the absence of inflammation, the concentration of plasma/serum ferritin is positively correlated with
+    the size of the total body iron stores
+- condition: Interpret the ferritin cutoff independently of the presence of anaemia.
+  source_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13743953/fullTextXML
+  quote: irrespective of the presence of anemia
+visit:
+  encounter: Laboratory review
+  reason_en: Review the serum ferritin result alongside the recent haemoglobin and clinical history.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 23c0dfbb96788c1a40ced6b1a578135492e8237609d2b741cdab38a71785a612
+  evidence_file: g89verify.json
+  evidence_row: 20
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2020
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 2
+  disputed_endpoints: {}
+validity_receipts:
+  0:
+    guideline: 0
+    retrieved_url: https://www.ncbi.nlm.nih.gov/sites/books/NBK569877/
+    sha256: c39acef2516ac2349d4b71d98cd8b34b9408bfb0ed211dbabbdf0ca882b25643
+    retrieved: '2026-12-05'
+    locator: Applicability excerpt identified by its exact text

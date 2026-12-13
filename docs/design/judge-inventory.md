@@ -1,9 +1,9 @@
-<!-- generated, do not edit. Rebuild: `uv run python tools/presentation/gen_judge_inventory.py` -->
+<!-- generated, do not edit. Rebuild: `uv run python the judge-inventory generator (development repository)` -->
 # Judge inventory and open items (**generated from code — do not hand-edit**)
 
 Source of truth: `judges.JUDGES` · `registry/scoring.yaml` · `process.UNIMPLEMENTED` · `registry/disputed_gold.yaml`.
 This file is generated from code, not hand-written, so it can't go stale silently. Rebuild
-with `uv run python tools/presentation/gen_judge_inventory.py`; `--check` exits 1 when this file differs from what the code says.
+with `uv run python the judge-inventory generator (development repository)`; `--check` exits 1 when this file differs from what the code says.
 
 ## 1. Judges mounted on the table
 

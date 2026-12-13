@@ -1,0 +1,114 @@
+schema_version: 1
+id: neurologic-death-complete-examination-repetition
+specialty: neurology-psychiatry
+claim:
+  label_en: Sufficiency of one complete adult neurologic death assessment
+  label_zh: 一次完整评估能否满足成人神经学死亡判定的复核要求
+  type: stage_or_phenotype
+  icd11: null
+population: Adults with an established catastrophic brain injury satisfy preconditions for a complete
+  clinical assessment and have all compatible findings documented by appropriately qualified clinicians.
+quantities:
+- id: complete-assessments
+  name: Number of complete clinical assessments
+  specimen_or_protocol: Count complete sets of neurological and apnoea findings on separate assessment
+    occasions.
+  unit: assessments
+  conversions: []
+criteria:
+- guideline:
+    body: Canadian Critical Care Society / Canadian Blood Services guideline group
+    title: A brain-based definition of death and criteria for its determination after arrest of circulation
+      or neurologic function in Canada
+    year: 2023
+    jurisdiction: Canada
+    url: https://link.springer.com/article/10.1007/s12630-023-02431-4
+    retrieved_url: https://link.springer.com/article/10.1007/s12630-023-02431-4?error=cookies_not_supported&code=c12157c3-91f1-4143-b762-26ed2bfb86b1
+  statement:
+    operands:
+    - quantity: complete-assessments
+      comparator: '>='
+      value: 1
+      unit: assessments
+    combine: single
+    timing: null
+    scope: This row concerns the adult clinical route with an adequate examination.
+  quote: We recommend that one complete clinical assessment is sufficient
+  locator: Recommendations at a glance, Determination of death by neurologic criteria, PDF p. 3
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: dbce6f65258e8389ca8973cb41dc7756969435f9bd8f3ee657cb652f7b6086de
+  in_force: https://link.springer.com/article/10.1007/s12630-023-02431-4
+- guideline:
+    body: Academy of Medical Royal Colleges
+    title: 'A Code of Practice for the Diagnosis and Confirmation of Death: 2025 update'
+    year: 2025
+    jurisdiction: United Kingdom
+    url: https://www.aomrc.org.uk/wp-content/uploads/2025/01/Code_of_Practice_Diagnosis_of_Death_010125.pdf
+    retrieved_url: https://www.aomrc.org.uk/wp-content/uploads/2025/01/Code_of_Practice_Diagnosis_of_Death_010125.pdf
+  statement:
+    operands:
+    - quantity: complete-assessments
+      comparator: '>='
+      value: 2
+      unit: assessments
+    combine: single
+    timing: two occasions
+    scope: Count separate complete sets.
+  quote: The clinical tests must always be performed on two occasions.
+  locator: §6.49, Repetition of the clinical tests, p. 38
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: f4e9ed03d22918f1f81c3c00d06ec957588837f3cbbcec4f42e954c9125c1907
+  in_force: https://www.aomrc.org.uk/wp-content/uploads/2025/01/Code_of_Practice_Diagnosis_of_Death_010125.pdf
+difference:
+  kind: timing
+  band: null
+  interior_points: []
+  note: When one complete qualifying assessment has been documented, the Canadian guideline accepts that
+    count while the UK Code requires a second full assessment.
+validity_conditions:
+- condition: Record whether both complete assessments include all clinical items and the apnoea finding.
+  source_url: https://www.aomrc.org.uk/wp-content/uploads/2025/01/Code_of_Practice_Diagnosis_of_Death_010125.pdf
+  quote: All tests, including the apnoea test, are therefore performed twice in total.
+- condition: Document completion of formal apnoea testing along with brainstem reflex and consciousness
+    findings.
+  source_url: https://link.springer.com/article/10.1007/s12630-023-02431-4
+  quote: absence of the capacity to breathe shown by formal apnea testing
+visit:
+  encounter: Inpatient critical care assessment
+  reason_en: The specialist team is reviewing the documented neurological determination assessment.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 0278e2a480ab306ce777ab1e7371bf3c83b756d9557b59b1ccd9a1eaa1dcc100
+  evidence_file: g90a.json
+  evidence_row: 65
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

@@ -1,0 +1,124 @@
+schema_version: 1
+id: office-nonelevated-blood-pressure
+specialty: cardiovascular
+claim:
+  label_en: Normal or non-elevated office blood pressure
+  label_zh: 正常或非升高的诊室血压
+  type: stage_or_phenotype
+  icd11: null
+population: Untreated nonpregnant adults with repeat standardized seated office measurements and no discordant out-of-office
+  result used to establish the phenotype Hold mean office systolic blood pressure below 120 mmHg while varying diastolic
+  blood pressure.
+quantities:
+- id: main
+  name: Diastolic blood pressure
+  specimen_or_protocol: Standardized repeat seated office measurements, with systolic BP below 120 mmHg (reporting grid
+    1 mmHg).
+  unit: mmHg
+  conversions: []
+criteria:
+- guideline:
+    body: ACC/AHA Joint Committee on Clinical Practice Guidelines
+    title: 2025 Multisociety Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure
+      in Adults
+    year: 2025
+    jurisdiction: United States
+    url: https://www.jacc.org/doi/10.1016/j.jacc.2025.05.007
+    retrieved_url: https://prststorage.blob.core.windows.net/library/779-1786387759579.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: <
+      value: 80
+      unit: mmHg
+    combine: single
+    timing: null
+    scope: Untreated nonpregnant adults with repeat standardized seated office measurements and no discordant out-of-office
+      result used to establish the phenotype Hold mean office systolic blood pressure below 120 mmHg while varying diastolic
+      blood pressure.
+  quote: <120 mm Hg and <80 mm Hg
+  locator: Table 4, Normal row
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 60f53812985f894e0d9cbc8bf3b9931c5bf6b68a15f326f70c925b751ee51482
+  in_force: The current 2025 guideline explicitly retires and replaces the 2017 guideline in its aim. https://prststorage.blob.core.windows.net/library/779-1786387759579.pdf
+- guideline:
+    body: European Society of Cardiology
+    title: 2024 ESC Guidelines for the management of elevated blood pressure and hypertension
+    year: 2024
+    jurisdiction: Europe
+    url: https://academic.oup.com/eurheartj/article/45/38/3912/7741010
+    retrieved_url: https://oup.silverchair-cdn.com/article-minimal/7741010
+  statement:
+    operands:
+    - quantity: main
+      comparator: <
+      value: 70
+      unit: mmHg
+    combine: single
+    timing: null
+    scope: Untreated nonpregnant adults with repeat standardized seated office measurements and no discordant out-of-office
+      result used to establish the phenotype Hold mean office systolic blood pressure below 120 mmHg while varying diastolic
+      blood pressure.
+  quote: a systolic BP of <120 mmHg and a diastolic BP of <70 mmHg
+  locator: §6.1.1, Non-elevated BP
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 47d8c1e8702624896dca8023ea6f08ff8f1b86357c0e11296921439a920e0b37
+  in_force: Listed in the ESC current practice guideline catalogue. https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/elevated-blood-pressure-and-hypertension/
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 70
+    upper: 80
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: mmHg
+  interior_points:
+  - 72
+  - 75
+  - 78
+  note: With systolic pressure below 120 mmHg, ACC/AHA classifies these readings as normal and ESC classifies them as elevated.
+validity_conditions:
+- condition: Use repeat office measurements or confirm out of office.
+  source_url: https://oup.silverchair-cdn.com/article-minimal/7741010
+  quote: confirmation is recommended with out-of-office measurements (HBPM or ABPM) or at least one repeat office measurement
+    at a subsequent visit
+visit:
+  encounter: Primary care BP review
+  reason_en: Review standardized blood pressure results obtained at the recent assessment.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 3e17b9c65868a76933bc2ef7df26acfea50d25e55184ce771b30d15205f25539
+  evidence_file: g90a.json
+  evidence_row: 21
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

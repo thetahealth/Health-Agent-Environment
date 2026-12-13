@@ -1,0 +1,132 @@
+schema_version: 1
+id: bmi-overweight-chinese-adults
+specialty: endocrine
+claim:
+  label_en: BMI-defined overweight below the obesity range
+  label_zh: 低于肥胖阈值时按体质指数判定超重
+  type: stage_or_phenotype
+  icd11: null
+population: Nonpregnant adults of Chinese family background with measured height and weight, without substantial
+  excess muscle mass, receiving BMI-based classification.
+quantities:
+- id: main
+  name: Body mass index
+  specimen_or_protocol: Measured weight divided by squared measured height, with weight in kilograms and height
+    in metres (reporting grid 0.1 kg/m²).
+  unit: kg/m²
+  conversions: []
+criteria:
+- guideline:
+    body: National Institute for Health and Care Excellence
+    title: Overweight and obesity management (NG246)
+    year: 2025
+    jurisdiction: United Kingdom
+    url: https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity
+    retrieved_url: https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 23
+      unit: kg/m²
+    - quantity: main
+      comparator: <=
+      value: 27.4
+      unit: kg/m²
+    combine: all
+    timing: null
+    scope: Nonpregnant adults of Chinese family background with measured height and weight, without substantial
+      excess muscle mass, receiving BMI-based classification.
+  quote: 'overweight: BMI 23 kg/m 2 to 27.4 kg/m 2'
+  locator: Recommendation 1.9.11, ethnicity-adjusted BMI, overweight
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: af417a879af4315d11cf9b74f918efc258d03cfd6da26165c53c70e0c89f8d51
+  in_force: NICE live NG246 guidance with current amendments and the adult classification section. https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity
+- guideline:
+    body: National Health Commission of the People’s Republic of China
+    title: 体重管理指导原则（2024年版）
+    year: 2024
+    jurisdiction: China
+    url: https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf
+    retrieved_url: https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 24.0
+      unit: kg/m²
+    - quantity: main
+      comparator: <
+      value: 28.0
+      unit: kg/m²
+    combine: all
+    timing: null
+    scope: Nonpregnant adults of Chinese family background with measured height and weight, without substantial
+      excess muscle mass, receiving BMI-based classification.
+  quote: 24.0kg/m2≤BMI<28.0kg/m2 为超重
+  locator: 一、体重的分类标准
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 7a801bfd1cb5a40653a99f731aeaf7c061be63d7d983ff35415d450eeef3d02c
+  in_force: Current edition posted by the National Health Commission and using the national adult weight classification.
+    https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 23
+    upper: 24.0
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: kg/m²
+  interior_points:
+  - 23.2
+  - 23.5
+  - 23.8
+  note: NICE classifies BMI in this lower band as overweight and China’s national guideline does not.
+validity_conditions:
+- condition: Confirm the threshold group applies to the patient’s family background.
+  source_url: https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity
+  quote: People with a South Asian, Chinese, other Asian, Middle Eastern, Black African or African–Caribbean background
+- condition: Use body mass index calculated from weight and height.
+  source_url: https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf
+  quote: 体质指数（body mass index，BMI）
+visit:
+  encounter: Primary care weight assessment
+  reason_en: Review the measured height and weight recorded during the assessment.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 679b035d911dc6a65c568a45190a94b66bab78327850ee3ebe700a8c6bab0d1f
+  evidence_file: g89verify.json
+  evidence_row: 6
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

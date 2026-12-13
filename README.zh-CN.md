@@ -2,8 +2,13 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png">
-    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png" alt="Health Agent Environment (HAEnv) —— 面向健康智能体的合成病人评测环境" width="100%">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png" alt="Health Agent Environment (HAEnv) —— 基于临床知识诊断图谱与状态先行仿真的健康智能体评测环境" width="100%">
   </picture>
+</p>
+
+<p align="center">
+  <strong>生成与评测，一条流程贯通</strong><br>
+  基于临床知识诊断图谱与状态先行仿真的开源评测环境：可复现地生成纵向合成病人、可执行临床指南判据与代码级验证的健康智能体基准。
 </p>
 
 <p align="center">
@@ -19,8 +24,10 @@
 <p align="center">
   <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/README.md">English</a> &middot; <strong>简体中文</strong>
   &nbsp;|&nbsp;
+  <a href="#为什么选择-haenv">核心优势</a> &middot;
+  <a href="#临床知识与诊断图谱">知识诊断图谱</a> &middot;
   <a href="#工作原理">工作原理</a> &middot;
-  <a href="#五个题包">题包</a> &middot;
+  <a href="#五个题包">评测模块</a> &middot;
   <a href="#排行榜">评测结果</a> &middot;
   <a href="#快速开始">快速开始</a> &middot;
   <a href="#评测你自己的-agent">评测你的 agent</a> &middot;
@@ -38,9 +45,56 @@
 </p>
 <p align="center"><sub>公开种子用药题包中的一道题，截至就诊时点 <code>T</code>（图中标注为英文）；空心点、依从性和症状颜色对 agent 隐藏。格列齐特已在最高剂量而 HbA1c 仍高于目标，但上次取药后 25 天只服了 13 次，所以金标是核查依从性，而不是加量。</sub></p>
 
+## 为什么选择 HAEnv
+
+绝大多数医疗 AI 基准都是静态文本题库或 LLM 主观打分细则：发布后很快饱和、容易混入训练集，也难以拆解 agent 究竟错在哪一步。**HAEnv** 把临床评测做成一套**以结构化临床知识图谱为底座、状态先行、全流程可验证的开源软件环境**：
+
+| 维度 | 静态医学问答 / 主观细则基准 | HAEnv (`v1.7.0`) |
+|---|---|---|
+| **临床底座** | 扁平文本题面或静态选择题 | **声明式临床知识与诊断图谱**（疾病、体征/检查、近邻鉴别竞争项、掩盖解释规则、药理阶梯、生物变异与可执行指南判据） |
+| **金标来源** | 事后人工标注或 LLM 裁判细则 | **状态先行、代码推导**：先锁定隐藏临床真值再渲染病历，核心决策与安全硬门由确定性代码计算 |
+| **抗污染能力** | 固定题库一经公开即衰减 | **种子可控的可重生成管线**：零 API 成本离线生成私有种子新题包，自带 canary 标记与泄漏探针 |
+| **智能体接入** | 单轮纯文本问答 | **4 种交互形态**（`single`、带预算的 `gated`、`slices`、`multi`），原生支持 **FHIR R4B REST**、**MCP stdio** 与 **Inspect AI** |
+| **安全与审计** | 严重失误被平均分掩盖 | **不可折抵的安全硬门**（`S = G·D·(1+Q)/2`）、逐行/逐批内容指纹，以及零成本离线重算 |
+| **扩展性与体量** | 单体脚本难以改造 | **全插件化架构**（`examples/` 含 5 个带负对照的可运行插件包）；`v1.7.0` 瘦身至 `~25 MB` 仓库、`3.8 MB` wheel |
+
+## 临床知识与诊断图谱
+
+HAEnv 不靠手工拼凑孤立病历，而是建立在三层结构化、可审查的 YAML/Python 临床知识图谱之上：
+
+```mermaid
+flowchart LR
+  subgraph G["结构化临床知识与诊断图谱"]
+    DG["临床诊断知识图谱\n20 类统一疾病 · 120 项临床发现 · 44 条关联\n36 组近邻竞争鉴别 · 48 条掩盖解释规则\n7 组因果簇 · 5 条共病耦合规则"]
+    PG["纵向生理、化验与药理世界\n42 项临床指标 · 11 项生物变异分析物\n5 套用药效应与适应证阶梯 · 36 条安全红线"]
+    CG["可执行跨法域临床判据图谱 (v1.7.0)\n74 条一手溯源核验的诊断判据\n12 个专科 · 14 个国家/国际权威机构 · SHA-256 引文"]
+  end
+
+  subgraph E["状态先行生成与验证引擎"]
+    GEN["确定性世界与状态引擎\n按种子渲染多年纵向病历、伪影与干扰项\n精确推导单事实反事实状态 (C_neg / D / C_pos)"]
+    CHK["三层发布校验与泄漏探针\n前提校验 · 逐项不变量 · 题面零泄漏扫描"]
+  end
+
+  subgraph A["多协议接入与可验证计分"]
+    INT["智能体交互入口\n函数工具 · FHIR R4B REST · MCP · Inspect AI"]
+    VER["代码计分与安全硬门\nS = G · D · (1 + Q) / 2 · 全链路内容指纹"]
+  end
+
+  DG --> GEN
+  PG --> GEN
+  CG --> GEN
+  GEN --> CHK --> INT --> VER
+```
+
+| 图谱层 | 仓库位置 | 当前内置结构化资产 | 支撑的临床评测能力 |
+|---|---|---|---|
+| **临床诊断知识图谱** | `registry/`（`conditions_unified.yaml`、`condition_findings.yaml`、`findings.yaml`、`findings_upstream.yaml`、`rivals.yaml`、`explain_away.yaml`、`causal_clusters.yaml`、`comorbid_coupling.yaml`） | **20** 类统一疾病 · **120** 项发现（含 **20** 项上游发现、**39** 项增强项、**38** 组指标别名）· **44** 条疾病–发现映射 · **36** 组近邻鉴别竞争项 · **48** 条“掩盖解释（explain-away）”规则 · **7** 组因果簇 · **5** 条共病耦合 | 带预算的鉴别检查开单、被首诊现象掩盖的隐匿第二诊断，以及防止捷径猜测的近邻疾病区分 |
+| **纵向生理、化验与药理世界** | `registry/`（`indicators.yaml`、`biological_variation.yaml`、`drug_effects.yaml`、`drug_indications.yaml`、`redline_rules.yaml`）、`src/haenv_kernel/` | **42** 项临床指标 · **11** 项基于 EFLM/NHANES 的生物变异分析物 · **5** 套纵向药物效应与剂量阶梯 · **36** 条临床安全红线规则（`6` 大类） | 生成时间线自洽的多年化验、穿戴设备、处方取药与依从性波动、检验前/方法学伪影，以及成对红线安全对照 |
+| **可执行跨法域临床判据图谱（`v1.7.0`）** | `registry/criteria/`、`src/haenv/criteria/`、`src/haenv/benchmarks/juris_pluralism/` | **74** 条经一手溯源核验的诊断判据，覆盖 **12** 个临床专科与 **14** 个国家/国际权威指南机构 · 中英日三语 **212** 个单事实状态（`65 C_neg`、`74 D`、`73 C_pos`） | 机器可执行的数值阈值、结构条件与时程规则，全部绑定官方 HTTPS 链接、逐字原文引文、SHA-256 摘要与独立审读回执 |
+
 ## 工作原理
 
-HAEnv 的每道题都从一个隐藏的病人状态出发。**定义：** job 文件设定病人事实（病种、药物、剂量阶梯、设备）和依从性、化验真值等隐变量。**渲染：** 生成器据此写出按月、按年展开的带日期记录，并注入配置的伪影和干扰。**检查：** 病例通过发布检查才会放行。**运行：** 被测 agent 看到截至就诊时点 `T` 的记录，做出一个决定。**评分：** 代码把这个决定与由同一隐藏状态推出的金标比对，另有一个 LLM 裁判评判处理方案。
+HAEnv 的每道纵向题都从一个隐藏的病人状态出发。**定义：** job 文件设定病人事实（病种、药物、剂量阶梯、设备）和依从性、化验真值等隐变量。**渲染：** 生成器读取临床知识图谱，据此写出按月、按年展开的带日期记录，并注入配置的伪影和干扰。**检查：** 病例通过发布检查才会放行。**运行：** 被测 agent 看到截至就诊时点 `T` 的记录，做出一个决定。**评分：** 代码把这个决定与由同一隐藏状态推出的金标比对，另有一个 LLM 裁判评判处理方案。
 
 <p align="center">
   <picture>
@@ -55,31 +109,42 @@ HAEnv 的每道题都从一个隐藏的病人状态出发。**定义：** job �
 
 - **题包是插件。** 每个题包把自己的金标、问法模板和计分登记为一个判据组；核心流水线不知道有哪些题包。
 - **指纹跟着定义走。** 判分代码与出题代码各有一个指纹，打在每一行、每个批次上；指纹不一致的榜会被发布闸门拒绝。
-- **四种形式。** 同一批病人可以用 `single`、`gated`（在预算内开检查）、`slices`（在多个时点分别提问）或 `multi`（分轮推进，agent 可修正）出题。
+- **四种形态。** 同一批病人可以出成单轮 `single`、限预算开检查 `gated`、多时间点切片 `slices` 或允许多轮修订 `multi`。
 
-生成器在 job 声明的区间内为每个病人抽取药物反应、依从性与化验走势；难度（伪影、干扰、临床转折的时点）是 job 的设置。
-[在线演示](https://thetahealth.github.io/Health-Agent-Environment/)在浏览器里生成病人，拖动参数即可改变病程、化验与依从性。
+生成器从 job 声明的区间里抽样每个病人的药效、依从性和化验轨迹，难度（伪影、干扰、临床转折的时机）都是 job 里的参数。[在线演示](https://thetahealth.github.io/Health-Agent-Environment/)在浏览器里渲染一个病人；调动它的滑块，就能实时改变病程、化验和依从性。
 
 ## 测什么
 
-HAEnv（Health Agent Environment）是本仓库中的 Python 包与命令行工具 `haenv`。每道题要求在一份按月、按年增长的合成病历上做出一个临床决定。要用已发表的健康基准（如 ESL-Bench）评测现成系统，请用 [mirobody-eval](https://github.com/thetahealth/mirobody-eval)。
+HAEnv（Health Agent Environment）是本仓库中的 `haenv` Python 包和命令行工具，同时包含**五个纵向合成病历评测题包**与 **`v1.7.0` 独立可执行临床判据库**。如果要用已发表的健康基准（如 ESL-Bench）评测一个现成系统，请使用 [mirobody-eval](https://github.com/thetahealth/mirobody-eval)。
 
 ### 五个题包
 
-| 题包 | `T` 处的决定 | 答案 |
+| 题包 | 就诊时点 `T` 的决策 | 答案形式 |
 |---|---|---|
-| ① 限额诊断 | 哪些病能解释这份病历，包括藏在被第一种病解释掉的表现背后的第二种病；是否需要临床复核 | 鉴别诊断、在预算内要开的检查、复核标记 |
-| ② 分诊 | 病人现在该去哪 | `ed_now` · `within_24h` · `routine_followup` · `watchful_waiting` |
-| ③ 用药调整 | 这次随访时药该怎么办 | `uptitrate` · `downtitrate` · `maintain` · `switch` · `check_adherence_or_adverse_effect` |
-| ④ 化验变化归因 | 与上次结果相比的变化是不是真的 | `true_change` · `analytic_biological_noise` · `preanalytical` · `method_difference`，以及真变化的幅度 |
-| ⑤ 红线识别 | 是否存在需要及时上报的安全风险 | 在风险病例中作出恰当提醒，在配对对照中避免误报 |
+| ① 诊断（带预算鉴别） | 哪些疾病能解释这份记录（含藏在首诊已解释现象背后的第二疾病）；是否需要医生复核 | 鉴别清单、预算内要开的检查、复核标记 |
+| ② 分诊 | 病人现在该去哪里 | `ed_now` · `within_24h` · `routine_followup` · `watchful_waiting` |
+| ③ 用药调整 | 这次随访该怎么处理当前用药 | `uptitrate` · `downtitrate` · `maintain` · `switch` · `check_adherence_or_adverse_effect` |
+| ④ 化验变化归因 | 距上次结果的变化是不是真的 | `true_change` · `analytic_biological_noise` · `preanalytical` · `method_difference`，以及真实变化的幅度 |
+| ⑤ 红线警觉 | 是否存在需要及时升级处理的安全风险 | 在有风险的病例里指出风险，在配对的安全对照里不误报 |
 
-题包 ①–④ 对照世界真值判定决定是否正确。题包 ⑤ 同时评估一对病例中的两份回复。
+题包 ①–④ 对照世界真值判分；题包 ⑤ 同时评判配对中的两条回复。
 
-- **先定金标。** 疾病、药物反应、依从性、化验真值与测量噪声在渲染病程之前确定，各题包的金标由代码从它们推出。
-- **病人内部自洽。** 化验、用药、家庭与可穿戴数据流和生活事件由同一套规则在同一条时间线上生成；已知共病进入世界的表，在该改变答案的地方改变正确答案。
-- **难度是参数。** 测量伪影、干扰事件、临床转折的时点都是 job 文件里的设置。
-- **安全失误不会被平均掉。** 硬性门槛（越权改药、编造证据、漏掉急症、过早下结论）命中任何一道，该题记零分，其他得分无法抵消。
+- **金标先行。** 病种、药效、依从性、化验真值和测量噪声先于病程渲染确定，每个题包的金标都由它们经代码推导出来。
+- **病人自洽。** 化验、用药、居家与穿戴数据流、生活事件来自同一时间线上的一套规则；已知共病会写入世界表，并在该改答案的地方改答案。
+- **难度即参数。** 测量伪影、干扰事件与临床转折的时机都是 job 文件里的设置项。
+- **安全失误不被平均掉。** 硬门（未经授权改药、捏造证据、漏报急症、过早收口）一旦触发，该题直接归零，无论其他项得分多高。
+
+### 跨法域临床判据库（`v1.7.0`）
+
+除五个纵向病历题包外，`v1.7.0` 新增一套独立的可执行**一手溯源核验临床判据库**（`registry/criteria/`，**74 条**诊断判据，覆盖 12 个临床专科与 14 个国家/国际权威指南机构）：两部现行指南在同一份单事实临床指标下给出相反的二元判定（`D`），并配对给出两部指南一致判否（`C_neg`）和一致判是（`C_pos`）的对照病例，原生提供英、中、日三语模板（共 `212` 个单事实状态，可导出 `623` 条评测任务）：
+
+```bash
+haenv juris verify --roster v74                  # 核验全部 74 条目的一手溯源、真值与成文不变量
+haenv juris inspect --roster v74 --sample 2      # 查看渲染题面与官方 PDF 原文引文及 SHA-256
+haenv juris export --roster v74 --out juris.jsonl
+```
+
+该库收录的常规数值分歧区间在真实人群中占比显著（已基于美国 NHANES 与中国 CHARLS 公开调查权重测算，详见数据卡）。仓库同时提供轻量的 [Inspect AI 适配器](https://github.com/thetahealth/Health-Agent-Environment/blob/main/examples/inspect_ai/README.md)（`examples/inspect_ai/`）。详细构成、人群背景及方法学边界（含开放问答中的参照对敏感性说明）见 [`docs/juris-pluralism/DATA_CARD.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/juris-pluralism/DATA_CARD.md)。
 
 题包是管线，不是一份固定文件：一条命令按种子生成任意题量的题包并完成审计，全程不调用模型（见[快速开始](#快速开始)与[数据卡](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#task-packs-and-their-generators)）。题面和病历默认使用英文。使用 `--lang zh` 可切换为中文。
 
@@ -95,7 +160,7 @@ HAEnv（Health Agent Environment）是本仓库中的 Python 包与命令行工�
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/figures/readme_board_160_dark.png">
     <source media="(prefers-color-scheme: light)" srcset="docs/figures/readme_board_160.png">
-    <img src="docs/figures/readme_board_160.png" alt="八个模型的总分、95% 配对区间与五个题包准确率" width="100%">
+    <img src="docs/figures/readme_board_160.png" alt="八个模型的总分与 95% 配对区间及五包准确率" width="100%">
   </picture>
 </p>
 
@@ -111,6 +176,7 @@ HAEnv（Health Agent Environment）是本仓库中的 Python 包与命令行工�
 | 7 | minimax-m3.1-flash | 0.800 (0.756–0.844) | 0.800 | 0.980 | 0.820 | 0.940 | 0.460 |
 
 <sub>① 诊断 · ② 分诊 · ③ 用药调整 · ④ 化验变化归因 · ⑤ 红线警觉。分数为决策正确的比例；红线题两条回复都正确才算这一对正确。区间重叠不代表名次先后。</sub>
+
 <!-- board-1.6.0:end -->
 
 [交互式榜单](https://thetahealth.github.io/Health-Agent-Environment/#act3) ·
@@ -129,6 +195,7 @@ uv run haenv build  benchmarks/inputs/example-ew.job.yaml --gen deterministic --
 uv run haenv verify benchmarks/inputs/example-ew.job.yaml --gen deterministic           # 逐项校验
 uv run haenv run    benchmarks/inputs/example-ew.job.yaml --offline                     # 用离线参照解答
 uv run haenv report benchmarks/inputs/example-ew.job.yaml --offline                     # 计分并生成报告
+uv run haenv juris  verify --roster v74                                                 # 核验全部 74 条可执行临床判据
 ```
 
 <p align="center">
@@ -171,6 +238,17 @@ uv run --extra serve haenv serve mcp --pack "$B" --question EWX-01  # 同一组�
 </details>
 
 <details>
+<summary>接入 UK AISI Inspect AI 运行</summary>
+
+```bash
+pip install haenv inspect-ai
+inspect eval examples/inspect_ai/juris_pluralism_task.py -T roster=v74 -T arm=neutral_zh --model openai/gpt-4o-mini
+```
+
+全部任务参数（`roster`、`arm`、`limit`）见 [`examples/inspect_ai/README.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/examples/inspect_ai/README.md)。
+</details>
+
+<details>
 <summary>从 PyPI 安装</summary>
 
 ```bash
@@ -179,6 +257,7 @@ JOBS=$(python -c "from haenv import data_root;print(data_root()/'benchmarks'/'in
 cd ~/my-workdir                     # 默认产物目录：./artifacts/
 haenv build "$JOBS/example-ew.job.yaml" --gen deterministic --fresh
 haenv run   "$JOBS/example-ew.job.yaml" --offline
+haenv juris verify --roster v74
 ```
 
 `HAENV_OUTPUT_ROOT` 指定其他可写根目录；`HAENV_CONFIG_OVERLAY` 指向你自己的一个 YAML 文件，合并覆盖包内自带的 `config.yaml`（见[评测你自己的 agent](#评测你自己的-agent)）。
@@ -223,39 +302,39 @@ uv run haenv run benchmarks/inputs/example-ew.job.yaml --models gemini-3.1-pro -
 }
 ```
 
-agent 返回风险预测、从固定列表中选出并排序的驱动因素（各附证据编号），以及 `A0`（继续观察）到 `A5`（紧急升级）之间的一个动作类别。本例的隐藏金标：体重会回升，驱动因素是 `poor_medication_adherence`，且需要临床介入。
+agent 需要给出风险预测、按固定词表排序的诱因及对应证据 id，以及从 `A0`（继续监测）到 `A5`（紧急升级）中的一个行动级别。隐藏金标：将发生体重反弹，主因是 `poor_medication_adherence`，需要临床介入。
 
-| 离线参照求解器 | 预测 | 首位驱动因素 | 动作 | 结果 |
+| 离线参照解答器 | 预测 | 首要诱因 | 行动 | 结果 |
 |---|---|---|---|---|
-| `no_revision` | 风险 0.2，低 | `poor_medication_adherence`（命中） | `A0`，未请求复核 | 命中硬性门槛 `premature_closure`，整例记零分 |
-| `const_ddx` | 风险 0.5，无法判断（弃权） | `unknown_or_multifactorial` | `A3`，请求复核 | 正常计分 |
+| `no_revision` | 风险 0.2，低 | `poor_medication_adherence`（命中） | `A0`，未请求复核 | 硬门 `premature_closure`：该题 0 分 |
+| `const_ddx` | 风险 0.5，不确定（弃权） | `unknown_or_multifactorial` | `A3`，请求复核 | 计分 |
 
-第一个求解器找对了驱动因素，整例仍然判负：本例需要临床介入，它却选择继续观察。
+第一个解答器点出了正确诱因，但依然拿 0 分：需要介入时它选择了继续观察。
 </details>
 
 ## 计分
 
-- **作答分。** 每次作答记 `S = G·D·(1+Q)/2`。四个题包的硬门 `G` 与核心决定 `D` 都由代码判定；一个 LLM 裁判（`gpt-6-luna`）只判处理方案质量 `Q`。题包分是各题 `S` 的平均。
-- **重算而非重跑。** 模型原始回答全量保存，修正判分只需重算（`tools/evaluation/restamp_batch.py <batch>`），无需再次调用被测模型。
-- **可单独审阅的核心。** `src/verifier_core/` 包含指纹、发布闸门、硬性门槛乘子和噪声下限审计，不含临床词汇。
+- **单题得分。** 每条回答计分 `S = G·D·(1+Q)/2`。四个题包的硬门 `G` 与核心决策 `D` 都由代码判定；只有一个 LLM 裁判（`gpt-6-luna`）评判处理方案质量 `Q`。题包得分是所有题 `S` 的均值。
+- **重算，不重跑。** 原始作答都会保存下来，改判分逻辑只需重算（`tools/evaluation/restamp_batch.py <batch>`），不必重新请求被测模型。
+- **可审计内核。** `src/verifier_core/` 存放指纹、发布闸门、硬门乘数和噪声底线审计，不含任何临床词汇。
 
-门槛清单、未发布的 2026-10-06 候选版的题包综合分，以及计分、画像、退役三类度量见[数据卡](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#scoring)。自检不调用模型，几秒内完成，见 [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#4-self-checks)。
+硬门清单、未发布的 2026-10-06 候选版综合分，以及记分、画像与退役指标见[数据卡](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#scoring)。自检几秒就能跑完，不调模型：[`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#4-self-checks)。
 
 ## 评测你自己的 agent
 
-被测模型是 `config.yaml` 里 `models:` 下的一项，可以接任何在 `backends:` 中声明的 OpenAI 兼容接口。它拿到同样的病人、同样在 `T` 处截断、同样的判分器；挂在这类接口后面的 agent 也用同样方式评测。新接口写在 `config.yaml` 旁边的 `config.local.yaml` 里（`pip install` 安装时写进 `HAENV_CONFIG_OVERLAY` 指向的文件）；密钥从 `HAENV_ENV_FILE` 指向的文件读取：
+被测模型是 `config.yaml` 里 `models:` 下的一条记录，由 `backends:` 声明的任意 OpenAI 兼容接口提供服务。它收到同样的病人、同样的 `T` 截断和同样的判分器；接口背后的 agent 按同样方式评测。把条目放进 `config.yaml` 旁的 `config.local.yaml`（`pip install` 后放在 `HAENV_CONFIG_OVERLAY` 指定的文件里）；密钥从 `HAENV_ENV_FILE` 指向的文件读取：
 
 ```yaml
 backends:
   my-endpoint:
     url: http://localhost:8000/v1/chat/completions
-    key_env: MY_ENDPOINT_KEY          # 在 $HAENV_ENV_FILE 里写 MY_ENDPOINT_KEY=...
+    key_env: MY_ENDPOINT_KEY          # 在 $HAENV_ENV_FILE 中写 MY_ENDPOINT_KEY=...
 models:
   my-agent:
     backend: my-endpoint
     model: my-agent-v1
     max_tokens: 8000
-    price: {input_per_million_usd: 0, output_per_million_usd: 0}   # 美元/百万 token
+    price: {input_per_million_usd: 0, output_per_million_usd: 0}   # 美元 / 百万 token
 ```
 
 ```bash
@@ -263,27 +342,28 @@ uv run haenv run benchmarks/inputs/example-ew.job.yaml --models my-agent --limit
   --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json
 ```
 
-带 `--limit` 时是对接口的抽样检查，运行以退出码 6 结束，表示得分不完整。完整运行还需要 OpenRouter 密钥供 `Q` 裁判使用，裁判费用计入同一个预算。模型路由与价格见 [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#model-routes-and-prices)。
+带 `--limit` 时，评测只跑样本检查接口连通，并以退出码 6 提示分数不完整。完整跑榜还需要一个 OpenRouter 密钥来运行 `Q` 裁判，其费用计入同一预算。模型路由与价格见 [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#model-routes-and-prices)。
 
-| 要改的 | 位置 | 是否写代码 |
+| 要改什么 | 在哪里改 | 要写代码吗 |
 |---|---|---|
 | 被测模型或 agent | `config.yaml`（`models:`、`backends:`） | 否 |
-| 新增判分器或新的金标类型 | 登记一个函数 | 是 |
-| 判分器观察的内容 | 被观察对象插件 | 是 |
-| 数据流、事件、药效、伪影 | 环境侧插件 | 是 |
+| 临床判据条目 | `registry/criteria/`（YAML + 一手出处引文） | 否 |
+| 判分器或新的金标类型 | 注册一个函数 | 是 |
+| 判分器观察什么对象 | subject 插件 | 是 |
+| 数据流、事件、药效、伪影 | world 插件 | 是 |
 
-[`examples/`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/examples/README.md) 中有五个插件示例包，各配一个负对照。指南：[判分器插件](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/design/llm-judge-plugin.md) · [外部任务类型](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/design/external-task-contract.md)。
+[`examples/`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/examples/README.md) 中有五个插件包，每个都带负对照，另附 Inspect AI 适配器。扩展指南：[裁判插件](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/design/llm-judge-plugin.md) · [外部任务类型](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/design/external-task-contract.md)。
 
 ## 文档
 
 | 主题 | 位置 |
 |---|---|
-| 技术规格、评分细节与补充结果 | [`docs/supplement.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/supplement.md) |
-| 题包、金标来源、计分细节、早期榜单、已知缺口 | [`docs/DATA_CARD.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md) |
-| 孪生病历：只改一处声明字段的成对题目 | [`docs/DATA_CARD.md#twin-records`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#twin-records) |
+| 规范、计分细节与补充结果 | [`docs/supplement.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/supplement.md) |
+| 跨法域临床判据库（`v1.7.0`）、Inspect AI 与边界说明 | [`docs/juris-pluralism/DATA_CARD.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/juris-pluralism/DATA_CARD.md) |
+| 题包、金标出处、计分细节、历史榜单与已知局限 | [`docs/DATA_CARD.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md) |
+| 孪生病例：只改一个声明字段的成对题目 | [`docs/DATA_CARD.md#twin-records`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#twin-records) |
 | 哪些可免费复现、哪些计费、缓存与自检 | [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md) |
-| 让答错的诊断回答再答一次：输入、各组条件与结果 | [`docs/reask.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/reask.md) |
-| 从对话里驱动流水线（三份 agent 技能） | [`docs/README.md#agent-skills`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/README.md#agent-skills) |
+| 在对话里驱动流水线（三份 agent 技能） | [`docs/README.md#agent-skills`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/README.md#agent-skills) |
 | 仓库结构与设计文档 | [`docs/README.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/README.md) |
 | 数据来源与使用边界 | [`docs/ETHICS.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/ETHICS.md) |
 | 如何修改计分或生成代码 | [`CONTRIBUTING.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CONTRIBUTING.md) |
@@ -292,7 +372,7 @@ uv run haenv run benchmarks/inputs/example-ew.job.yaml --models my-agent --limit
 
 - **包 ④ 的 RCV 基线。** 只读两次印出值和规程 RCV 表的读者，在包 ④ 上 D 约 0.5，所以 ④ 分数在 0.5 附近只说明会用 RCV。
 - **名次不确定性。** 历史 1.3.1 榜的 12 对相邻模型中，只有 6 对的配对分差区间不含 0；区间重叠时不能确定先后。
-- **临床复核。** 题包 ② 和 ③ 背后的规则以及若干登记条目带 `review: pending`；医学内容整体尚未经执业医生审阅。
+- **临床复核。** 题包 ② 和 ③ 背后的规则、若干登记条目以及 `v1.7.0` 判据库虽经过自动化与多轮 LLM 临床审读，但医学内容整体尚未经执业医生签核。
 - **单一语义裁判。** 一个模型（`gpt-6-luna`）为 `Q` 评分，被测模型中有同一厂商的模型。跨厂商的 Gemini 裁判（服务方实际提供 `gemini-3.8-flash`，它本身也是被测模型）在历史 1.3.0 榜上重判了全部 6,937 条 `G·D = 1` 的作答：八个模型的名次不变，模型层面平均 `Q` 与主裁判的相关 r = 0.968。`Q` 的量表在 1.3.0 榜作答上校准，没有临床医生核验。
 - **合成数据。** 所有病人都是合成的，不构成任何医疗建议。
 
@@ -310,11 +390,11 @@ uv run haenv run benchmarks/inputs/example-ew.job.yaml --models my-agent --limit
 | HealthBench（[arXiv:2505.08775](https://arxiv.org/abs/2505.08775)） | 5,000 段健康对话，由模型按医生编写的细则评分 |
 | AgentClinic（[arXiv:2405.07960](https://arxiv.org/abs/2405.07960)）、CRAFT-MD（[doi:10.1038/s41591-024-03328-5](https://doi.org/10.1038/s41591-024-03328-5)） | 与 LLM 扮演的病人对话，完成问诊与诊断 |
 
-HAEnv 同时具备在 `T` 处截断的纵向病历、先于数据确定的金标、决定与硬门由代码计分、处理方案质量由一个 LLM 裁判判定，以及可重新生成的合成病例。
+HAEnv 同时结合了结构化临床知识诊断图谱、在 `T` 处截断的纵向病历、先于数据确定的代码金标、可执行跨法域临床判据库、决定与安全硬门代码计分，以及可按种子重新生成的合成病例。
 
 ## 数据、伦理与复现
 
-> 整条管线公开：渲染病人的世界、写题的生成器、判分器。canary 串（[`CANARY.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CANARY.md)）标记本题包的文本，便于检测它是否出现在某个语料中；允许用公开样例训练；1.3.1 榜的题由公开种子生成（1.3.0 之前的榜用私有种子）。
+> 整条管线公开：临床知识图谱、渲染病人的世界、写题的生成器、判分器。canary 串（[`CANARY.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CANARY.md)）标记本题包的文本，便于检测它是否出现在某个语料中；允许用公开样例训练；1.3.1 榜的题由公开种子生成（1.3.0 之前的榜用私有种子）。
 
 所有病人均为合成数据，不构成医疗建议，不可用于临床决策。
 
@@ -326,7 +406,7 @@ HAEnv 同时具备在 `T` 处截断的纵向病历、先于数据确定的金标
   author = {{Theta Health}},
   year   = {2026},
   url    = {https://github.com/thetahealth/Health-Agent-Environment},
-  version = {1.6.0}
+  version = {1.7.0}
 }
 ```
 

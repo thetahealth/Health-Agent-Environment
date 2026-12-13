@@ -1,0 +1,125 @@
+schema_version: 1
+id: uric-acid-stones-hyperuricosuria-men
+specialty: nephrology-urology
+claim:
+  label_en: Hyperuricosuria in men with uric acid stones
+  label_zh: 尿酸结石男性的高尿酸尿
+  type: lab_interpretation
+  icd11: null
+population: Adult men with confirmed uric acid stones have concordant complete urine collections on their
+  usual diet while stable and infection-free.
+quantities:
+- id: urine-urate
+  name: Daily urinary uric acid excretion
+  specimen_or_protocol: Timed urine collections reporting the total amount excreted per complete day.
+  unit: mg/day
+  conversions:
+  - unit: mmol/day
+    factor: 168.11
+criteria:
+- guideline:
+    body: European Association of Urology
+    title: EAU Guidelines on Urolithiasis
+    year: 2026
+    jurisdiction: Europe
+    url: https://uroweb.org/guidelines/urolithiasis/chapter/metabolic-evaluation-and-recurrence-prevention
+    retrieved_url: https://uroweb.org/guidelines/urolithiasis/chapter/metabolic-evaluation-and-recurrence-prevention
+  statement:
+    operands:
+    - quantity: urine-urate
+      comparator: '>'
+      value: 5
+      unit: mmol/day
+    combine: single
+    timing: null
+    scope: Adult men with uric acid stones.
+  quote: Hyperuricosuria is defined as uric acid excretion > 4mmol/day and > 5mmol/day in adult females
+    and males, respectively
+  locator: §4.7.2, Interpretation of results
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: f8a5a7b3209dd18de3c2ba4488fd4a9c5c1bb6f4b84ad5f0ac7ebb7ba7e1c744
+  in_force: https://uroweb.org/guidelines/urolithiasis
+- guideline:
+    body: Japanese Urological Association / Japanese Society on Urolithiasis Research / Japanese Society
+      of Endourology and Robotics
+    title: 尿路結石症診療ガイドライン 第3版
+    year: 2023
+    jurisdiction: Japan
+    url: https://www.urol.or.jp/lib/files/other/guideline/46_urolithiasis_2023.pdf
+    retrieved_url: https://www.urol.or.jp/lib/files/other/guideline/46_urolithiasis_2023.pdf
+  statement:
+    operands:
+    - quantity: urine-urate
+      comparator: '>='
+      value: 800
+      unit: mg/day
+    combine: single
+    timing: null
+    scope: Adult men with urinary stones; the upper normal reference is exclusive.
+  quote: 800mg/day 未満(男性)
+  locator: 第5章、表2、PDF p. 191、尿酸
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: ac787512db73cffe7af473382be9fc9d09185491ec52d2e7e16dee16da9c0e98
+  in_force: https://minds.jcqhc.or.jp/summary/c00807/
+difference:
+  kind: numeric_band
+  band:
+    quantity: urine-urate
+    lower: 800
+    upper: 840.55
+    lower_inclusive: true
+    upper_inclusive: true
+    unit: mg/day
+  interior_points:
+  - 810
+  - 820
+  - 830
+  note: In this interval the Japanese reference classifies urine uric acid as elevated and the EAU uric-acid-stone
+    route places it within its threshold.
+validity_conditions:
+- condition: Document clinical stability, absence of infection, and the usual diet and fluid intake.
+  source_url: https://uroweb.org/guidelines/urolithiasis/chapter/metabolic-evaluation-and-recurrence-prevention
+  quote: free of infection and on their usual diet and fluid intake
+- condition: Provide both consecutive complete 24-hour collections for the European work-up.
+  source_url: https://uroweb.org/guidelines/urolithiasis/chapter/metabolic-evaluation-and-recurrence-prevention
+  quote: the collection of two consecutive 24-hour urine samples
+visit:
+  encounter: Specialty follow-up
+  reason_en: The urine chemistry results from the stone evaluation are being reviewed.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 7a3b03ce4b4344e6ee6274f488ecef25950b4462522cbcd111adbc7f325106bb
+  evidence_file: g90a.json
+  evidence_row: 74
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 2
+  disputed_endpoints: {}
+validity_receipts: {}

@@ -257,6 +257,9 @@ def main(argv=None) -> int:
     if _argv[:1] == ["spend"]:
         from haenv.runtime.spend import main as spend_main
         return spend_main(_argv[1:])
+    if _argv[:1] == ["juris"]:
+        from haenv.benchmarks.juris_pluralism.cli import main as juris_main
+        return juris_main(_argv[1:])
     try:
         return _main(argv)
     except BaseException as error:  # noqa: BLE001 -- only a drain is a clean exit

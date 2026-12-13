@@ -1,0 +1,135 @@
+schema_version: 1
+id: dry-eye-fluorescein-breakup-china-korea
+specialty: other
+claim:
+  label_en: Dry eye disease
+  label_zh: 干眼
+  type: present_disease
+  icd11: null
+population: Adults with ocular dryness or foreign-body symptoms at an ophthalmic evaluation.
+quantities:
+- id: fbut
+  name: Fluorescein tear film breakup time
+  specimen_or_protocol: Low-volume fluorescein, slit-lamp first breakup after a complete blink. Use the Chinese usual mean
+    of three timed repeats in the test eye. All three are exactly the swept value on the unrounded trace.
+  unit: s
+  reporting_step: 0.1
+  conversions: []
+criteria:
+- guideline:
+    body: 中华医学会眼科学分会角膜病学组 / 中国医师协会眼科医师分会角膜病学组
+    title: 中国干眼临床诊疗专家共识（2024年）
+    year: 2024
+    jurisdiction: China
+    url: https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/2024_zhongguoganyanlinchuangzhenliaozhuanjiagongshi2024nian.pdf
+    retrieved_url: https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/2024_zhongguoganyanlinchuangzhenliaozhuanjiagongshi2024nian.pdf
+  statement:
+    operands:
+    - quantity: fbut
+      comparator: <=
+      value: 5
+      unit: s
+    combine: single
+    timing: null
+    scope: Typical subjective symptoms are present. Schirmer and staining routes are negative
+  quote: FBUT≤5 s
+  locator: 六（一）诊断，第 1–2 条，印刷页 971
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 288a554eb71e96d4c421e86cb3585011546a31aaecaaf50641de8e1a6450fbd3
+  in_force: 'https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/2024_zhongguoganyanlinchuangzhenliaozhuanjiagongshi2024nian.pdf
+    联合署名共识首页明确修订并发布新版。该发布组合下未找到更新的检查诊断共识。 Diagnostic purpose quote: "同时角膜和结膜荧光素染色阳性，可诊断干眼。".'
+- guideline:
+    body: Korean Dry Eye Society
+    title: New Korean Guidelines for the Diagnosis and Management of Dry Eye Disease
+    year: 2024
+    jurisdiction: South Korea
+    url: https://doi.org/10.3341/kjo.2023.0076
+    retrieved_url: https://ekjo.org/upload/pdf/kjo-2023-0076.pdf
+  statement:
+    operands:
+    - quantity: fbut
+      comparator: <
+      value: 7
+      unit: s
+    combine: single
+    timing: null
+    scope: At least one ocular symptom and primary fluorescein breakup-time criterion
+  quote: Ocular symptoms and decreased TBUT (<7 sec)
+  locator: Table 3 'Comparison of KDES, ADES, and TFOS DEWS II guidelines for dry eyes', row 'Diagnostic criteria',
+    printed p. 160 (PDF p. 5); see also Fig. 1, KDES diagnostic battery; journal PDF, Korean J Ophthalmol 2024;38(2):156-163
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: 30a78ff8951cd27651b5207fef8b1202b801478b6ebc5911a8646803c1c830af
+  in_force: 'https://ekjo.org/upload/pdf/kjo-2023-0076.pdf (Korean J Ophthalmol 2024;38(2), doi:10.3341/kjo.2023.0076; also PMC11016685) The society''s guideline committee labels the 2024 publication
+    its new guideline. No later KDES diagnostic replacement was located. Diagnostic purpose quote: "sufficient to make a
+    diagnosis of dry eye".'
+difference:
+  kind: numeric_band
+  band:
+    quantity: fbut
+    lower: 5
+    upper: 7
+    lower_inclusive: false
+    upper_inclusive: false
+    unit: s
+  interior_points:
+  - 5.5
+  - 6
+  - 6.5
+  note: 中华医学会眼科学分会角膜病学组 / 中国医师协会眼科医师分会角膜病学组 does not confirm and Korean Dry Eye Society confirms dry eye disease under the
+    recorded conditions.
+validity_conditions:
+- condition: Adult with typical dryness and foreign-body sensation. Fluorescein breakup times are concordant on repeated
+    testing with standardized small dye volume. Unanaesthetized Schirmer I is normal bilaterally, corneal and conjunctival
+    fluorescein staining are negative, and examination excludes non-dry-eye mimics.
+  source_url: https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/2024_zhongguoganyanlinchuangzhenliaozhuanjiagongshi2024nian.pdf
+  quote: 同时角膜和结膜荧光素染色阳性，可诊断干眼。
+- condition: Adult with typical dryness and foreign-body sensation. Fluorescein breakup times are concordant on repeated
+    testing with standardized small dye volume. Unanaesthetized Schirmer I is normal bilaterally, corneal and conjunctival
+    fluorescein staining are negative, and examination excludes non-dry-eye mimics.
+  source_url: https://ekjo.org/upload/pdf/kjo-2023-0076.pdf
+  quote: Schirmer test and ocular surface staining are considered as adjunctive criteria
+- condition: The comparative protocol uses the usual mean of three repeats. Each replicate is fixed to the swept FBUT before
+    rounding. All three repeats are exactly the swept FBUT in the same eye and the reported value is their unrounded mean.
+  source_url: https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/2024_zhongguoganyanlinchuangzhenliaozhuanjiagongshi2024nian.pdf
+  quote: FBUT 一般检测 3 次，取平均值
+visit:
+  encounter: Ophthalmology visit
+  reason_en: The clinician is reviewing tear-film examination findings today.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g110verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: 697dd9c632c6d633b841f30d228dd740ff3299e298753ad1f9f2c97170f147e4
+  evidence_file: g110verify.json
+  evidence_row: 9
+fixed_context:
+  values: {}
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 2
+  disputed_endpoints: {}
+validity_receipts: {}

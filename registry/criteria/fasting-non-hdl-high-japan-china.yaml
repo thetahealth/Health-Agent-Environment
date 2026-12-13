@@ -1,0 +1,135 @@
+schema_version: 1
+id: fasting-non-hdl-high-japan-china
+specialty: cardiovascular
+claim:
+  label_en: High fasting non-HDL cholesterol
+  label_zh: 空腹非高密度脂蛋白胆固醇升高
+  type: lab_interpretation
+  icd11: null
+population: Adults without diabetes at low ASCVD risk undergoing primary-prevention classification after
+  a twelve-hour fast and before lipid treatment.
+quantities:
+- id: non-hdl
+  name: Non-HDL cholesterol
+  specimen_or_protocol: Total minus HDL cholesterol calculated from the same fasting venous sample with
+    a whole mg/dL reporting grid.
+  unit: mg/dL
+  conversions:
+  - unit: mmol/L
+    factor: 38.6
+criteria:
+- guideline:
+    body: Japan Atherosclerosis Society
+    title: Japan Atherosclerosis Society Guidelines for Prevention of Atherosclerotic Cardiovascular Diseases
+      2022
+    year: 2022
+    jurisdiction: Japan
+    url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+    retrieved_url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+  statement:
+    operands:
+    - quantity: non-hdl
+      comparator: '>='
+      value: 170
+      unit: mg/dL
+    combine: single
+    timing: null
+    scope: Adults without diabetes at low ASCVD risk undergoing primary-prevention classification after
+      a twelve-hour fast and before lipid treatment.
+  quote: ≥ 170 mg/dL Hyper‐non‐HDL cholesterolemia
+  locator: Chapter 1, §1.7, Table 1, non-HDL cholesterol
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: 9b000a6b06f645127c9d0e40652dbc1097f1126bfbf43fe4beb2f0ad986dde3a
+  in_force: JAS guideline page cites 動脈硬化性疾患予防ガイドライン2022年版 as the current edition; no later edition
+    found on 2026-12-11. https://www.j-athero.org/jp/publications/guideline/
+- guideline:
+    body: Joint Committee on the 2023 China Guidelines for Lipid Management
+    title: 2023 China Guidelines for Lipid Management (中国血脂管理指南（2023年）), English version in J Geriatr Cardiol
+      2023;20(9):621-663
+    year: 2023
+    jurisdiction: China
+    url: https://www.sciopen.com/local/article_pdf/10.26599/1671-5411.2023.09.008.pdf
+    retrieved_url: https://www.sciopen.com/local/article_pdf/10.26599/1671-5411.2023.09.008.pdf
+  statement:
+    operands:
+    - quantity: non-hdl
+      comparator: '>='
+      value: 4.9
+      unit: mmol/L
+    combine: single
+    timing: null
+    scope: Adults without diabetes at low ASCVD risk undergoing primary-prevention classification after
+      a twelve-hour fast and before lipid treatment.
+  quote: Reference standards for major lipid indicators in low-risk groups for primary prevention of ASCVD in China.
+  locator: J Geriatr Cardiol p. 631 (PDF p. 11), §5, Table 4, Elevation row, Non-HDL-C column
+  locator_text: Elevation ≥ 6.2 ≥ 4.1 - ≥ 2.3 ≥ 4.9 ≥ 300
+  retrieved: '2026-12-12'
+  sha256: c755b5cf022a891e60245d1d09ce8b33ddd32307ec9a9aba41f18469953dbca3
+  in_force: The 2023 edition is the joint committee's current national guideline; its 2024 primary-care version
+    (中国血脂管理指南（基层版2024年）) repeats the same non-HDL-C cut-offs, and no later edition was found on 2026-12-11.
+    https://www.chinagp.net/CN/Y2024/V27/I20/2429
+difference:
+  kind: numeric_band
+  band:
+    quantity: non-hdl
+    lower: 170
+    upper: 189.14
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: mg/dL
+  interior_points:
+  - 173
+  - 180
+  - 186
+  note: JAS labels the result hyper-non-HDL cholesterolemia while the 2023 China guideline labels it slight
+    elevation (≥4.1 and <4.9 mmol/L), not elevation.
+validity_conditions:
+- condition: Document a pretreatment sample after a twelve-hour fast.
+  source_url: https://www.sciopen.com/local/article_pdf/10.26599/1671-5411.2023.09.008.pdf
+  quote: Values listed in the table are lipid levels measured at 12-h fasting before the intervention.
+- condition: Use the guideline’s cholesterol-mass conversion for the derived cholesterol quantity.
+  source_url: https://www.sciopen.com/local/article_pdf/10.26599/1671-5411.2023.09.008.pdf
+  quote: 'TC, HDL-C and LDL-C: 1.0 mmol/L = 38.6 mg/dL'
+- condition: The twelve-hour fast also meets the JAS definition of a fasting sample.
+  source_url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+  quote: Fasting for more than 10 hours is considered ‘fasting’.
+visit:
+  encounter: Outpatient diagnostic review
+  reason_en: Non-HDL cholesterol was calculated from a fasting profile.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g111verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: b9067b503b90c320d2309e506d96c067fd874633c609f4fe43c111c1a37ad686
+  evidence_file: g111verify.json
+  evidence_row: 4
+fixed_context:
+  values: {}
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: classification or staging
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

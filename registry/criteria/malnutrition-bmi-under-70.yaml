@@ -1,0 +1,119 @@
+schema_version: 1
+id: malnutrition-bmi-under-70
+specialty: geriatrics
+claim:
+  label_en: Malnutrition by the BMI route
+  label_zh: 低体重指数路径判定营养不良
+  type: present_disease
+  icd11: null
+population: Non-Asian adults younger than 70 with stable weight, no low muscle mass, positive nutritional
+  screening and a documented GLIM etiologic criterion.
+quantities:
+- id: bmi
+  name: Body mass index
+  specimen_or_protocol: Measured weight divided by measured standing height squared
+  unit: kg/m²
+  conversions: []
+criteria:
+- guideline:
+    body: GLIM
+    title: 'GLIM consensus approach to diagnosis of malnutrition: A 5-year update'
+    year: 2025
+    jurisdiction: International
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12053077/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12053077/
+  statement:
+    operands:
+    - quantity: bmi
+      comparator: <
+      value: 20
+      unit: kg/m²
+    combine: single
+    timing: null
+    scope: Non-Asian adults younger than 70 with positive nutritional screening and a documented GLIM etiologic
+      criterion.
+  quote: At least one phenotypic criterion and one etiologic criterion are required
+  locator: Table 5, Low BMI; footnote a
+  locator_text: <20 if <70 y old, or <22 if ≥70 y old
+  retrieved: '2026-12-05'
+  sha256: 100db8a95654e2dd627414e6f986760dbd6707d5254efe8a5964f9b4127d7307
+  in_force: 'GLIM consensus approach to diagnosis of malnutrition: A 5-year update'
+- guideline:
+    body: NICE
+    title: 'Nutrition support for adults: oral nutrition support, enteral tube feeding and parenteral nutrition
+      (CG32)'
+    year: 2017
+    jurisdiction: UK
+    url: https://www.nice.org.uk/guidance/cg32/chapter/Recommendations
+    retrieved_url: https://www.nice.org.uk/guidance/cg32/chapter/Recommendations
+  statement:
+    operands:
+    - quantity: bmi
+      comparator: <
+      value: 18.5
+      unit: kg/m²
+    combine: single
+    timing: null
+    scope: Adults assessed for malnutrition, with stable measured weight and no competing weight-loss route.
+  quote: a BMI of less than 18.5 kg/m 2
+  locator: Recommendation 1.3.1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: c803505044a62df75abda167c3a8a572744ad9b1eb72f5d04b99f8f532a9c987
+  in_force: https://www.nice.org.uk/guidance/cg32
+difference:
+  kind: numeric_band
+  band:
+    quantity: bmi
+    lower: 18.5
+    upper: 20
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: kg/m²
+  interior_points:
+  - 18.8
+  - 19.2
+  - 19.6
+  note: GLIM diagnoses malnutrition through low BMI with the documented etiologic feature inside the band,
+    while NICE CG32's isolated-BMI criterion is not met.
+validity_conditions:
+- condition: Document at least one etiologic criterion and assess all five criteria.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12053077/
+  quote: All five criteria should be assessed.
+visit:
+  encounter: clinical assessment
+  reason_en: Review the anthropometry and nutritional assessment after a positive nutrition screen.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 7af57fb5901046e963dea4872ad6f46b73f1b56b6a2ecb89e36a4e7c2ca5ab55
+  evidence_file: g89verify.json
+  evidence_row: 71
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2017
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

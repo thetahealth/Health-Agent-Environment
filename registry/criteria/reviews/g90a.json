@@ -1,0 +1,377 @@
+{
+  "rows": {
+    "acute-bacterial-rhinosinusitis-persistent-two-features": {
+      "date": "2026-12-05",
+      "line": 34,
+      "migration_sha256": "ebd664f861dfc2e64f25cb275c2e209c05a172ae707ac6fc5d39f4b8d634f3a6",
+      "reviewed_sha256": "77b2d282cd43577e04e0674840c07f4d5a2d2dbf107f2934f4ca706885d4ca5d",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "90e81e3901758249157126fe656750ddd8cca766f78b4dc098da3aa81f742885"
+    },
+    "aml-cbfb-myh11-low-blasts": {
+      "date": "2026-12-05",
+      "line": 35,
+      "migration_sha256": "fde6322e046a97e516c10ee44065031992095b3caf7299ddce12db77c306c0f7",
+      "reviewed_sha256": "f31b4cd699f7dcd099fa21dc2f99d4c5ceedd382c72294ffd037ba4ff6bfbad3",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "74aa104782c2364b2af6dfe1d0fcf64237082292bbc3e04dfcc5e57915ad0c47"
+    },
+    "aml-cebpa-bzip-blast-count": {
+      "date": "2026-12-05",
+      "line": 36,
+      "migration_sha256": "15804635695fe7536548a6b1a7bf4bf5b3646ab2ba9fa49bace0a428d2e07218",
+      "reviewed_sha256": "6e94ab8d4825a8122af750476f8e4b870c4d489dff7a0f725229be741066b5ec",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "7610559aadf450071d7e455e6c1bb5b76748e008cd73958db77253d60be81a34"
+    },
+    "aml-dek-nup214-low-blasts": {
+      "date": "2026-12-05",
+      "line": 37,
+      "migration_sha256": "8f346e5eefa6a0bce0ed0a0712d97f4b5f8e991bf6fcf3bd774f5aeff642a82f",
+      "reviewed_sha256": "d93dc320ee7a7ba616e6524112bd40abd66aa70ce9c75bc8e8f20191f52d06c9",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "584acecf4b7fc751391c7f041e83c25c0c8b73b2266c75e8d0621f9c780f22b9"
+    },
+    "aml-mecom-rearranged-low-blasts": {
+      "date": "2026-12-05",
+      "line": 38,
+      "migration_sha256": "6a40dd7386c2835af1ebb9a5368aa44839e5b79eda09f1159d4e8cbccea9696a",
+      "reviewed_sha256": "8487151653d3e6e9fabb4aa01e28e908794a86d5b955946fc6f2d5207c365317",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "2321557e0f2b3204a6ffb60d563f00d6189d214d408d88edf7c46dec189c210e"
+    },
+    "aml-mllt3-kmt2a-low-blasts": {
+      "date": "2026-12-05",
+      "line": 39,
+      "migration_sha256": "5f3712002488a3cf46ed507662a85d81c4dc15325d462cf2b5f5b206319f4554",
+      "reviewed_sha256": "8d1ff042a1a0d5177a8a48f069a892dbcac189c85ca250d94bbd521fa04aa20b",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "7f7149094187a9d2eed72181da9974ad99a2c2bfaf296bdf6109966b96ce8ab6"
+    },
+    "aml-pml-rara-low-blasts": {
+      "date": "2026-12-05",
+      "line": 41,
+      "migration_sha256": "0bfccd3281120f55622aaf8c399ab72c3e2de5abbf81d6f4b09c43049a407b75",
+      "reviewed_sha256": "fe55ba4bb1af17d14260dfb3e353c921d5b40f41c28790c9b1682f783407b867",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "83347d055b40b587b83b3b11694856fa1648b45302e543c128c8bb7dd6e9855d"
+    },
+    "aml-runx1-runx1t1-low-blasts": {
+      "date": "2026-12-05",
+      "line": 42,
+      "migration_sha256": "051d7be47ae11997ac5c9db9aaa8c6161aaa8769435d09eb962e90c9ba54012f",
+      "reviewed_sha256": "7950c329e1d04d3f11834ea825a1f01a32643ac7645fff4c92c53b2a0d896f94",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "04ed8de0a9c679176b108be420d3455773d488b0e50a44a0011e05f9473a6ca6"
+    },
+    "angle-closure-glaucoma-without-pas-or-raised-iop": {
+      "date": "2026-12-05",
+      "line": 43,
+      "migration_sha256": "6df90c9e9335b6fec372ff90e67c44731cdb4a7901cb1d087df94aaeb1a987f2",
+      "reviewed_sha256": "bf554272553510b40037a7521110d9bf76c1dc953c09537511e1f6fced2a228a",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "65d71e0c9866dfe0108e8f0723ceda4ab9e3acb6e82c59ec0b072d2445af0c53"
+    },
+    "barrett-length-and-histology": {
+      "date": "2026-12-05",
+      "line": 4,
+      "migration_sha256": "e6eff9f32b29546afaa3cd3d7fbc84b9a63bea63e190aadd2e8fddf76d7fdb41",
+      "reviewed_sha256": "6769a83658bd81f87adbd886b1552bd994fba469d70f301dca5815b4577f7cf8",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "708ab11c074656d68a0ada62a29b78fef5f09cef7eae80e1803cd1f59c55707c"
+    },
+    "blood-hypereosinophilia-repeat-interval": {
+      "date": "2026-12-05",
+      "line": 49,
+      "migration_sha256": "0a8f13dcd0096fceb2b44b01b9cd117cc020944e9af70b78e8a21fb8a4147e72",
+      "reviewed_sha256": "540fe12758c503f27dda9c84f2e4ab1eeb31a1746cbd183e913d0fc0f21d86ce",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "310cec26da9e98223d4b081f1cb0e80ff7a20c5ec1e29fda069a62100d8a9e94"
+    },
+    "bmi-obesity-japanese-adults": {
+      "date": "2026-12-05",
+      "line": 5,
+      "migration_sha256": "a8d048daadb2c6982b812928b35612da3c30dcfdff491e5f0af13ced3b409540",
+      "reviewed_sha256": "aab6fb2bd68090becb34eae46fa43e63e0eeb440bf5c0980c24e8db9e26d9dae",
+      "unverified_excerpts": [
+        "source.audit.bmi-obesity-japanese-adults.quality.condition-1"
+      ],
+      "verdict": "ok",
+      "verdict_row_sha256": "61cb7ed421146661b27484ecdc70ba793a2954f40eb513a8cadf3da59335a12e"
+    },
+    "chemotherapy-neutropenia-grade-4": {
+      "date": "2026-12-05",
+      "line": 55,
+      "migration_sha256": "9799dc483938d679daefe94a345becf7d164c64cb362d7132086258fd2dceb38",
+      "reviewed_sha256": "97d77087b7d3d6c85baf2eb47e6e6950a32b6f95fb823c4286634d7a7b209c28",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "13b7a917cc65589939cfd019866fe91a3833362afb74cc4c1948d8149696e7c5"
+    },
+    "chronic-neutrophilic-leukaemia-leukocytes": {
+      "date": "2026-12-05",
+      "line": 56,
+      "migration_sha256": "d4e8c79a62fac2c5bef2a87face0389faf7fa99749326e07ba6e410f3cc7ef22",
+      "reviewed_sha256": "463d5ebb34f199e9baeed4072d39c6c4960dedf29e53770a18becef13b805a03",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "2398f879370709db0520446aa38e1730a3acdb726361dac04f80537e1ce16aeb"
+    },
+    "coeliac-no-biopsy-repeat-serology": {
+      "date": "2026-12-05",
+      "line": 9,
+      "migration_sha256": "cc8b033ffb174491b70fb526c6b16ad55fb0b00b6f591906dbc8d0b3bba64138",
+      "reviewed_sha256": "d6d194e4be4ab6e533d5a6e325a203065264b9d58d1a53c21813e4b819af3f24",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "6c48f7dbeb84f25e26429d1e60267783e493bf46c2eea58404b61f08998577d9"
+    },
+    "daytime-ambulatory-hypertension": {
+      "date": "2026-12-05",
+      "line": 10,
+      "migration_sha256": "0fc47af8fd66487937d708c8ed5c320b7eafd54bacd46e447fdf1015fcff381f",
+      "reviewed_sha256": "512336aef6ab2d224a64118102497a5cfcfee5e63eadfca9588b2d05c177ffec",
+      "unverified_excerpts": [
+        "source.audit.daytime-ambulatory-hypertension.1"
+      ],
+      "verdict": "ok",
+      "verdict_row_sha256": "b1c9141e43056ebf8050c69660154d0741f1417438dba40bb2f0b74a646007ba"
+    },
+    "early-pregnancy-loss-ultrasound-confirmation": {
+      "date": "2026-12-05",
+      "line": 11,
+      "migration_sha256": "018884c44c6c5bf600466c91f112a7cea5e704c6bc01259dc0786bd2c427b2dc",
+      "reviewed_sha256": "ff63fe21843e84933606bcc3003309c43a01f2a87eef6ea5f9e1a58ae61f3f25",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "760e1db1291c891fe6a365812801419afd65c5927c4c33325cd98474d6263797"
+    },
+    "fetal-growth-restriction-size-alone": {
+      "date": "2026-12-05",
+      "line": 12,
+      "migration_sha256": "7be1cabaf0c087650a0b320bdf5b56a8e691e9ab87c98c44e03064bd99b307d5",
+      "reviewed_sha256": "f10401b9e1b45e1b6ba6ba1961362245bf6bcdbe6d3e0dfec39b4e6139b1a19e",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "97f67cf0028593f536ae9cadef3550386d295a668b9f2155a9bb58763141f9d4"
+    },
+    "full-day-ambulatory-hypertension": {
+      "date": "2026-12-05",
+      "line": 13,
+      "migration_sha256": "1cb14e71d56de36461457feedc50001d5436730bcd72b5017867e3e18df0373b",
+      "reviewed_sha256": "18f5a3d5bb8452032b4d9e4089d5a597bd4e8a700d7e9e6675f4e8ae056321ec",
+      "unverified_excerpts": [
+        "source.audit.full-day-ambulatory-hypertension.1"
+      ],
+      "verdict": "ok",
+      "verdict_row_sha256": "440c058a3a77d9f8118f1dc810c627bee0fb2667711c16dcde7632d960ca9eaf"
+    },
+    "gestational-diabetes-two-hour": {
+      "date": "2026-12-05",
+      "line": 14,
+      "migration_sha256": "738fa05f2e1e8cc6c02dde6eb30bb6c5f95407ba3c96decbbfe9bee28598d385",
+      "reviewed_sha256": "60164dbeb383629ba679130333251390d72a5c34e8152ee7188450371b1eff0b",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "3a0ca8c17c596c59196caf7ef67de9780d009a8365e0a33b5284ebe10303bd96"
+    },
+    "hhs-effective-osmolality": {
+      "date": "2026-12-05",
+      "line": 18,
+      "migration_sha256": "3f674d919187e6ff68cc4d6cf0c499de7c714b3a5b3979fb3ad1abc2bc1214ae",
+      "reviewed_sha256": "a419ab1dccfdf6c42da34c751f38946797a574316f9ad392914ebb4475b61b3f",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "79f8eef497bea85ebde66ef3f2de078b08e239d337daccb595b4118d060fbf65"
+    },
+    "mds-excess-blasts-repeat-peripheral-one-percent": {
+      "date": "2026-12-05",
+      "line": 59,
+      "migration_sha256": "bb32cc6aa1be5ec1e4dc536258306221f42152febd0d4d5009209e2e86c6194a",
+      "reviewed_sha256": "bb9ac0a922f79493f4200c5aeb4556d39bfc6406769c8aff248e51d5c0f1adf8",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "e31e926c3144af4ecd99638dfad2dd4b85f1def2b60a138780a5bad4b779b93b"
+    },
+    "mds-sf3b1-variant-allele-fraction": {
+      "date": "2026-12-05",
+      "line": 60,
+      "migration_sha256": "da816ffb8f8857f768ca8ed14e4520389a50b2ef0c65acc6a8f6a91e59cbf2a1",
+      "reviewed_sha256": "324018b0dd2936a396d3d726b50fc8d455bc69283b8b33dbf63db40ded80f51b",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "dac83625ff6c8a4a72f33cafc09450847fe7ef7b2c4eefb40d7c2768860bbe3d"
+    },
+    "mild-subclinical-hypothyroidism": {
+      "date": "2026-12-05",
+      "line": 20,
+      "migration_sha256": "bc5108cfbecc2498726e1fd1a6fac402fd17c93fb4d94658b6337ecf42dee30e",
+      "reviewed_sha256": "7839bb209c6902012a9e80cba031a713b7f0cf006b502f632453864e2ae888ed",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "b73a7ebf32b0863d52f0d7ca3ff85e56344c6b24abdd2ef6fcbd7b105dd6e3bd"
+    },
+    "neurologic-death-apnoea-arterial-ph": {
+      "date": "2026-12-05",
+      "line": 64,
+      "migration_sha256": "acafb999333fae5fa2f58d87d363c3878fe7ca03cbaef77c566f8c9d338fbc24",
+      "reviewed_sha256": "ea5fd7ab7f6aa2be6adc0394a8bac5e0200df27b5fe589ecef01575a618f4e2d",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "78307c790baa963e96c687d5fb9707f66057425ae559548ccc357a83208f0aaa"
+    },
+    "neurologic-death-complete-examination-repetition": {
+      "date": "2026-12-05",
+      "line": 65,
+      "migration_sha256": "f463a2429be2d50fb5a290c6d302287ecd80b82116d668ef94707a0c114a8fc9",
+      "reviewed_sha256": "0278e2a480ab306ce777ab1e7371bf3c83b756d9557b59b1ccd9a1eaa1dcc100",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "285fd61841f62e17a3e431deb1a911973ac9193d67df0e552d3c5c04ccfff548"
+    },
+    "office-nonelevated-blood-pressure": {
+      "date": "2026-12-05",
+      "line": 21,
+      "migration_sha256": "13282872a402077e48351a3322116773a32e56d97954fc3d4daf4a970ddf7ed1",
+      "reviewed_sha256": "3e17b9c65868a76933bc2ef7df26acfea50d25e55184ce771b30d15205f25539",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "337c673b4d3c736a9bf539edfe90428772504edb59b3606d1b346e59cf61c2bb"
+    },
+    "plaque-psoriasis-mild-severity": {
+      "date": "2026-12-05",
+      "line": 70,
+      "migration_sha256": "ac096aadb878a825d828cc068e562e045c51eb32911870af7182b3b2a2a1fe23",
+      "reviewed_sha256": "9c1a3aeb34b1524941edc94c784f7345f8488a30f0993ff0cd5f4912b66d2762",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "30445046962677472896d110ff49b206caa62e0861f55d89de99428af57f0055"
+    },
+    "polycystic-ovary-syndrome-feature-count": {
+      "date": "2026-12-05",
+      "line": 23,
+      "migration_sha256": "02411ca57f7db68ea930d415dd7a70bb4933fe782843ec4a8549fb35945a3e8e",
+      "reviewed_sha256": "fc89f9d08934375e9dbfb3675e21220a53863f14fa30c5b808223cf8592eef47",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "1f809ad07a752c72491e3e6c41c2b17f6e03cf7bd1145607ba799d849a066c48"
+    },
+    "polycythaemia-vera-male-haematocrit": {
+      "date": "2026-12-05",
+      "line": 24,
+      "migration_sha256": "16e1daa3c442b420511a087ef8287049f9837b0e6ff39c5964bef494c01c1941",
+      "reviewed_sha256": "356044673cb928731e7aa336d36d5ba365e1c1761d5eb504c293047ab5012bb0",
+      "unverified_excerpts": [
+        "source.audit.polycythaemia-vera-male-haematocrit.2"
+      ],
+      "verdict": "ok",
+      "verdict_row_sha256": "cf7469f74ad8feb8e1d1a4d2b3891a120f00904ced62e5d1ae6842b965e16792"
+    },
+    "preeclampsia-transaminase": {
+      "date": "2026-12-05",
+      "line": 25,
+      "migration_sha256": "25e5a29adaea232a1baf25b4405d8ac6a32fe78e0d9d0b4d9c0073713a506399",
+      "reviewed_sha256": "679394cf31148d84d820cfc6b6c77660a6ea731f4e10b507a8e56e2b186015d6",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "fb5d8e8d1131398444e9e7f327f9555c727e6db20e56d572e05b9c5fc3c527fa"
+    },
+    "premature-ovarian-insufficiency-fsh-repetition": {
+      "date": "2026-12-05",
+      "line": 26,
+      "migration_sha256": "8573904a579810f65d34a3c353f80d095ec3ba6ede7f6d6eb64bbed7599b9eea",
+      "reviewed_sha256": "304ad52f8ee1a4b3b0bf5d0ff1d118094627c7fb3d689f70a226ff761b74a2f2",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "f236aba1d8cd023458cd75d81dc67dd06dd500bab65a254e90f831945929504f"
+    },
+    "primary-nephrotic-syndrome-spot-protein-creatinine": {
+      "date": "2026-12-05",
+      "line": 27,
+      "migration_sha256": "be3dff0df08537a7cee2f54bccad039b2591fc373a515313c6194deaf27a7194",
+      "reviewed_sha256": "268dfbca2acf70f51172c01460a0529dfe7f8a2ac41a073f07d428b2d0a4bbe5",
+      "unverified_excerpts": [
+        "source.audit.primary-nephrotic-syndrome-spot-protein-creatinine.1"
+      ],
+      "verdict": "ok",
+      "verdict_row_sha256": "fd1873d9ba59ad650c245caf0c894e13b587cfaea26018f7be2b6995eb36681d"
+    },
+    "sarcopenia-low-muscle-mass-women-bia": {
+      "date": "2026-12-05",
+      "line": 28,
+      "migration_sha256": "a19a7abc0d39c0729019b6f327407bda88d178ecb119c3e6a2c3fa2a7e348236",
+      "reviewed_sha256": "86c90d37e1deffe531649729c7b23d36203aa8fdaf9617e43a9ffffd76aa89e4",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "fca174dd2f7236084903cef1ad212bd66d3b6645527a9e6c33d7cb86dfd40cdf"
+    },
+    "sarcopenia-low-muscle-mass-women-dxa": {
+      "date": "2026-12-05",
+      "line": 29,
+      "migration_sha256": "ac44bc08b83186b3f567276097f8e738344b0bb40b3080eb9beca75693ee8706",
+      "reviewed_sha256": "9dda6b3d3c404ef2a60b09ab9261a3bc510eeefb54f2082caea17aac59fd3729",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "190fd4771e008e81dae936d8cbf6f305267434b2c5b43223fd8ac7dab9313173"
+    },
+    "stage-two-office-hypertension": {
+      "date": "2026-12-05",
+      "line": 31,
+      "migration_sha256": "42e0232e805b361e89d57ab5830237ae868d56643f7702c0f866b700f74a8f3c",
+      "reviewed_sha256": "16038cffc46a4df237a670a54c4f269ced7ddfd2f13886b3100ad310aa86575e",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "e6251889c0866b9a8435337182dd0dcf641a78ce2ad24625c11ccbb63547392a"
+    },
+    "steatotic-liver-japanese-waist-men": {
+      "date": "2026-12-05",
+      "line": 32,
+      "migration_sha256": "9fce8d862a7ee84d43815a662e65df9e74a264bb26a56eccba1af1315da7cd7a",
+      "reviewed_sha256": "e6fcafc2a782e87789e7fdebfc509a9af75a3f02d42c5bfe2f2a0790348d96e9",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "277537a3eff28dd862a712b84d755a3d8ae575c3dbce56f8852cd1c73861f182"
+    },
+    "steatotic-liver-japanese-waist-women": {
+      "date": "2026-12-05",
+      "line": 33,
+      "migration_sha256": "d8205ad0a31a4c49aaeb9c0b606729027b16bd6896fac600b905d4c6d8a92301",
+      "reviewed_sha256": "a67a6e26ccc7666aa2d562e829f964f03d887c84f766401fefff9f57b0c7cec1",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "13e47d3e88afd1a6428dfc29d9b783e4c208a074b5d6d59609324988751adb21"
+    },
+    "uric-acid-stones-hyperuricosuria-men": {
+      "date": "2026-12-05",
+      "line": 74,
+      "migration_sha256": "ef7ad5ab53d34ae5d84198cf5bcbbf156990943bd6b1e9700c684128937a8d86",
+      "reviewed_sha256": "7a3b03ce4b4344e6ee6274f488ecef25950b4462522cbcd111adbc7f325106bb",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "6a52025e26d91cb56ae5fb56446163a961cef54202e866bb431d22c767a59c53"
+    },
+    "uric-acid-stones-hyperuricosuria-women": {
+      "date": "2026-12-05",
+      "line": 75,
+      "migration_sha256": "530ea531e77a5d820c784e3bef304e97e5c2889872b64ff5f14a3d39d9822ef9",
+      "reviewed_sha256": "17758ca1629594935a871338f3ca00b50de02f47dd46db193b78357b459928d5",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "af4b8447d3041232364383e6aa7c132a98ae850d46d1b6f8fc4401d6532a6960"
+    }
+  },
+  "run_id": "g90a",
+  "verdicts_file": "g90a-20261205/VERDICTS.tsv",
+  "verdicts_sha256": "5805f2bd0a2ebcfa1cfd7b1452e5829dbe9c6739f1b6f9044752e8cfe67635c5"
+}

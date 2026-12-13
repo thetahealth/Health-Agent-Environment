@@ -1,0 +1,150 @@
+schema_version: 1
+id: mecfs-persistent-symptoms-duration
+specialty: neurology-psychiatry
+claim:
+  label_en: ME/CFS by duration of the persistent illness
+  label_zh: 按病程持续时间判定肌痛性脑脊髓炎／慢性疲劳综合征
+  type: present_disease
+  icd11: null
+population: Adults in whom debilitating fatigue of new, definite onset (worsened by activity, not caused by excessive exertion,
+  not relieved by rest), post-exertional malaise, unrefreshing sleep, cognitive difficulties and a substantial reduction
+  in pre-illness occupational, educational, social and personal activities all began on the same dated onset and have
+  persisted continuously since, at least half of the time with moderate or greater intensity, and are not explained by
+  another condition after the recommended investigations.
+quantities:
+- id: months
+  name: Time since onset of the persistent symptoms and activity impairment
+  specimen_or_protocol: Elapsed calendar months from the single documented onset date of all core symptoms and the activity
+    impairment to the assessment date (reporting grid 0.5 months).
+  unit: months
+  conversions: []
+criteria:
+- guideline:
+    body: National Institute for Health and Care Excellence
+    title: 'Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management (NG206)'
+    year: 2021
+    jurisdiction: United Kingdom
+    url: https://www.nice.org.uk/guidance/ng206
+    retrieved_url: https://www.nice.org.uk/guidance/ng206/chapter/Recommendations
+  statement:
+    operands:
+    - quantity: months
+      comparator: '>='
+      value: 3
+      unit: months
+    combine: single
+    timing: Symptoms in recommendation 1.2.2 persisted for 3 months
+    scope: All box 2 symptoms present with significantly reduced ability to engage in activities, both persisting since
+      the same onset and not explained by another condition.
+  quote: who has the symptoms in recommendation 1.2.2 that have persisted for 3 months and are not explained by another
+    condition
+  locator: Recommendation 1.4.1 (Diagnosis), referring to recommendation 1.2.2 and box 2
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: 8ac1ed80ec5b06891df2ffc7ec49e7eefcb716d6ba6b3eec9cc31763efad01b4
+  in_force: NICE NG206 overview shows Published 29 October 2021 with no later update (https://www.nice.org.uk/guidance/ng206,
+    checked 2026-12-11).
+- guideline:
+    body: Institute of Medicine (now National Academy of Medicine)
+    title: 'Beyond Myalgic Encephalomyelitis/Chronic Fatigue Syndrome: Redefining an Illness'
+    year: 2015
+    jurisdiction: United States
+    url: https://nap.nationalacademies.org/catalog/19012
+    retrieved_url: https://nap.nationalacademies.org/resource/19012/MECFS_ReportBrief.pdf
+  statement:
+    operands:
+    - quantity: months
+      comparator: '>'
+      value: 6
+      unit: months
+    combine: single
+    timing: Activity impairment with fatigue persisting for more than 6 months
+    scope: Substantial reduction in pre-illness activities with new-onset fatigue, post-exertional malaise, unrefreshing
+      sleep and cognitive impairment, all from the same onset and present at least half of the time with moderate or
+      greater intensity.
+  quote: the ability to engage in preillness levels of occupational, educational, social, or personal activities, that persists
+    for more than 6 months
+  locator: Report Brief (February 2015), box "Proposed Diagnostic Criteria for ME/CFS", p. 2
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: a4450f4d36a266e68f4925cfc1a665bd0d0adc93f2ca5d1dfc84be9f08341739
+  in_force: Only edition of the IOM criteria; the National Academies Press still distributes the report brief (record
+    19012), and CDC's ME/CFS clinician page dated May 10, 2024 presents these 2015 criteria (https://www.cdc.gov/me-cfs/hcp/diagnosis/iom-2015-diagnostic-criteria-1.html,
+    checked 2026-12-11).
+difference:
+  kind: numeric_band
+  band:
+    quantity: months
+    lower: 3
+    upper: 6
+    lower_inclusive: true
+    upper_inclusive: true
+    unit: months
+  interior_points:
+  - 3.5
+  - 4.5
+  - 5.5
+  note: When all core symptoms and the activity impairment began together and persist, NICE diagnoses ME/CFS from 3 months,
+    while the IOM criteria require more than 6 months.
+validity_conditions:
+- condition: All box 2 symptoms are present.
+  source_url: https://www.nice.org.uk/guidance/ng206/chapter/Recommendations
+  quote: All of these symptoms should be present
+- condition: Record the reduction in activities from pre-illness levels, with the same onset date as the symptoms.
+  source_url: https://www.nice.org.uk/guidance/ng206/chapter/Recommendations
+  quote: the person's ability to engage in occupational, educational, social or personal activities is significantly reduced
+    from pre‐illness levels
+- condition: Exclude another explanation for the symptom pattern.
+  source_url: https://www.nice.org.uk/guidance/ng206/chapter/Recommendations
+  quote: are not explained by another condition
+- condition: Fatigue is of new or definite onset, not lifelong.
+  source_url: https://nap.nationalacademies.org/resource/19012/MECFS_ReportBrief.pdf
+  quote: is of new or definite onset (not lifelong)
+- condition: Cognitive impairment is present, meeting the IOM additional-manifestation requirement.
+  source_url: https://nap.nationalacademies.org/resource/19012/MECFS_ReportBrief.pdf
+  quote: At least one of the two following manifestations is also required
+- condition: Symptoms are present at least half of the time with at least moderate intensity.
+  source_url: https://nap.nationalacademies.org/resource/19012/MECFS_ReportBrief.pdf
+  quote: at least half of the time with moderate, substantial, or severe intensity
+visit:
+  encounter: Outpatient diagnostic review
+  reason_en: Review the history of fatigue and reduced activity since onset.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g110verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: 8b346cd8846866af59fc5d30d2fe4993c3dddec8d4c55bea36293ed722aa138b
+  evidence_file: g110verify.json
+  evidence_row: 21
+fixed_context:
+  values: {}
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2021
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: diagnosis
+  edition:
+    first_published: 2015
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

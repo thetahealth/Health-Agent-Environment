@@ -1,0 +1,117 @@
+schema_version: 1
+id: sarcopenia-chair-stand-diagnostic-role
+specialty: rheumatology-bone
+claim:
+  label_en: Confirmed sarcopenia with slow chair stands and normal grip
+  label_zh: 握力正常而椅起立延迟时的肌少症确诊
+  type: present_disease
+  icd11: null
+population: Asian adults aged 65 or older with low appendicular muscle mass under both frameworks, normal
+  handgrip, and a technically valid five-repetition chair stand.
+quantities:
+- id: chair
+  name: Time to complete five chair rises
+  specimen_or_protocol: Unassisted standardized chair stand without arm use
+  unit: seconds
+  conversions: []
+- id: handgrip
+  name: Whether grip meets the low-strength definition
+  specimen_or_protocol: Maximum calibrated handgrip
+  unit: category
+  conversions: []
+criteria:
+- guideline:
+    body: EWGSOP2
+    title: 'Sarcopenia: revised European consensus on definition and diagnosis'
+    year: 2019
+    jurisdiction: Europe
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+  statement:
+    operands:
+    - quantity: chair
+      comparator: '>'
+      value: 15
+      unit: seconds
+    combine: single
+    timing: null
+    scope: Low muscle mass already established for confirmed sarcopenia.
+  quote: Chair stand >15 s for five rises
+  locator: Table 3, Chair stand; Figure 1 diagnostic algorithm
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 30a134192cf234d6bfb2e8439f2d24456537caea9e9c38730f198b91de018313
+  in_force: 'Sarcopenia: revised European consensus on definition and diagnosis'
+- guideline:
+    body: AWGS
+    title: A focus shift from sarcopenia to muscle health in the Asian Working Group for Sarcopenia 2025 Consensus
+      Update
+    year: 2025
+    jurisdiction: Asia
+    url: https://doi.org/10.1038/s43587-025-01004-y
+    retrieved_url: https://download1593.mediafire.com/t9zvrrbnr9vgKycu0O1pV61qXZrXRkIFcwKBSP3htIdzJt8jcoX02cyEMQXya3L9nOQYvPUwUG5-fnddiDGMKHAIlZ6lz7OVmeK3PoSWC7MvE41pjWAbCmAT1bikC4HCBu75JdUyZ3Yq0eh8HtbD-1FDrM7W-UJ1GANlTD4R61GHxdE/yyy4fqrzfe6l5c9/A-focus-shift-from-sarcopenia-to-muscle-health-in-the-Asian-Working-Group-for-Sarcopenia.pdf
+  statement:
+    operands:
+    - quantity: handgrip
+      comparator: ==
+      value: low
+      unit: category
+    combine: single
+    timing: null
+    scope: Low muscle mass already established; diagnostic strength is assessed by handgrip.
+  quote: physical performance is the outcome measure rather than the diagnostic criterion
+  locator: Tables 1–2 and Figure 2, 2025 algorithm
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 7e94cd391cbf53b2fe21c5e18451cc542427ab2d48962d7317b4fbd142990fe4
+  in_force: https://www.nature.com/articles/s43587-025-01004-y
+difference:
+  kind: structural
+  band: null
+  interior_points: []
+  note: EWGSOP2 can confirm sarcopenia with low muscle mass and a qualifying slow chair stand, while AWGS
+    2025 requires low handgrip and treats chair performance as an outcome.
+validity_conditions:
+- condition: Use the chair rise as a lower-limb strength proxy under the standardized protocol.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+  quote: rise five times from a seated position without using
+visit:
+  encounter: clinical assessment
+  reason_en: Review objective muscle assessment after a report of reduced physical function.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 40a4c0d9fb36cd581ef60b05b603fb6f89f0e2d5aa521c43375a5655ee6aaf41
+  evidence_file: g89verify.json
+  evidence_row: 75
+fixed_context:
+  values:
+    handgrip: normal
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories:
+  handgrip:
+  - low
+  - normal
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2019
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

@@ -1,0 +1,149 @@
+schema_version: 1
+id: blood-hypereosinophilia-repeat-interval
+specialty: haematology
+claim:
+  label_en: Blood hypereosinophilia by the interval between repeat counts
+  label_zh: 按两次复测间隔判定的外周血高嗜酸性粒细胞增多症
+  type: lab_interpretation
+  icd11: null
+population: Adults with unexplained eosinophilia whose two peripheral blood counts both show an absolute eosinophil count
+  of 2.0 × 10^9/L, without chronic or acute myeloid leukaemia, with bone-marrow eosinophils below 20% and no pathology-confirmed
+  tissue eosinophil infiltration or granule-protein deposition. The first sample is collected on 1 April 2026; the second
+  sample date is varied. In this case only, one calendar month elapses on 1 May 2026, 30 days later.
+quantities:
+- id: interval
+  name: Interval between the two qualifying blood eosinophil counts
+  specimen_or_protocol: Elapsed days between collection dates of the two qualifying peripheral blood samples (reporting
+    grid 2 days). The first sample is collected on 1 April 2026; the second sample date is varied. In this case only,
+    one calendar month elapses on 1 May 2026, 30 days later.
+  unit: days
+  conversions:
+  - unit: weeks
+    factor: 7
+  - unit: anchored calendar month
+    factor: 30
+criteria:
+- guideline:
+    body: International Cooperative Working Group on Eosinophil Disorders
+    title: Proposed refined diagnostic criteria and classification of eosinophil disorders and related syndromes
+    year: 2023
+    jurisdiction: International
+    url: https://doi.org/10.1111/all.15544
+    retrieved_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9797433.2/PMC9797433.2.pdf
+  statement:
+    operands:
+    - quantity: interval
+      comparator: '>='
+      value: 2
+      unit: weeks
+    combine: single
+    timing: two examinations (interval ≥2 weeks)
+    scope: Blood definition of HE outside CML or AML; both counts are fixed at 2.0 × 10^9/L (at least 1.5), so only the
+      interval decides. The first sample is collected on 1 April 2026; the second sample date is varied. In this case
+      only, one calendar month elapses on 1 May 2026, 30 days later.
+  quote: ≥1.5 eosinophils ×109/L peripheral blood on two examinations (interval ≥2 weeks).
+  locator: Allergy p. 50 (PDF p. 4), Table 1, Hypereosinophilia (HE) row
+  locator_text: null
+  retrieved: '2026-12-12'
+  sha256: c8038b0efaaf4b9e5207bc6443cce2362a8c4b15c9cdaa54cf1aa7735711862e
+  in_force: Latest ICOG-EO consensus criteria (Allergy 2023;78(1):47–59); PMC copy of the open-access publisher version
+    (CC BY 4.0). A Europe PMC search for 2024–2026 found no later ICOG-EO criteria (checked 2026-12-11).
+- guideline:
+    body: Leukemia and Lymphoma Group, Chinese Society of Hematology, Chinese Medical Association
+    title: 中国嗜酸性粒细胞增多症诊断和治疗指南（2024版）
+    year: 2024
+    jurisdiction: China
+    url: https://doi.org/10.3760/cma.j.cn121090-20231222-00334
+    retrieved_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10951113.1/PMC10951113.1.pdf
+  statement:
+    operands:
+    - quantity: interval
+      comparator: '>'
+      value: 1
+      unit: anchored calendar month
+    combine: single
+    timing: 外周血2次检查(间隔时间>1个月)
+    scope: Peripheral-blood route with both counts fixed at 2.0 × 10^9/L (above 1.5); the bone-marrow, tissue-infiltration
+      and granule-protein routes are absent, so only the interval decides. The first sample is collected on 1 April 2026;
+      the second sample date is varied. In this case only, one calendar month elapses on 1 May 2026, 30 days later.
+  quote: 外周血2次检查(间隔时间>1个月)嗜酸性粒细胞绝对计数>1.5×10 9 /L
+  locator: 一、定义和分类，2. 高嗜酸性粒细胞增多症（HE），刊页及 PDF 第 1 页
+  locator_text: null
+  retrieved: '2026-12-12'
+  sha256: 9f50f2d32241fbbc152226d1c948c05cca3776d0278d17ba3feb281f038d7022
+  in_force: The 2024 guideline (Chin J Hematol 2024;45(1)) states it updates the 2017 Chinese expert consensus; PMC copy
+    of the journal publication (CC BY 3.0), checked 2026-12-11.
+difference:
+  kind: numeric_band
+  band:
+    quantity: interval
+    lower: 14
+    upper: 30
+    lower_inclusive: true
+    upper_inclusive: true
+    unit: days
+  interior_points:
+  - 18
+  - 22
+  - 26
+  note: With an initial draw on 1 April 2026, qualifying counts at 2.0 × 10^9/L and negative tissue and marrow routes,
+    only ICOG-EO confirms at 14 through 30 elapsed days; the Chinese one-calendar-month anniversary is 1 May 2026 and
+    its criterion is strict.
+validity_conditions:
+- condition: Record the collection dates and absolute eosinophil counts of both blood samples.
+  source_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9797433.2/PMC9797433.2.pdf
+  quote: peripheral blood on two examinations (interval ≥2 weeks)
+- condition: Exclude chronic or acute myeloid leukaemia, for which ICOG-EO uses a different HE definition.
+  source_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC9797433.2/PMC9797433.2.pdf
+  quote: In patients with chronic myeloid leukemia (CML) or acute myeloid leukemia (AML), HE is defined by
+- condition: Document examined marrow with eosinophils below 20% of nucleated cells so the Chinese marrow route is negative.
+  source_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10951113.1/PMC10951113.1.pdf
+  quote: 骨髓有核细胞计数嗜酸性粒细胞比例≥20%
+- condition: Record that pathology shows no extensive tissue eosinophil infiltration and no marked granule-protein deposition.
+  source_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10951113.1/PMC10951113.1.pdf
+  quote: 病理证实组织嗜酸性粒细胞广泛浸润和(或)发现嗜酸性粒细胞颗粒蛋白显著沉积
+- condition: Use the fixed first collection date (1 April 2026) and the dated second collection. Compare the latter to
+    the first monthly anniversary, 1 May 2026.
+  source_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10951113.1/PMC10951113.1.pdf
+  quote: 间隔时间>1个月
+visit:
+  encounter: Specialty follow-up
+  reason_en: Review the dates and results of the repeat blood counts.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g111verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: 47d0f4125937329984c8f0c199963532bedb450427dfadf857fada8b982826e0
+  evidence_file: g111verify.json
+  evidence_row: 3
+fixed_context:
+  values: {}
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: classification or staging
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

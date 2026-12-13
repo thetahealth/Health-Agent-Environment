@@ -1,0 +1,143 @@
+schema_version: 1
+id: mantoux-recent-migrants
+specialty: infectious-disease
+claim:
+  label_en: Positive Mantoux test for latent TB infection in adults recently arrived from high-incidence countries
+  label_zh: 高结核病发病率国家新近入境成人的结核菌素皮试阳性（潜伏结核感染诊断）
+  type: lab_interpretation
+  icd11: null
+population: Adults born in a high TB-incidence country who arrived 6 months ago and present to healthcare services, tested
+  with a Mantoux test as the initial diagnostic test for latent TB infection; HIV-negative, not immunosuppressed, not
+  receiving TNF blockers, no known contact with a TB case, no symptoms of TB, normal chest radiograph and no BCG vaccination
+  history or scar.
+quantities:
+- id: induration
+  name: Transverse diameter of Mantoux test induration
+  specimen_or_protocol: Intradermal PPD-tuberculin (Mantoux) test read at 48–72 hours by measuring the transverse diameter
+    of palpable induration (reporting grid 1 mm).
+  unit: mm
+  conversions: []
+criteria:
+- guideline:
+    body: National Institute for Health and Care Excellence
+    title: Tuberculosis (NG33)
+    year: 2024
+    jurisdiction: United Kingdom
+    url: https://www.nice.org.uk/guidance/ng33
+    retrieved_url: https://www.nice.org.uk/guidance/ng33/chapter/Recommendations
+  statement:
+    operands:
+    - quantity: induration
+      comparator: '>='
+      value: 5
+      unit: mm
+    combine: single
+    timing: null
+    scope: People who have recently arrived from a high-incidence country and present to healthcare services, given
+      Mantoux testing as the initial diagnostic test for latent TB infection.
+  quote: If the Mantoux test is positive (5 mm or larger, regardless of BCG history)
+  locator: Recommendation 1.2.3.1 (Diagnosing latent TB in all age groups; new entrants from high-incidence countries)
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: 49ef64d10839bee62e88cf318f91eb9c75ee9a6c6ebe093bab5d4713d0967b4d
+  in_force: NICE NG33 overview shows Published 13 January 2016, Last updated 16 February 2024 (https://www.nice.org.uk/guidance/ng33,
+    checked 2026-12-11).
+- guideline:
+    body: American Thoracic Society, Infectious Diseases Society of America and Centers for Disease Control and Prevention
+    title: 'Official American Thoracic Society/Infectious Diseases Society of America/Centers for Disease Control and Prevention Clinical Practice Guidelines: Diagnosis of Tuberculosis in Adults and Children'
+    year: 2017
+    jurisdiction: United States
+    url: https://doi.org/10.1093/cid/ciw694
+    retrieved_url: https://www.idsociety.org/practice-guideline/diagnosis-of-tb-in-adults-and-children/
+  statement:
+    operands:
+    - quantity: induration
+      comparator: '>='
+      value: 10
+      unit: mm
+    combine: single
+    timing: null
+    scope: Persons born in high TB incidence countries with none of the 5-mm indications (close contact, immunosuppression
+      including HIV, clinical or radiographic evidence of current or prior TB, TNF blockers).
+  quote: A reaction of ≥10 mm is considered positive for other persons at increased risk of LTBI (eg, persons born in high
+    TB incidence countries
+  locator: Background, Diagnostic Tests for LTBI, Tuberculin Skin Testing
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: 92e87d560241dc6a7625e6c39c58b8ca017d29ca17e728c7b8c58958a141885c
+  in_force: The IDSA guideline page, which carries the full text published in Clin Infect Dis 2017;64(2):e1–e33, labels
+    this guideline CURRENT (checked 2026-12-11).
+difference:
+  kind: numeric_band
+  band:
+    quantity: induration
+    lower: 5
+    upper: 10
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: mm
+  interior_points:
+  - 6
+  - 7
+  - 9
+  note: For an adult recently arrived from a high-incidence country with no lower-threshold indication, NICE calls induration
+    in the band a positive test for latent TB infection while ATS/IDSA/CDC do not.
+validity_conditions:
+- condition: NICE uses the Mantoux test here as the initial diagnostic test for latent TB infection.
+  source_url: https://www.nice.org.uk/guidance/ng33/chapter/Recommendations
+  quote: Offer Mantoux testing as the initial diagnostic test for latent TB infection in people who have recently arrived
+    from a high‐incidence country
+- condition: ATS/IDSA/CDC use the TST threshold to diagnose latent TB infection.
+  source_url: https://www.idsociety.org/practice-guideline/diagnosis-of-tb-in-adults-and-children/
+  quote: The TST has been the standard method of diagnosing LTBI.
+- condition: Read the transverse induration at 48–72 hours.
+  source_url: https://www.idsociety.org/practice-guideline/diagnosis-of-tb-in-adults-and-children/
+  quote: The test is interpreted at 48–72 hours by measuring the transverse diameter of the palpable induration
+- condition: Record no close TB contact and no immunosuppression or HIV infection.
+  source_url: https://www.idsociety.org/practice-guideline/diagnosis-of-tb-in-adults-and-children/
+  quote: A reaction of 5 mm or greater is considered positive for close contacts of tuberculosis cases; immunosuppressed
+    persons
+- condition: Record no clinical or radiographic evidence of current or prior TB and no TNF-blocker treatment.
+  source_url: https://www.idsociety.org/practice-guideline/diagnosis-of-tb-in-adults-and-children/
+  quote: individuals with clinical or radiographic evidence of current or prior TB; and persons receiving TNF blocking agents
+visit:
+  encounter: Clinical assessment
+  reason_en: Read the Mantoux skin test placed during a latent tuberculosis infection evaluation.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g110verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: 70d2f7735b95bc3c2ee447130eecd62fc2985dca53ecd93785028370b7d55af2
+  evidence_file: g110verify.json
+  evidence_row: 20
+fixed_context:
+  values: {}
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: diagnosis
+  edition:
+    first_published: 2017
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

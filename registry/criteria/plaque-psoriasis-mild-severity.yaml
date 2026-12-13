@@ -1,0 +1,138 @@
+schema_version: 1
+id: plaque-psoriasis-mild-severity
+specialty: other
+claim:
+  label_en: Mild plaque psoriasis by severity classification
+  label_zh: 按严重程度分级判定轻度斑块状银屑病
+  type: stage_or_phenotype
+  icd11: null
+population: Adults have plaque psoriasis with a recorded effect on quality of life but without special-site
+  involvement, arthritis or other features that would upgrade severity.
+quantities:
+- id: bsa
+  name: Body surface area affected by psoriasis
+  specimen_or_protocol: Percent of total body surface involved at assessment.
+  unit: '%'
+  conversions: []
+- id: pasi
+  name: Psoriasis Area and Severity Index
+  specimen_or_protocol: Clinician-rated absolute PASI at the same visit.
+  unit: points
+  conversions: []
+- id: dlqi
+  name: Dermatology Life Quality Index
+  specimen_or_protocol: Patient's standard DLQI score at the same visit.
+  unit: points
+  conversions: []
+criteria:
+- guideline:
+    body: 中华医学会皮肤性病学分会银屑病专业委员会
+    title: 中国银屑病诊疗指南（2023 版）
+    year: 2023
+    jurisdiction: China
+    url: https://11871494.s21i.faimallusr.com/61/ABUIABA9GAAg-4DStQYo97iIzAI.pdf
+    retrieved_url: https://11871494.s21i.faimallusr.com/61/ABUIABA9GAAg-4DStQYo97iIzAI.pdf
+  statement:
+    operands:
+    - quantity: bsa
+      comparator: <
+      value: 3
+      unit: '%'
+    - quantity: pasi
+      comparator: <
+      value: 3
+      unit: points
+    - quantity: dlqi
+      comparator: <
+      value: 6
+      unit: points
+    combine: all
+    timing: null
+    scope: Mild classification thresholds with the guideline's associated clinical and quality-of-life
+      descriptors.
+  quote: BSA＜3%，PASI＜3 分，DLQI＜6 分
+  locator: 表 1 银屑病严重程度临床分级标准，轻度列
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 0c4d8dfba2fd754342dee8e0a3d4b102d20edda09cc9e0eddae510a04b01ed11
+  in_force: https://11871494.s21i.faimallusr.com/61/ABUIABA9GAAg-4DStQYo97iIzAI.pdf
+- guideline:
+    body: Deutsche Dermatologische Gesellschaft
+    title: S3-Leitlinie Therapie der Psoriasis vulgaris
+    year: 2026
+    jurisdiction: Germany
+    url: https://derma.de/leitlinien-2/s3-leitlinie-therapie-der-psoriasis-vulgaris
+    retrieved_url: https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-001l_S3_Therapie-Psoriasis-vulgaris_2025-08-komprimiert.pdf
+  statement:
+    operands:
+    - quantity: bsa
+      comparator: <=
+      value: 10
+      unit: '%'
+    - quantity: pasi
+      comparator: <=
+      value: 10
+      unit: points
+    - quantity: dlqi
+      comparator: <=
+      value: 10
+      unit: points
+    combine: all
+    timing: null
+    scope: Mild classification when none of the listed severity-upgrade criteria apply.
+  quote: BSA ≤10 und PASI ≤10 und DLQI ≤10
+  locator: Recommendation II.-1, Definition des Schweregrades der Psoriasis, printed p. 22
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: a0f1d5a8fdd36e4d258a85bef29ae2104cd017ba98a950d38534b375617b9e26
+  in_force: https://derma.de/leitlinien-2/s3-leitlinie-therapie-der-psoriasis-vulgaris
+difference:
+  kind: structural
+  band: null
+  interior_points: []
+  note: When all three scores fall in the Chinese moderate intervals and there are no upgrade features,
+    the German mild classification still applies while the Chinese mild thresholds are not met.
+validity_conditions:
+- condition: Record the clinical effect on quality of life in addition to the three scores.
+  source_url: https://11871494.s21i.faimallusr.com/61/ABUIABA9GAAg-4DStQYo97iIzAI.pdf
+  quote: 疾病改变患者的生活质量
+- condition: Check the same examination for every German upgrade feature to the mild classification.
+  source_url: https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-001l_S3_Therapie-Psoriasis-vulgaris_2025-08-komprimiert.pdf
+  quote: eine Einordnung als mittelschwere bis schwere Psoriasis
+visit:
+  encounter: Specialty follow-up
+  reason_en: The extent of the plaques and their effect on daily life are being reviewed.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 9c1a3aeb34b1524941edc94c784f7345f8488a30f0993ff0cd5f4912b66d2762
+  evidence_file: g90a.json
+  evidence_row: 70
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: severity grading
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: severity grading
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

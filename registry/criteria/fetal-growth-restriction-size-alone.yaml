@@ -1,0 +1,133 @@
+schema_version: 1
+id: fetal-growth-restriction-size-alone
+specialty: obstetrics-gynaecology
+claim:
+  label_en: Late fetal growth restriction by estimated fetal weight alone
+  label_zh: 仅凭胎儿估计体重判定晚发型生长受限
+  type: present_disease
+  icd11: null
+population: Adults with a singleton pregnancy at or beyond 32 weeks, no fetal anomaly, normal Doppler findings, no qualifying
+  centile crossing, and a known gestational age Use the same non-customized population growth chart for both interpretations.
+  Hold abdominal circumference at or above the 10th centile, and exclude qualifying growth deceleration or Doppler findings.
+quantities:
+- id: main
+  name: Estimated fetal weight percentile
+  specimen_or_protocol: Ultrasound EFW percentile on the same population growth chart with abdominal circumference at or
+    above the tenth percentile (reporting grid 1 percentile).
+  unit: percentile
+  conversions: []
+criteria:
+- guideline:
+    body: Society for Maternal-Fetal Medicine
+    title: 'Consult Series #52: Diagnosis and management of fetal growth restriction'
+    year: 2020
+    jurisdiction: United States
+    url: https://publications.smfm.org/publications/289-society-for-maternal-fetal-medicine-consult-series-52/
+    retrieved_url: https://publications.smfm.org/publications/289-society-for-maternal-fetal-medicine-consult-series-52/
+  statement:
+    operands:
+    - quantity: main
+      comparator: <
+      value: 10
+      unit: percentile
+    combine: single
+    timing: null
+    scope: Adults with a singleton pregnancy at or beyond 32 weeks, no fetal anomaly, normal Doppler findings, no qualifying
+      centile crossing, and a known gestational age Use the same non-customized population growth chart for both interpretations.
+      Hold abdominal circumference at or above the 10th centile, and exclude qualifying growth deceleration or Doppler findings.
+  quote: a sonographic estimated fetal weight (EFW) or abdominal circumference (AC) below the 10th percentile for gestational
+    age
+  locator: Recommendation 1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 2b418f038269c2d1789ff676db193e1b08cc5e34e94857767d5e135e6502e358
+  in_force: 'Consult Series #52 remains listed in SMFM’s active guideline collection. https://publications.smfm.org/publications/289-society-for-maternal-fetal-medicine-consult-series-52/'
+- guideline:
+    body: International Society of Ultrasound in Obstetrics and Gynecology
+    title: 'ISUOG Practice Guidelines: diagnosis and management of small-for-gestational-age fetus and fetal growth restriction'
+    year: 2020
+    jurisdiction: International
+    url: https://www.isuog.org/static/b2aa3fb4-031e-4d84-b7246d613a466884/ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction.pdf
+    retrieved_url: https://www.isuog.org/static/b2aa3fb4-031e-4d84-b7246d613a466884/ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: <
+      value: 3
+      unit: percentile
+    combine: single
+    timing: null
+    scope: Adults with a singleton pregnancy at or beyond 32 weeks, no fetal anomaly, normal Doppler findings, no qualifying
+      centile crossing, and a known gestational age Use the same non-customized population growth chart for both interpretations.
+      Hold abdominal circumference at or above the 10th centile, and exclude qualifying growth deceleration or Doppler findings.
+  quote: AC/EFW < 3rd centile
+  locator: Table 2, Late FGR, isolated size criterion
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: f8b82ecfdda78e6a9d51fe584f9370298b8ac52069b9fa31c67cef47c0c2e98a
+  in_force: Issuer-hosted practice guideline remains the operative ISUOG FGR definition. https://www.isuog.org/static/b2aa3fb4-031e-4d84-b7246d613a466884/ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction.pdf
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 3
+    upper: 10
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: percentile
+  interior_points:
+  - 4
+  - 6
+  - 9
+  note: With normal Doppler indices and no qualifying growth deceleration, SMFM classifies fetal growth restriction and
+    ISUOG does not.
+validity_conditions:
+- condition: Document the population growth chart used.
+  source_url: https://publications.smfm.org/publications/289-society-for-maternal-fetal-medicine-consult-series-52/
+  quote: use of population-based fetal growth references (such as Hadlock) in determining fetal weight percentiles
+- condition: Assess Doppler results and trajectory before applying the isolated size criterion.
+  source_url: https://www.isuog.org/static/b2aa3fb4-031e-4d84-b7246d613a466884/ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction.pdf
+  quote: AC/EFW crossing centiles > 2 quartiles on growth centiles
+- condition: Use the same non-customized growth chart and record abdominal circumference so that the other size route cannot
+    determine the result.
+  source_url: https://www.isuog.org/static/b2aa3fb4-031e-4d84-b7246d613a466884/ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction.pdf
+  quote: AC/EFW < 3rd centile
+visit:
+  encounter: Antenatal ultrasound review
+  reason_en: Discuss the fetal size measurements and interval findings from the recent growth scan.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: f10401b9e1b45e1b6ba6ba1961362245bf6bcdbe6d3e0dfec39b4e6139b1a19e
+  evidence_file: g90a.json
+  evidence_row: 12
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2020
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2020
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

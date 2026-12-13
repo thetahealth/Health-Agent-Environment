@@ -1,0 +1,34 @@
+{
+  "rows": {
+    "albuminuric-ckd-diabetes-canada-australia": {
+      "date": "2026-12-12",
+      "line": 2,
+      "migration_sha256": "c0194ecff133e71638e5fb2171d59a61e4c3316d79d4fcd15ba87f64f4ce4619",
+      "reviewed_sha256": "c1c36daa5a4ff530f6743777210f8f7120a114517a85d97f55eab1c901ab411b",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "032599b19161a5a74c86623c828290ed1a208d20f3c003b9cf84fcf2db5e7906"
+    },
+    "office-hypertension": {
+      "date": "2026-12-12",
+      "line": 4,
+      "migration_sha256": "3889a5a6e88033331e175a812559a1eeccf716852c06735cd4aa154a159e40ea",
+      "reviewed_sha256": "0be3a00b83c15929af0f93d2a8d2d6b4339a1cdfe5f40ca203ba696c605fbc09",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "61644f125cc388c10221d5bad69352ea7ea76d55a8ad7904bd322b936df4ad7d"
+    },
+    "vitamin-d-inadequate-japan-china": {
+      "date": "2026-12-12",
+      "line": 6,
+      "migration_sha256": "523b926fc134a4e7404a48135ba2215c77df55a6b1270f38cf14a50678ad30ca",
+      "reviewed_sha256": "436db0b4202a3c253daef214bae1eb2369f376aa63988a851ed3b5c8565edec2",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "80f461f5b426656ce0055f9cfb7f75d595d7cffd1bf646eae87c58c9c00b0467"
+    }
+  },
+  "run_id": "g113verify",
+  "verdicts_file": "g113verify-20261212/VERDICTS.tsv",
+  "verdicts_sha256": "352b9b18f54b0efaa02ae4961b0b572069a087bd25c9a02b26a3e73c466cec0b"
+}

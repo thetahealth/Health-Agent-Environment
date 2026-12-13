@@ -1,0 +1,122 @@
+schema_version: 1
+id: total-b12-unlikely-deficiency
+specialty: haematology
+claim:
+  label_en: Total B12 interpreted as sufficient or unlikely deficient
+  label_zh: 总维生素B12结果判为充足或不太可能缺乏
+  type: lab_interpretation
+  icd11: null
+population: Nonpregnant adults with possible vitamin B12 deficiency investigated by total serum cobalamin and without
+  an applicable validated local diagnostic threshold.
+quantities:
+- id: main
+  name: Total serum cobalamin
+  specimen_or_protocol: Pretreatment total vitamin B12 measured on a serum sample (reporting grid 1 pmol/L).
+  unit: pmol/L
+  conversions: []
+criteria:
+- guideline:
+    body: British Columbia Guidelines and Protocols Advisory Committee
+    title: Cobalamin (Vitamin B12) and Folate Deficiency
+    year: 2023
+    jurisdiction: Canada
+    url: https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/cobal_folate_guideline_final-1.pdf
+    retrieved_url: https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/cobal_folate_guideline_final-1.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>'
+      value: 150
+      unit: pmol/L
+    combine: single
+    timing: null
+    scope: Nonpregnant adults with possible vitamin B12 deficiency investigated by total serum cobalamin and without
+      an applicable validated local diagnostic threshold.
+  quote: Total B12 >150 pmol/L
+  locator: Appendix C, adults, sufficient branch
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 8ebc16da7f7736480fbc2161a18e5ccca797739c0dd278def41bbc788b4cff23
+  in_force: Current guideline PDF published on the BC government’s clinical guideline site. https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/cobal_folate_guideline_final-1.pdf
+- guideline:
+    body: National Institute for Health and Care Excellence
+    title: 'Vitamin B12 deficiency in over 16s: diagnosis and management (NG239)'
+    year: 2024
+    jurisdiction: United Kingdom
+    url: https://www.nice.org.uk/guidance/ng239/chapter/Recommendations
+    retrieved_url: https://www.nice.org.uk/guidance/ng239/chapter/Recommendations
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>'
+      value: 258
+      unit: pmol/L
+    combine: single
+    timing: null
+    scope: Nonpregnant adults with possible vitamin B12 deficiency investigated by total serum cobalamin and without
+      an applicable validated local diagnostic threshold.
+  quote: More than 350 nanograms (258 pmol) per litre
+  locator: Recommendation 1.3.9, Table 1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: e91b6651c0dbdee93a56e0d8a26e31ec1658608c069fd675f7f94c97fb5038d5
+  in_force: NICE live recommendations for NG239, published in 2024. https://www.nice.org.uk/guidance/ng239/chapter/Recommendations
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 150
+    upper: 258
+    lower_inclusive: false
+    upper_inclusive: true
+    unit: pmol/L
+  interior_points:
+  - 170
+  - 205
+  - 240
+  note: British Columbia classifies total B12 in this band as sufficient and NICE classifies it as indeterminate.
+validity_conditions:
+- condition: Document the specimen before replacement.
+  source_url: https://www.nice.org.uk/guidance/ng239/chapter/Recommendations
+  quote: Take blood samples for diagnostic tests before starting vitamin B12 replacement
+- condition: Check for an applicable laboratory-specific threshold.
+  source_url: https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/cobal_folate_guideline_final-1.pdf
+  quote: local consultation with the hospital laboratory pathologist
+visit:
+  encounter: Primary care laboratory review
+  reason_en: Review the initial serum cobalamin result and the laboratory report.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 775d6051a546f805dd3851cc56c6349b889f59a0ce27538de3a73974b9dfada5
+  evidence_file: g89verify.json
+  evidence_row: 45
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

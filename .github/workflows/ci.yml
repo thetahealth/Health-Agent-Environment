@@ -48,6 +48,7 @@ jobs:
           python -m haenv verify benchmarks/inputs/example-ew.job.yaml --gen deterministic
           python -m haenv run    benchmarks/inputs/example-ew.job.yaml --offline
           python -m haenv report benchmarks/inputs/example-ew.job.yaml --offline
+          python -m haenv juris verify --roster v74
 
   examples:
     # The five plugin packages under examples/, each run next to its negative control
@@ -97,6 +98,7 @@ jobs:
           /tmp/cleanvenv/bin/haenv verify "$JOBS/example-ew.job.yaml" --gen deterministic
           /tmp/cleanvenv/bin/haenv run    "$JOBS/example-ew.job.yaml" --offline
           /tmp/cleanvenv/bin/haenv report "$JOBS/example-ew.job.yaml"
+          /tmp/cleanvenv/bin/haenv juris verify --roster v74
           # Artifacts must go to the working directory, never into site-packages.
           N=$(find "$SP" -newer /tmp/MARKER -type f | wc -l)
           echo "new files under site-packages: $N (must be 0)"

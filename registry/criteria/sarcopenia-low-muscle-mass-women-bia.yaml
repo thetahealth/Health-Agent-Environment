@@ -1,0 +1,119 @@
+schema_version: 1
+id: sarcopenia-low-muscle-mass-women-bia
+specialty: rheumatology-bone
+claim:
+  label_en: Low height-indexed appendicular muscle mass by BIA
+  label_zh: BIA测定女性低身高校正四肢肌量
+  type: lab_interpretation
+  icd11: null
+population: Asian adult women aged 65 or older with muscle mass measured using a valid BIA protocol and reported to two
+  decimal places.
+quantities:
+- id: asmi
+  name: Appendicular skeletal muscle mass divided by height squared
+  specimen_or_protocol: Same BIA estimate of appendicular skeletal muscle mass and measured standing height; 0.01 kg/m²
+    reporting grid
+  unit: kg/m²
+  conversions: []
+criteria:
+- guideline:
+    body: EWGSOP2
+    title: 'Sarcopenia: revised European consensus on definition and diagnosis'
+    year: 2019
+    jurisdiction: Europe
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+  statement:
+    operands:
+    - quantity: asmi
+      comparator: <
+      value: 5.5
+      unit: kg/m²
+    combine: single
+    timing: null
+    scope: Use the height-indexed estimate and cited cutoff rather than the unindexed mass route.
+  quote: ASM/height 2 <7.0 kg/m 2 <5.5 kg/m 2
+  locator: Table 3, low muscle quantity, women
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 46811592f2169ade0ff18ef7d8e8d0930e521575174cf7c4e2148ee2f33e9eb1
+  in_force: Use EWGSOP2 with the published correction to Table 3. https://doi.org/10.1093/ageing/afz046
+- guideline:
+    body: AWGS
+    title: A focus shift from sarcopenia to muscle health in the Asian Working Group for Sarcopenia 2025 Consensus Update
+    year: 2025
+    jurisdiction: Asia
+    url: https://doi.org/10.1038/s43587-025-01004-y
+    retrieved_url: https://www.nutrivitta.cl/wp-content/uploads/2025/11/A-focus-shift-from-sarcopenia-to-muscle-health-in-_251117_104114.pdf
+  statement:
+    operands:
+    - quantity: asmi
+      comparator: <
+      value: 5.7
+      unit: kg/m²
+    combine: single
+    timing: null
+    scope: Women in the older age stratum with a valid height-indexed measurement.
+  quote: BIA ASM/height2 <7.6 <5.7 <7.0 <5.7
+  locator: Table 2, height-adjusted ASM, women aged ≥65, PDF p.4
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: c11f2589154fbf37da3ac3c085bb6ea2d78919603450338680c7c0852c2da9aa
+  in_force: https://www.nature.com/articles/s43587-025-01004-y
+difference:
+  kind: numeric_band
+  band:
+    quantity: asmi
+    lower: 5.5
+    upper: 5.7
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: kg/m²
+  interior_points:
+  - 5.54
+  - 5.6
+  - 5.66
+  note: Height-indexed BIA estimates from 5.5 to below 5.7 kg/m² meet the AWGS low muscle mass criterion for women aged
+    at least 65 and fail the EWGSOP2 criterion.
+validity_conditions:
+- condition: Use accepted body composition measurement to assess low muscle quantity.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+  quote: by DXA and BIA methods in usual clinical care
+visit:
+  encounter: clinical assessment
+  reason_en: Review objective muscle assessment after a report of reduced physical function.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 86c90d37e1deffe531649729c7b23d36203aa8fdaf9617e43a9ffffd76aa89e4
+  evidence_file: g90a.json
+  evidence_row: 28
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps:
+  asmi: 0.01
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2019
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 2
+  disputed_endpoints: {}
+validity_receipts: {}

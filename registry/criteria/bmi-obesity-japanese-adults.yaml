@@ -1,0 +1,127 @@
+schema_version: 1
+id: bmi-obesity-japanese-adults
+specialty: endocrine
+claim:
+  label_en: BMI-defined obesity in adults of Japanese background
+  label_zh: 日本背景成人按体质指数判定肥胖
+  type: stage_or_phenotype
+  icd11: null
+population: Nonpregnant adults of Japanese background with measured height and weight, no substantial excess muscle mass
+  and no distortion from oedema.
+quantities:
+- id: main
+  name: Body mass index
+  specimen_or_protocol: Measured weight divided by squared measured height, with weight in kilograms and height in metres
+    (reporting grid 0.1 kg/m²).
+  unit: kg/m²
+  conversions: []
+criteria:
+- guideline:
+    body: Japan Society for the Study of Obesity
+    title: Guidelines for the Management of Obesity Disease 2022 (肥満症診療ガイドライン2022), English core summary by
+      its Creation Committee, Endocr J 2024;71(3):223-231
+    year: 2022
+    jurisdiction: Japan
+    url: https://doi.org/10.1507/endocrj.EJ23-0593
+    retrieved_url: https://www.jstage.jst.go.jp/article/endocrj/71/3/71_EJ23-0593/_pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 25
+      unit: kg/m²
+    combine: single
+    timing: null
+    scope: Nonpregnant adults of Japanese background with measured height and weight, no substantial excess muscle mass
+      and no distortion from oedema.
+  quote: Obesity is defined by JASSO as excessive fat storage in adipose tissue associated with a BMI of ≥25 kg/m2
+  locator: Definition of Obesity, printed p.224 (PDF p.2); Table 1
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: ac838eed4e4686b6550357f4e16776a97d15dce853283dcfbff96e163321db3b
+  in_force: Article is written on behalf of the Creation Committee for Guidelines for the Management of Obesity Disease
+    2022 by JASSO; JASSO's publications catalogue still lists 肥満症診療ガイドライン2022 and no later edition was found
+    on 2026-12-11. https://www.jasso.or.jp/contents/magazine/journal.html
+- guideline:
+    body: National Institute for Health and Care Excellence
+    title: Overweight and obesity management (NG246)
+    year: 2025
+    jurisdiction: United Kingdom
+    url: https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity
+    retrieved_url: https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 27.5
+      unit: kg/m²
+    combine: single
+    timing: null
+    scope: Nonpregnant adults of Japanese background with measured height and weight, no substantial excess muscle mass
+      and no distortion from oedema.
+  quote: 'obesity: BMI 27.5 kg/m 2 or above'
+  locator: Recommendation 1.9.11, ethnicity-adjusted adult BMI
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: af417a879af4315d11cf9b74f918efc258d03cfd6da26165c53c70e0c89f8d51
+  in_force: 'NICE live NG246 page: Published 14 January 2025, Last updated 08 January 2026. https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity'
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 25
+    upper: 27.5
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: kg/m²
+  interior_points:
+  - 25.5
+  - 26.1
+  - 27.2
+  note: JASSO classifies these BMI readings as obesity while NICE’s Asian-background BMI classification does not.
+validity_conditions:
+- condition: Apply the JASSO BMI definition of obesity, which is set for individuals of Japanese ethnicity.
+  source_url: https://www.jstage.jst.go.jp/article/endocrj/71/3/71_EJ23-0593/_pdf
+  quote: Such a lower BMI threshold is therefore appropriate for the identification of individuals of Japanese ethnicity
+    who are in need of medical intervention.
+- condition: Document that the patient falls within the lower-BMI ethnicity category.
+  source_url: https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity
+  quote: People with a South Asian, Chinese, other Asian, Middle Eastern, Black African or African–Caribbean background
+visit:
+  encounter: Primary care weight assessment
+  reason_en: Review the BMI calculated from the recorded height and weight.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g110verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: 79be80d0c71bd023c053e9e54c328680aaaf5b393a4c606d5c8a17d21fc9e475
+  evidence_file: g110verify.json
+  evidence_row: 15
+fixed_context:
+  values: {}
+  ranges: {}
+  conditions:
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: classification or staging
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

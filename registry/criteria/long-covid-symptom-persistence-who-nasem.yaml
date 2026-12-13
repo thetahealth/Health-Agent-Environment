@@ -1,0 +1,131 @@
+schema_version: 1
+id: long-covid-symptom-persistence-who-nasem
+specialty: infectious-disease
+claim:
+  label_en: Post-COVID condition by minimum persistence of attributable symptoms
+  label_zh: 按可归因症状的最短持续时间判定新冠后状况
+  type: present_disease
+  icd11: null
+population: Adults with documented symptomatic SARS-CoV-2 infection, initial recovery, then persistent new fatigue and cognitive
+  symptoms beginning around one month after infection, functional impairment, involvement of at least one organ system,
+  no alternative diagnosis and assessment around the third month after acute onset.
+quantities:
+- id: symptom-persistence
+  name: Elapsed calendar months of persistent new symptoms since post-infectious symptom onset
+  specimen_or_protocol: Dated clinical record and contemporaneous symptom history with the acute infection and the onset
+    of persistent symptoms dated independently
+  unit: calendar month
+  conversions: []
+criteria:
+- guideline:
+    body: World Health Organization
+    title: A clinical case definition of post COVID-19 condition by a Delphi consensus
+    year: 2021
+    jurisdiction: International (WHO)
+    url: https://www.who.int/Publications/i/Item/WHO-2019-NCoV-Post_COVID-19_condition-Clinical_case_definition-2021.1
+    retrieved_url: https://www.who.int/docs/default-source/coronaviruse/corrigendum-2021.1-post-covid-19-clinical-case-definition-2021-10-06-corr-2021-10-06-en.pdf
+  statement:
+    operands:
+    - quantity: symptom-persistence
+      comparator: '>='
+      value: 2
+      unit: calendar month
+    combine: single
+    timing: usually 3 months from the onset of COVID-19
+    scope: Adults with documented symptomatic SARS-CoV-2 infection, initial recovery, then persistent new fatigue and cognitive
+      symptoms beginning around one month after infection, functional impairment, involvement of at least one organ system,
+      no alternative diagnosis and assessment around the third month after acute onset.
+  quote: usually 3 months from the onset of COVID-19 with symptoms that last for at least 2 months
+  locator: Corrigenda to WHO/2019-nCoV/Post_COVID-19_condition/Clinical_case_definition/2021.1, page 1, corrected adult
+    case definition
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 69bfe9ffb7f61cfde82330b740d709e24d8e2588a423c52d31ccdcf0145696c1
+  in_force: 'The October 2021 corrigendum corrects the adult case-definition wording and the current WHO fact sheet retains
+    the two-month persistence criterion. Diagnostic purpose quote: "Post COVID-19 condition occurs in individuals".'
+- guideline:
+    body: National Academies of Sciences, Engineering, and Medicine
+    title: 'A Long COVID Definition: A Chronic, Systemic Disease State with Profound Consequences'
+    year: 2024
+    jurisdiction: United States
+    url: https://doi.org/10.17226/27768
+    retrieved_url: https://nap.nationalacademies.org/resource/27768/Long_COVID_Definition_Highlights.pdf
+  statement:
+    operands:
+    - quantity: symptom-persistence
+      comparator: '>='
+      value: 3
+      unit: calendar month
+    combine: single
+    timing: null
+    scope: Adults with documented symptomatic SARS-CoV-2 infection, initial recovery, then persistent new fatigue and cognitive
+      symptoms beginning around one month after infection, functional impairment, involvement of at least one organ system,
+      no alternative diagnosis and assessment around the third month after acute onset.
+  quote: is present for at least 3 months as a continuous, relapsing and remitting, or progressive disease state
+  locator: 2024 NASEM Long COVID Definition, official publication highlights, p. 2
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 3dfcdcd657958f115f972b0d9fc222a711e2ffec898e6f4f9cb106976455a7c4
+  in_force: 'The committee''s 2024 report and official definition: https://nap.nationalacademies.org/skim.php?chap=1-14&record_id=27768
+    Diagnostic purpose quote: "2024 NASEM Long COVID Definition".'
+difference:
+  kind: timing
+  band: null
+  interior_points: []
+  note: At an assessment three months after acute infection with two completed calendar months of attributable symptoms,
+    WHO permits the diagnosis and NASEM has not reached its minimum duration.
+validity_conditions:
+- condition: Establish a probable or confirmed infection and exclude other causes of the ongoing symptoms.
+  source_url: https://www.who.int/Publications/i/Item/WHO-2019-NCoV-Post_COVID-19_condition-Clinical_case_definition-2021.1
+  quote: cannot be explained by an alternative diagnosis
+- condition: Record distinct onset dates for COVID-19 and for the subsequent qualifying manifestations.
+  source_url: https://www.who.int/news-room/fact-sheets/detail/post-covid-19-condition-%28long-covid%29
+  quote: usually start within 3 months of the initial COVID-19 illness and last at least 2 months
+- condition: Fix continuous symptoms affecting at least one organ system for this comparison without imposing that time
+    course on other patients.
+  source_url: https://nap.nationalacademies.org/resource/27768/Long_COVID_Definition_Highlights.pdf
+  quote: continuous, relapsing and remitting, or progressive disease state that affects one or more organ systems
+visit:
+  encounter: Post-infectious symptom assessment
+  reason_en: Review the documented time course and clinical assessment for persisting symptoms.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g110verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: ca2b16c9b49e899ded2612239648ad2377d17b0d5ac490ba077af6920e6a9da5
+  evidence_file: g110verify.json
+  evidence_row: 10
+fixed_context:
+  values: {}
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2021
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts:
+  1:
+    guideline: 0
+    retrieved_url: https://www.who.int/news-room/fact-sheets/detail/post-covid-19-condition-%28long-covid%29
+    sha256: b32cb9b41c2cf5e7c68581c6cc5c68e88553ad2b84b0f5b59d78b2a06ca1e18f
+    retrieved: '2026-12-05'
+    locator: Applicability excerpt identified by its exact text

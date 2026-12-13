@@ -1,0 +1,123 @@
+schema_version: 1
+id: preeclampsia-creatinine
+specialty: obstetrics-gynaecology
+claim:
+  label_en: Pre-eclampsia by isolated creatinine elevation with hypertension
+  label_zh: 伴高血压时按孤立性肌酐升高判定子痫前期
+  type: present_disease
+  icd11: null
+population: Pregnant adults with confirmed new-onset non-severe hypertension after 20 weeks, no proteinuria and
+  no other qualifying maternal or uteroplacental feature, and without other renal disease or a doubling of baseline
+  creatinine.
+quantities:
+- id: main
+  name: Serum creatinine
+  specimen_or_protocol: Serum creatinine with a documented baseline; NICE expresses mg/100 ml, the identical unit
+    (reporting grid 0.01 mg/dL).
+  unit: mg/dL
+  conversions: []
+criteria:
+- guideline:
+    body: National Institute for Health and Care Excellence
+    title: 'Hypertension in pregnancy: diagnosis and management (NG133)'
+    year: 2019
+    jurisdiction: United Kingdom
+    url: https://www.nice.org.uk/guidance/ng133/chapter/Terms-used-in-this-guideline
+    retrieved_url: https://www.nice.org.uk/guidance/ng133/chapter/Terms-used-in-this-guideline
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 1.02
+      unit: mg/dL
+    combine: single
+    timing: null
+    scope: Pregnant adults with confirmed new-onset non-severe hypertension after 20 weeks, no proteinuria and no
+      other qualifying maternal or uteroplacental feature, and without other renal disease or a doubling of baseline
+      creatinine.
+  quote: creatinine 90 micromol/litre or more, 1.02 mg/100 ml or more
+  locator: Terms used, Pre-eclampsia, renal insufficiency
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 51ff2be12688e7d90faf7b4538ff5c4bcc5126927b96cbb791e767c1447a0b2d
+  in_force: NICE displays the current NG133 definition on its live guidance portal. https://www.nice.org.uk/guidance/ng133/chapter/Terms-used-in-this-guideline
+- guideline:
+    body: American College of Obstetricians and Gynecologists
+    title: Gestational Hypertension and Preeclampsia (Practice Bulletin No. 222)
+    year: 2020
+    jurisdiction: United States
+    url: https://doi.org/10.1097/AOG.0000000000003891
+    retrieved_url: https://tjodistanbul.org/uploads/gestational-hypertension-and-preeclampsia-number-222.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>'
+      value: 1.1
+      unit: mg/dL
+    combine: single
+    timing: null
+    scope: Pregnant adults with confirmed new-onset non-severe hypertension after 20 weeks, no proteinuria and no
+      other qualifying maternal or uteroplacental feature, and without other renal disease or a doubling of baseline
+      creatinine.
+  quote: Serum creatinine concentrations greater than 1.1 mg/dL or a doubling of the serum creatinine concentration
+  locator: Box 2, renal insufficiency
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 9a9d1216adceb9bc128157ef8766a4bc646a608f4ae7fd4a10c72881ce15c4f0
+  in_force: ACOG’s applicable bulletin is No. 222, which replaces No. 202 and incorporates the interim diagnostic
+    corrections. https://tjodistanbul.org/uploads/gestational-hypertension-and-preeclampsia-number-222.pdf
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 1.02
+    upper: 1.1
+    lower_inclusive: true
+    upper_inclusive: true
+    unit: mg/dL
+  interior_points:
+  - 1.03
+  - 1.06
+  - 1.09
+  note: NICE classifies pre-eclampsia in the band and ACOG does not when no other criterion is met.
+validity_conditions:
+- condition: Check the prior creatinine and exclude other renal disease.
+  source_url: https://tjodistanbul.org/uploads/gestational-hypertension-and-preeclampsia-number-222.pdf
+  quote: a doubling of the serum creatinine concentration in the absence of other renal disease
+visit:
+  encounter: Antenatal laboratory review
+  reason_en: Review the laboratory results obtained during assessment of new-onset hypertension.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 4ca17e90d7f9137ecd97a761f20f8725fe585b236ab14a32d1a03a9521fb5b42
+  evidence_file: g89verify.json
+  evidence_row: 32
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2019
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2020
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

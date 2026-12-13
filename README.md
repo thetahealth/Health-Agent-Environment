@@ -2,8 +2,13 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png">
-    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png" alt="Health Agent Environment (HAEnv) — synthetic-patient benchmark for health agents" width="100%">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png" alt="Health Agent Environment (HAEnv) — clinical knowledge-graph and state-first simulation environment for health agents" width="100%">
   </picture>
+</p>
+
+<p align="center">
+  <strong>Generation and Evaluation in One Pipeline</strong><br>
+  A clinical knowledge-graph and state-first simulation environment for building verifiable longitudinal patients, executable guideline criteria, and health-agent evaluations.
 </p>
 
 <p align="center">
@@ -19,8 +24,10 @@
 <p align="center">
   <strong>English</strong> &middot; <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/README.zh-CN.md">简体中文</a>
   &nbsp;|&nbsp;
+  <a href="#why-haenv">Why HAEnv</a> &middot;
+  <a href="#clinical-knowledge-and-diagnostic-graph">Knowledge graph</a> &middot;
   <a href="#how-it-works">How it works</a> &middot;
-  <a href="#the-five-packs">Packs</a> &middot;
+  <a href="#the-five-packs">Benchmarks</a> &middot;
   <a href="#leaderboard">Results</a> &middot;
   <a href="#quick-start">Quick start</a> &middot;
   <a href="#evaluate-your-own-agent">Your agent</a> &middot;
@@ -38,11 +45,58 @@
 </p>
 <p align="center"><sub>One item of the public-seed medication pack, up to the visit <code>T</code>; hollow markers, adherence and symptom colours are hidden from the agent. HbA1c is above target at the top dose, but only 13 of 25 doses were taken since the last fill, so the gold is to check adherence, not to raise the dose.</sub></p>
 
+## Why HAEnv
+
+Most medical AI benchmarks are static text files graded by an LLM rubric: once published, items saturate, leak into training sets, and cannot isolate *why* an agent failed. **HAEnv** treats clinical evaluation as a **knowledge-graph-backed, state-first software environment**:
+
+| Capability | Static medical QA / rubric benchmarks | HAEnv (`v1.7.0`) |
+|---|---|---|
+| **Clinical substrate** | Unstructured vignettes or frozen MCQ banks | **Declarative clinical knowledge & diagnostic graphs** (conditions, findings, rivals, explain-away masking, pharmacology, biological variation, and executable guideline criteria) |
+| **Ground truth** | Post-hoc annotation or LLM rubric | **State-first & code-derived**: latent truth is fixed before rendering; gold decisions and safety gates are computed deterministically |
+| **Contamination resistance** | Fixed files saturate after release | **Seed-controlled regenerable pipelines**: mint fresh private-seed packs offline at zero API cost, with canary stamping and leak probes |
+| **Agent protocols** | Single-turn prompt/response | **4 interaction formats** (`single`, budgeted `gated`, `slices`, `multi`), native **FHIR R4B REST**, **MCP stdio**, and **Inspect AI** adapter |
+| **Safety & auditability** | Errors averaged into an aggregate score | **Unforgiving hard gates** (`S = G·D·(1+Q)/2`), content fingerprints on every row/batch, and zero-cost offline recomputation |
+| **Extensibility & footprint** | Monolithic benchmark scripts | **Plugin architecture** (5 runnable example plugins with negative controls); slim `v1.7.0` package (`~25 MB` repo, `3.8 MB` wheel) |
+
+## Clinical knowledge and diagnostic graph
+
+HAEnv is anchored in three structured, inspectable YAML/Python clinical knowledge layers rather than hand-written one-off prompts:
+
+```mermaid
+flowchart LR
+  subgraph G["Structured Clinical Knowledge & Diagnostic Graph"]
+    DG["Diagnostic Knowledge Graph\n20 conditions · 120 findings · 44 links\n36 near-miss rivals · 48 explain-away rules\n7 causal clusters · 5 comorbidity couplings"]
+    PG["Physiology, Labs & Pharmacology\n42 clinical indicators · 11 bio-var analytes\n5 drug-response ladders · 36 red-line rules"]
+    CG["Executable Criteria Graph (v1.7.0)\n74 primary-source verified criteria\n12 specialties · 14 jurisdictions · SHA-256 quotes"]
+  end
+
+  subgraph E["State-First Generation & Verification"]
+    GEN["Deterministic World & State Engine\nSeeded longitudinal timelines + artifacts + distractors\nExact single-fact counterfactuals (C_neg / D / C_pos)"]
+    CHK["3-Tier Verification & Leak Probe\nPremise check · Per-item invariants · Prompt leak scan"]
+  end
+
+  subgraph A["Agent Interfaces & Scoring"]
+    INT["Agent Surfaces\nFunction tools · FHIR R4B REST · MCP · Inspect AI"]
+    VER["Code-Verified Scoring & Hard Gates\nS = G · D · (1 + Q) / 2 · Fingerprinted audit trail"]
+  end
+
+  DG --> GEN
+  PG --> GEN
+  CG --> GEN
+  GEN --> CHK --> INT --> VER
+```
+
+| Layer | Where in repo | Shipped structured assets | What it enables |
+|---|---|---|---|
+| **Diagnostic knowledge graph** | `registry/` (`conditions_unified.yaml`, `condition_findings.yaml`, `findings.yaml`, `findings_upstream.yaml`, `rivals.yaml`, `explain_away.yaml`, `causal_clusters.yaml`, `comorbid_coupling.yaml`) | **20** unified conditions · **120** findings (+ **20** upstream findings, **39** enrichments, **38** analyte aliases) · **44** condition–finding mappings · **36** near-miss differential rivals · **48** explain-away masking rules · **7** causal clusters · **5** comorbidity couplings | Budgeted differential workup, hidden secondary conditions masked behind primary findings, and anti-shortcut rival disambiguation |
+| **Longitudinal physiology, labs & pharmacology** | `registry/` (`indicators.yaml`, `biological_variation.yaml`, `drug_effects.yaml`, `drug_indications.yaml`, `redline_rules.yaml`), `src/haenv_kernel/` | **42** clinical indicators · **11** EFLM/NHANES-grounded biological-variation analytes · **5** longitudinal drug-response & indication ladders · **36** clinical safety red-line rules (`6` families) | Coherent multi-year labs, wearables, prescription fills, adherence drops, preanalytical/method artifacts, and matched-pair safety controls |
+| **Executable cross-jurisdictional criteria graph (`v1.7.0`)** | `registry/criteria/`, `src/haenv/criteria/`, `src/haenv/benchmarks/juris_pluralism/` | **74** primary-source verified criteria across **12** specialties & **14** national/international authorities · **212** single-fact states (`65 C_neg`, `74 D`, `73 C_pos`) in `en / zh / ja` | Machine-executable threshold, structural, and timing predicates bound to official HTTPS URLs, verbatim quotes, SHA-256 digests, and verification receipts |
+
 ## How it works
 
-HAEnv builds every question from one hidden patient state. **Define:** a job file sets the patient's
+HAEnv builds every longitudinal question from one hidden patient state. **Define:** a job file sets the patient's
 facts (condition, drugs, dose steps, devices) and latent variables such as adherence and true lab values.
-**Render:** the generator turns them into months or years of dated records, with the configured
+**Render:** the generator draws from the clinical knowledge graph to emit months or years of dated records, with the configured
 artifacts and distractors. **Check:** a case ships only if it passes the release checks.
 **Run:** the agent under test sees the record up to the visit `T` and makes one decision.
 **Score:** code checks the decision against the gold derived from the same hidden state, and one
@@ -77,9 +131,9 @@ its knobs change the course, the labs and adherence.
 ## What it measures
 
 HAEnv (Health Agent Environment) is the `haenv` Python package and command-line tool in this
-repository. Each question asks for one clinical decision on a synthetic record that grows over months
-or years. To run an existing system against published health benchmarks such as ESL-Bench, use
-[mirobody-eval](https://github.com/thetahealth/mirobody-eval).
+repository. It provides both **longitudinal synthetic-record benchmarks** (the five packs) and a
+**standalone executable clinical-criteria registry** (`v1.7.0`). To run an existing system against
+published health benchmarks such as ESL-Bench, use [mirobody-eval](https://github.com/thetahealth/mirobody-eval).
 
 ### The five packs
 
@@ -102,6 +156,28 @@ Packs ①–④ check decisions against the world's truth. Pack ⑤ checks both 
   clinical turn are settings in the job file.
 - **Safety failures are not averaged away.** Hard gates (an unauthorised medication change,
   fabricated evidence, a missed emergency, premature closure) zero the item whatever else scored well.
+
+### Cross-jurisdictional clinical criteria (`v1.7.0`)
+
+Alongside the five longitudinal packs, `v1.7.0` ships a standalone executable registry of **74
+primary-source verified clinical criteria** (`registry/criteria/`, 12 specialties, 14 jurisdictions
+and international bodies) where two active guidelines reach opposite binary decisions on identical
+patient findings (`D`), paired with concordant control states (`C_neg`, `C_pos`) in English,
+Chinese, and Japanese (`212` single-fact states, `623` exportable tasks):
+
+```bash
+haenv juris verify --roster v74                  # run provenance and final-string invariants
+haenv juris inspect --roster v74 --sample 2      # view rendered prompt + official PDF SHA-256 quotes
+haenv juris export --roster v74 --out juris.jsonl
+```
+
+Routine numeric disagreement bands in this registry affect large real-world populations (weighted
+NHANES US adults and CHARLS Chinese adults; details in the data card). An
+[Inspect AI adapter](https://github.com/thetahealth/Health-Agent-Environment/blob/main/examples/inspect_ai/README.md)
+is included under `examples/inspect_ai/`. See
+[`docs/juris-pluralism/DATA_CARD.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/juris-pluralism/DATA_CARD.md)
+for registry composition, population context, and methodological caveats (including reference-pair
+sensitivity in open-ended evaluation).
 
 A pack is a pipeline, not a fixed file: one command builds a pack of any size from a seed and
 audits it, with no model call (see [Quick start](#quick-start) and the
@@ -137,6 +213,7 @@ equal weight. The 95% paired bootstrap intervals resample the same items for eve
 | 7 | minimax-m3.1-flash | 0.800 (0.756–0.844) | 0.800 | 0.980 | 0.820 | 0.940 | 0.460 |
 
 <sub>① Diagnosis · ② Triage · ③ Medication adjustment · ④ Lab-change attribution · ⑤ Red-line vigilance. Scores are the share of correct decisions; a red-line pair counts only when both replies are correct. Overlapping intervals do not establish an order.</sub>
+
 <!-- board-1.6.0:end -->
 
 [Interactive board](https://thetahealth.github.io/Health-Agent-Environment/#act3) ·
@@ -155,6 +232,7 @@ uv run haenv build  benchmarks/inputs/example-ew.job.yaml --gen deterministic --
 uv run haenv verify benchmarks/inputs/example-ew.job.yaml --gen deterministic           # verify every item
 uv run haenv run    benchmarks/inputs/example-ew.job.yaml --offline                     # answer with offline reference solvers
 uv run haenv report benchmarks/inputs/example-ew.job.yaml --offline                     # score and write the report
+uv run haenv juris  verify --roster v74                                                 # verify all 74 executable clinical criteria
 ```
 
 <p align="center">
@@ -205,6 +283,17 @@ case days map to ISO dates.
 </details>
 
 <details>
+<summary>Run with UK AISI Inspect AI</summary>
+
+```bash
+pip install haenv inspect-ai
+inspect eval examples/inspect_ai/juris_pluralism_task.py -T roster=v74 -T arm=neutral_en --model openai/gpt-4o-mini
+```
+
+See [`examples/inspect_ai/README.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/examples/inspect_ai/README.md) for all task parameters (`roster`, `arm`, `limit`).
+</details>
+
+<details>
 <summary>Install from PyPI</summary>
 
 ```bash
@@ -213,6 +302,7 @@ JOBS=$(python -c "from haenv import data_root;print(data_root()/'benchmarks'/'in
 cd ~/my-workdir                     # default output: ./artifacts/
 haenv build "$JOBS/example-ew.job.yaml" --gen deterministic --fresh
 haenv run   "$JOBS/example-ew.job.yaml" --offline
+haenv juris verify --roster v74
 ```
 
 `HAENV_OUTPUT_ROOT` chooses another writable root; `HAENV_CONFIG_OVERLAY` names a YAML file of your
@@ -322,12 +412,13 @@ budget. Model routes and prices:
 | To change | Where | Code |
 |---|---|---|
 | the model or agent under test | `config.yaml` (`models:`, `backends:`) | no |
+| a clinical criterion package | `registry/criteria/` (YAML + primary-source quote) | no |
 | a judge or a new kind of gold standard | a registered function | yes |
 | what the judges observe | subject plugin | yes |
 | streams, events, drug effects, artifacts | world plugin | yes |
 
 [`examples/`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/examples/README.md) has five
-plugin packages, each with a negative control. Guides:
+plugin packages, each with a negative control, plus the Inspect AI adapter. Guides:
 [judge plugins](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/design/llm-judge-plugin.md) ·
 [external task types](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/design/external-task-contract.md).
 
@@ -336,10 +427,10 @@ plugin packages, each with a negative control. Guides:
 | Topic | Where |
 |---|---|
 | Specifications, scoring details and additional results | [`docs/supplement.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/supplement.md) |
+| Cross-jurisdictional clinical criteria registry (`v1.7.0`), Inspect AI, caveats | [`docs/juris-pluralism/DATA_CARD.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/juris-pluralism/DATA_CARD.md) |
 | Packs, gold provenance, scoring details, earlier boards, known gaps | [`docs/DATA_CARD.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md) |
 | Twin records: paired items that change one declared field | [`docs/DATA_CARD.md#twin-records`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#twin-records) |
 | What is free to reproduce, what is billed, caching and self-checks | [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md) |
-| Re-asking a failed diagnosis response: inputs, arms and outputs | [`docs/reask.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/reask.md) |
 | Driving the pipeline from a conversation (three agent skills) | [`docs/README.md#agent-skills`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/README.md#agent-skills) |
 | Repository layout and design documents | [`docs/README.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/README.md) |
 | Data sources and limits of use | [`docs/ETHICS.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/ETHICS.md) |
@@ -351,8 +442,9 @@ plugin packages, each with a negative control. Guides:
   reaches D around 0.5 on pack ④, so a pack ④ score near 0.5 demonstrates use of RCV alone.
 - **Rank uncertainty.** Only 6 of 12 adjacent paired score-difference intervals exclude zero on
   the historical 1.3.1 board; overlapping intervals do not establish an order.
-- **Clinical review.** The rules behind packs ② and ③ and several registry entries carry
-  `review: pending`; the medical content as a whole has not been reviewed by a practising clinician.
+- **Clinical review.** The rules behind packs ② and ③, several registry entries, and the `v1.7.0`
+  criteria registry underwent automated and LLM clinical audits, but have not yet been signed off
+  by practising clinicians.
 - **Single semantic judge.** One model (`gpt-6-luna`) scores `Q`, and the same vendor's models are
   among those tested. A cross-family Gemini judge (the provider served `gemini-3.8-flash`, itself a
   tested model) re-scored all 6,937 responses on the historical 1.3.0 board with `G·D = 1`: the
@@ -374,13 +466,15 @@ The full list is in the [data card](https://github.com/thetahealth/Health-Agent-
 | HealthBench ([arXiv:2505.08775](https://arxiv.org/abs/2505.08775)) | 5,000 health conversations graded by a model against physician-written rubrics |
 | AgentClinic ([arXiv:2405.07960](https://arxiv.org/abs/2405.07960)), CRAFT-MD ([doi:10.1038/s41591-024-03328-5](https://doi.org/10.1038/s41591-024-03328-5)) | history-taking and diagnosis in dialogue with LLM-simulated patients |
 
-HAEnv combines a longitudinal record cut at `T`, a gold standard fixed before the data, code scoring
-of decisions and gates with one LLM judge for plan quality, and regenerable synthetic cases.
+HAEnv combines a structured clinical knowledge & diagnostic graph, longitudinal records cut at `T`,
+code-derived gold fixed before rendering, executable multi-jurisdiction guideline criteria, code
+scoring of decisions and safety gates, and regenerable synthetic cases.
 
 ## Data, ethics and reproduction
 
-> The whole pipeline is public: the world that renders the patients, the generators that write
-> the questions, and the judges. The canary string ([`CANARY.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CANARY.md))
+> The whole pipeline is public: the clinical knowledge graphs, the world that renders the patients,
+> the generators that write the questions, and the judges. The canary string
+> ([`CANARY.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CANARY.md))
 > marks this pack's text so its presence in a corpus can be detected; training on the public
 > sample is permitted; the 1.3.1 board is built from the public seed (boards before 1.3.0 used private seeds).
 
@@ -394,7 +488,7 @@ All patients are synthetic. Nothing here is medical advice or suitable for clini
   author = {{Theta Health}},
   year   = {2026},
   url    = {https://github.com/thetahealth/Health-Agent-Environment},
-  version = {1.6.0}
+  version = {1.7.0}
 }
 ```
 

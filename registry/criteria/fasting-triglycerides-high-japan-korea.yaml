@@ -1,0 +1,125 @@
+schema_version: 1
+id: fasting-triglycerides-high-japan-korea
+specialty: cardiovascular
+claim:
+  label_en: High fasting triglycerides, including higher categories
+  label_zh: 空腹甘油三酯升高
+  type: lab_interpretation
+  icd11: null
+population: Adults undergoing untreated primary-prevention lipid classification using the same overnight-fasting
+  sample. Use a single pretreatment fasting sample and whole mg/dL results.
+quantities:
+- id: lipid
+  name: Triglycerides
+  specimen_or_protocol: Venous blood after overnight fasting for more than ten hours, reported to whole mg/dL
+    with the same laboratory method for paired classifications.
+  unit: mg/dL
+  conversions: []
+criteria:
+- guideline:
+    body: Japan Atherosclerosis Society
+    title: Japan Atherosclerosis Society Guidelines for Prevention of Atherosclerotic Cardiovascular Diseases
+      2022
+    year: 2022
+    jurisdiction: Japan
+    url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+    retrieved_url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+  statement:
+    operands:
+    - quantity: lipid
+      comparator: '>='
+      value: 150
+      unit: mg/dL
+    combine: single
+    timing: null
+    scope: Adults undergoing untreated primary-prevention lipid classification using the same overnight-fasting
+      sample. Use a single pretreatment fasting sample and whole mg/dL results.
+  quote: ≥ 150 mg/dL (fasting ＊ )
+  locator: Chapter 1, §1.7, Table 1, dyslipidemia diagnostic criteria
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 9b000a6b06f645127c9d0e40652dbc1097f1126bfbf43fe4beb2f0ad986dde3a
+  in_force: https://www.j-athero.org/jp/publications/guideline/
+- guideline:
+    body: Korean Society of Lipid and Atherosclerosis
+    title: 이상지질혈증 진료지침 2026
+    year: 2026
+    jurisdiction: South Korea
+    url: https://lipid.or.kr/reference/guideline.php?boardid=guideline&mode=view&idx=1456&sk=&sw=&offset=&category=
+    retrieved_url: https://lipid.or.kr/module/board/download.php?boardid=guideline&b_idx=1456&idx=10845
+  statement:
+    operands:
+    - quantity: lipid
+      comparator: '>='
+      value: 200
+      unit: mg/dL
+    combine: single
+    timing: null
+    scope: Adults undergoing untreated primary-prevention lipid classification using the same overnight-fasting
+      sample. Use a single pretreatment fasting sample and whole mg/dL results.
+  quote: 높음 200-499
+  locator: Chapter 2, Table 2-1, printed p. 35
+  locator_text: 200-499 / ≥500
+  retrieved: '2026-12-05'
+  sha256: f82bdb71e51152175a09b47e1f4603059faa056dd2b57295ce387e676a4d97ca
+  in_force: https://lipid.or.kr/reference/guideline.php?boardid=guideline&mode=view&idx=1456&sk=&sw=&offset=&category=
+difference:
+  kind: numeric_band
+  band:
+    quantity: lipid
+    lower: 150
+    upper: 200
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: mg/dL
+  interior_points:
+  - 160
+  - 175
+  - 190
+  note: In this band JAS classifies the result as high and KSoLA classifies it as borderline high.
+validity_conditions:
+- condition: Document overnight fasting and the method used for LDL-C if relevant.
+  source_url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+  quote: Fasting for more than 10 hours is considered ‘fasting’.
+- condition: Interpret Table 2-1 as the lipid classification. The guideline uses a separate risk-dependent
+    treatment section.
+  source_url: https://lipid.or.kr/module/board/download.php?boardid=guideline&b_idx=1456&idx=10845
+  quote: 치료의 근거나 목표로 사용하지 않는다.
+visit:
+  encounter: Outpatient diagnostic review
+  reason_en: A fasting lipid result is available for classification.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g92verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 555c7702834a035ff5513335b4a3d45a3c8d9091c6d8bef8c9631913757848a8
+  evidence_file: g92verify.json
+  evidence_row: 35
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

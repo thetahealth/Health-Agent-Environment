@@ -1,0 +1,114 @@
+schema_version: 1
+id: office-hypertension-repeat-visits
+specialty: cardiovascular
+claim:
+  label_en: Hypertension confirmed by repeat office visits
+  label_zh: 按复诊次数确认诊室高血压
+  type: present_disease
+  icd11: null
+population: Untreated nonpregnant adults with repeat standardized office blood pressure at least 140/90 but below
+  160/100 mmHg, other diagnostic routes unavailable, and all visits within four weeks.
+quantities:
+- id: main
+  name: Additional qualifying office measurement visits
+  specimen_or_protocol: Count qualifying office visits on separate days after the first qualifying measurement
+  unit: visits
+  conversions: []
+criteria:
+- guideline:
+    body: European Society of Cardiology
+    title: 2024 ESC Guidelines for the management of elevated blood pressure and hypertension
+    year: 2024
+    jurisdiction: Europe
+    url: https://academic.oup.com/eurheartj/article/45/38/3912/7741010
+    retrieved_url: https://oup.silverchair-cdn.com/article-minimal/7741010
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 1
+      unit: visits
+    combine: single
+    timing: After the first office measurement, at a subsequent visit
+    scope: Untreated nonpregnant adults with repeat standardized office blood pressure at least 140/90 but below
+      160/100 mmHg, other diagnostic routes unavailable, and all visits within four weeks.
+  quote: at least one repeat office measurement at a subsequent visit
+  locator: §6.1.3, confirmation of office hypertension
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 47d8c1e8702624896dca8023ea6f08ff8f1b86357c0e11296921439a920e0b37
+  in_force: Listed in the ESC current practice guideline catalogue. https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/elevated-blood-pressure-and-hypertension/
+- guideline:
+    body: National Center for Cardiovascular Diseases and National Primary Hypertension Guideline Writing Group
+    title: 国家基层高血压防治管理指南2025版
+    year: 2025
+    jurisdiction: China
+    url: https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn112148-20250401-00234
+    retrieved_url: https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn112148-20250401-00234
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 2
+      unit: visits
+    combine: single
+    timing: After the initial consultation, on two separate days within four weeks
+    scope: Untreated nonpregnant adults with repeat standardized office blood pressure at least 140/90 but below
+      160/100 mmHg, other diagnostic routes unavailable, and all visits within four weeks.
+  quote: 在4周内尽快预约2次非同日诊室血压测量
+  locator: 二、高血压诊断标准，诊断流程
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 9d1146024f4bf2d9eeac82745486b607eb5171174ad1116552e8fdab947e937f
+  in_force: The title and clinical pathway identify the current 2025 national primary care edition. https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn112148-20250401-00234
+difference:
+  kind: timing
+  band: null
+  interior_points: []
+  note: With elevated results at the initial and one follow-up visit and no valid out-of-office result, ESC can
+    confirm office hypertension while the Chinese pathway requires a third qualifying visit.
+validity_conditions:
+- condition: All office measurements must be standardized, qualifying and on separate dates.
+  source_url: https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn112148-20250401-00234
+  quote: 4周内非同日3次规范测量的诊室血压均≥140/90 mmHg
+- condition: ESC allows repeat office measurement when an out-of-office confirmation is unavailable.
+  source_url: https://oup.silverchair-cdn.com/article-minimal/7741010
+  quote: confirmation is recommended with out-of-office measurements (HBPM or ABPM) or at least one repeat office
+    measurement at a subsequent visit
+visit:
+  encounter: Primary care follow-up
+  reason_en: Review the blood pressure readings collected at the initial and subsequent office visits.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 8e7a70ba0f2bcde35670fb645c58f2b9f077f9acf1be2f041fc86f35efc60d69
+  evidence_file: g89verify.json
+  evidence_row: 22
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

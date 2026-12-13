@@ -2,10 +2,10 @@
 
 [project]
 name = "haenv"
-version = "1.6.0"
+version = "1.7.0"
 description = "A health-agent evaluation harness: author cases with hidden control variables, run models, get a report"
 requires-python = ">=3.10"
-dependencies = ["pyyaml>=6.0", "pydantic>=2.6"]
+dependencies = ["pyyaml>=6.0", "pydantic>=2.6", "jsonschema>=4.20"]
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "LICENSE-DATA", "src/haenv_kernel/LICENSE"]

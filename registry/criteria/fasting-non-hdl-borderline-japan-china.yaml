@@ -1,0 +1,163 @@
+schema_version: 1
+id: fasting-non-hdl-borderline-japan-china
+specialty: cardiovascular
+claim:
+  label_en: Borderline-high fasting non-HDL cholesterol
+  label_zh: 空腹非高密度脂蛋白胆固醇边缘升高
+  type: lab_interpretation
+  icd11: null
+population: Adults without diabetes at low ASCVD risk undergoing primary-prevention classification after a
+  twelve-hour fast and before lipid treatment. For the benchmark use integer mg/dL reports. Compare the China
+  result in its recorded mmol/L scale using the stated factor without rounding the cutoff again.
+quantities:
+- id: non-hdl
+  name: Non-HDL cholesterol
+  specimen_or_protocol: Total minus HDL cholesterol calculated from the same fasting venous sample with a whole
+    mg/dL reporting grid.
+  unit: mg/dL
+  conversions:
+  - unit: mmol/L
+    factor: 38.6
+criteria:
+- guideline:
+    body: Japan Atherosclerosis Society
+    title: Japan Atherosclerosis Society Guidelines for Prevention of Atherosclerotic Cardiovascular Diseases
+      2022
+    year: 2022
+    jurisdiction: Japan
+    url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+    retrieved_url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+  statement:
+    operands:
+    - quantity: non-hdl
+      comparator: '>='
+      value: 150
+      unit: mg/dL
+    - quantity: non-hdl
+      comparator: <=
+      value: 169
+      unit: mg/dL
+    combine: all
+    timing: null
+    scope: Adults without diabetes at low ASCVD risk undergoing primary-prevention classification after a twelve-hour
+      fast and before lipid treatment. For the benchmark use integer mg/dL reports. Compare the China result
+      in its recorded mmol/L scale using the stated factor without rounding the cutoff again.
+  quote: 150 ‐ 169 mg/dL Borderline hyper‐non‐HDL cholesterolemia
+  locator: Chapter 1, §1.7, Table 1, non-HDL cholesterol
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 9b000a6b06f645127c9d0e40652dbc1097f1126bfbf43fe4beb2f0ad986dde3a
+  in_force: https://www.j-athero.org/jp/publications/guideline/
+- guideline:
+    body: Joint Expert Committee for the Revision of the China Guidelines for Lipid Management
+    title: 中国血脂管理指南（基层版2024年）
+    year: 2024
+    jurisdiction: China
+    url: https://www.chinagp.net/CN/Y2024/V27/I20/2429
+    retrieved_url: https://www.chinagp.net/CN/Y2024/V27/I20/2429
+  statement:
+    operands:
+    - quantity: non-hdl
+      comparator: '>='
+      value: 4.1
+      unit: mmol/L
+    - quantity: non-hdl
+      comparator: <
+      value: 4.9
+      unit: mmol/L
+    combine: all
+    timing: null
+    scope: Adults without diabetes at low ASCVD risk undergoing primary-prevention classification after a twelve-hour
+      fast and before lipid treatment. For the benchmark use integer mg/dL reports. Compare the China result
+      in its recorded mmol/L scale using the stated factor without rounding the cutoff again.
+  quote: 中国ASCVD一级预防低危人群（非糖尿病患者）主要血脂指标的参考标准（mmol/L）
+  locator: 表1，非HDL-C列
+  locator_text: ≥4.1且<4.9
+  retrieved: '2026-12-05'
+  sha256: 6642888073dbd123db7a1d1a8ad75ea952e437a28ab289aa8c262a30dcd54cb3
+  in_force: https://www.chinagp.net/CN/Y2024/V27/I20/2429
+difference:
+  kind: numeric_band
+  band:
+    quantity: non-hdl
+    lower: 150
+    upper: 158.26
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: mg/dL
+  interior_points:
+  - 152
+  - 154
+  - 156
+  note: In the recorded lower discordance band, JAS is borderline high and the Chinese primary-care table is
+    appropriate. On the integer mg/dL grid, a separate reverse discordance occurs at 170–189 mg/dL, where China
+    is borderline high and JAS is high.
+validity_conditions:
+- condition: Document a pretreatment sample after a twelve-hour fast.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10568545/
+  quote: Values listed in the table are lipid levels measured at 12-h fasting before the intervention.
+- condition: Use the guideline’s cholesterol-mass conversion for the derived cholesterol quantity.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10568545/
+  quote: 'TC, HDL-C and LDL-C: 1.0 mmol/L = 38.6 mg/dL'
+- condition: Use the original whole-number reporting grid to classify the Japanese borderline interval.
+  source_url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+  quote: 150 ‐ 169 mg/dL Borderline hyper‐non‐HDL cholesterolemia
+visit:
+  encounter: Outpatient diagnostic review
+  reason_en: Non-HDL cholesterol was calculated from a fasting profile.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g92verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 80ca42bbc7312c509710a7d9c1214d21109ae090bc66ff2ba73d5f510cb442e9
+  evidence_file: g92verify.json
+  evidence_row: 34
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts:
+  0:
+    guideline: 1
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10568545/
+    sha256: 6533d6a2542b1859a9aa80027800fef163dfa9ef6756d988306cc10572ff2594
+    retrieved: '2026-12-05'
+    locator: Applicability excerpt identified by its exact text
+    authority: &id001
+      body: Joint Expert Committee for the Revision of the China Guidelines for Lipid Management
+      title: 2023 China Guidelines for Lipid Management
+      year: 2023
+      jurisdiction: China
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10568545/
+      retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10568545/
+  1:
+    guideline: 1
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10568545/
+    sha256: 6533d6a2542b1859a9aa80027800fef163dfa9ef6756d988306cc10572ff2594
+    retrieved: '2026-12-05'
+    locator: Applicability excerpt identified by its exact text
+    authority: *id001

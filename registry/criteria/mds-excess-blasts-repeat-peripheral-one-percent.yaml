@@ -1,0 +1,125 @@
+schema_version: 1
+id: mds-excess-blasts-repeat-peripheral-one-percent
+specialty: haematology
+claim:
+  label_en: Myelodysplastic neoplasm with increased blasts at a repeatedly one-percent peripheral blood
+    count
+  label_zh: 外周血原始细胞连续两次为百分之一时的原始细胞增多型骨髓增生异常肿瘤
+  type: stage_or_phenotype
+  icd11: null
+population: Adults with established morphologic MDS have low marrow blasts, no Auer rods, no higher-priority
+  genetic subtype and repeatedly one-percent peripheral blood blasts.
+quantities:
+- id: peripheral-blasts-first
+  name: Peripheral blood blast percentage on the first specimen
+  specimen_or_protocol: Morphologic differential on the earlier peripheral blood smear.
+  unit: '%'
+  conversions: []
+- id: peripheral-blasts-current
+  name: Peripheral blood blast percentage on the current specimen
+  specimen_or_protocol: Morphologic differential on the current peripheral blood smear.
+  unit: '%'
+  conversions: []
+criteria:
+- guideline:
+    body: WHO Classification of Tumours Editorial Board
+    title: 'The 5th edition of the World Health Organization Classification of Haematolymphoid Tumours:
+      Myeloid and Histiocytic/Dendritic Neoplasms'
+    year: 2022
+    jurisdiction: International (WHO)
+    url: https://www.nature.com/articles/s41375-022-01613-1
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+  statement:
+    operands:
+    - quantity: peripheral-blasts-current
+      comparator: '>='
+      value: 2
+      unit: '%'
+    combine: single
+    timing: null
+    scope: Otherwise classifiable morphologic MDS with low marrow blasts and no Auer rods.
+  quote: 2–4% PB
+  locator: Table 3, Morphologically defined MDS, MDS-IB1 row, blasts
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 5d0159c5705a105afeb4758023d88092a6a200678a9294cd02695a56bb761305
+  in_force: https://publications.iarc.fr/Book-And-Report-Series/Who-Classification-Of-Tumours/Haematolymphoid-Tumours-2024
+- guideline:
+    body: International Consensus Classification Clinical Advisory Committee
+    title: 'International Consensus Classification of Myeloid Neoplasms and Acute Leukemias: integrating
+      morphologic, clinical, and genomic data'
+    year: 2022
+    jurisdiction: International (ICC)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  statement:
+    operands:
+    - quantity: peripheral-blasts-first
+      comparator: ==
+      value: 1
+      unit: '%'
+    - quantity: peripheral-blasts-current
+      comparator: ==
+      value: 1
+      unit: '%'
+    combine: all
+    timing: 2 occasions
+    scope: Otherwise classifiable MDS; the two operands are successive peripheral blood readings.
+  quote: 1% documented on 2 occasions
+  locator: Myelodysplastic syndromes, MDS with excess blasts; Table 20 footnote
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 8a54053081dda5f66433b709d0558a47c109827c93099d06b208578e00016735
+  in_force: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+difference:
+  kind: timing
+  band: null
+  interior_points: []
+  note: With both peripheral readings at one percent and low marrow blasts, ICC classifies MDS with excess
+    blasts while WHO keeps the patient below the MDS-IB1 blood boundary.
+validity_conditions:
+- condition: Record separate specimens and the marrow blast percentage.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  quote: 1% documented on 2 occasions
+- condition: Apply the morphologic MDS branch after checking the genetic subtypes.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+  quote: MDS with increased blasts (MDS-IB)
+visit:
+  encounter: Specialty follow-up
+  reason_en: The marrow, blood counts and molecular findings are being reviewed together.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: bb9ac0a922f79493f4200c5aeb4556d39bfc6406769c8aff248e51d5c0f1adf8
+  evidence_file: g90a.json
+  evidence_row: 59
+fixed_context:
+  values:
+    peripheral-blasts-first: 1
+    peripheral-blasts-current: 1
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

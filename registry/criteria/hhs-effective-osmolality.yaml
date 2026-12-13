@@ -1,0 +1,145 @@
+schema_version: 1
+id: hhs-effective-osmolality
+specialty: endocrine
+claim:
+  label_en: Hyperosmolar hyperglycaemic state by effective osmolality
+  label_zh: 按有效渗透压判定高血糖高渗状态
+  type: present_disease
+  icd11: null
+population: Adults with diabetes assessed before treatment for hyperglycaemic dehydration, with plasma glucose 40.0 mmol/L
+  (720 mg/dL), serum urea 5.0 mmol/L, arterial pH 7.38, bicarbonate 22 mmol/L, blood β-hydroxybutyrate 0.5 mmol/L and
+  no other explanation for the findings.
+quantities:
+- id: main
+  name: Calculated effective osmolality
+  specimen_or_protocol: Calculated from the same pre-treatment serum sample as 2 × sodium (mmol/L) + glucose (mmol/L),
+    urea excluded (reporting grid 1 mOsm/kg).
+  unit: mOsm/kg
+  conversions: []
+criteria:
+- guideline:
+    body: Chinese Diabetes Society, Chinese Medical Association
+    title: 中国糖尿病防治指南（2024版）
+    year: 2024
+    jurisdiction: China
+    url: https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn115791-20241203-00705
+    retrieved_url: https://s3.cn-north-1.amazonaws.com.cn/cmas3/r/cms/tangniaobing/articleFiles/2025/17/01/1674-5809-17-01-003s.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>'
+      value: 300
+      unit: mOsm/kg
+    combine: single
+    timing: null
+    scope: HHS laboratory diagnosis with glucose at least 33.3 mmol/L, bicarbonate at least 15 mmol/L and β-hydroxybutyrate
+      below 3.0 mmol/L all met. Serum urea is fixed at 5.0 mmol/L, so total osmolality (effective + urea) exceeds 320
+      mOsm/kg only when effective osmolality already exceeds 315 mOsm/kg and the total-osmolality alternative never decides.
+  quote: 有效血浆渗透压>300 mOsm/（kg·H2O）
+  locator: 第十二章 糖尿病急性并发症，二、高渗性高血糖状态，（二）HHS的实验室诊断，第2条（期刊第51页，PDF第36页）
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: 21898d9e2c922f596c20b4614d4ec242b0a049495e7609906571e21a314f34c7
+  in_force: The CDS guideline page lists 中国糖尿病防治指南（2024版） as its current guideline (https://diab.cma.org.cn/cn/zhinangongshi.aspx,
+    checked 2026-12-11); published in Chin J Diabetes Mellitus 2025;17(1). The PDF is the article record's self-uri on
+    the CMA journal platform (cs.medjournals.cn), served from the platform's cmas3 file store.
+- guideline:
+    body: Japan Diabetes Society
+    title: 糖尿病診療ガイドライン2024
+    year: 2024
+    jurisdiction: Japan
+    url: https://www.jds.or.jp/modules/publication/index.php?content_id=40
+    retrieved_url: https://www.jds.or.jp/uploads/files/publications/gl2024/20.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>'
+      value: 320
+      unit: mOsm/kg
+    combine: single
+    timing: null
+    scope: Glucose above 600 mg/dL, arterial pH above 7.30, bicarbonate above 18 mEq/L and at most mild ketosis; effective
+      osmolality calculated as 2 × Na + glucose (mg/dL)/18.
+  quote: 高浸透圧血症（有効浸透圧で 320 mOsm/kg 超）
+  locator: 第20章 Q20-2【ポイント】（p. 448）
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: 514e66ad16a697523be333d02917739c05995887d57e14ac3b1e13ab8de2a854
+  in_force: The JDS publication index lists 糖尿病診療ガイドライン2024 as its latest practice guideline, with chapter PDFs that
+    incorporate the published errata (https://www.jds.or.jp/modules/publication/index.php?content_id=40, checked 2026-12-11).
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 300
+    upper: 320
+    lower_inclusive: false
+    upper_inclusive: true
+    unit: mOsm/kg
+  interior_points:
+  - 302
+  - 308
+  - 314
+  note: With glucose, acid–base and ketone criteria met and urea fixed at 5.0 mmol/L, CDS diagnoses HHS when effective
+    osmolality is above 300 mOsm/kg, while JDS requires more than 320 mOsm/kg.
+validity_conditions:
+- condition: Report effective osmolality calculated as 2 × serum sodium + glucose, without urea.
+  source_url: https://www.jds.or.jp/uploads/files/publications/gl2024/20.pdf
+  quote: 有効浸透圧は 2×血清 Na (mEq/L) +血糖 (mg/dL) /18 で計算される値を用いる
+- condition: Plasma glucose meets the Chinese laboratory criterion (fixed at 40.0 mmol/L, also above 600 mg/dL).
+  source_url: https://s3.cn-north-1.amazonaws.com.cn/cmas3/r/cms/tangniaobing/articleFiles/2025/17/01/1674-5809-17-01-003s.pdf
+  quote: 血糖≥33.3 mmol/L
+- condition: Arterial pH and bicarbonate exclude marked acidosis under JDS (fixed at pH 7.38 and bicarbonate 22 mmol/L).
+  source_url: https://www.jds.or.jp/uploads/files/publications/gl2024/20.pdf
+  quote: 動脈血 pH 7.30 超，HCO3− 18 mEq/L 超
+- condition: Serum bicarbonate meets the Chinese criterion (fixed at 22 mmol/L).
+  source_url: https://s3.cn-north-1.amazonaws.com.cn/cmas3/r/cms/tangniaobing/articleFiles/2025/17/01/1674-5809-17-01-003s.pdf
+  quote: 血清碳酸氢根≥15 mmol/L
+- condition: Blood ketones are low (β-hydroxybutyrate fixed at 0.5 mmol/L).
+  source_url: https://s3.cn-north-1.amazonaws.com.cn/cmas3/r/cms/tangniaobing/articleFiles/2025/17/01/1674-5809-17-01-003s.pdf
+  quote: 血 β⁃羟丁酸<3.0 mmol/L 或尿酮小于++
+- condition: Report serum urea (fixed at 5.0 mmol/L) so the Chinese total-osmolality alternative cannot decide the result.
+  source_url: https://s3.cn-north-1.amazonaws.com.cn/cmas3/r/cms/tangniaobing/articleFiles/2025/17/01/1674-5809-17-01-003s.pdf
+  quote: 血浆渗透压>320 mOsm/（kg·H2O）
+visit:
+  encounter: Acute care laboratory review
+  reason_en: Review the glucose, electrolyte and ketone results from the initial laboratory work.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g110verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: cfb500d73d50ad410aad1e6bab37e5f0340a3a1dca5d8c55c2baad892c0d3601
+  evidence_file: g110verify.json
+  evidence_row: 19
+fixed_context:
+  values: {}
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

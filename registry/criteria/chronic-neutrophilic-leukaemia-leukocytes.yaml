@@ -1,0 +1,126 @@
+schema_version: 1
+id: chronic-neutrophilic-leukaemia-leukocytes
+specialty: haematology
+claim:
+  label_en: Chronic neutrophilic leukaemia by leukocyte count with activating CSF3R
+  label_zh: 激活型CSF3R突变时按白细胞计数判定的慢性中性粒细胞白血病
+  type: present_disease
+  icd11: null
+population: Adults with an activating CSF3R mutation meet the shared marrow, blood differential and exclusion
+  criteria for chronic neutrophilic leukaemia.
+quantities:
+- id: white-cell-count
+  name: Total peripheral leukocyte count
+  specimen_or_protocol: Peripheral venous blood, complete blood count with differential.
+  unit: 10^9/L
+  conversions: []
+criteria:
+- guideline:
+    body: International Consensus Classification Clinical Advisory Committee
+    title: 'International Consensus Classification of Myeloid Neoplasms and Acute Leukemias: integrating
+      morphologic, clinical, and genomic data'
+    year: 2022
+    jurisdiction: International (ICC)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  statement:
+    operands:
+    - quantity: white-cell-count
+      comparator: '>='
+      value: 13
+      unit: 10^9/L
+    combine: single
+    timing: null
+    scope: Cases with an activating CSF3R mutation and the other diagnostic findings.
+  quote: ≥13 × 10 9 /L
+  locator: Table 6, diagnostic criteria for CNL, criterion 1 and footnote
+  locator_text: the ICC suggests lowering the key diagnostic threshold for leukocytosis from ≥25 to ≥13
+    × 10 9 /L
+  retrieved: '2026-12-05'
+  sha256: 8a54053081dda5f66433b709d0558a47c109827c93099d06b208578e00016735
+  in_force: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+- guideline:
+    body: WHO Classification of Tumours Editorial Board
+    title: 'The 5th edition of the World Health Organization Classification of Haematolymphoid Tumours:
+      Myeloid and Histiocytic/Dendritic Neoplasms'
+    year: 2022
+    jurisdiction: International (WHO)
+    url: https://www.nature.com/articles/s41375-022-01613-1
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+  statement:
+    operands:
+    - quantity: white-cell-count
+      comparator: '>='
+      value: 25
+      unit: 10^9/L
+    combine: single
+    timing: null
+    scope: Sustained mature neutrophilia with compatible marrow and no alternative cause.
+  quote: white blood cell count (WBC) ≥ 25 × 10 9 / L
+  locator: Myeloproliferative neoplasms, Chronic neutrophilic leukaemia
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 5d0159c5705a105afeb4758023d88092a6a200678a9294cd02695a56bb761305
+  in_force: https://publications.iarc.fr/Book-And-Report-Series/Who-Classification-Of-Tumours/Haematolymphoid-Tumours-2024
+difference:
+  kind: numeric_band
+  band:
+    quantity: white-cell-count
+    lower: 13
+    upper: 25
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: 10^9/L
+  interior_points:
+  - 15
+  - 19
+  - 23
+  note: At counts in the band an adult meeting the other criteria qualifies under ICC and falls below
+    the WHO cut-off.
+validity_conditions:
+- condition: Confirm an activating CSF3R mutation and report the mature neutrophil fraction and marrow
+    findings.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  quote: CSF3R T618I or another activating CSF3R mutation
+- condition: Document the granulocytic marrow proliferation and exclude reactive causes or competing myeloid
+    neoplasms.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+  quote: bone marrow hypercellularity due to neutrophilic granulocyte proliferation
+visit:
+  encounter: Specialty follow-up
+  reason_en: The marrow, blood counts and molecular findings are being reviewed together.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 463d5ebb34f199e9baeed4072d39c6c4960dedf29e53770a18becef13b805a03
+  evidence_file: g90a.json
+  evidence_row: 56
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

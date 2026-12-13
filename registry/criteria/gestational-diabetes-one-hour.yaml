@@ -1,0 +1,136 @@
+schema_version: 1
+id: gestational-diabetes-one-hour
+specialty: obstetrics-gynaecology
+claim:
+  label_en: Gestational diabetes by one-hour OGTT plasma glucose
+  label_zh: 妊娠期糖尿病的糖耐量试验糖负荷后一小时血糖标准
+  type: present_disease
+  icd11: null
+population: Pregnant adults at 24–28 weeks who qualify for a diagnostic 75-g OGTT under both guidelines and lack
+  overt diabetes, with other glucose measurements below all applicable cutoffs.
+quantities:
+- id: main
+  name: Plasma glucose
+  specimen_or_protocol: Venous plasma glucose one hour after a 75-g glucose load (reporting grid 0.1 mmol/L).
+  unit: mmol/L
+  conversions: []
+criteria:
+- guideline:
+    body: National Health Commission of the People’s Republic of China
+    title: 妊娠期糖尿病妇女体重增长推荐值标准（WS/T 828—2023）
+    year: 2023
+    jurisdiction: China
+    url: https://www.nhc.gov.cn/cms-search/downFiles/0a3f6e226b7c47089cf40eb54b7554a7.pdf
+    retrieved_url: https://www.nhc.gov.cn/cms-search/downFiles/0a3f6e226b7c47089cf40eb54b7554a7.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 10.0
+      unit: mmol/L
+    combine: single
+    timing: null
+    scope: The fasting and two-hour values are below all applicable cutoffs.
+  quote: 任何一项血糖值达到或超 过5.1 mmol/L、10.0 mmol/L、8.5 mmol/L
+  locator: §3.1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 00f3244f099e131ac83c4df705267407083526540624230731bb2e0ea4ec6de2
+  in_force: Issuer-published national health standard with its effective date and operative diagnostic definition
+    in §3.1. https://www.nhc.gov.cn/cms-search/downFiles/0a3f6e226b7c47089cf40eb54b7554a7.pdf
+- guideline:
+    body: Australasian Diabetes in Pregnancy Society
+    title: Australasian Diabetes in Pregnancy Society 2025 consensus recommendations for the screening, diagnosis
+      and classification of gestational diabetes
+    year: 2025
+    jurisdiction: Australia
+    url: https://www.mja.com.au/journal/2025/223/3/australasian-diabetes-pregnancy-society-adips-2025-consensus-recommendations
+    retrieved_url: https://www.mja.com.au/journal/2025/223/3/australasian-diabetes-pregnancy-society-adips-2025-consensus-recommendations
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 10.6
+      unit: mmol/L
+    combine: single
+    timing: null
+    scope: The fasting and two-hour values are below all applicable cutoffs.
+  quote: one‐hour plasma glucose (1hPG)≥10.6 mmol/L
+  locator: Recommendations, second point
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 58bd8d6e98e5d070268c633ad189ac84effd5f62ccd8d44bf45f98fdce07944b
+  in_force: The society’s published 2025 criteria update the 2014 consensus. https://www.mja.com.au/journal/2025/223/3/australasian-diabetes-pregnancy-society-adips-2025-consensus-recommendations
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 10.0
+    upper: 10.6
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: mmol/L
+  interior_points:
+  - 10.1
+  - 10.3
+  - 10.5
+  note: The Chinese standard diagnoses gestational diabetes from one-hour glucose within the band and ADIPS does
+    not.
+validity_conditions:
+- condition: Use the 75-g 2-hour OGTT for eligible patients.
+  source_url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+  quote: Use the 75-g 2-hour oral glucose tolerance test (OGTT) to test for gestational diabetes
+- condition: The Chinese standard uses the one-step test at 24–28 weeks.
+  source_url: https://www.nhc.gov.cn/cms-search/downFiles/0a3f6e226b7c47089cf40eb54b7554a7.pdf
+  quote: 孕妇在妊娠24周～28周行75 g葡萄糖耐量试验
+visit:
+  encounter: Antenatal laboratory review
+  reason_en: Go over the results of the oral glucose tolerance test performed at the scheduled prenatal visit.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 0b6faa075c746395db66e8b7bd8779df0821b3e01e486da5491fbabb1b4f942b
+  evidence_file: g89verify.json
+  evidence_row: 14
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts:
+  0:
+    guideline: 0
+    retrieved_url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+    sha256: 18e8558bb655e089e60d74bc9381acdeb6141852310bf4bda4bbc19b2e211898
+    retrieved: '2026-12-05'
+    locator: Applicability excerpt identified by its exact text
+    authority:
+      body: National Institute for Health and Care Excellence
+      title: 'Diabetes in pregnancy: management from preconception to the postnatal period (NG3)'
+      year: 2015
+      jurisdiction: United Kingdom
+      url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+      retrieved_url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations

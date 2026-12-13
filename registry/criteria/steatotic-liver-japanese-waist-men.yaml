@@ -1,0 +1,133 @@
+schema_version: 1
+id: steatotic-liver-japanese-waist-men
+specialty: gastro-hepatology
+claim:
+  label_en: Metabolic steatotic liver disease when one metabolic component qualifies
+  label_zh: 满足单一代谢组分的代谢相关脂肪性肝病
+  type: present_disease
+  icd11: null
+population: 'Japanese adult men with imaging-confirmed steatosis, alcohol below both limits, no alternative cause, and waist
+  circumference the only potentially qualifying cardiometabolic component Measure waist at the same anatomical site using
+  a documented protocol. Only waist can qualify: hold BMI below the applicable cutoffs and exclude qualifying glycaemia,
+  blood pressure, triglycerides, HDL, diagnoses and drug treatment routes.'
+quantities:
+- id: waist
+  name: Waist circumference
+  specimen_or_protocol: Standard standing waist circumference measured at a consistent anatomical site
+  unit: cm
+  conversions: []
+criteria:
+- guideline:
+    body: EASL/EASD/EASO
+    title: Clinical Practice Guidelines on the management of metabolic dysfunction-associated steatotic liver disease (MASLD)
+    year: 2024
+    jurisdiction: Europe
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11299976/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11299976/
+  statement:
+    operands:
+    - quantity: waist
+      comparator: '>='
+      value: 85
+      unit: cm
+    combine: single
+    timing: null
+    scope: 'Japanese adult men with imaging-confirmed steatosis, alcohol below both limits, no alternative cause, and waist
+      circumference the only potentially qualifying cardiometabolic component Measure waist at the same anatomical site
+      using a documented protocol. Only waist can qualify: hold BMI below the applicable cutoffs and exclude qualifying
+      glycaemia, blood pressure, triglycerides, HDL, diagnoses and drug treatment routes.'
+  quote: at least one cardiometabolic risk factor
+  locator: Table 3, ethnicity-specific waist
+  locator_text: ≥85 cm in men and ≥90 cm in women (Japanese)
+  retrieved: '2026-12-05'
+  sha256: 213abee232effa390eece069b45ad830d5eae5f94e299320108035b5e9290121
+  in_force: They update the multi-society NAFLD CPG released in 2016
+- guideline:
+    body: JSGE/JSH
+    title: Evidence-based clinical practice guidelines for metabolic dysfunction-associated steatotic liver disease (MASLD)
+      2026
+    year: 2026
+    jurisdiction: Japan
+    url: https://doi.org/10.1007/s00535-026-02408-2
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13219138/
+  statement:
+    operands:
+    - quantity: waist
+      comparator: '>'
+      value: 94
+      unit: cm
+    combine: single
+    timing: null
+    scope: 'Japanese adult men with imaging-confirmed steatosis, alcohol below both limits, no alternative cause, and waist
+      circumference the only potentially qualifying cardiometabolic component Measure waist at the same anatomical site
+      using a documented protocol. Only waist can qualify: hold BMI below the applicable cutoffs and exclude qualifying
+      glycaemia, blood pressure, triglycerides, HDL, diagnoses and drug treatment routes.'
+  quote: in individuals with at least one CMRF
+  locator: Table 1 and Fig. 1, PDF pp.2–3
+  locator_text: 'Men: > 94 cm, women: > 80 cm'
+  retrieved: '2026-12-05'
+  sha256: c0796f47d3f7232f96c930a731b340ddad5747ef29f9d91cd5369b937f5e1f18
+  in_force: 'Current JSGE/JSH third edition. https://pmc.ncbi.nlm.nih.gov/articles/PMC13219138/ Same societies'' diagnostic
+    notice: https://www.jsge.or.jp/news/20260202/'
+difference:
+  kind: numeric_band
+  band:
+    quantity: waist
+    lower: 85
+    upper: 94
+    lower_inclusive: true
+    upper_inclusive: true
+    unit: cm
+  interior_points:
+  - 86
+  - 89
+  - 92
+  note: EASL/EASD/EASO count waist circumference in this band for Japanese men, while JSGE/JSH's higher waist cutoff is
+    not met.
+validity_conditions:
+- condition: Document hepatic steatosis and exclude competing causes.
+  source_url: https://link.springer.com/content/pdf/10.1007/s00535-026-02408-2.pdf
+  quote: other causes of steatosis should be excluded
+visit:
+  encounter: clinical assessment
+  reason_en: Review documented liver steatosis alongside the cardiometabolic measurements.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: e6fcafc2a782e87789e7fdebfc509a9af75a3f02d42c5bfe2f2a0790348d96e9
+  evidence_file: g90a.json
+  evidence_row: 32
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts:
+  0:
+    guideline: 1
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13219138/
+    sha256: c0796f47d3f7232f96c930a731b340ddad5747ef29f9d91cd5369b937f5e1f18
+    retrieved: '2026-12-05'
+    locator: Applicability excerpt identified by its exact text

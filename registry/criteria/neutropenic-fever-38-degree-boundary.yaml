@@ -1,0 +1,108 @@
+schema_version: 1
+id: neutropenic-fever-38-degree-boundary
+specialty: infectious-disease
+claim:
+  label_en: Temperature criterion for fever-associated neutropenia
+  label_zh: 中性粒细胞减少伴发热的温度条件
+  type: lab_interpretation
+  icd11: null
+population: Adults undergoing anticancer treatment with ANC below 0.5 × 10⁹/L and no other signs or symptoms
+  of clinically significant sepsis.
+quantities:
+- id: temperature
+  name: Observed temperature during chemotherapy-associated neutropenia
+  specimen_or_protocol: Single contemporaneous measured temperature read to one decimal place
+  unit: °C
+  conversions: []
+criteria:
+- guideline:
+    body: Cancer Institute NSW/eviQ
+    title: 'Neutropenic fever: patient evaluation, risk assessment and immediate management, Version 7'
+    year: 2026
+    jurisdiction: Australia
+    url: https://www.eviq.org.au/clinical-resources/oncological-emergencies/123-neutropenic-fever-patient-evaluation-risk-as
+    retrieved_url: https://www.eviq.org.au/clinical-resources/oncological-emergencies/123-neutropenic-fever-patient-evaluation-risk-as
+  statement:
+    operands:
+    - quantity: temperature
+      comparator: '>='
+      value: 38
+      unit: °C
+    combine: single
+    timing: null
+    scope: Patient has qualifying neutropenia.
+  quote: Temperature of at least 38.0°C
+  locator: Definition, Neutropenic fever
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 3ce228a8fc23f2aa2357f94858d5f11028c60127f241765711325c4dd8810bbe
+  in_force: Version 7
+- guideline:
+    body: NICE
+    title: 'Neutropenic sepsis: prevention and management in people with cancer (CG151)'
+    year: 2024
+    jurisdiction: UK
+    url: https://www.nice.org.uk/guidance/cg151/chapter/Recommendations
+    retrieved_url: https://www.nice.org.uk/guidance/cg151/chapter/Recommendations
+  statement:
+    operands:
+    - quantity: temperature
+      comparator: '>'
+      value: 38
+      unit: °C
+    combine: single
+    timing: null
+    scope: Patient has qualifying neutropenia; evaluate the temperature-only arm.
+  quote: a temperature higher than 38 o C
+  locator: Recommendation 1.5.1.1, Diagnosis of neutropenic sepsis
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 340b16b3301ccf91d248041a230961f3635e19647df02640f5c33d9aaaab103d
+  in_force: https://www.nice.org.uk/guidance/cg151
+difference:
+  kind: boundary_inclusion
+  band: null
+  interior_points: []
+  note: At 38.0°C with qualifying neutropenia, eviQ's temperature criterion is met and the temperature-only
+    criterion in NICE CG151 is unmet.
+validity_conditions:
+- condition: Record current anticancer treatment and measured neutrophil count.
+  source_url: https://www.nice.org.uk/guidance/cg151/chapter/Recommendations
+  quote: patients having anticancer treatment whose neutrophil count is
+visit:
+  encounter: clinical assessment
+  reason_en: Review contemporaneous vital signs and the full blood count during anticancer treatment.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: f577085746546f1d9065c0a3f9810499b93e92b62f5221df5b98d04226deac26
+  evidence_file: g89verify.json
+  evidence_row: 74
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

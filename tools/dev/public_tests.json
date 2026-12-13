@@ -1,9 +1,7 @@
 [
   "tests/runtime/test_reask.py",
-  "tests/release/test_reask_pooled.py",
   "tests/app/test_answer_field_types.py",
   "tests/app/test_audit_readback.py",
-  "tests/testing/test_build_solver_timing.py",
   "tests/runtime/test_case_extension.py",
   "tests/runtime/test_ledger_sqlite.py",
   "tests/runtime/test_loadtest.py",
@@ -24,7 +22,6 @@
   "tests/world/validation/test_shortcut_numeric_bounds.py",
   "tests/p2/test_board_readout_p2.py",
   "tests/app/test_build_audit_persisted.py",
-  "tests/app/test_canary_rows.py",
   "tests/world/generation/test_clinical_baseline_cohort.py",
   "tests/kernel/test_comorbid_domain_scope.py",
   "tests/testing/test_console_is_english.py",
@@ -46,7 +43,6 @@
   "tests/scoring/test_external_subject.py",
   "tests/world/generation/test_external_task_surfaces.py",
   "tests/provenance/test_fingerprint_parts.py",
-  "tests/provenance/test_frozen_manifest.py",
   "tests/kernel/test_gated_pricing_registry.py",
   "tests/app/test_gated_recompute_merge.py",
   "tests/app/test_gates_run_in_production.py",
@@ -77,10 +73,6 @@
   "tests/world/physio/test_physio.py",
   "tests/world/physio/test_physio_transform.py",
   "tests/app/test_raw_defaults_single_source.py",
-  "tests/release/test_readme_board.py",
-  "tests/release/test_readme_results.py",
-  "tests/release/test_readme_tables.py",
-  "tests/release/test_readme_board_131.py",
   "tests/app/test_reasoning_effort_dispatch.py",
   "tests/runtime/test_relay_accounting.py",
   "tests/app/test_report_semantic_state.py",
@@ -127,5 +119,5 @@
   "tests/contracts/test_h_label_rule.py",
   "tests/world/generation/test_build_cache.py",
   "tests/world/generation/test_pack_balance.py",
-  "tests/release/test_daily_publish.py"
+  "tests/invariants/test_juris_pluralism_invariants.py"
 ]

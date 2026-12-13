@@ -1,0 +1,118 @@
+schema_version: 1
+id: malnutrition-six-month-weight-loss
+specialty: geriatrics
+claim:
+  label_en: Malnutrition by recent involuntary weight loss
+  label_zh: 近期非意愿性体重下降路径判定营养不良
+  type: present_disease
+  icd11: null
+population: Adults with documented six-month involuntary weight loss, BMI at least 22, adequate muscle mass,
+  positive nutritional screening and a documented GLIM etiologic criterion.
+quantities:
+- id: weight-loss
+  name: Unintentional percent body-weight loss
+  specimen_or_protocol: Measured weight change over the same six-month window
+  unit: '%'
+  conversions: []
+criteria:
+- guideline:
+    body: GLIM
+    title: 'GLIM consensus approach to diagnosis of malnutrition: A 5-year update'
+    year: 2025
+    jurisdiction: International
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12053077/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12053077/
+  statement:
+    operands:
+    - quantity: weight-loss
+      comparator: '>'
+      value: 5
+      unit: '%'
+    combine: single
+    timing: within 6 months
+    scope: Positive screen and established etiologic criterion.
+  quote: '>5% within past 6 mo'
+  locator: Table 5, Weight loss
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 100db8a95654e2dd627414e6f986760dbd6707d5254efe8a5964f9b4127d7307
+  in_force: 'GLIM consensus approach to diagnosis of malnutrition: A 5-year update'
+- guideline:
+    body: NICE
+    title: 'Nutrition support for adults: oral nutrition support, enteral tube feeding and parenteral nutrition
+      (CG32)'
+    year: 2017
+    jurisdiction: UK
+    url: https://www.nice.org.uk/guidance/cg32/chapter/Recommendations
+    retrieved_url: https://www.nice.org.uk/guidance/cg32/chapter/Recommendations
+  statement:
+    operands:
+    - quantity: weight-loss
+      comparator: '>'
+      value: 10
+      unit: '%'
+    combine: single
+    timing: within 3 to 6 months
+    scope: Adults whose BMI does not meet the isolated or combined low-BMI pathway.
+  quote: unintentional weight loss greater than 10% within the last 3 to 6 months
+  locator: Recommendation 1.3.1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: c803505044a62df75abda167c3a8a572744ad9b1eb72f5d04b99f8f532a9c987
+  in_force: https://www.nice.org.uk/guidance/cg32
+difference:
+  kind: numeric_band
+  band:
+    quantity: weight-loss
+    lower: 5
+    upper: 10
+    lower_inclusive: false
+    upper_inclusive: true
+    unit: '%'
+  interior_points:
+  - 6
+  - 7
+  - 9
+  note: GLIM diagnoses malnutrition on the weight-loss route with the documented etiologic factor in this
+    band, while NICE CG32's isolated weight-loss criterion is not met.
+validity_conditions:
+- condition: Document the etiologic criterion and assess all five criteria.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12053077/
+  quote: All five criteria should be assessed.
+visit:
+  encounter: clinical assessment
+  reason_en: Review a documented serial weight trend and nutrition assessment.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: effb0a0fe11d23835478b1f8d0c63f5d4d4aa747d9ed07fc757a8a819ada4f8c
+  evidence_file: g89verify.json
+  evidence_row: 72
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2017
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

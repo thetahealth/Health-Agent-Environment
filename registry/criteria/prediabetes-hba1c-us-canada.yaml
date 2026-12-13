@@ -1,0 +1,148 @@
+schema_version: 1
+id: prediabetes-hba1c-us-canada
+specialty: endocrine
+claim:
+  label_en: Prediabetes by HbA1c
+  label_zh: 按糖化血红蛋白判定糖尿病前期
+  type: stage_or_phenotype
+  icd11: null
+population: Nonpregnant adults without known or suspected diabetes (including suspected type 1 diabetes) who have
+  one HbA1c result from an NGSP-certified, DCCT-standardized laboratory assay, a fasting plasma glucose below 5.6
+  mmol/L, no 75-g OGTT, and no condition that affects the accuracy of HbA1c (such as anaemia, haemoglobinopathy,
+  altered red-cell turnover, recent transfusion or pregnancy).
+quantities:
+- id: main
+  name: Glycated haemoglobin (HbA1c)
+  specimen_or_protocol: Venous whole-blood HbA1c measured in a laboratory with an NGSP-certified method standardized
+    to the DCCT assay (reporting grid 0.1%).
+  unit: '%'
+  conversions: []
+criteria:
+- guideline:
+    body: American Diabetes Association Professional Practice Committee for Diabetes
+    title: '2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2026'
+    year: 2026
+    jurisdiction: United States
+    url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+    retrieved_url: https://web.archive.org/web/20261202190816id_/https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 5.7
+      unit: '%'
+    - quantity: main
+      comparator: <=
+      value: 6.4
+      unit: '%'
+    combine: all
+    timing: null
+    scope: Nonpregnant individuals; fasting plasma glucose below 5.6 mmol/L and no 2-hour OGTT value, so HbA1c is
+      the only prediabetes criterion in play.
+  quote: A1C 5.7–6.4% (39–47 mmol/mol)
+  locator: Diabetes Care p. S28, Table 2.2, A1C row
+  locator_text: null
+  retrieved: '2026-12-12'
+  sha256: a70ce9e983552cde78fedeef76ff013e4b8394293254550206ca5b66ce458b0d
+  in_force: The ADA current Standards of Care index lists the 2026 edition. No later edition or living update changing
+    Table 2.2 was located on the review date. https://professional.diabetes.org/standards-of-care
+- guideline:
+    body: Diabetes Canada Clinical Practice Guidelines Expert Committee
+    title: 'Chapter 3: Definition, Classification and Diagnosis of Diabetes, Prediabetes and Metabolic Syndrome
+      (Diabetes Canada 2018 Clinical Practice Guidelines)'
+    year: 2018
+    jurisdiction: Canada
+    url: https://www.diabetes.ca/for-professionals/full-guidelines/chapter-3
+    retrieved_url: https://www.ckdpathway.ca/Content/pdfs/cpg-2018-full-en.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 6.0
+      unit: '%'
+    - quantity: main
+      comparator: <=
+      value: 6.4
+      unit: '%'
+    combine: all
+    timing: null
+    scope: Adults, in the absence of factors that affect the accuracy of A1C and not in suspected type 1 diabetes;
+      fasting plasma glucose below 6.1 mmol/L and no 2-hour OGTT value, so A1C is the only prediabetes criterion
+      in play.
+  quote: A1C 6.0%–6.4% (for use in adults in the absence of factors that affect the accuracy of A1C
+  locator: Can J Diabetes p. S13 (PDF p. 30), recommendation 2(c); Prediabetes section and Table 5
+  locator_text: null
+  retrieved: '2026-12-12'
+  sha256: 2bbc3e9dd25fbaa5b887f5c489f9870a0bca74648af39d1a3fc5a20698d50de1
+  in_force: Chapter 3 of the 2018 guidelines is the version served in Diabetes Canada's current full-guidelines
+    library, with no later replacement chapter. https://www.diabetes.ca/for-professionals/full-guidelines/chapter-3
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 5.7
+    upper: 6.0
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: '%'
+  interior_points:
+  - 5.7
+  - 5.8
+  - 5.9
+  note: The ADA classifies an HbA1c within the band as prediabetes and Diabetes Canada does not. The band's lower
+    endpoint 5.7% is the ADA's stated lower limit and lies inside the band.
+validity_conditions:
+- condition: HbA1c is measured with an NGSP-certified method traceable to the DCCT reference assay.
+  source_url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+  quote: The A1C test should be performed using a method that is certified by the National Glycohemoglobin Standardization
+    Program (NGSP)
+- condition: HbA1c is measured with a validated assay standardized to the NGSP-DCCT reference.
+  source_url: https://www.ckdpathway.ca/Content/pdfs/cpg-2018-full-en.pdf
+  quote: A1C must be measured using a validated assay standardized to the National Glycohemoglobin Standardization
+    Program—Diabetes Control and Complications Trial reference
+- condition: Use a venous whole-blood sample for HbA1c in this shared laboratory protocol.
+  source_url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+  quote: Requires whole-blood sample
+- condition: Separate venous plasma immediately after the fasting blood draw and analyse promptly.
+  source_url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+  quote: plasma must be separated immediately or samples must be kept on ice to prevent glycolysis
+visit:
+  encounter: Primary care laboratory review
+  reason_en: Review the blood test results from a routine health check.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g114verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: ccd6ebd9b5fa033a1ad9bbd70d9fd7cae086b6e88121213b3dde4d9a66326a5c
+  evidence_file: g114verify.json
+  evidence_row: 3
+fixed_context:
+  values: {}
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: classification or staging
+  edition:
+    first_published: 2018
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

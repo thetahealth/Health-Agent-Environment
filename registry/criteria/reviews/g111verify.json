@@ -1,0 +1,25 @@
+{
+  "rows": {
+    "blood-hypereosinophilia-repeat-interval": {
+      "date": "2026-12-12",
+      "line": 3,
+      "migration_sha256": "5b8911aadfc16b6a8af0710dc98ca575ad22bd462a13f38bbd3e23ceca0ca565",
+      "reviewed_sha256": "47d0f4125937329984c8f0c199963532bedb450427dfadf857fada8b982826e0",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "4e252d9af4f459ae7d56b70133b7347867c024fc2881942ce9022000c0b180c3"
+    },
+    "fasting-non-hdl-high-japan-china": {
+      "date": "2026-12-12",
+      "line": 4,
+      "migration_sha256": "10734bfd2af332410b9c68e80e0ef36603753d40e1a69d324ba54eb21e5f6f1b",
+      "reviewed_sha256": "b9067b503b90c320d2309e506d96c067fd874633c609f4fe43c111c1a37ad686",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "915637fb8e4bf5b0380af4eafa84f570dc453c8738981422808d342a104b91b1"
+    }
+  },
+  "run_id": "g111verify",
+  "verdicts_file": "g111verify-20261212/VERDICTS.tsv",
+  "verdicts_sha256": "34532360d97db79b2b7af1f7cfc5fc1012b0331e561cfe2140bc314103ee7307"
+}

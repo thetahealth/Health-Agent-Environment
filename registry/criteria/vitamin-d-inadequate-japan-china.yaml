@@ -1,0 +1,135 @@
+schema_version: 1
+id: vitamin-d-inadequate-japan-china
+specialty: endocrine
+claim:
+  label_en: Serum 25-hydroxyvitamin D below the lower reference limit for sufficiency
+  label_zh: 血清25-羟基维生素D低于充足状态的参考下限
+  type: lab_interpretation
+  icd11: null
+population: Nonpregnant, nonlactating adults with total serum 25(OH)D measured from fasting venous blood using standardised
+  LC-MS/MS under WS/T 677–2020, Annexes A and B.
+quantities:
+- id: main
+  name: Serum 25-hydroxyvitamin D
+  specimen_or_protocol: Total serum 25(OH)D (25(OH)D2 plus 25(OH)D3) measured from fasting venous blood by standardised
+    LC-MS/MS, collected and handled under WS/T 677–2020 Annexes A and B (reporting grid 1 ng/mL).
+  unit: ng/mL
+  conversions: []
+criteria:
+- guideline:
+    body: Japan Endocrine Society and Japanese Society for Bone and Mineral Research expert panel
+    title: Assessment criteria for vitamin D deficiency/insufficiency in Japan (Endocr J 2017;64(1):1-6)
+    year: 2017
+    jurisdiction: Japan
+    url: https://www.jstage.jst.go.jp/article/endocrj/64/1/64_EJ16-0548/_article
+    retrieved_url: https://www.jstage.jst.go.jp/article/endocrj/64/1/64_EJ16-0548/_pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: <
+      value: 30
+      unit: ng/mL
+    combine: single
+    timing: null
+    scope: Adults; the panel notes that different criteria may be needed for children and pregnant or lactating
+      women. The shared specimen is fasting venous serum measured by standardised LC-MS/MS.
+  quote: Serum 25(OH)D level less than 30 ng/mL is considered to be not vitamin D sufficient.
+  locator: p. 2, Table 1, criterion 2 and subcriteria a–b
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: 7cccf0a09f325b8ed3263c63a2e0536a1efa5dafb06d2ef6f40dc26a807e099c
+  in_force: First (and so far only) version of the Japanese assessment criteria, published in the Japan Endocrine
+    Society journal; no revision found on the retrieval date. https://www.jstage.jst.go.jp/article/endocrj/64/1/64_EJ16-0548/_article
+- guideline:
+    body: National Health Commission of the People’s Republic of China
+    title: 人群维生素D缺乏筛查方法（WS/T 677—2020）
+    year: 2020
+    jurisdiction: China
+    url: https://www.nhc.gov.cn/fzs/c100048/202005/69a4ae35ff314ebbb34d281196a6dc87/files/1733125339208_57791.pdf
+    retrieved_url: https://www.nhc.gov.cn/fzs/c100048/202005/69a4ae35ff314ebbb34d281196a6dc87/files/1733125339208_57791.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: <
+      value: 20
+      unit: ng/mL
+    combine: single
+    timing: null
+    scope: The Chinese binary comparison uses the normal reference interval in §4, Table 1. At 12 ng/mL §3.3 and
+      Table 1 differ on the insufficiency subcategory. The shared specimen is fasting venous serum measured by standardized
+      Annex B LC-MS/MS.
+  quote: 人群维生素D营养状况判定指标及参考判定值见表1。
+  locator: §4 and Table 1, 正常, ng/mL column; note the §3.3 wording at 12 ng/mL
+  locator_text: ≥20
+  retrieved: '2026-12-12'
+  sha256: 374d5a450c23bdcb9a177923d967a63784d8a4e34a5b640d96d84d660794d89b
+  in_force: National Health Commission industry standard WS/T 677—2020, effective 2020-11-01; the national standards
+    catalogue lists it as current. https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=A701D7A974CFA3B7E05397BE0A0AEB89
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 20
+    upper: 30
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: ng/mL
+  interior_points:
+  - 22
+  - 25
+  - 28
+  note: In [20,30) ng/mL the result is below Japan’s sufficiency limit and meets the Chinese Table 1 normal reference
+    limit. The Chinese subcategory at 12 ng/mL is disputed between §3.3 and Table 1.
+validity_conditions:
+- condition: The patient is an adult who is not pregnant or lactating.
+  source_url: https://www.jstage.jst.go.jp/article/endocrj/64/1/64_EJ16-0548/_pdf
+  quote: Different criteria may be needed for children and pregnant or lactating women.
+- condition: The result is total 25(OH)D, covering both 25(OH)D2 and 25(OH)D3.
+  source_url: https://www.nhc.gov.cn/fzs/c100048/202005/69a4ae35ff314ebbb34d281196a6dc87/files/1733125339208_57791.pdf
+  quote: 主要包括两种形式：25(OH)D2、25(OH)D3
+- condition: Collect fasting venous blood and prepare a serum sample using the national standard's Annex A.
+  source_url: https://www.nhc.gov.cn/fzs/c100048/202005/69a4ae35ff314ebbb34d281196a6dc87/files/1733125339208_57791.pdf
+  quote: 血液标本的采集：空腹静脉血
+- condition: Measure total serum 25(OH)D by standardised LC-MS/MS under Annex B.
+  source_url: https://www.nhc.gov.cn/fzs/c100048/202005/69a4ae35ff314ebbb34d281196a6dc87/files/1733125339208_57791.pdf
+  quote: 第一法：液相色谱串联质谱法
+visit:
+  encounter: Primary care laboratory review
+  reason_en: Review the blood test results from a routine health check that included vitamin D.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g113verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: 436db0b4202a3c253daef214bae1eb2369f376aa63988a851ed3b5c8565edec2
+  evidence_file: g113verify.json
+  evidence_row: 6
+fixed_context:
+  values: {}
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2017
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: classification or staging
+  edition:
+    first_published: 2020
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

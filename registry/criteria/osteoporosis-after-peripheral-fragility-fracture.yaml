@@ -1,0 +1,122 @@
+schema_version: 1
+id: osteoporosis-after-peripheral-fragility-fracture
+specialty: rheumatology-bone
+claim:
+  label_en: Osteoporosis classification after a distal radius fragility fracture
+  label_zh: 桡骨远端脆性骨折后的骨质疏松判定
+  type: stage_or_phenotype
+  icd11: null
+population: Postmenopausal adults older than 50 with a low-trauma distal radius fracture, no hip or vertebral fracture,
+  no secondary cause and interpretable DXA.
+quantities:
+- id: age
+  name: Age
+  specimen_or_protocol: Age in completed years at fracture
+  unit: years
+  conversions: []
+- id: yam
+  name: Bone density relative to young adult mean
+  specimen_or_protocol: DXA bone mineral density as percent of the Japanese young adult mean
+  unit: '%'
+  conversions: []
+criteria:
+- guideline:
+    body: Royal Australian College of General Practitioners / Healthy Bones Australia
+    title: 2024 guideline for osteoporosis management and fracture prevention in postmenopausal women and men over
+      50 years of age
+    year: 2024
+    jurisdiction: Australia
+    url: https://www.mja.com.au/journal/2025/222/9/2024-royal-australian-college-general-practitioners-and-healthy-bones-australia
+    retrieved_url: https://www.mja.com.au/journal/2025/222/9/2024-royal-australian-college-general-practitioners-and-healthy-bones-australia
+  statement:
+    operands:
+    - quantity: age
+      comparator: '>'
+      value: 50
+      unit: years
+    combine: single
+    timing: null
+    scope: A presumptive osteoporosis diagnosis applies to the qualifying postmenopausal adult with a minimal-trauma
+      fracture.
+  quote: All individuals over the age of 50 years who sustain a fracture following minimal trauma
+  locator: Box 1, recommendation 1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 07978e0783f612edbc2276feacbae7867770e7ff6048f5eb93743c8c7ad47284
+  in_force: Current 2024 guideline and its published recommendations, listed by the Royal Australian College of
+    General Practitioners. https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/osteoporosis
+- guideline:
+    body: Japan Osteoporosis Society / Japanese Society for Bone and Mineral Research and partners
+    title: 骨粗鬆症の予防と治療ガイドライン2025年版
+    year: 2025
+    jurisdiction: Japan
+    url: https://www.josteo.com/data/publications/guideline/2025_01.pdf
+    retrieved_url: https://www.josteo.com/data/publications/guideline/2025_01.pdf
+  statement:
+    operands:
+    - quantity: yam
+      comparator: <
+      value: 80
+      unit: '%'
+    combine: single
+    timing: null
+    scope: Postmenopausal adults older than 50 with a low-trauma distal radius fracture, no hip or vertebral fracture,
+      no secondary cause and interpretable DXA.
+  quote: 'その他の脆弱性骨折 #3 あり，骨密度 #4 が YAM の 80% 未満'
+  locator: 第2章D，表2-3，その他の脆弱性骨折
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 442a89bf3737e691afaf8715815e5bee6170b6e4a78d57a4f4eb72a0408e329f
+  in_force: Current 2025 Japanese osteoporosis guideline posted by the issuing society. https://www.josteo.com/data/publications/guideline/2025_01.pdf
+difference:
+  kind: structural
+  band: null
+  interior_points: []
+  note: For a postmenopausal adult over 50 with the same minimal-trauma distal radius fracture and DXA at or above
+    80% of YAM, the Australian guideline supports a presumptive diagnosis while the Japanese guideline’s peripheral-fracture
+    route additionally requires low bone density.
+validity_conditions:
+- condition: Specify mechanism and confirm that trauma was minimal.
+  source_url: https://www.mja.com.au/journal/2025/222/9/2024-royal-australian-college-general-practitioners-and-healthy-bones-australia
+  quote: such as a fall from standing height, or less
+- condition: Exclude other causes of decreased bone density and secondary osteoporosis.
+  source_url: https://www.josteo.com/data/publications/guideline/2025_01.pdf
+  quote: 続発性骨粗鬆症の原因を認めないことを前提
+visit:
+  encounter: Fracture follow-up
+  reason_en: Review the injury mechanism and the completed bone-density report.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 2219fb98706adee606087a58d54c78fff0d94d1197f89b07cf46fd3058e68a3e
+  evidence_file: g89verify.json
+  evidence_row: 26
+fixed_context:
+  values:
+    age: 51
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

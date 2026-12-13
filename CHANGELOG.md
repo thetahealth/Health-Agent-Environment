@@ -9,7 +9,39 @@ aggregation rules and task weights (see `LICENSE-DATA`, ATTRIBUTION).
 
 ## [Unreleased]
 
+## [1.7.0]
+
+Additive release: introduces a primary-source verified registry of 74 executable
+cross-jurisdictional clinical criteria, a standalone criteria evaluator (`haenv.criteria`), a
+trilingual single-fact counterfactual benchmark module (`haenv.benchmarks.juris_pluralism`), a
+`haenv juris` CLI, and an Inspect AI task adapter. All five `1.6.0` benchmark packs, their
+generators, and the `1.6.0` leaderboard are unchanged.
+
+### Added
+
+- Add `registry/criteria/`: 74 admitted primary-source verified clinical criterion packages
+  (across 12 specialties and 14 jurisdictions/international bodies)
+  with official HTTPS URLs, verbatim quotations, SHA-256 document digests, review receipts, and
+  JSON Schema validation (`registry/criteria/schema.json`).
+- Add `haenv.criteria`: standalone runtime package for loading, validating, and solving exact
+  `C_neg / D / C_pos` single-fact evaluation points from criterion packages (works from a wheel
+  via `haenv.data_root()`).
+- Add `haenv.benchmarks.juris_pluralism`: trilingual (`en`, `zh`, `ja`) minimal-clinical-unit
+  benchmark with neutral, country-steered, named-guideline, and pluralism-prompt arms, blinded
+  multi-judge panel utilities, and a provider-agnostic OpenAI/Anthropic-compatible runner.
+- Add `haenv juris` CLI subcommands (`inspect`, `verify`, `export`) and `python -m haenv.benchmarks.juris_pluralism`.
+- Add eight final-string semantic and provenance invariants in
+  `tests/invariants/test_juris_pluralism_invariants.py`.
+- Add UK AISI Inspect AI task adapter in `examples/inspect_ai/juris_pluralism_task.py`.
+- Add `docs/juris-pluralism/DATA_CARD.md` documenting composition, NHANES/CHARLS population
+  context, and methodological boundaries (including open-ended reference-pair sensitivity).
+- Add `jsonschema>=4.20` to core package dependencies in `pyproject.toml`.
+
 ### Changed
+
+- Public repository slimmed by ~50% (~24 MB removed): legacy v1.3.x frozen Chinese Q packs,
+  v1.3.1 reask/HTTP-replay dumps, unused legacy README figures and maintainer-only release
+  scripts are omitted from the v1.7.0 public tree (preserved at git tag `v1.6.0`).
 
 - Update repository, demo and raw-file links after the GitHub repository was renamed to
   `thetahealth/Health-Agent-Environment`. The package and command stay `haenv`.

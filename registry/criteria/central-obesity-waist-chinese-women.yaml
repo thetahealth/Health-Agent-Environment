@@ -1,0 +1,123 @@
+schema_version: 1
+id: central-obesity-waist-chinese-women
+specialty: endocrine
+claim:
+  label_en: Central obesity by waist circumference in Chinese women
+  label_zh: 中国女性按腰围判定中心型肥胖
+  type: stage_or_phenotype
+  icd11: null
+population: Nonpregnant adult women of Chinese background without an abdominal condition that distorts waist circumference.
+quantities:
+- id: main
+  name: Waist circumference
+  specimen_or_protocol: Standardized standing abdominal waist circumference measured at the midpoint between lower
+    rib and iliac crest (reporting grid 1 cm).
+  unit: cm
+  conversions: []
+criteria:
+- guideline:
+    body: International Diabetes Federation
+    title: The IDF consensus worldwide definition of the metabolic syndrome
+    year: 2006
+    jurisdiction: International
+    url: https://idf.org/news-and-resources/resources/idf-consensus-worldwide-definition-of-the-metabolic-syndrome/
+    retrieved_url: https://media.idf.org/media/uploads/2023/05/attachments-30.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 80
+      unit: cm
+    combine: single
+    timing: null
+    scope: Nonpregnant adult women of Chinese background without an abdominal condition that distorts waist circumference.
+  quote: Female ≥ 80 cm
+  locator: Table 2, Chinese female waist circumference threshold
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 436704b8d00c553fd596122ae93074a0706eefd80334906d08f4a14466f503be
+  in_force: IDF’s resource catalogue still publishes the consensus definition; the later joint harmonized paper
+    keeps the Chinese female waist cut point. https://idf.org/news-and-resources/resources/idf-consensus-worldwide-definition-of-the-metabolic-syndrome/
+- guideline:
+    body: National Health Commission of the People’s Republic of China
+    title: 体重管理指导原则（2024年版）
+    year: 2024
+    jurisdiction: China
+    url: https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf
+    retrieved_url: https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 85
+      unit: cm
+    combine: single
+    timing: null
+    scope: Nonpregnant adult women of Chinese background without an abdominal condition that distorts waist circumference.
+  quote: 中心型肥胖 腰围≥90cm 腰围≥85cm
+  locator: 附表2，根据腰围对成人中心型肥胖分类，女性
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 7a801bfd1cb5a40653a99f731aeaf7c061be63d7d983ff35415d450eeef3d02c
+  in_force: Current edition posted by the National Health Commission and using the national adult weight classification.
+    https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 80
+    upper: 85
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: cm
+  interior_points:
+  - 81
+  - 82
+  - 84
+  note: The IDF waist criterion classifies central obesity at these values in a Chinese woman and the Chinese national
+    standard does not.
+validity_conditions:
+- condition: Record sex and the measured waist circumference.
+  source_url: https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf
+  quote: 脂肪在腹部蓄积过多称为中心型肥胖，可根据腰围直 接判定
+- condition: Apply the ancestry-specific cutoff.
+  source_url: https://media.idf.org/media/uploads/2023/05/attachments-30.pdf
+  quote: Ethnic specific values for waist circumference
+visit:
+  encounter: Metabolic assessment
+  reason_en: Review the measured waist circumference recorded at the assessment.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: d27d8f7a1ba7480cf03acec7c91911b38eb75de7baa35aae1d4c9137389bd0fe
+  evidence_file: g89verify.json
+  evidence_row: 7
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2006
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

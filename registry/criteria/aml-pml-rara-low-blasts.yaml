@@ -1,0 +1,127 @@
+schema_version: 1
+id: aml-pml-rara-low-blasts
+specialty: haematology
+claim:
+  label_en: Acute promyelocytic leukaemia with PML::RARA in a low-blast specimen
+  label_zh: 低原始细胞标本中伴PML::RARA融合的急性早幼粒细胞白血病
+  type: present_disease
+  icd11: null
+population: Adults with morphologically demonstrable myeloid disease driven by PML::RARA have both peripheral
+  blood and marrow blast or blast-equivalent percentages below the ICC minimum, with competing entities
+  excluded.
+quantities:
+- id: max-blast-percentage
+  name: Blasts and qualifying abnormal promyelocytes, higher of peripheral blood or marrow percentages
+  specimen_or_protocol: Compare morphologic differentials from peripheral blood and bone marrow; include
+    genetic-subtype-specific blast equivalents.
+  unit: '%'
+  conversions: []
+- id: molecular-morphologic-route
+  name: Disease-defining genetic alteration with concordant morphology
+  specimen_or_protocol: Cytogenetic or molecular confirmation with clinicopathologic correlation.
+  unit: category
+  conversions: []
+criteria:
+- guideline:
+    body: International Consensus Classification Clinical Advisory Committee
+    title: 'International Consensus Classification of Myeloid Neoplasms and Acute Leukemias: integrating
+      morphologic, clinical, and genomic data'
+    year: 2022
+    jurisdiction: International (ICC)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  statement:
+    operands:
+    - quantity: max-blast-percentage
+      comparator: '>='
+      value: 10
+      unit: '%'
+    combine: single
+    timing: null
+    scope: Genetically defined myeloid disease driven by PML::RARA.
+  quote: 'PML :: RARA ≥ 10%'
+  locator: Table 25, Classification of AML with percentage of blasts required for diagnosis
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 8a54053081dda5f66433b709d0558a47c109827c93099d06b208578e00016735
+  in_force: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+- guideline:
+    body: WHO Classification of Tumours Editorial Board
+    title: 'The 5th edition of the World Health Organization Classification of Haematolymphoid Tumours:
+      Myeloid and Histiocytic/Dendritic Neoplasms'
+    year: 2022
+    jurisdiction: International (WHO)
+    url: https://www.nature.com/articles/s41375-022-01613-1
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+  statement:
+    operands:
+    - quantity: molecular-morphologic-route
+      comparator: ==
+      value: 'PML :: RARA'
+      unit: category
+    combine: single
+    timing: null
+    scope: Disease morphology and molecular findings support PML::RARA as the driver.
+  quote: eliminating blast cutoffs for most AML types with defining genetic alterations
+  locator: Acute myeloid leukaemia, defining genetic abnormalities, and Table 7
+  locator_text: 'PML :: RARA'
+  retrieved: '2026-12-05'
+  sha256: 5d0159c5705a105afeb4758023d88092a6a200678a9294cd02695a56bb761305
+  in_force: https://publications.iarc.fr/Book-And-Report-Series/Who-Classification-Of-Tumours/Haematolymphoid-Tumours-2024
+difference:
+  kind: structural
+  band: null
+  interior_points: []
+  note: With the defining lesion and compatible disease morphology, WHO allows diagnosis below the ICC
+    blast minimum.
+validity_conditions:
+- condition: Confirm that the defining molecular finding drives the morphologically documented myeloid
+    disease.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+  quote: correlation between morphologic findings and the molecular genetic studies
+- condition: Include morphologic blast percentages in both peripheral blood and bone marrow.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  quote: in the blood or marrow for such a diagnosis
+visit:
+  encounter: Specialty follow-up
+  reason_en: The marrow, blood counts and molecular findings are being reviewed together.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: fe55ba4bb1af17d14260dfb3e353c921d5b40f41c28790c9b1682f783407b867
+  evidence_file: g90a.json
+  evidence_row: 41
+fixed_context:
+  values:
+    molecular-morphologic-route: 'PML :: RARA'
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges:
+    max-blast-percentage:
+      lower_exclusive: 0
+      upper_exclusive: 10
+categories:
+  molecular-morphologic-route:
+  - 'PML :: RARA'
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

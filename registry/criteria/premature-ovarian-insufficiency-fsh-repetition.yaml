@@ -1,0 +1,127 @@
+schema_version: 1
+id: premature-ovarian-insufficiency-fsh-repetition
+specialty: obstetrics-gynaecology
+claim:
+  label_en: Premature ovarian insufficiency by FSH repetition
+  label_zh: 按FSH重复检测判定早发性卵巢功能不全
+  type: present_disease
+  icd11: null
+population: Adults younger than 40 with compatible persistent disordered cycles, no pregnancy or hormone interference and
+  an unequivocally elevated pretreatment FSH result Document at least four months of spontaneous amenorrhoea or irregular
+  cycles and a first FSH concentration greater than 25 IU/L. Apply the single-result route only when the diagnosis is clear.
+quantities:
+- id: main
+  name: Number of qualifying FSH blood samples
+  specimen_or_protocol: Count of separate elevated serum FSH results; where repeated, collect 4–6 weeks apart
+  unit: samples
+  conversions: []
+criteria:
+- guideline:
+    body: ESHRE / ASRM / CRE WHiRL / International Menopause Society
+    title: 'Evidence-based guideline: premature ovarian insufficiency'
+    year: 2024
+    jurisdiction: International
+    url: https://doi.org/10.1093/hropen/hoae065
+    retrieved_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11631070/fullTextXML
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 1
+      unit: samples
+    combine: single
+    timing: null
+    scope: Adults younger than 40 with compatible persistent disordered cycles, no pregnancy or hormone interference and
+      an unequivocally elevated pretreatment FSH result Document at least four months of spontaneous amenorrhoea or irregular
+      cycles and a first FSH concentration greater than 25 IU/L. Apply the single-result route only when the diagnosis is
+      clear.
+  quote: only one elevated FSH >25 IU is required for diagnosis of POI
+  locator: Discussion, Summary of key recommendations; Box 1 criteria
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 98a47e61288e676d2e28b4853ba61dd3e7b52daa6304f58626645fd9b1c4237f
+  in_force: ESHRE’s current guideline is the 2024 joint update. https://www.eshre.eu/guideline/POI
+- guideline:
+    body: National Institute for Health and Care Excellence
+    title: 'Menopause: identification and management (NG23)'
+    year: 2015
+    jurisdiction: United Kingdom
+    url: https://www.nice.org.uk/guidance/ng23/chapter/recommendations
+    retrieved_url: https://www.nice.org.uk/guidance/ng23/chapter/recommendations
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 2
+      unit: samples
+    combine: single
+    timing: Two blood draws four to six weeks apart
+    scope: Adults younger than 40 with compatible persistent disordered cycles, no pregnancy or hormone interference and
+      an unequivocally elevated pretreatment FSH result Document at least four months of spontaneous amenorrhoea or irregular
+      cycles and a first FSH concentration greater than 25 IU/L. Apply the single-result route only when the diagnosis is
+      clear.
+  quote: elevated follicle stimulating hormone (FSH) levels on 2 blood samples taken 4 to 6 weeks apart
+  locator: Recommendation 1.7.2
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 4feb361bb4bb3e37407ce7e638105b9556892869d4a177409899c0d665f10117
+  in_force: NICE current NG23 recommendations retain the two-sample recommendation in the premature ovarian insufficiency
+    section. https://www.nice.org.uk/guidance/ng23/chapter/recommendations
+difference:
+  kind: timing
+  band: null
+  interior_points: []
+  note: With a clear clinical picture and one unequivocally high FSH, the joint guideline can confirm premature ovarian
+    insufficiency while NICE requires a second elevated sample.
+validity_conditions:
+- condition: Document symptoms and menstrual history.
+  source_url: https://www.nice.org.uk/guidance/ng23/chapter/recommendations
+  quote: menopause-associated symptoms, including no or infrequent periods (taking into account whether the person has had
+    a hysterectomy)
+- condition: The joint guideline repeats FSH when the initial diagnosis is uncertain.
+  source_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11631070/fullTextXML
+  quote: if there is diagnostic uncertainty
+- condition: Check that spontaneous menstrual dysfunction has persisted for the required interval, exclude pregnancy and
+    assess hormonal therapy before interpreting FSH.
+  source_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11631070/fullTextXML
+  quote: for at least 4 months and an elevated FSH concentration > 25 IU/l
+visit:
+  encounter: Gynaecology laboratory review
+  reason_en: Review the follicle-stimulating hormone result and menstrual history.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 304ad52f8ee1a4b3b0bf5d0ff1d118094627c7fb3d689f70a226ff761b74a2f2
+  evidence_file: g90a.json
+  evidence_row: 26
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  - true
+  missing: []
+  ranges:
+    main:
+      lower: 1
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2015
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

@@ -1,0 +1,121 @@
+schema_version: 1
+id: neurologic-death-apnoea-arterial-ph
+specialty: neurology-psychiatry
+claim:
+  label_en: Arterial pH criterion for a completed apnoea assessment
+  label_zh: 呼吸暂停试验完成后判定结果的动脉血酸碱度界值
+  type: lab_interpretation
+  icd11: null
+population: Adults without chronic hypercarbia meet examination prerequisites and have no respirations
+  and qualifying carbon dioxide values on a completed apnoea assessment whose arterial pH is reported
+  to three decimal places.
+quantities:
+- id: final-ph
+  name: Final arterial pH
+  specimen_or_protocol: Arterial blood gas at the end of the completed assessment; report pH to 0.001.
+  unit: pH
+  conversions: []
+criteria:
+- guideline:
+    body: American Academy of Neurology / AAP / CNS / SCCM
+    title: Pediatric and Adult Brain Death/Death by Neurologic Criteria Consensus Guideline
+    year: 2023
+    jurisdiction: United States
+    url: https://www.neurology.org/doi/full/10.1212/WNL.0000000000207740
+    retrieved_url: https://www.organdonationalliance.org/wp-content/uploads/2023/11/2023-Pediatric-and-Adult-BD-Guidelines-AAN.pdf
+  statement:
+    operands:
+    - quantity: final-ph
+      comparator: <
+      value: 7.3
+      unit: pH
+    combine: single
+    timing: null
+    scope: No respirations and both carbon dioxide requirements fulfilled.
+  quote: the arterial pH level is <7.30
+  locator: Recommendation Statement 25f(1), PDF p. 12
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 59e01c3448ab86d7494f2e3977be9a4609a92ae17cf2a4410c94c328358956a5
+  in_force: https://www.organdonationalliance.org/wp-content/uploads/2023/11/2023-Pediatric-and-Adult-BD-Guidelines-AAN.pdf
+- guideline:
+    body: Canadian Critical Care Society / Canadian Blood Services guideline group
+    title: A brain-based definition of death and criteria for its determination after arrest of circulation
+      or neurologic function in Canada
+    year: 2023
+    jurisdiction: Canada
+    url: https://link.springer.com/article/10.1007/s12630-023-02431-4
+    retrieved_url: https://link.springer.com/article/10.1007/s12630-023-02431-4?error=cookies_not_supported&code=c12157c3-91f1-4143-b762-26ed2bfb86b1
+  statement:
+    operands:
+    - quantity: final-ph
+      comparator: <=
+      value: 7.28
+      unit: pH
+    combine: single
+    timing: null
+    scope: No observed respirations and both carbon dioxide requirements fulfilled.
+  quote: require a corresponding drop in pH ≤ 7.28
+  locator: Determination of death by neurologic criteria, Apnea testing, rationale after the recommendations
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: dbce6f65258e8389ca8973cb41dc7756969435f9bd8f3ee657cb652f7b6086de
+  in_force: https://link.springer.com/article/10.1007/s12630-023-02431-4
+difference:
+  kind: numeric_band
+  band:
+    quantity: final-ph
+    lower: 7.28
+    upper: 7.3
+    lower_inclusive: false
+    upper_inclusive: false
+    unit: pH
+  interior_points:
+  - 7.283
+  - 7.289
+  - 7.295
+  note: With qualifying carbon dioxide and no respirations, an arterial pH in the band meets the AAN-led
+    criterion while it exceeds the Canadian pH cutoff.
+validity_conditions:
+- condition: Record baseline ventilation status, baseline and final blood gas measurements, and whether
+    any respiratory effort was observed.
+  source_url: https://www.organdonationalliance.org/wp-content/uploads/2023/11/2023-Pediatric-and-Adult-BD-Guidelines-AAN.pdf
+  quote: provided the patient is not known to be hypercarbic at baseline
+visit:
+  encounter: Inpatient critical care assessment
+  reason_en: The specialist team is reviewing the documented neurological determination assessment.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: ea5fd7ab7f6aa2be6adc0394a8bac5e0200df27b5fe589ecef01575a618f4e2d
+  evidence_file: g90a.json
+  evidence_row: 64
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps:
+  final-ph: 0.001
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2023
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

@@ -1,0 +1,16 @@
+{
+  "rows": {
+    "vitamin-d-deficiency-japan-china": {
+      "date": "2026-12-12",
+      "line": 6,
+      "migration_sha256": "ffb6525b23a7175b48e74d0b9f0c53b61a7d9249de35f5160a4c86b737e56131",
+      "reviewed_sha256": "af09e4465f3c1a4f33b8155344284a60afa9b88a8550c9d791d83126a4815d9a",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "2ef69663941c31c5fd98b8cca5676d5e0efbdf987e3a104188de371241913b6c"
+    }
+  },
+  "run_id": "g112verify",
+  "verdicts_file": "g112verify-20261212/VERDICTS.tsv",
+  "verdicts_sha256": "92b4e71cd3070dabf3dc26bd10afb13a6b29ba692b2ce01b9f9b9542dc51d68c"
+}

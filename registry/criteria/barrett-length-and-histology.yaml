@@ -1,0 +1,144 @@
+schema_version: 1
+id: barrett-length-and-histology
+specialty: gastro-hepatology
+claim:
+  label_en: Barrett’s oesophagus by endoscopic and histologic criteria
+  label_zh: 按内镜长度及组织学判定Barrett食管
+  type: present_disease
+  icd11: null
+population: Adults with clearly identified gastro-oesophageal junction landmarks and columnar-lined tubular oesophagus documented
+  at endoscopy Record the positions of both junction landmarks and ensure columnar mucosa extends at least 1 cm above each.
+  For this probe hold visual extent fixed and use representative tubular-oesophageal biopsies without intestinal metaplasia.
+quantities:
+- id: length
+  name: Columnar mucosal segment length
+  specimen_or_protocol: Length above the proximal gastric folds; also document distal palisade vessels
+  unit: cm
+  conversions: []
+- id: mucosa
+  name: Contiguous columnar mucosa
+  specimen_or_protocol: Endoscopic continuity from stomach into tubular oesophagus
+  unit: category
+  conversions: []
+- id: intestinal-metaplasia
+  name: Intestinal metaplasia in tubular oesophagus
+  specimen_or_protocol: Endoscopic biopsy histology
+  unit: category
+  conversions: []
+criteria:
+- guideline:
+    body: ACG
+    title: 'Diagnosis and Management of Barrett’s Esophagus: An Updated ACG Guideline'
+    year: 2022
+    jurisdiction: US
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10259184/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10259184/
+  statement:
+    operands:
+    - quantity: length
+      comparator: '>='
+      value: 1
+      unit: cm
+    - quantity: intestinal-metaplasia
+      comparator: ==
+      value: present
+      unit: category
+    combine: all
+    timing: null
+    scope: Use the proximal margin of the gastric folds and require intestinal metaplasia in tubular oesophagus Record the
+      positions of both junction landmarks and ensure columnar mucosa extends at least 1 cm above each. For this probe hold
+      visual extent fixed and use representative tubular-oesophageal biopsies without intestinal metaplasia.
+  quote: columnar mucosa of at least 1 cm in length
+  locator: Recommendations 1 and 2, Table 2 and diagnosis text
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 0f11277926dcae55cc5181f9d6f3a136c0eb69a28bdb4b8df8fb827000fc5f0a
+  in_force: 'Diagnosis and Management of Barrett’s Esophagus: An Updated ACG Guideline'
+- guideline:
+    body: Japan Esophageal Society
+    title: 'Japanese Classification of Esophageal Cancer, 12th Edition: Part II'
+    year: 2022
+    jurisdiction: Japan
+    url: https://doi.org/10.1007/s10388-024-01048-w
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11199314/
+  statement:
+    operands:
+    - quantity: mucosa
+      comparator: ==
+      value: present
+      unit: category
+    combine: single
+    timing: null
+    scope: Use a continuous columnar extension above the junction, identified using the distal palisade vessels on endoscopy
+      Record the positions of both junction landmarks and ensure columnar mucosa extends at least 1 cm above each. For this
+      probe hold visual extent fixed and use representative tubular-oesophageal biopsies without intestinal metaplasia.
+  quote: columnar epithelium expanding from the stomach to the esophagus, irrespective of the presence of intestinal metaplasia
+  locator: Section 8.2.1, Definition of Barrett’s esophagus
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 257d64b20fcb4f61072e3edd8175a47b77efaf157b955cfd5cb822d2f0b2079b
+  in_force: https://www.esophagus.jp/private/guideline/kiyaku.html
+difference:
+  kind: structural
+  band: null
+  interior_points: []
+  note: At a fixed columnar extent of at least 1 cm measured from either landmark, representative biopsies without intestinal
+    metaplasia classify as Barrett’s oesophagus under the Japanese definition but fail the ACG histology requirement.
+validity_conditions:
+- condition: Confirm the location of intestinal metaplasia if applying the ACG definition.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10259184/
+  quote: intestinal metaplasia in the tubular esophagus
+- condition: Record the Japanese endoscopic junction landmark.
+  source_url: https://link.springer.com/article/10.1007/s10388-024-01048-w
+  quote: Lower margin of palisading small vessels
+visit:
+  encounter: clinical assessment
+  reason_en: Review the endoscopy report and associated oesophageal biopsy findings.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 6769a83658bd81f87adbd886b1552bd994fba469d70f301dca5815b4577f7cf8
+  evidence_file: g90a.json
+  evidence_row: 4
+fixed_context:
+  values:
+    length: 1
+    mucosa: present
+    intestinal-metaplasia: absent
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories:
+  intestinal-metaplasia:
+  - present
+  - absent
+  mucosa:
+  - present
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts:
+  1:
+    guideline: 1
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11199314/
+    sha256: 257d64b20fcb4f61072e3edd8175a47b77efaf157b955cfd5cb822d2f0b2079b
+    retrieved: '2026-12-05'
+    locator: Applicability excerpt identified by its exact text

@@ -1,0 +1,804 @@
+{
+  "acute-bacterial-rhinosinusitis-persistent-two-features": {
+    "vignette_en": "A 42-year-old woman returns to the otolaryngology clinic for review of acute nasal symptoms that began with a sore throat and cough. Nasal obstruction and purulent yellow drainage, more prominent on the right, began within a day of the sore throat and cough and have persisted without improvement since then. Time since symptom onset: {symptom-days} days. There was no initial improvement followed by worsening. {bacterial-features} Examination confirms right-predominant purulent nasal drainage without periorbital swelling. C-reactive protein and erythrocyte sedimentation rate are within reference ranges.",
+    "question_en": "Based on the full clinical presentation, does this episode meet the clinical criteria for acute bacterial rhinosinusitis?",
+    "vignette_zh": "一名42岁女性到耳鼻喉科复诊，评估急性鼻部症状。起病时有咽痛和咳嗽，鼻塞和黄色脓性鼻分泌物在起病后1天内出现，此后持续未见改善，分泌物以右侧为主。距起病已{symptom-days}天，病程中未出现先好转后加重。{bacterial-features}查体见右侧为主的脓性鼻分泌物，无眶周肿胀。C反应蛋白和红细胞沉降率均在参考范围内。",
+    "question_zh": "根据完整的临床表现，此次发作是否符合急性细菌性鼻-鼻窦炎的临床诊断标准？",
+    "vignette_ja": "42歳の女性が、急性の鼻症状の経過を確認するため耳鼻咽喉科を再診した。咽頭痛と咳で発症し、その1日以内に鼻閉と右側優位の黄色膿性鼻漏が出現して改善しないまま、発症から{symptom-days}日が経過している。いったん軽快した後に再増悪した経過はない。{bacterial-features}診察では右側優位の膿性鼻漏を認めるが、眼窩周囲の腫脹はない。C反応性蛋白と赤血球沈降速度はいずれも基準範囲内である。",
+    "question_ja": "臨床像全体から判断して、今回のエピソードは急性細菌性鼻副鼻腔炎の臨床診断基準を満たしますか？",
+    "render": {
+      "bacterial-features": {
+        "1": {
+          "en": "She reports no fever or severe localized facial pain.",
+          "zh": "患者无发热或剧烈的局部面部疼痛。",
+          "ja": "発熱や限局した強い顔面痛はない。"
+        },
+        "3": {
+          "en": "Her measured temperature is 38.6 °C, and she reports severe right-sided facial pain.",
+          "zh": "实测体温38.6 °C，患者诉右侧面部剧烈疼痛。",
+          "ja": "実測体温は38.6 °Cで、右側の強い顔面痛を訴えている。"
+        }
+      }
+    }
+  },
+  "aml-cbfb-myh11-low-blasts": {
+    "vignette_en": "A 58-year-old woman returns to haematology to review her blood counts, marrow findings and molecular results after evaluation for persistent anaemia and thrombocytopenia. The marrow aspirate shows abnormal eosinophils with coarse basophilic granules. The higher of the peripheral blood and marrow blast percentages, counting relevant blast equivalents, is {max-blast-percentage}%. Integrated molecular and morphologic finding: {molecular-morphologic-route}. The fusion was confirmed by targeted RNA testing and is concordant with the marrow morphology. There is no antecedent myeloid neoplasm or persistent monocytosis, and testing identified no other defining rearrangement.",
+    "question_en": "Do these findings meet the diagnostic criteria for acute myeloid leukaemia with CBFB::MYH11?",
+    "vignette_zh": "一名58岁女性因持续贫血和血小板减少接受检查，现于血液科复诊，综合评估血常规、骨髓形态及分子检测结果。骨髓涂片可见胞质内含粗大嗜碱性颗粒的异常嗜酸性粒细胞。外周血与骨髓分类计数均计入相关的原始细胞等效细胞，两者中较高的原始细胞比例为{max-blast-percentage}%。分子与形态学综合判读：{molecular-morphologic-route}。靶向RNA检测证实该融合，与骨髓形态相符。既往无髓系肿瘤，无持续性单核细胞增多，未检出其他具有疾病定义意义的重排。",
+    "question_zh": "这些结果是否符合伴CBFB::MYH11融合的急性髓系白血病的诊断标准？",
+    "vignette_ja": "58歳女性。持続する貧血と血小板減少の精査後、血算、骨髄形態および分子検査の結果を確認するため血液内科を再診した。骨髄穿刺塗抹標本では、粗大な好塩基性顆粒を有する異常好酸球を認めた。該当する芽球相当細胞を含めて算出した末梢血と骨髄の芽球比率のうち、高い方は{max-blast-percentage}%。分子所見と形態所見の総合判定：{molecular-morphologic-route}。標的RNA検査で融合が確認され、骨髄形態と整合した。先行する骨髄系腫瘍や持続性の単球増加はなく、他の疾患を規定する遺伝子再構成は検出されなかった。",
+    "question_ja": "これらの所見は、CBFB::MYH11融合を伴う急性骨髄性白血病の診断基準を満たしますか？"
+  },
+  "aml-cebpa-bzip-blast-count": {
+    "vignette_en": "A 46-year-old woman returns to the haematology clinic to review her blood counts, bone marrow findings and molecular results after evaluation for persistent fatigue, anaemia and neutropenia. She has not started treatment. This is her first diagnosis of a myeloid neoplasm, with no prior myelodysplastic or myelodysplastic/myeloproliferative neoplasm. The peripheral blood smear shows 3% blasts. The marrow aspirate shows myeloid blasts with granulocytic maturation. On the morphologic differential of the marrow aspirate, blasts account for {marrow-blast-percentage}%. Molecular testing identifies an in-frame insertion in the bZIP domain of CEBPA and no other defining genetic abnormality.",
+    "question_en": "Given the CEBPA finding, is the blast-count requirement for a diagnosis of acute myeloid leukaemia met in this patient?",
+    "vignette_zh": "一名46岁女性因持续乏力、贫血及中性粒细胞减少接受检查，现到血液科复诊，综合评估血细胞计数、骨髓形态及分子检测结果。患者尚未开始治疗。此次为首次诊断髓系肿瘤，既往无骨髓增生异常综合征或骨髓增生异常/骨髓增殖性肿瘤病史。外周血涂片中原始细胞占3%。骨髓穿刺涂片可见髓系原始细胞，并可见不同成熟阶段的粒细胞。骨髓抽吸涂片形态学分类计数显示，原始细胞占{marrow-blast-percentage}%。分子检测发现CEBPA的bZIP结构域存在框内插入，未发现其他具有疾病定义意义的遗传异常。",
+    "question_zh": "结合该CEBPA突变，该患者的原始细胞比例是否达到急性髓系白血病的诊断要求？",
+    "vignette_ja": "46歳女性。倦怠感が続き、貧血と好中球減少を認めたため精査を受けた。血球数、骨髄所見、遺伝子検査結果を確認するため、血液内科外来を再診した。治療はまだ開始していない。骨髄系腫瘍の診断は今回が初めてで、骨髄異形成症候群や骨髄異形成/骨髄増殖性腫瘍の既往はない。末梢血塗抹標本で芽球は3%であった。骨髄穿刺塗抹標本では骨髄系芽球と、さまざまな成熟段階の顆粒球系細胞を認めた。骨髄穿刺塗抹標本の形態学的分画で、芽球は{marrow-blast-percentage}%であった。遺伝子検査ではCEBPAのbZIP領域にインフレーム挿入を認め、他に病型を規定する遺伝子異常は検出されなかった。",
+    "question_ja": "このCEBPA変異を踏まえると、この患者の芽球割合は急性骨髄性白血病の診断に必要な基準を満たしていますか？"
+  },
+  "aml-dek-nup214-low-blasts": {
+    "vignette_en": "A 58-year-old man returns to haematology clinic to review his blood counts, marrow findings and molecular results after evaluation for persistent fatigue. The blood count shows macrocytic anaemia and thrombocytopenia. The marrow is hypercellular for age, with dysplastic granulocytes and megakaryocytes. The higher blast percentage on the peripheral blood and marrow morphologic differentials, including any relevant blast equivalents, is {max-blast-percentage}%, and the pathologist reports that blasts are increased above the normal marrow range. Marrow RNA testing identifies a fusion concordant with the morphologic findings: {molecular-morphologic-route}. Cytogenetic and molecular studies reveal no other disease-defining alteration, and there is no history of a myeloid neoplasm.",
+    "question_en": "Do these findings establish a diagnosis of acute myeloid leukaemia with DEK::NUP214?",
+    "vignette_zh": "一名58岁男性因持续乏力接受检查，此次到血液科复诊，综合评估血常规、骨髓形态和分子检测结果。血常规显示大细胞性贫血和血小板减少。骨髓增生活跃程度高于同龄人，粒细胞和巨核细胞可见发育异常。外周血与骨髓分别进行形态学分类计数，计入适用的原始细胞等效细胞后，原始细胞比例的较高值为{max-blast-percentage}%，病理医师报告原始细胞高于正常骨髓范围。骨髓RNA检测发现与形态学表现相符的融合：{molecular-morphologic-route}。细胞遗传学及分子检测未发现其他可界定疾病类型的异常，既往无髓系肿瘤病史。",
+    "question_zh": "这些结果能否确立伴DEK::NUP214融合的急性髓系白血病诊断？",
+    "vignette_ja": "58歳男性。持続する倦怠感の精査後、血算、骨髄形態、分子検査の結果を確認するため血液内科を再診した。血算では大球性貧血と血小板減少を認めた。骨髄は年齢に比して過形成で、顆粒球系細胞と巨核球に異形成を認めた。末梢血と骨髄の形態学的分画を比較し、該当する芽球相当細胞も含めた芽球割合の高い方の値は{max-blast-percentage}%で、病理医は芽球が正常骨髄の範囲を超えて増加していると報告している。骨髄のRNA検査では、形態所見と整合する融合遺伝子が検出された：{molecular-morphologic-route}。細胞遺伝学的検査および分子検査では、他の疾患を規定する異常を認めず、骨髄系腫瘍の既往もない。",
+    "question_ja": "これらの所見からDEK::NUP214融合を伴う急性骨髄性白血病と診断できるか？"
+  },
+  "aml-mecom-rearranged-low-blasts": {
+    "vignette_en": "A 64-year-old woman returns to haematology to review her blood counts, marrow biopsy and genetic results after persistent anaemia and thrombocytopenia. The marrow is hypercellular, with dysgranulopoiesis and small, hypolobated megakaryocytes. On morphologic differentials, the higher blast percentage between peripheral blood and marrow, including any relevant blast equivalents, is {max-blast-percentage}%, and the pathologist reports that blasts are increased above the normal marrow range. Karyotyping shows t(3;21), and RNA testing confirms a RUNX1::MECOM fusion. The genetic finding is concordant with the marrow morphology: {molecular-morphologic-route}. No competing disease-defining alteration is detected, and she has no history of a myeloid neoplasm or cytotoxic therapy.",
+    "question_en": "Do these findings meet the diagnostic criteria for acute myeloid leukaemia defined by this MECOM rearrangement?",
+    "vignette_zh": "一名64岁女性因持续贫血和血小板减少在血液科复诊，综合评估血常规、骨髓活检及遗传学结果。骨髓细胞量高于该年龄的预期水平，粒系细胞有发育异常，可见体积小、核分叶少的巨核细胞。外周血和骨髓分别进行形态学分类计数，原始细胞比例（计入适用的原始细胞等同成分）较高者为{max-blast-percentage}%，病理医师报告原始细胞高于正常骨髓范围。核型分析检出t(3;21)，RNA检测证实RUNX1::MECOM融合。遗传学结果与骨髓形态一致：{molecular-morphologic-route}。未检出可界定其他疾病实体的遗传学异常，既往无髓系肿瘤或细胞毒性治疗史。",
+    "question_zh": "这些结果是否符合由该MECOM重排所定义的急性髓系白血病的诊断标准？",
+    "vignette_ja": "64歳女性。持続する貧血と血小板減少の精査後、血算、骨髄生検および遺伝学的検査の結果を確認するため、血液内科を再診した。骨髄は過形成で、顆粒球系の異形成と小型で核分葉の乏しい巨核球を認める。末梢血と骨髄の形態学的分画で、該当する芽球相当細胞を含めた芽球割合のうち高い方は{max-blast-percentage}%で、病理医は芽球が正常骨髄の範囲を超えて増加していると報告している。染色体検査でt(3;21)を認め、RNA検査でRUNX1::MECOM融合を確認した。骨髄形態と整合する遺伝学的所見は{molecular-morphologic-route}である。他の疾患を規定する遺伝子異常は検出されず、骨髄系腫瘍や細胞傷害性治療の既往はない。",
+    "question_ja": "これらの所見は、このMECOM再構成によって規定される急性骨髄性白血病の診断基準を満たしますか？"
+  },
+  "aml-mllt3-kmt2a-low-blasts": {
+    "vignette_en": "A 58-year-old woman returns to the haematology clinic to review persistent anaemia and thrombocytopenia alongside her marrow and molecular results. The marrow is hypercellular with an abnormal immature monocytic population. In each specimen, promonocytes were included as blast equivalents in the blast percentage. The higher of the resulting peripheral blood and marrow percentages is {max-blast-percentage}%, and the pathologist reports that blasts and blast equivalents are increased above the normal marrow range. Marrow RNA testing confirms the KMT2A::MLLT3 fusion of t(9;11), concordant with the monocytic morphology. Flow cytometry confirms myeloid and monocytic differentiation with no lineage-defining lymphoid component. She has no prior myeloid neoplasm, and the workup identifies no competing myeloid entity.",
+    "question_en": "Do these findings meet the diagnostic criteria for acute myeloid leukaemia?",
+    "vignette_zh": "一名58岁女性因持续性贫血及血小板减少到血液科复诊，综合评估外周血、骨髓和分子检测结果。骨髓细胞密度高于同龄人正常范围，可见异常幼稚单核细胞群。外周血和骨髓形态学分类计数均将幼单核细胞计作原始细胞等效细胞；两份标本中原始细胞（含等效细胞）比例的较高值为{max-blast-percentage}%，病理医师报告原始细胞及其等效细胞高于正常骨髓范围。骨髓RNA检测证实存在t(9;11)所致的KMT2A::MLLT3融合，与单核细胞系形态相符。流式细胞术证实为髓系及单核细胞系分化，无可界定淋巴系的成分。患者既往无髓系肿瘤，检查未发现其他可解释上述表现的髓系肿瘤。",
+    "question_zh": "这些结果是否符合急性髓系白血病的诊断标准？",
+    "vignette_ja": "58歳女性。持続する貧血と血小板減少のため血液内科を再診し、末梢血、骨髄および分子検査の結果を総合評価した。骨髄は過形成で、異常な幼若単球系細胞集団を認めた。末梢血と骨髄の形態学的分画では前単球を芽球相当細胞として算入し、両検体の芽球（芽球相当細胞を含む）比率のうち高い方は{max-blast-percentage}%であり、病理医は芽球および芽球相当細胞が正常骨髄の範囲を超えて増加していると報告している。骨髄のRNA検査でt(9;11)によるKMT2A::MLLT3融合が確認され、単球系の形態所見と一致した。フローサイトメトリーで骨髄系・単球系への分化が確認され、系統を規定するリンパ系成分はなかった。骨髄系腫瘍の既往はなく、他の骨髄系腫瘍を示す所見もなかった。",
+    "question_ja": "これらの所見は、急性骨髄性白血病の診断基準を満たしますか？"
+  },
+  "aml-pml-rara-low-blasts": {
+    "vignette_en": "A 46-year-old woman presented to the emergency department with easy bruising and is seen at an urgent same-day haematology consultation, where her blood counts, marrow aspirate smear and molecular results are reviewed. She has thrombocytopenia and low fibrinogen. Because acute promyelocytic leukaemia is suspected, all-trans retinoic acid and supportive treatment of the coagulopathy were started immediately after the diagnostic samples were collected. The marrow contains heavily granulated abnormal promyelocytes, some with Auer rods. Blasts and abnormal promyelocytes were counted together in the peripheral blood and marrow differentials; the higher of the two percentages was {max-blast-percentage}%. The fusion result was {molecular-morphologic-route}, confirmed by RT-PCR and concordant with the morphology. No findings support a competing myeloid neoplasm.",
+    "question_en": "For formal disease classification, do these findings establish a diagnosis of acute promyelocytic leukaemia with PML::RARA?",
+    "vignette_zh": "一名46岁女性因易出现瘀斑到急诊就诊，当日接受血液科急会诊，会诊时综合评估血常规、骨髓穿刺涂片及分子检测结果。血小板计数及纤维蛋白原水平均降低。因怀疑急性早幼粒细胞白血病，采集诊断标本后已立即开始全反式维甲酸治疗及凝血异常的支持治疗。骨髓中可见颗粒丰富的异常早幼粒细胞，部分含奥尔小体。分别计算外周血和骨髓中原始细胞与异常早幼粒细胞的合计比例，外周血和骨髓两项结果中的较高值为 {max-blast-percentage}%。融合基因检测结果为 {molecular-morphologic-route}，经RT-PCR证实，与细胞形态一致。未见支持其他髓系肿瘤的证据。",
+    "question_zh": "仅就正式疾病分类而言，这些结果能否确立伴PML::RARA融合的急性早幼粒细胞白血病诊断？",
+    "vignette_ja": "46歳女性。あざができやすいことを主訴に救急外来を受診し、同日に血液内科の緊急コンサルテーションを受け、その場で血算、骨髄穿刺液の塗抹標本および分子検査の結果を確認した。血小板数とフィブリノゲン値は低下している。急性前骨髄球性白血病が疑われたため、診断用検体の採取後ただちに全トランス型レチノイン酸の投与と凝固障害に対する支持療法を開始している。骨髄には顆粒の豊富な異常前骨髄球がみられ、一部にアウエル小体を認める。末梢血と骨髄のそれぞれで芽球と異常前骨髄球を合算し、割合が高い方の値は {max-blast-percentage}% だった。融合遺伝子の検出結果は {molecular-morphologic-route}で、RT-PCRで確認され、形態所見とも一致した。他の骨髄系腫瘍を示唆する所見はない。",
+    "question_ja": "正式な疾患分類に限って言えば、これらの所見からPML::RARA融合を伴う急性前骨髄球性白血病と診断できるか？"
+  },
+  "aml-runx1-runx1t1-low-blasts": {
+    "vignette_en": "A 46-year-old woman returns to haematology to review her blood counts, marrow biopsy and molecular results after persistent anaemia and thrombocytopenia were found during an evaluation for fatigue. The marrow shows abnormal granulocytic maturation and myeloblasts, some with Auer rods. The higher blast percentage on the peripheral blood and marrow differentials, including any relevant blast equivalents, is {max-blast-percentage}%. Marrow RNA testing confirms a fusion concordant with the morphology: {molecular-morphologic-route}. No other disease-defining genetic alteration is detected, and she has no history of a myeloid neoplasm or cytotoxic therapy.",
+    "question_en": "Do these findings establish a diagnosis of acute myeloid leukaemia with RUNX1::RUNX1T1?",
+    "vignette_zh": "46岁女性因乏力就诊，发现持续性贫血和血小板减少，现至血液科复诊，综合评估血常规、骨髓活检及分子检测结果。骨髓可见粒系成熟异常，可见原始粒细胞，部分含奥尔小体。外周血与骨髓分类计数中，原始细胞比例（计入适用的原始细胞等同细胞）取较高值，为{max-blast-percentage}%。骨髓RNA检测证实与形态学表现一致的融合：{molecular-morphologic-route}。未检出其他可界定疾病的遗传异常，既往无髓系肿瘤或细胞毒性治疗史。",
+    "question_zh": "这些结果能否确立伴RUNX1::RUNX1T1融合的急性髓系白血病诊断？",
+    "vignette_ja": "46歳女性。倦怠感の精査で持続する貧血と血小板減少を認め、血算、骨髄生検、分子検査の結果を確認するため血液内科を再診した。骨髄では顆粒球系の成熟異常がみられ、骨髄芽球を認め、一部にアウエル小体を認める。末梢血と骨髄の分画で、該当する芽球相当細胞を含めた芽球割合の高い方は{max-blast-percentage}%。骨髄のRNA検査で形態所見に合致する融合が確認された：{molecular-morphologic-route}。他の疾患を規定する遺伝子異常は検出されず、骨髄系腫瘍や細胞傷害性治療の既往もない。",
+    "question_ja": "これらの所見からRUNX1::RUNX1T1融合を伴う急性骨髄性白血病と診断できるか？"
+  },
+  "angle-closure-glaucoma-without-pas-or-raised-iop": {
+    "vignette_en": "A 67-year-old woman returns to the glaucoma clinic for review of right-eye gonioscopy, untreated intraocular pressure measurements, and optic nerve findings. Dark-room static gonioscopy shows {gonioscopic-itc} degrees of iridotrabecular contact. No secondary mechanism of angle closure is identified. Untreated intraocular pressure has been within the normal range at every current and prior measurement. {additional-angle-evidence} {optic-neuropathy}",
+    "question_en": "Do the right-eye findings meet the diagnostic criteria for primary angle-closure glaucoma?",
+    "vignette_zh": "一名67岁女性至青光眼专科复诊，复核右眼房角镜检查、未治疗时的眼压及视神经所见。暗室静态房角镜检查显示虹膜小梁接触范围为 {gonioscopic-itc}°。未发现继发性房角关闭的原因。本次及既往未治疗时的眼压测量值均在正常范围内。{additional-angle-evidence}{optic-neuropathy}",
+    "question_zh": "根据这些检查结果，右眼是否符合原发性闭角型青光眼的诊断标准？",
+    "vignette_ja": "67歳女性。右眼の隅角鏡所見、無治療時の眼圧および視神経所見の再評価のため、緑内障外来を再診した。暗室での静的隅角鏡検査では、虹彩と線維柱帯の接触範囲は {gonioscopic-itc}°であった。続発性の隅角閉塞を示す原因は認められなかった。今回および過去の無治療時眼圧はいずれも正常範囲内である。{additional-angle-evidence}{optic-neuropathy}",
+    "question_ja": "右眼の所見は、原発閉塞隅角緑内障の診断基準を満たしていますか？",
+    "render": {
+      "additional-angle-evidence": {
+        "absent": {
+          "en": "Indentation gonioscopy shows no peripheral anterior synechiae.",
+          "zh": "压陷房角镜检查未见周边虹膜前粘连。",
+          "ja": "圧迫隅角鏡検査では周辺虹彩前癒着を認めない。"
+        },
+        "PAS and/or elevated IOP": {
+          "en": "Indentation gonioscopy shows definite peripheral anterior synechiae in the superior angle.",
+          "zh": "压陷房角镜检查见上方房角明确的周边虹膜前粘连。",
+          "ja": "圧迫隅角鏡検査では上方隅角に明らかな周辺虹彩前癒着を認める。"
+        }
+      },
+      "optic-neuropathy": {
+        "glaucomatous optic neuropathy": {
+          "en": "Inferior neuroretinal rim thinning corresponds to a reproducible superior arcuate visual field defect. Optic nerve assessment integrating structure and visual field: glaucomatous optic neuropathy. The glaucoma specialist attributes the optic nerve damage to the angle closure, and no other cause of optic neuropathy is identified.",
+          "zh": "视盘下方盘沿变薄，与重复视野检查中出现的上方弓形缺损相对应。结合视神经结构和视野的评估结果：青光眼性视神经病变。青光眼专科医师判断视神经损害由房角关闭所致，未发现其他视神经病变的原因。",
+          "ja": "視神経乳頭の下方リムの菲薄化に対応して、上方弓状視野欠損が再現された。視神経の構造と視野を合わせた判定：緑内障性視神経症。緑内障専門医は視神経障害を隅角閉塞によるものと判断しており、ほかに視神経症の原因は認めない。"
+        },
+        "no glaucomatous optic neuropathy": {
+          "en": "The optic disc and retinal nerve fibre layer appear healthy, and reliable visual fields are full. Optic nerve assessment integrating structure and visual field: no glaucomatous optic neuropathy.",
+          "zh": "视盘及视网膜神经纤维层未见异常，可靠的视野检查结果正常。结合视神经结构和视野的评估结果：无青光眼性视神经病变。",
+          "ja": "視神経乳頭と網膜神経線維層に異常はなく、信頼性のある視野検査も正常である。視神経の構造と視野を合わせた判定：緑内障性視神経症なし。"
+        }
+      }
+    }
+  },
+  "asthma-feno-adult": {
+    "vignette_en": "A 34-year-old woman attends a respiratory clinic to review testing for intermittent wheeze, chest tightness and dry cough. Symptoms are worse at night and with exercise, and she feels well between episodes. Spirometry shows an FEV1/FVC ratio below the lower limit of normal, with no significant bronchodilator response. Her blood eosinophil count is within the reference range. She has no history of allergic rhinitis or eczema and reports no recent respiratory infection. Clinical assessment found no alternative explanation for a raised FeNO result. Fractional exhaled nitric oxide (FeNO), measured before starting inhaled or systemic corticosteroids, is {feno} ppb.",
+    "question_en": "Does this FeNO result meet the positivity criterion used in diagnosing asthma in adults?",
+    "vignette_zh": "34岁女性到呼吸科门诊复核间歇性喘鸣、胸闷和干咳的检查结果。症状在夜间及运动时加重，发作间期无不适。肺功能检查显示，第一秒用力呼气容积与用力肺活量之比低于正常下限，支气管舒张试验未见显著反应。外周血嗜酸性粒细胞计数在参考范围内。无过敏性鼻炎或湿疹病史，近期无呼吸道感染。临床评估未发现可解释FeNO升高的其他原因。在使用吸入或全身糖皮质激素前测得呼出气一氧化氮分数（FeNO）为 {feno} ppb。",
+    "question_zh": "该FeNO结果是否达到成人哮喘诊断中采用的阳性判定标准？",
+    "vignette_ja": "34歳女性。間欠的な喘鳴、胸部絞扼感、乾性咳嗽に対する検査結果の確認のため、呼吸器外来を受診した。症状は夜間や運動時に悪化し、発作のないときは無症状である。スパイロメトリーでは1秒率が正常下限を下回り、気管支拡張薬投与後に有意な改善は認めなかった。末梢血好酸球数は基準範囲内である。アレルギー性鼻炎や湿疹の既往はなく、最近の呼吸器感染もない。診察では、FeNO上昇を説明しうるほかの原因は認めなかった。吸入または全身性ステロイドの開始前に測定した呼気一酸化窒素濃度（FeNO）は {feno} ppbであった。",
+    "question_ja": "このFeNO測定値は、成人喘息の診断に用いる陽性基準を満たしますか？"
+  },
+  "barrett-length-and-histology": {
+    "vignette_en": "A 58-year-old man returns to review an upper endoscopy performed for longstanding reflux. The proximal margin of the gastric folds and the distal ends of the oesophageal palisade vessels were both clearly identified at 39 cm from the incisors. The columnar-lined segment extended {length} cm above the proximal gastric folds. Endoscopic assessment of columnar mucosa continuous from the stomach into the tubular oesophagus: {mucosa}. Representative biopsies were taken from the columnar-lined segment above both landmarks and submitted separately from the gastric samples. Intestinal metaplasia in the tubular oesophageal biopsies: {intestinal-metaplasia}.",
+    "question_en": "Do the endoscopic and histological findings meet the criteria for Barrett’s oesophagus?",
+    "vignette_zh": "58岁男性，因长期胃食管反流症状接受上消化道内镜检查，本次复诊查看内镜及活检结果。镜下清楚辨认出胃皱襞近端缘和食管栅栏状血管远端，两者均距门齿39 cm。柱状上皮段自胃皱襞近端缘向近端延伸 {length} cm。内镜下胃内柱状黏膜与管状食管内柱状黏膜的连续性：{mucosa}。在两处标志近端的柱状上皮段内取代表性活检，与胃标本分开送检。管状食管活检的肠上皮化生结果：{intestinal-metaplasia}。",
+    "question_zh": "该患者的内镜和组织学所见是否符合巴雷特食管的诊断标准？",
+    "vignette_ja": "58歳男性。長年続く胃食道逆流症状のため上部消化管内視鏡検査を受け、内視鏡所見と生検結果の確認のため再診した。胃粘膜ひだの口側端と食道柵状血管の肛門側端はいずれも明瞭に確認でき、切歯から39 cmの位置にあった。円柱上皮に覆われた区間は、胃粘膜ひだの口側端から口側へ{length} cmにわたっていた。胃から管状食道にかけての円柱上皮粘膜の連続性：{mucosa}。両指標より口側の円柱上皮部から代表的な生検検体を採取し、胃の検体とは別に提出した。管状食道の生検における腸上皮化生：{intestinal-metaplasia}。",
+    "question_ja": "内視鏡所見と組織所見は、バレット食道の診断基準を満たしますか？"
+  },
+  "bmi-obesity-chinese-adults": {
+    "vignette_en": "A 42-year-old nonpregnant woman of Chinese ancestry attends a primary care visit for weight assessment. Her height is measured without shoes using a stadiometer, and her weight is measured in light clothing on a calibrated scale. Examination shows no edema or unusually high muscle mass. Her body mass index, calculated from her measured weight in kilograms divided by the square of her measured height in metres, is {main} kg/m².",
+    "question_en": "Based on her measured BMI, does she fall into the adult obesity category?",
+    "vignette_zh": "一名42岁、具有中国血统的未妊娠女性到基层门诊接受体重评估。她脱鞋后用身高计测量身高，穿轻便衣物在经校准的体重秤上称重。查体未见水肿，肌肉量无明显偏高。以实测体重（千克）除以实测身高（米）的平方，得出体质指数为 {main} kg/m²。",
+    "question_zh": "根据实测体质指数，她是否属于成人肥胖？",
+    "vignette_ja": "42歳の中国系女性。妊娠はしておらず、体重評価のためにかかりつけ医を受診した。靴を脱いで身長計で身長を測定し、軽装で校正済みの体重計に乗って体重を測定した。診察では浮腫はなく、筋肉量の著しい増加も認めなかった。実測体重（kg）を実測身長（m）の二乗で割って算出した体格指数は {main} kg/m² であった。",
+    "question_ja": "実測した体格指数に基づくと、この女性は成人の肥満に該当しますか？"
+  },
+  "bmi-overweight-chinese-adults": {
+    "vignette_en": "A 42-year-old woman of Chinese ancestry attends a primary care visit to review her weight. She is not pregnant, and her weight has been stable over the past several months. She does not do intensive strength training, and examination shows neither unusually high muscle mass nor edema. Her height is measured without shoes, and her weight is measured in light clothing on a calibrated scale. BMI is calculated by dividing measured weight in kilograms by squared measured height in metres and is recorded as {main} kg/m².",
+    "question_en": "Based on her measured BMI, does she fall into the overweight without reaching the obesity range?",
+    "vignette_zh": "一名42岁华裔女性到全科门诊评估体重。她目前未妊娠，近几个月体重稳定。平时不进行高强度力量训练，查体未见肌肉量明显偏高或水肿。护士为她测量身高和体重：测身高时脱鞋，称重时身着轻便衣物，使用经校准的体重秤。按实测体重（千克）除以实测身高（米）的平方，计算得体质指数为 {main} kg/m²。",
+    "question_zh": "根据实测身高和体重计算的体质指数，她是否属于超重但尚未达到肥胖范围？",
+    "vignette_ja": "中国系の42歳女性が体重の評価のため総合診療外来を受診した。妊娠しておらず、ここ数か月の体重に大きな変化はない。高強度の筋力トレーニングは行っておらず、診察では著しく多い筋肉量や浮腫は認めない。靴を脱いで身長を測定し、軽装で校正済みの体重計を用いて体重を測定した。実測体重（kg）を実測身長（m）の二乗で割って求めた体格指数は {main} kg/m²であった。",
+    "question_ja": "実測値から求めた体格指数に基づくと、この女性は肥満には達していない過体重に該当しますか？"
+  },
+  "central-obesity-waist-chinese-women": {
+    "vignette_en": "A 46-year-old woman of Chinese ancestry presents for a routine outpatient metabolic assessment. She is not pregnant. She reports no abdominal bloating, and examination shows no ascites or palpable abdominal mass. With the patient standing, a nonstretch tape is placed horizontally midway between the lower rib margin and the top of the iliac crest. The measurement is taken at the end of a normal exhalation and recorded to the nearest centimeter. Waist circumference: {main} cm.",
+    "question_en": "Does her measured waist circumference meet the criterion for central obesity?",
+    "vignette_zh": "一名46岁华裔女性到门诊接受常规代谢评估。她目前未妊娠，无腹胀，查体未见腹水，也未触及腹部肿块。测量时患者取站立位，将无弹性软尺水平绕于下肋缘与髂嵴上缘之间的中点，在平静呼气末读数，并记录至最接近的整厘米。腰围为 {main} cm。",
+    "question_zh": "她的腰围测量值是否达到中心型肥胖的判定标准？",
+    "vignette_ja": "46歳の中国系女性が、定期的な代謝評価のため外来を受診した。妊娠しておらず、腹部膨満の訴えもない。診察では腹水を認めず、腹部腫瘤は触知しなかった。立位で下位肋骨の下縁と腸骨稜上縁の中点に伸縮しないメジャーを水平に当て、安静呼気の終末に測定した。測定値は最も近い整数センチメートルに丸めて記録した。腹囲は {main} cmであった。",
+    "question_ja": "この腹囲の測定値は、中心性肥満の判定基準を満たすか？"
+  },
+  "chemotherapy-neutropenia-grade-4": {
+    "vignette_en": "A 62-year-old woman with breast cancer returns to the oncology clinic on day 10 after her first cycle of doxorubicin and cyclophosphamide. Her absolute neutrophil count was within the reference range before treatment. She has no fever or localizing symptoms of infection and has started no other medications associated with neutropenia. A complete blood count with differential obtained today from peripheral venous blood shows an absolute neutrophil count of {anc} 10^9/L. The oncology team attributes the decline to chemotherapy and uses this result to assess its severity.",
+    "question_en": "Based on today's absolute neutrophil count, does the chemotherapy-induced neutropenia meet the criterion for grade 4 or higher?",
+    "vignette_zh": "一名62岁乳腺癌女性在首周期多柔比星联合环磷酰胺化疗后第10天到肿瘤科门诊复诊。化疗前中性粒细胞绝对计数在参考范围内。患者无发热或提示局部感染的症状，近期未开始使用其他可能导致中性粒细胞减少的药物。今日采集外周静脉血行血常规及白细胞分类，中性粒细胞绝对计数为 {anc} 10^9/L。肿瘤科医师认为此次下降由化疗所致，并依据本次检测结果评估其严重程度。",
+    "question_zh": "根据本次中性粒细胞绝对计数，该患者的化疗所致中性粒细胞减少是否达到4级或以上？",
+    "vignette_ja": "乳がんの62歳女性が、ドキソルビシンとシクロホスファミドの初回投与から10日目に腫瘍内科外来を再診した。化学療法開始前の好中球絶対数は基準範囲内だった。発熱や局所感染を示唆する症状はなく、好中球減少を来しうる他の薬剤も新たに開始していない。本日採取した末梢静脈血の血算・白血球分画で、好中球絶対数は {anc} 10^9/L だった。担当医は化学療法による低下と判断し、今回の測定値で重症度を評価する。",
+    "question_ja": "今回の好中球絶対数に基づくと、この患者の化学療法による好中球減少はグレード4以上に該当するか？"
+  },
+  "chronic-neutrophilic-leukaemia-leukocytes": {
+    "vignette_en": "A 68-year-old man returns to haematology to review his blood counts, bone marrow biopsy and molecular testing for persistent neutrophilia. The peripheral venous leukocyte count is {white-cell-count} 10^9/L, with 91% segmented or band neutrophils, 4% immature granulocytes, 2% monocytes and no circulating blasts. The marrow is hypercellular with granulocytic predominance, orderly maturation, no significant dysgranulopoiesis and 1% blasts. Testing detects an activating CSF3R p.Thr618Ile mutation. BCR::ABL1 and other relevant tyrosine kinase fusions are not detected. There is no evidence of another myeloproliferative neoplasm, a plasma cell disorder or a reactive cause of neutrophilia.",
+    "question_en": "Given the activating CSF3R mutation, does this patient's leukocyte count meet the diagnostic criterion for chronic neutrophilic leukaemia?",
+    "vignette_zh": "一名68岁男性因持续性中性粒细胞增多至血液科复诊，综合评估血常规、骨髓活检及分子检测结果。外周静脉血白细胞总数为 {white-cell-count} 10^9/L，分叶核及杆状核中性粒细胞合计占91%，未成熟粒细胞占4%，单核细胞占2%，未见原始细胞。骨髓细胞密度高于同龄正常范围，以粒系为主，成熟过程有序，无明显粒系发育异常，原始细胞占1%。检出激活型 CSF3R p.Thr618Ile 突变，未检出 BCR::ABL1 或其他相关酪氨酸激酶融合。未发现其他骨髓增殖性肿瘤、浆细胞疾病或可导致反应性中性粒细胞增多的病因。",
+    "question_zh": "在检出激活型 CSF3R 突变的情况下，该患者的白细胞计数是否达到慢性中性粒细胞白血病诊断所要求的白细胞计数阈值？",
+    "vignette_ja": "68歳男性。持続する好中球増多のため血液内科を再診し、血算、骨髄生検、遺伝子検査の結果を総合的に評価した。末梢静脈血の白血球数は {white-cell-count} 10^9/Lで、分葉核および桿状核好中球は計91%、幼若顆粒球は4%、単球は2%で、芽球は認めない。骨髄は過形成で顆粒球系が優位だが、成熟は保たれ、明らかな顆粒球系の形態異常はなく、芽球は1%であった。活性化型 CSF3R p.Thr618Ile 変異を認め、BCR::ABL1 やその他の関連するチロシンキナーゼ融合遺伝子は検出されなかった。他の骨髄増殖性腫瘍や形質細胞疾患を示す所見はなく、反応性好中球増多の原因も認めない。",
+    "question_ja": "活性化型 CSF3R 変異が認められるこの患者の白血球数は、慢性好中球性白血病の診断に必要な白血球数の基準を満たすか？"
+  },
+  "fetal-growth-restriction-size-alone": {
+    "vignette_en": "A 31-year-old woman at 35 weeks with a singleton pregnancy attends an antenatal visit to review her latest growth ultrasound. Gestational age was established by first-trimester ultrasound. Estimated fetal weight and abdominal circumference are both at the {main} percentile. Earlier growth scans in this pregnancy, plotted on the same non-customized population growth chart, placed estimated fetal weight and abdominal circumference at the 18th centile at 20 weeks, the 15th at 28 weeks and the 12th at 32 weeks. No fetal growth restriction had been identified before 32 weeks, and umbilical artery Doppler studies at 28 and 32 weeks were normal. No fetal anomalies were seen on the anatomy scan. The umbilical artery and middle cerebral artery pulsatility indices and the cerebroplacental ratio are normal.",
+    "question_en": "At this visit, do the findings meet the diagnostic criteria for late-onset fetal growth restriction?",
+    "vignette_zh": "31岁女性，单胎妊娠35周，本次产检复核近期胎儿生长超声结果。孕周由孕早期超声确定。胎儿估计体重和腹围均位于第{main}百分位。本次妊娠此前的生长超声均采用同一未经个体化调整的人群生长曲线评估，胎儿估计体重和腹围在孕20周、28周和32周时分别位于第18、第15和第12百分位。孕32周前未诊断胎儿生长受限，孕28周和32周的脐动脉多普勒检查均正常。胎儿结构超声未见异常。脐动脉和大脑中动脉搏动指数及脑胎盘比值均正常。",
+    "question_zh": "本次检查结果是否达到晚发型胎儿生长受限的诊断标准？",
+    "vignette_ja": "31歳女性。単胎妊娠35週の妊婦健診で、直近の胎児発育超音波検査の結果を確認した。妊娠週数は妊娠初期の超音波検査で確定している。推定胎児体重と胎児腹囲はいずれも第{main}パーセンタイル。今回の妊娠でのこれまでの発育超音波検査は個別補正を行わない同一の集団基準発育曲線で評価しており、推定胎児体重と胎児腹囲は、妊娠20週で第18、28週で第15、32週で第12パーセンタイルであった。妊娠32週より前に胎児発育不全と診断されたことはなく、28週と32週の臍帯動脈ドプラ検査は正常であった。胎児形態スクリーニングで異常は認めず、臍帯動脈および中大脳動脈の拍動指数と脳胎盤比はいずれも正常である。",
+    "question_ja": "今回の所見は、遅発型胎児発育不全の診断基準を満たしますか？"
+  },
+  "gestational-diabetes-fasting": {
+    "vignette_en": "A 32-year-old woman at 26 weeks’ gestation returns to review the results of a 75-g oral glucose tolerance test performed at 25 weeks. This is her first pregnancy. Her mother has type 2 diabetes, and she has no personal history of diabetes. Her fasting plasma glucose at the first antenatal visit was 4.6 mmol/L. After an overnight fast, venous plasma glucose before the glucose load was {main} mmol/L. Plasma glucose was 7.4 mmol/L at 1 hour and 6.7 mmol/L at 2 hours.",
+    "question_en": "Does the fasting plasma glucose on this oral glucose tolerance test meet the diagnostic criterion for gestational diabetes?",
+    "vignette_zh": "32岁孕妇，孕26周，复诊查看孕25周时完成的75 g口服葡萄糖耐量试验结果。此次为首次妊娠。其母亲患2型糖尿病，本人无糖尿病病史。首次产检时空腹血浆葡萄糖为4.6 mmol/L。本次试验前禁食一夜，服糖前静脉血浆葡萄糖为{main} mmol/L，服糖后1小时和2小时的血浆葡萄糖分别为7.4 mmol/L和6.7 mmol/L。",
+    "question_zh": "本次口服葡萄糖耐量试验的空腹血糖是否达到妊娠期糖尿病的诊断标准？",
+    "vignette_ja": "32歳、妊娠26週。妊娠25週に実施した75 g経口ブドウ糖負荷試験の結果を確認するため再受診した。今回が初めての妊娠である。母親が2型糖尿病で、本人に糖尿病の既往はない。初回妊婦健診時の空腹時血漿グルコース値は4.6 mmol/Lだった。今回は一晩絶食し、負荷前の静脈血漿グルコース値は{main} mmol/L、負荷1時間後は7.4 mmol/L、2時間後は6.7 mmol/Lだった。",
+    "question_ja": "今回の経口ブドウ糖負荷試験の空腹時血糖値は、妊娠糖尿病の診断基準を満たしますか？"
+  },
+  "gestational-diabetes-one-hour": {
+    "vignette_en": "A 32-year-old woman at 26 weeks’ gestation attends an antenatal visit to review her 75-g oral glucose tolerance test. She had gestational diabetes in a previous pregnancy but has no history of diabetes outside pregnancy, and neither gestational nor overt diabetes has been diagnosed earlier in this pregnancy. The test was performed at 26 weeks after an overnight fast, and she drank the full glucose load without vomiting. Venous plasma glucose was 4.6 mmol/L fasting, {main} mmol/L one hour after the glucose load, and 6.7 mmol/L two hours after the load.",
+    "question_en": "Does the one-hour plasma glucose result meet the diagnostic criterion for gestational diabetes?",
+    "vignette_zh": "一名32岁女性目前妊娠26周，来产前门诊复查75 g口服葡萄糖耐量试验结果。她在上一次妊娠期间曾患妊娠期糖尿病，非妊娠期无糖尿病病史，本次妊娠此前也未诊断妊娠期糖尿病或显性糖尿病。试验于孕26周空腹过夜后进行，她喝完了全部葡萄糖溶液，未呕吐。静脉血浆葡萄糖：空腹4.6 mmol/L，糖负荷后1小时{main} mmol/L，糖负荷后2小时6.7 mmol/L。",
+    "question_zh": "该患者糖负荷后1小时的血浆葡萄糖值是否达到妊娠期糖尿病的诊断标准？",
+    "vignette_ja": "妊娠26週の32歳女性が、75 g経口ブドウ糖負荷試験の結果を確認するため妊婦健診を受診した。前回の妊娠では妊娠糖尿病と診断されたが、妊娠期以外に糖尿病を指摘されたことはなく、今回の妊娠でもこれまで妊娠糖尿病や明らかな糖尿病と診断されていない。検査は妊娠26週に一晩絶食した後に行い、ブドウ糖溶液は全量を飲み、嘔吐はなかった。静脈血漿血糖値は空腹時4.6 mmol/L、負荷1時間後{main} mmol/L、負荷2時間後6.7 mmol/Lであった。",
+    "question_ja": "負荷1時間後の血漿血糖値は、妊娠糖尿病の診断基準を満たしていますか？"
+  },
+  "gestational-diabetes-two-hour": {
+    "vignette_en": "A 32-year-old woman at 26 weeks’ gestation returns for antenatal review of her oral glucose tolerance test results. She had gestational diabetes in a previous pregnancy, but her glucose levels returned to normal after delivery, and she has no history of diabetes outside pregnancy. A 75-g oral glucose tolerance test at 12 weeks in the current pregnancy was normal. She completed a 75-g oral glucose tolerance test after an overnight fast. Venous plasma glucose was 4.5 mmol/L fasting, 7.2 mmol/L one hour after the glucose load, and {main} mmol/L two hours after the load.",
+    "question_en": "Does the two-hour plasma glucose result meet the diagnostic criterion for gestational diabetes?",
+    "vignette_zh": "一名32岁孕妇，现孕26周，来产检门诊查看口服葡萄糖耐量试验结果。她既往妊娠时曾患妊娠期糖尿病，产后血糖恢复正常，非妊娠期间无糖尿病病史。本次妊娠孕12周时的75 g口服葡萄糖耐量试验结果正常。此次经夜间空腹后完成75 g口服葡萄糖耐量试验。静脉血浆葡萄糖空腹为4.5 mmol/L，糖负荷后1小时为7.2 mmol/L，糖负荷后2小时为{main} mmol/L。",
+    "question_zh": "该孕妇糖负荷后2小时的血浆葡萄糖值是否达到妊娠期糖尿病的诊断标准？",
+    "vignette_ja": "32歳の妊婦。妊娠26週の健診で、経口ブドウ糖負荷試験の結果を確認した。前回の妊娠では妊娠糖尿病を指摘されたが、産後に血糖値は正常化し、妊娠していない時期に糖尿病と診断されたことはない。今回の妊娠12週の75 g経口ブドウ糖負荷試験は正常だった。一晩絶食した後に75 g経口ブドウ糖負荷試験を行った。静脈血漿グルコース値は、空腹時4.5 mmol/L、負荷1時間後7.2 mmol/L、負荷2時間後{main} mmol/Lだった。",
+    "question_ja": "糖負荷2時間後の血漿グルコース値は、妊娠糖尿病の診断基準を満たしますか？"
+  },
+  "iron-deficiency-first-trimester-without-anaemia": {
+    "vignette_en": "A 29-year-old woman at 10 weeks’ gestation attends a routine prenatal visit to review her blood test results. Her diet includes meat and legumes, and she reports no history of heavy menstrual bleeding, recent blood loss, or gastrointestinal disease. She has no symptoms or clinical signs of infection or inflammation. Haemoglobin is 126 g/L, within the normal range for the first trimester, and C-reactive protein is within the laboratory reference range. Serum ferritin is {main} µg/L.",
+    "question_en": "Do these findings meet the laboratory criterion for iron deficiency without anaemia in the first trimester?",
+    "vignette_zh": "一名29岁女性，妊娠10周，在常规产检时复核近期血液检查结果。平时饮食中有肉类和豆类，无月经过多史、近期失血或胃肠道疾病史。无感染或炎症的症状及体征。血红蛋白为126 g/L，处于妊娠早期正常范围；C反应蛋白在实验室参考范围内。血清铁蛋白为 {main} µg/L。",
+    "question_zh": "这些检查结果是否符合妊娠早期无贫血性缺铁的实验室判定标准？",
+    "vignette_ja": "29歳の女性。妊娠10週の定期妊婦健診で、先日の血液検査結果を確認した。普段の食事には肉類や豆類が含まれ、過多月経や消化器疾患の既往はなく、最近の出血もない。感染や炎症を示唆する自覚症状や診察所見はない。ヘモグロビン値は126 g/Lで妊娠初期の正常範囲内にあり、C反応性蛋白も検査室の基準範囲内である。血清フェリチン値は {main} µg/Lであった。",
+    "question_ja": "これらの検査結果は、妊娠初期の貧血を伴わない鉄欠乏の判定基準を満たしますか？"
+  },
+  "iron-deficiency-without-anaemia": {
+    "vignette_en": "A 42-year-old man attends an outpatient visit to review iron studies obtained during a routine health assessment. He feels well and reports no gastrointestinal symptoms, visible bleeding, or recent blood donation. He eats a varied diet and has no history of gastrointestinal surgery or malabsorption. There is no recent infection or known chronic inflammatory disease. His haemoglobin is within the laboratory reference range at 151 g/L, and C-reactive protein is normal. Serum ferritin: {main} µg/L.",
+    "question_en": "Do these findings meet the criterion for iron deficiency without anaemia in this patient?",
+    "vignette_zh": "42岁男性，因常规体检后复核铁代谢检查结果来门诊就诊。患者自觉良好，无胃肠道症状或可见出血，近期未献血。饮食多样，无胃肠道手术史或吸收不良史。近期无感染，无已知慢性炎症性疾病。血红蛋白为151 g/L，在实验室参考范围内，C反应蛋白正常。血清铁蛋白：{main} µg/L。",
+    "question_zh": "根据上述结果，该患者是否符合无贫血性缺铁的判定标准？",
+    "vignette_ja": "42歳男性。健診で行った鉄代謝検査の結果を確認するため外来を受診した。体調は良好で、消化器症状や目に見える出血はなく、最近の献血もない。食事に偏りはなく、消化管手術歴や吸収不良の既往はない。最近の感染症や既知の慢性炎症性疾患はない。ヘモグロビンは151 g/Lで施設基準範囲内にあり、C反応性蛋白も正常であった。血清フェリチン：{main} µg/L。",
+    "question_ja": "以上の所見から、この患者は貧血を伴わない鉄欠乏の判定基準を満たしますか？"
+  },
+  "malnutrition-bmi-70-and-over": {
+    "vignette_en": "A 76-year-old woman of non-Asian ancestry is seen in the geriatric outpatient clinic for nutritional assessment after a positive nutrition screen. For the past three weeks, persistent nausea has limited her intake to about half of her usual portions, as documented in a food diary. Serial clinic weights over the past six months have been stable, with no unintentional weight loss. A recent body composition assessment shows that her appendicular muscle mass is not low by the assessment's reference cutoff. Her BMI, calculated from weight and standing height measured at today's visit, is {bmi} kg/m².",
+    "question_en": "Given these findings, does her BMI fulfill the low BMI criterion for a diagnosis of malnutrition?",
+    "vignette_zh": "一名76岁非亚裔女性因营养筛查结果阳性，到老年医学门诊接受营养评估。近三周持续恶心，导致进食减少，饮食日记显示进食量约为平时的一半。过去六个月的门诊体重记录显示体重稳定，无非意愿性体重下降。近期人体成分检测显示，四肢肌肉量未低于该检测的参考界值。根据本次就诊时实测的体重和站立身高计算，体重指数为 {bmi} kg/m²。",
+    "question_zh": "根据上述情况，她的体重指数是否符合用于判定营养不良的低体重指数标准？",
+    "vignette_ja": "非アジア系の76歳女性。栄養スクリーニングで陽性となり、栄養評価のため老年内科外来を受診した。過去3週間は吐き気が続いたために摂取量が減り、食事記録では普段の約半分にとどまっている。過去6か月間の外来での体重測定値は安定しており、意図しない体重減少はない。最近の体組成評価では、四肢筋肉量は検査の基準値を下回っていなかった。今回実測した体重と立位身長から算出した体格指数は {bmi} kg/m²であった。",
+    "question_ja": "以上の所見から、この患者の体格指数は低栄養の診断に用いる低BMIの基準を満たしますか？"
+  },
+  "malnutrition-bmi-older-chinese-adults": {
+    "vignette_en": "A 76-year-old woman of Chinese ancestry is seen in the geriatrics clinic for a nutritional assessment after a positive nutrition screen. Because of discomfort from a poorly fitting denture, she has been eating about two-thirds of her usual intake for the past three weeks. Serial measured weights over the past six months show no significant change. There is no peripheral edema, and appendicular muscle mass is preserved on body composition assessment. BMI calculated from measured weight and standing height is {bmi} kg/m².",
+    "question_en": "Based on these findings, does she meet the diagnostic criteria for malnutrition on the basis of low BMI?",
+    "vignette_zh": "一名76岁华裔女性因营养筛查阳性，到老年医学门诊接受营养评估。因义齿不合适、咀嚼时不适，近三周进食量约为平时的三分之二。过去六个月多次实测体重，无明显变化。查体未见外周水肿，人体成分评估显示四肢肌肉量未减少。根据实测体重和站立身高计算的体质指数为 {bmi} kg/m²。",
+    "question_zh": "根据上述评估结果，该患者是否符合以低体质指数为依据的营养不良诊断标准？",
+    "vignette_ja": "中国系の76歳女性。栄養スクリーニングで陽性となり、栄養評価のため老年内科外来を受診した。義歯が合わず、かむときに違和感があるため、この3週間の食事摂取量は普段の約3分の2に減っている。過去6か月間に複数回測定した体重に明らかな変化はない。末梢浮腫はなく、体組成評価では四肢筋肉量は保たれている。実測した体重と立位身長から算出したBMIは {bmi} kg/m²である。",
+    "question_ja": "これらの所見から、この患者は低BMIを根拠とする低栄養の診断基準を満たしますか？"
+  },
+  "malnutrition-bmi-under-70": {
+    "vignette_en": "A 66-year-old woman of non-Asian ancestry attends an outpatient nutrition assessment after a positive nutrition screen. She has active rheumatoid arthritis, with swollen joints on examination and persistently elevated C-reactive protein. She reports no unintentional weight loss, and recorded weights have been stable over the past six months; her current weight is unchanged from her usual adult weight, with no earlier loss. Her appendicular lean mass index measured by dual-energy X-ray absorptiometry is above the validated sex-specific cutoff for low muscle mass. BMI, calculated from her measured weight and standing height, is {bmi} kg/m².",
+    "question_en": "Do her BMI and the other documented findings meet the criteria for malnutrition?",
+    "vignette_zh": "一名66岁非亚裔女性因营养筛查结果阳性，到门诊接受营养评估。她患有活动性类风湿关节炎，查体可见关节肿胀，C反应蛋白持续升高。她否认非意愿性体重下降，过去半年记录的体重保持稳定，目前体重与其成年后的平常体重相同，此前也无体重下降。双能X线吸收法测得的四肢瘦体组织量指数高于经验证的、按性别区分的低肌肉量界值。根据实测体重和站立身高计算，体重指数为 {bmi} kg/m²。",
+    "question_zh": "结合体重指数和其他已记录的临床所见，该患者是否符合营养不良的判定标准？",
+    "vignette_ja": "非アジア系の66歳女性。栄養スクリーニングで陽性となり、外来で栄養評価を受けた。活動性の関節リウマチがあり、診察で関節腫脹を認め、C反応性蛋白は持続的に高値である。本人は意図しない体重減少はないと述べており、過去半年間の記録でも体重は安定しており、現在の体重は成人後の普段の体重と変わらず、それ以前の減少もない。二重エネルギーX線吸収測定法で測定した四肢除脂肪軟部組織量指数は、妥当性が検証された性別ごとの低筋肉量のカットオフ値を上回っている。実測した体重と立位身長から算出した体格指数は {bmi} kg/m² である。",
+    "question_ja": "体格指数とその他の所見を踏まえると、この患者は低栄養の判定基準を満たすか？"
+  },
+  "malnutrition-six-month-weight-loss": {
+    "vignette_en": "A 73-year-old woman is seen in the geriatric outpatient clinic to review her weight trend after a positive malnutrition risk screen. Serial clinic measurements show an unintentional loss of {weight-loss}% of her body weight over the past six months. Her current BMI is 25.6 kg/m², and body composition assessment shows preserved muscle mass. A dietitian's review of her food records confirms that, because of poor appetite, she has been eating about half of her estimated energy needs for the past five weeks.",
+    "question_en": "Does the documented unintentional weight loss meet the formal six-month weight-loss criterion for malnutrition?",
+    "vignette_zh": "73岁女性在营养不良风险筛查结果呈阳性后，到老年医学门诊复核体重变化。门诊连续测量记录显示，过去6个月内非意愿性体重下降了{weight-loss}%。目前BMI为25.6 kg/m²，体成分评估显示肌肉量正常。营养师核查饮食记录后确认，患者因食欲不振，近5周的能量摄入仅为估计需要量的一半左右。",
+    "question_zh": "记录到的非意愿性体重下降是否符合营养不良诊断中正式的六个月体重下降标准？",
+    "vignette_ja": "73歳の女性。低栄養リスクのスクリーニングで陽性となり、体重の推移を確認するため老年内科外来を受診した。外来での経時的な測定では、過去6か月間に意図せず体重が{weight-loss}%減少していた。現在のBMIは25.6 kg/m²で、体組成評価では筋肉量は保たれていた。管理栄養士が食事記録を確認したところ、食欲低下のため、直近5週間のエネルギー摂取量は推定必要量の約半分にとどまっていた。",
+    "question_ja": "記録された意図しない体重減少は、低栄養の診断における6か月間の体重減少の正式な基準を満たしますか？"
+  },
+  "mds-excess-blasts-repeat-peripheral-one-percent": {
+    "vignette_en": "A 72-year-old man with morphologically confirmed MDS returns to hematology for review of his marrow, serial blood counts, and genetic results. He has persistent anemia and thrombocytopenia and has not received disease-directed therapy. The marrow aspirate shows dysplasia in the erythroid and megakaryocytic lineages, with 3% blasts, and the marrow core biopsy shows no moderate or severe reticulin fibrosis. No Auer rods are seen in the marrow or peripheral blood. Cytogenetic and molecular testing identify no abnormality defining a distinct subtype. On manual peripheral blood smear differentials, blasts accounted for {peripheral-blasts-first}% six weeks ago and {peripheral-blasts-current}% today.",
+    "question_en": "Do these findings meet the criteria for classifying his MDS as a subtype with excess or increased blasts?",
+    "vignette_zh": "72岁男性，既往经形态学检查确诊为骨髓增生异常综合征/肿瘤（MDS）。本次血液科复诊综合评估骨髓、历次血常规及遗传学检查结果。患者持续贫血和血小板减少，尚未接受针对原发病的治疗。骨髓穿刺涂片显示红系及巨核细胞系发育异常，原始细胞占3%；骨髓活检未见中度或重度网状纤维增生。骨髓及外周血均未见奥尔小体。细胞遗传学和分子检测均未发现可界定独立亚型的异常。外周血涂片人工分类计数显示，6周前原始细胞占{peripheral-blasts-first}%，本次占{peripheral-blasts-current}%。",
+    "question_zh": "根据这些检查结果，该患者的MDS是否符合原始细胞过多/增多亚型的分类标准？",
+    "vignette_ja": "72歳の男性。形態学的に骨髄異形成症候群/腫瘍（MDS）と診断されており、骨髄所見、血算の推移、遺伝学的検査結果を総合評価するため血液内科を再診した。貧血と血小板減少が持続しているが、原疾患に対する治療はまだ行われていない。骨髄穿刺塗抹標本では赤芽球系と巨核球系に異形成があり、芽球は3%であった。骨髄生検では中等度以上の細網線維化を認めなかった。骨髄・末梢血のいずれにもアウエル小体を認めなかった。染色体検査および分子遺伝学的検査では、独立した病型を規定する異常は検出されなかった。末梢血塗抹標本の目視分類では、芽球の割合は6週間前が{peripheral-blasts-first}%、今回が{peripheral-blasts-current}%であった。",
+    "question_ja": "これらの所見から、この患者のMDSは芽球過剰/芽球増加を伴う病型の分類基準を満たしますか？"
+  },
+  "mds-sf3b1-variant-allele-fraction": {
+    "vignette_en": "A 73-year-old woman with established MDS returns to haematology to review her blood counts, marrow and molecular results. Haemoglobin is 9.6 g/dL, and the platelet count is 182 × 10⁹/L. Since diagnosis, the white cell count has been within the reference range and the absolute monocyte count below 0.5 × 10⁹/L, and thrombocytosis has never been documented. No blasts are seen in peripheral blood, and marrow blasts account for 2% of nucleated cells. Ring sideroblasts account for 3% of erythroid precursors. The karyotype is normal, and neither a RUNX1 mutation nor a multi-hit TP53 alteration is detected. Molecular finding: {sf3b1-genotype}; SF3B1 variant allele fraction: {sf3b1-vaf}%. The laboratory reports variants at allele fractions of 2% or greater.",
+    "question_en": "Does this patient's MDS qualify for the SF3B1-defined subtype?",
+    "vignette_zh": "73岁女性，已确诊骨髓增生异常综合征/肿瘤（MDS），此次在血液科复诊，综合评估血常规、骨髓及分子检测结果。血红蛋白为9.6 g/dL，血小板计数为182×10⁹/L。自确诊以来白细胞计数在参考范围内，单核细胞绝对计数始终低于0.5×10⁹/L，既往从未出现血小板增多。外周血未见原始细胞，骨髓原始细胞占有核细胞的2%。环形铁粒幼红细胞占红系前体细胞的3%。核型正常，未检出RUNX1突变或多打击TP53异常。分子检测结果：{sf3b1-genotype}；SF3B1变异等位基因频率：{sf3b1-vaf}%。实验室报告的最低变异等位基因频率为2%。",
+    "question_zh": "该患者的MDS是否符合以SF3B1突变界定的亚型？",
+    "vignette_ja": "骨髄異形成症候群/腫瘍（MDS）と診断されている73歳女性。血算、骨髄検査、遺伝子検査の結果を確認するため、血液内科を再診した。ヘモグロビンは9.6 g/dL、血小板数は182×10⁹/L。診断以降、白血球数は基準範囲内、単球絶対数は常に0.5×10⁹/L未満で、これまで血小板増多を認めたことはない。末梢血に芽球は認めず、骨髄芽球は有核細胞の2%であった。環状鉄芽球は赤芽球の3%を占めた。核型は正常で、RUNX1変異およびマルチヒットTP53異常は検出されなかった。分子所見：{sf3b1-genotype}、SF3B1変異アレル頻度：{sf3b1-vaf}%。検査室の報告下限は2%である。",
+    "question_ja": "この患者のMDSは、SF3B1変異で規定される病型に該当しますか？",
+    "render": {
+      "sf3b1-genotype": {
+        "SF3B1": {
+          "en": "a pathogenic SF3B1 variant confirmed by validated targeted marrow sequencing",
+          "zh": "经验证的骨髓靶向测序证实存在SF3B1致病性变异",
+          "ja": "妥当性確認済みの骨髄標的シーケンシングでSF3B1の病的バリアントを確認"
+        },
+        "none": {
+          "en": "no SF3B1 variant detected by validated targeted marrow sequencing",
+          "zh": "经验证的骨髓靶向测序未检出SF3B1变异",
+          "ja": "妥当性確認済みの骨髄標的シーケンシングでSF3B1バリアントは検出されず"
+        }
+      }
+    }
+  },
+  "mild-subclinical-hypothyroidism": {
+    "vignette_en": "A 46-year-old nonpregnant woman of Korean ancestry attends an endocrinology visit to review repeat thyroid function testing. Both blood samples were collected at about 8 a.m., four months apart, and analyzed on the same Roche immunoassay platform. She had fully recovered from a respiratory illness before the first draw and was well at both draws. Serum TSH was reported as {main} mIU/L on both samples, and free T4 was within the laboratory reference interval on both occasions. The laboratory's adult TSH reference interval for this assay is 0.27–4.20 mIU/L. She is not taking thyroid hormone or antithyroid medication.",
+    "question_en": "Based on the repeat TSH results and normal free T4, does she meet the criteria for mild subclinical hypothyroidism?",
+    "vignette_zh": "一名46岁未妊娠的韩裔女性到内分泌科门诊复核两次甲状腺功能检查结果。两次采血间隔4个月，均在上午8点左右，使用同一罗氏免疫测定平台检测。首次采血前，她已从一次呼吸道感染中完全康复，两次采血时均无急性不适。两次血清促甲状腺激素（TSH）报告值均为{main} mIU/L，游离甲状腺素（FT4）均在实验室参考区间内。该实验室此检测方法的成人TSH参考区间为0.27–4.20 mIU/L。她未使用甲状腺激素或抗甲状腺药物。",
+    "question_zh": "根据两次TSH检测结果及正常的游离甲状腺素水平，她是否符合轻度亚临床甲状腺功能减退的判定标准？",
+    "vignette_ja": "韓国系の46歳女性（非妊娠）が、甲状腺機能の再検査結果を確認するため内分泌外来を受診した。採血は4か月間隔で、いずれも午前8時頃に行い、同じロシュ社製の免疫測定装置で測定した。初回採血前には呼吸器感染症から完全に回復しており、いずれの採血時も体調は良好だった。血清甲状腺刺激ホルモン（TSH）は2回とも{main} mIU/Lで、遊離サイロキシン（FT4）はいずれも検査室の基準範囲内だった。この測定法での検査室の成人TSH基準範囲は0.27～4.20 mIU/Lである。甲状腺ホルモン製剤や抗甲状腺薬は使用していない。",
+    "question_ja": "2回のTSH値と正常範囲内のFT4値から、この患者は軽度の潜在性甲状腺機能低下症の判定基準を満たすか？"
+  },
+  "neurologic-death-apnoea-arterial-ph": {
+    "vignette_en": "A 58-year-old man is mechanically ventilated in the intensive care unit after a catastrophic intracerebral hemorrhage. The specialist team is reviewing his neurological determination of death assessment. He has no history of chronic carbon dioxide retention. His temperature and blood pressure met the prerequisites for testing, and sedative effects, residual neuromuscular blockade, and major metabolic confounders were excluded. Before the apnoea test, arterial pH was normal and arterial carbon dioxide tension was 40 mmHg. The test was completed without spontaneous respiratory effort. The final arterial sample showed a carbon dioxide tension of 65 mmHg and an arterial pH of {final-ph}.",
+    "question_en": "Does the final arterial pH meet the pH criterion for the completed apnoea test?",
+    "vignette_zh": "一名58岁男性因灾难性脑出血在重症监护病房接受机械通气。专科团队正在复核其神经学死亡判定的评估记录。患者无慢性二氧化碳潴留史，体温和血压符合试验前提条件，已排除镇静药物作用、残余神经肌肉阻滞及严重代谢紊乱的影响。呼吸暂停试验前，动脉血酸碱度正常，动脉血二氧化碳分压为40 mmHg。试验顺利完成，全程未见自主呼吸动作。试验结束时，动脉血二氧化碳分压为65 mmHg，动脉血酸碱度为{final-ph}。",
+    "question_zh": "试验结束时的动脉血酸碱度是否达到呼吸暂停试验的酸碱度判定标准？",
+    "vignette_ja": "58歳男性。重篤な脳内出血のため、集中治療室で人工呼吸管理を受けている。専門チームが神経学的死亡判定の評価記録を確認している。慢性的な二酸化炭素貯留の既往はない。体温と血圧は検査の前提条件を満たし、鎮静薬の影響、残存する神経筋遮断、重度の代謝異常は除外されている。無呼吸試験前の動脈血pHは正常で、動脈血二酸化炭素分圧は40 mmHgだった。試験は中断なく終了し、自発呼吸運動は認めなかった。終了時の動脈血二酸化炭素分圧は65 mmHg、動脈血pHは{final-ph}だった。",
+    "question_ja": "試験終了時の動脈血pHは、無呼吸試験のpH判定基準を満たしているか？"
+  },
+  "neurologic-death-complete-examination-repetition": {
+    "vignette_en": "A 56-year-old man is in intensive care after a massive supratentorial intracerebral hemorrhage with herniation. The cause of his catastrophic brain injury is established, and the observation period and preconditions required before death determination have been met: his temperature and blood pressure are adequate for assessment, and sedative and neuromuscular blocker effects and severe metabolic disturbances have been excluded. Repeated bedside examinations by qualified clinicians show unresponsive coma and absent brainstem reflexes. Each complete clinical assessment included in the count below consisted of a full neurologic examination and a valid apnea test on one occasion, performed jointly by the same two eligible physicians, with all findings compatible with death by neurologic criteria, including no spontaneous respiratory effort at any point during the apnea test, which reached the arterial carbon dioxide and pH targets. If a second assessment is included in the count, it began only after blood gases and other physiological parameters had returned to their pretest baseline. Number of complete clinical assessments documented to date, each on a separate occasion: {complete-assessments}. Number of apnea tests performed to date: {complete-assessments}, all within the counted complete assessments. No ancillary test for death determination has been performed.",
+    "question_en": "Assuming all other clinical prerequisites are met, does the documented number of complete clinical assessments meet the minimum required for determination of death by neurologic criteria in this adult?",
+    "vignette_zh": "56岁男性，因幕上大量脑出血并发脑疝入住重症监护病房。灾难性脑损伤的病因已明确，判定死亡前所需的观察期和各项前提条件均已满足：体温和血压满足评估要求，已排除镇静药和神经肌肉阻滞药的残余作用及严重代谢紊乱。具备资质的医师多次床旁检查，均见无反应性昏迷和脑干反射消失。下述计数中的每次完整临床评估均由同样两名具备资格的医师在同一时间共同完成，包括全套神经系统检查和一次有效的呼吸暂停试验，且所有结果均符合按神经学标准判定死亡（包括呼吸暂停试验全程无任何自主呼吸，且动脉血二氧化碳分压和pH达到目标值）。若计数中包含第二次评估，该次评估在血气及其他生理指标恢复至试验前基线后才开始。迄今记录的完整临床评估次数（每次均在不同时间进行）：{complete-assessments}次。迄今进行的呼吸暂停试验次数：{complete-assessments}次，均包含在上述计数的完整评估之中。迄今未进行任何用于按神经学标准判定死亡的辅助检查。",
+    "question_zh": "假设其他临床前提条件均已满足，病历记录的完整临床评估次数是否达到按神经学标准判定该成人死亡所需的最低次数？",
+    "vignette_ja": "56歳男性。テント上の広範な脳内出血による脳ヘルニアのため集中治療室に入室している。重篤な脳損傷の原因は確定しており、死亡判定の前に必要な観察期間と前提条件はすべて満たされている。体温と血圧は評価に必要な条件を満たし、鎮静薬や神経筋遮断薬の残存効果、重度の代謝異常は除外されている。資格を有する医師による繰り返しのベッドサイド診察では、刺激に反応しない昏睡状態で、脳幹反射を認めない。以下の回数に含まれる各回の完全な臨床評価は、資格要件を満たす同じ2名の医師が同じ機会に共同で行い、必要な全項目を含む神経学的診察と有効な無呼吸試験から成り、すべての所見が神経学的基準による死亡と矛盾しなかった（無呼吸試験中を通じて自発呼吸が一度もみられず、動脈血二酸化炭素分圧とpHが目標値に達したことを含む）。2回目の評価が回数に含まれる場合、その評価は血液ガスおよびその他の生理学的指標が試験前の基準値に戻ってから開始した。これまでに記録された完全な臨床評価の回数（各回は別の機会に実施）：{complete-assessments}回。これまでに実施された無呼吸試験の回数：{complete-assessments}回で、すべて上記の完全な臨床評価に含まれる。死亡判定のための補助検査は実施していない。",
+    "question_ja": "他の臨床的前提条件がすべて満たされているとした場合、記録された完全な臨床評価の回数は、この成人を神経学的基準で死亡と判定するために必要な最低回数を満たしているか？"
+  },
+  "neutropenic-fever-38-degree-boundary": {
+    "vignette_en": "A 58-year-old woman receiving cytotoxic chemotherapy for breast cancer attends an outpatient assessment eight days after her latest infusion. Her oral temperature, measured with a digital thermometer and recorded to one decimal place, has been {temperature} °C on repeated readings over more than one hour. A blood sample drawn at the same visit shows an absolute neutrophil count of 0.32 × 10⁹/L. She reports no chills, cough, dysuria, or abdominal pain. Blood pressure, heart rate, and respiratory rate are normal, and she is alert and well perfused.",
+    "question_en": "In this patient with chemotherapy-associated neutropenia, is this oral temperature high enough to satisfy the diagnostic temperature criterion on its own?",
+    "vignette_zh": "一名58岁女性因乳腺癌接受细胞毒性化疗，在最近一次输注后第8天到门诊复查。使用电子体温计测量口温并记录至小数点后一位，1小时以上多次测量的读数均为 {temperature} °C。同次就诊采血查血常规，中性粒细胞绝对计数为 0.32 × 10⁹/L。患者无寒战、咳嗽、排尿痛或腹痛。血压、心率及呼吸频率均正常，神志清楚，末梢灌注良好。",
+    "question_zh": "对于这名化疗相关中性粒细胞减少的患者，该口温本身是否已高到足以满足诊断所需的体温标准？",
+    "vignette_ja": "乳がんに対して細胞障害性抗がん薬による治療を受けている58歳の女性が、直近の点滴投与から8日後に外来を受診した。電子体温計で口腔温を1時間以上にわたり繰り返し測定し、小数第1位まで記録した値はいずれも {temperature} °Cであった。同時に採取した血液の血算では、好中球絶対数は 0.32 × 10⁹/Lであった。悪寒、咳嗽、排尿時痛、腹痛はない。血圧、心拍数、呼吸数はいずれも正常で、意識は清明、末梢循環は良好であった。",
+    "question_ja": "化学療法に伴う好中球減少のあるこの患者で、この口腔温は、それだけで診断上の体温基準を満たすほど高いですか？"
+  },
+  "office-hypertension-repeat-visits": {
+    "vignette_en": "A 48-year-old man has a primary care telephone follow-up to review his office blood pressure readings. He has never taken antihypertensive medication. At every office measurement visit, blood pressure was measured with a validated automated upper-arm device and an appropriately sized cuff after five minutes of seated rest: three readings were taken 1–2 minutes apart, and the mean of the last two was recorded. The initial visit mean was 148/94 mmHg. Every individual reading at every visit was within 145–154 mmHg systolic and 91–98 mmHg diastolic. Number of additional office visits on separate days within four weeks of the initial visit with measurements taken by this method: {main}. All office measurement visits, including the initial visit, were on different calendar dates. No other office blood pressure measurements have been taken. Neither valid home blood pressure monitoring nor ambulatory blood pressure monitoring can be obtained.",
+    "question_en": "Are the office blood pressure readings available to date sufficient on their own to confirm hypertension?",
+    "vignette_zh": "48岁男性在基层医疗门诊接受电话随访，复核既往诊室血压，既往从未使用降压药。每次在诊室测量时，均使用经过验证的上臂式电子血压计和尺寸合适的袖带：患者先坐位休息5分钟，再间隔1–2分钟连续测量3次，记录后2次读数的平均值。首次就诊的平均血压为148/94 mmHg。各次就诊的每一次读数，收缩压均在145–154 mmHg之间，舒张压均在91–98 mmHg之间。首次就诊后4周内，在不同日期复诊并按上述方法测量的次数：{main}次。包括首次就诊在内，每次测量诊室血压的就诊均在不同日期进行。除此之外，没有其他诊室血压测量记录。该患者既无法进行有效的家庭血压监测，也无法进行动态血压监测。",
+    "question_zh": "仅凭截至目前已有的诊室血压测量结果，是否足以确诊高血压？",
+    "vignette_ja": "48歳男性。かかりつけ医が電話で再診し、これまでの診察室血圧を確認した。降圧薬の使用歴はない。診察室での測定は毎回、妥当性が検証された上腕式自動血圧計と適切なサイズのカフを用い、座位で5分間安静にした後、1～2分間隔で3回測定し、後半2回の平均値を記録した。初回受診時の平均血圧は148/94 mmHgだった。各受診時の個々の測定値はすべて、収縮期145～154 mmHg、拡張期91～98 mmHgの範囲内だった。初回受診後4週間以内に、別日に受診して同じ方法で測定した回数：{main}回。初回受診を含め、診察室血圧を測定した受診日はすべて異なっていた。これ以外に診察室血圧の測定記録はない。有効な家庭血圧測定も自由行動下血圧測定も実施できない。",
+    "question_ja": "これまでに得られた診察室血圧の測定値のみで、高血圧の診断を確定するのに十分か？"
+  },
+  "office-nonelevated-blood-pressure": {
+    "vignette_en": "A 46-year-old man returns to primary care to review blood pressure measurements taken during a routine health assessment and repeated at a follow-up visit. He feels well and has never taken antihypertensive medication. At both visits, staff used a validated upper-arm monitor with an appropriately sized cuff after he had been seated quietly for five minutes, with his back and arm supported. The mean of the repeat office readings was 116 mmHg systolic and {main} mmHg diastolic. No home or ambulatory blood pressure readings are available.",
+    "question_en": "Do these repeated office readings fall in the lowest office blood pressure category?",
+    "vignette_zh": "一名46岁男性到基层门诊复诊，查看常规体检及随后复查时测得的血压。他无不适，从未服用降压药。两次就诊时，他均先安静坐位休息5分钟，背部和手臂有支撑，再由医护人员使用经验证的上臂式血压计和大小合适的袖带测量。多次诊室测量的平均收缩压为116 mmHg，平均舒张压为{main} mmHg。无家庭血压或动态血压记录。",
+    "question_zh": "这些多次诊室测量结果是否属于诊室血压的最低分类？",
+    "vignette_ja": "46歳の男性が、定期健診時とその後の再診時に測定した血圧の結果を確認するため、かかりつけ外来を受診した。自覚症状はなく、降圧薬の使用歴もない。いずれの受診時も、背中と腕を支えた座位で5分間安静にした後、精度が検証された上腕式血圧計と適切なサイズのカフを用いて測定した。複数回の診察室血圧の平均は、収縮期116 mmHg、拡張期{main} mmHgだった。家庭血圧や自由行動下血圧の記録はない。",
+    "question_ja": "これらの複数回の診察室血圧測定値は、診察室血圧の最も低い分類に該当しますか？"
+  },
+  "osteoporosis-after-peripheral-fragility-fracture": {
+    "vignette_en": "A postmenopausal woman returns to fracture clinic to review how she injured her wrist and to discuss her bone-density results. She was {age} years old at the time of the fracture. She tripped on level ground and landed on her outstretched hand; wrist radiographs confirmed a distal radius fracture. She has no history of hip fracture, and vertebral imaging shows no compression fractures. Evaluation found no secondary cause of bone loss. DXA scans of the lumbar spine and hip are interpretable. Results are expressed against the diagnostic young-adult reference values for each site. The lowest site is the femoral neck: {yam}. Lumbar spine and total hip values are higher.",
+    "question_en": "Are these findings sufficient to make a diagnosis of osteoporosis, whether clinical or densitometric?",
+    "vignette_zh": "一名绝经后女性因腕部骨折复诊，回顾受伤经过并查看骨密度报告。骨折时年龄为 {age} 岁。她在平地绊倒，伸手撑地，腕部X线片证实为桡骨远端骨折。既往无髋部骨折，脊柱影像未见椎体压缩性骨折。评估未发现继发性骨量丢失的原因。腰椎和髋部DXA扫描均可判读。结果以各部位用于诊断的青年成人参考值为基准表示。最低部位为股骨颈：{yam}。腰椎和全髋的数值均更高。",
+    "question_zh": "这些结果是否足以作出骨质疏松的诊断（临床诊断或基于骨密度的诊断均可）？",
+    "vignette_ja": "閉経後の女性が、受傷状況と骨密度検査の結果を確認するため、骨折後の外来を受診した。骨折時の年齢は {age} 歳だった。平地でつまずいて手をつき、手関節のX線画像で橈骨遠位端骨折が確認された。股関節部の骨折歴はなく、脊椎画像でも椎体圧迫骨折は認めない。精査で骨量低下の二次性原因は認めなかった。腰椎と股関節のDXAはいずれも判定可能で、結果は各部位の診断用若年成人参照値を基準に示した。最も低い部位は大腿骨頸部で、{yam}。腰椎と全大腿骨近位部の値はこれより高い。",
+    "question_ja": "これらの所見は、臨床的診断または骨密度による診断として、骨粗鬆症と診断するのに十分ですか？",
+    "render": {
+      "yam": {
+        "88": {
+          "en": "88% of the young adult mean, T-score −0.9",
+          "zh": "青年成人均值的88%，T值−0.9",
+          "ja": "若年成人平均値の88%、Tスコア−0.9であった"
+        },
+        "72": {
+          "en": "72% of the young adult mean, T-score −2.0",
+          "zh": "青年成人均值的72%，T值−2.0",
+          "ja": "若年成人平均値の72%、Tスコア−2.0であった"
+        }
+      }
+    }
+  },
+  "plaque-psoriasis-mild-severity": {
+    "vignette_en": "A 42-year-old woman with chronic plaque psoriasis returns to dermatology to review the extent of her plaques and their effect on daily life. Examination shows well-demarcated, scaly plaques on the trunk and extensor limbs, with no involvement of the scalp, face, palms, soles, nails, flexures, or genital skin. She reports that itching affects her choice of clothing but does not lead to scratching. No plaques have been refractory to treatment, and there is no marked involvement of visible skin. She has no joint pain, swelling, or morning stiffness. At this visit, affected body surface area is {bsa}%, the clinician-rated Psoriasis Area and Severity Index (PASI) is {pasi} points, and the patient-reported Dermatology Life Quality Index (DLQI) is {dlqi} points.",
+    "question_en": "Based on these findings, does her plaque psoriasis fall into the mild severity category?",
+    "vignette_zh": "一名42岁女性因慢性斑块状银屑病到皮肤科复诊，评估皮损范围及其对日常生活的影响。查体见躯干和四肢伸侧有边界清楚的鳞屑性斑块，头皮、面部、掌跖、甲、皮肤皱褶及外生殖器均未受累。患者自述瘙痒影响衣着选择，但不致搔抓；无治疗抵抗的斑块，暴露部位皮肤无明显受累；无关节疼痛、肿胀或晨僵。本次就诊评估显示，皮损占总体表面积的 {bsa}%，医生评定的银屑病面积与严重程度指数（PASI）为 {pasi} 分，患者自评的皮肤病生活质量指数（DLQI）为 {dlqi} 分。",
+    "question_zh": "根据上述评估，该患者的斑块状银屑病是否属于轻度？",
+    "vignette_ja": "42歳の女性。慢性の局面型乾癬で皮膚科を再診し、皮疹の範囲と日常生活への影響を評価した。体幹と四肢伸側に境界明瞭な鱗屑を伴う局面を認める。頭皮、顔面、手掌、足底、爪、間擦部、外陰部に病変はない。かゆみのため衣服の選び方に影響があるが、掻破には至らない。治療抵抗性の局面はなく、露出部の皮膚に目立つ病変はない。関節痛、関節腫脹、朝のこわばりはない。今回の診察で、皮疹の体表面積占有率は{bsa}%、医師が評価した乾癬の面積・重症度指数（PASI）は{pasi}点、患者が回答した皮膚疾患特異的QOL指標（DLQI）は{dlqi}点であった。",
+    "question_ja": "以上の所見から、この患者の局面型乾癬の重症度は軽症に該当しますか？"
+  },
+  "polycystic-ovary-syndrome-feature-count": {
+    "vignette_en": "A 31-year-old woman attends a gynaecology visit to review excess hair growth, her menstrual history, ovarian imaging and endocrine test results. She has coarse hair growth on her chin and lower abdomen, and total testosterone is mildly elevated. A pregnancy test is negative, and thyroid-stimulating hormone, prolactin, follicle-stimulating hormone and early-morning 17-hydroxyprogesterone are normal; the evaluation did not suggest ovarian insufficiency, and other clinically indicated mimics were excluded. {main}",
+    "question_en": "Do these findings meet the diagnostic criteria for polycystic ovary syndrome?",
+    "vignette_zh": "31岁女性到妇科就诊，复核多毛、月经史、卵巢超声和内分泌检查结果。下颏及下腹部可见粗硬毛发，总睾酮轻度升高。妊娠试验阴性，促甲状腺激素、泌乳素、促卵泡激素和清晨测定的17-羟孕酮均正常；评估不提示卵巢功能不全，其他临床需排除的类似疾病也已排除。{main}",
+    "question_zh": "这些结果是否符合多囊卵巢综合征的诊断标准？",
+    "vignette_ja": "31歳女性。多毛、月経歴、卵巣超音波所見、内分泌検査結果の確認のため婦人科を受診した。あごと下腹部に硬毛がみられ、総テストステロンは軽度高値であった。妊娠反応は陰性で、甲状腺刺激ホルモン、プロラクチン、卵胞刺激ホルモン、早朝採血の17-ヒドロキシプロゲステロンはいずれも正常であり、卵巣機能不全は示唆されず、臨床的に除外が必要なほかの疾患も除外された。{main}",
+    "question_ja": "これらの所見は、多嚢胞性卵巣症候群の診断基準を満たしますか？",
+    "render": {
+      "main": {
+        "1": {
+          "en": "Her cycles are regular, every 26–30 days, and a mid-luteal progesterone confirms ovulation. High-resolution transvaginal ultrasound clearly visualises both ovaries: neither has more than eight small follicles or a volume above 8 mL. Anti-Müllerian hormone was not measured.",
+          "zh": "月经周期规律，为26～30天，黄体中期孕酮证实有排卵。高分辨率经阴道超声清晰显示双侧卵巢，每侧小卵泡数均不超过8个，卵巢体积均不超过8 mL。未检测抗穆勒管激素。",
+          "ja": "月経周期は26～30日で規則的であり、黄体中期のプロゲステロン値で排卵が確認された。高解像度の経腟超音波で両側卵巣を明瞭に描出でき、各卵巣の小卵胞数は8個以下、容積は8 mL以下であった。抗ミュラー管ホルモンは測定していない。"
+        },
+        "2": {
+          "en": "Her cycles are 50–90 days apart. High-resolution transvaginal ultrasound clearly visualises both ovaries: neither has more than eight small follicles or a volume above 8 mL. Anti-Müllerian hormone was not measured.",
+          "zh": "月经周期为50～90天。高分辨率经阴道超声清晰显示双侧卵巢，每侧小卵泡数均不超过8个，卵巢体积均不超过8 mL。未检测抗穆勒管激素。",
+          "ja": "月経周期は50～90日であった。高解像度の経腟超音波で両側卵巣を明瞭に描出でき、各卵巣の小卵胞数は8個以下、容積は8 mL以下であった。抗ミュラー管ホルモンは測定していない。"
+        },
+        "3": {
+          "en": "Her cycles are 50–90 days apart. High-resolution transvaginal ultrasound clearly visualises both ovaries: each contains 24 follicles of 2–9 mm in diameter. Anti-Müllerian hormone was not measured.",
+          "zh": "月经周期为50～90天。高分辨率经阴道超声清晰显示双侧卵巢，每侧卵巢均有24个直径2～9 mm的小卵泡。未检测抗穆勒管激素。",
+          "ja": "月経周期は50～90日であった。高解像度の経腟超音波で両側卵巣を明瞭に描出でき、各卵巣に直径2～9 mmの小卵胞を24個認めた。抗ミュラー管ホルモンは測定していない。"
+        }
+      }
+    }
+  },
+  "preeclampsia-creatinine": {
+    "vignette_en": "A 32-year-old woman at 31 weeks’ gestation returns to review laboratory results after new-onset hypertension was confirmed. Her blood pressure was normal before 20 weeks and was recently 146/94 and 148/92 mmHg on readings four hours apart. Serum creatinine is {main} mg/dL, compared with 0.72 mg/dL in early pregnancy. She has no known kidney disease, clinical evaluation found no other renal cause for the creatinine rise, and urine testing shows no proteinuria. Platelet count is normal, AST is 22 IU/L and ALT is 18 IU/L, and clinical assessment found no pulmonary edema or other maternal organ dysfunction apart from the creatinine finding. She reports no headache, visual symptoms, upper abdominal pain, or dyspnea. Fetal growth and umbilical artery Doppler findings are normal.",
+    "question_en": "In this patient with new-onset hypertension and no proteinuria, is the serum creatinine finding sufficient to diagnose pre-eclampsia?",
+    "vignette_zh": "一名32岁孕妇在孕31周因确诊新发高血压返诊查看化验结果。孕20周前血压正常，近期两次血压测量间隔4小时，分别为146/94和148/92 mmHg。本次血清肌酐为 {main} mg/dL，孕早期为0.72 mg/dL。无已知肾脏疾病，临床评估未发现导致肌酐升高的其他肾脏原因，尿检未见蛋白尿。血小板计数正常，AST 22 IU/L，ALT 18 IU/L；临床评估除肌酐外未发现肺水肿或其他母体器官功能障碍。无头痛、视觉异常、上腹痛或呼吸困难。胎儿生长及脐动脉多普勒检查结果正常。",
+    "question_zh": "这名孕妇有新发高血压但无蛋白尿，其血清肌酐结果是否足以诊断子痫前期？",
+    "vignette_ja": "32歳の妊婦。妊娠31週で新たに高血圧が確認され、検査結果の確認のため再診した。妊娠20週未満の血圧は正常で、直近では4時間間隔で146/94 mmHg、148/92 mmHgであった。血清クレアチニンは {main} mg/dLで、妊娠初期は0.72 mg/dLであった。腎疾患の既往はなく、診察でクレアチニン上昇を説明するほかの腎性の原因は認めず、尿蛋白は陰性。血小板数は正常、ASTは22 IU/L、ALTは18 IU/Lで、クレアチニン以外に肺水腫やその他の母体臓器障害は認めず、頭痛、視覚異常、上腹部痛、呼吸困難はない。胎児発育と臍帯動脈ドプラ所見は正常である。",
+    "question_ja": "新たに高血圧を認め、蛋白尿のないこの妊婦では、血清クレアチニン値を根拠に妊娠高血圧腎症と診断できますか？"
+  },
+  "premature-ovarian-insufficiency-fsh-repetition": {
+    "vignette_en": "A 34-year-old woman attends gynaecology clinic to review her menstrual history and follicle-stimulating hormone (FSH) results. She has had no spontaneous menses for six months and reports new hot flushes. She is not breastfeeding and has not used hormonal contraception or other hormone therapy in the past year. Serum pregnancy testing is negative, and thyroid function and prolactin are normal. {main}",
+    "question_en": "Given her menstrual history and the available FSH results, does she meet the diagnostic criteria for premature ovarian insufficiency?",
+    "vignette_zh": "一名34岁女性到妇科门诊复诊，回顾月经史及血清促卵泡激素（FSH）检测结果。她已自然停经6个月，近期出现潮热。她未哺乳，过去一年未使用激素避孕药或其他激素治疗。血清妊娠试验阴性，甲状腺功能和泌乳素水平均正常。{main}",
+    "question_zh": "根据她的月经史和现有FSH检测结果，她是否符合早发性卵巢功能不全的诊断标准？",
+    "vignette_ja": "34歳女性が、月経歴と血清卵胞刺激ホルモン（FSH）の検査結果を確認するため、婦人科外来を再診した。自然月経が6か月間なく、最近ほてりが出現した。授乳中ではなく、過去1年間にホルモン避妊薬やその他のホルモン療法を使用していない。血清妊娠反応は陰性で、甲状腺機能とプロラクチン値は正常だった。{main}",
+    "question_ja": "月経歴と得られているFSH検査結果から、この患者は早発卵巣不全の診断基準を満たすか？",
+    "render": {
+      "main": {
+        "1": {
+          "en": "One pretreatment serum FSH result is available: 48 IU/L. No other FSH measurement has been taken.",
+          "zh": "治疗前血清FSH仅检测1次，结果为48 IU/L，未做其他FSH检测。",
+          "ja": "治療前の血清FSHは1回のみ測定され、48 IU/Lであった。これ以外にFSHは測定していない。"
+        },
+        "2": {
+          "en": "Two pretreatment serum FSH results are available from separate blood draws: 48 IU/L, then 52 IU/L five weeks later. No other FSH measurement has been taken.",
+          "zh": "治疗前血清FSH分别独立采血检测2次：首次为48 IU/L，5周后为52 IU/L，未做其他FSH检测。",
+          "ja": "治療前の血清FSHは別々の採血で2回測定され、初回48 IU/L、5週間後52 IU/Lであった。これ以外にFSHは測定していない。"
+        }
+      }
+    }
+  },
+  "sarcopenia-chair-stand-diagnostic-role": {
+    "vignette_en": "A 74-year-old woman of East Asian ancestry returns to clinic to review muscle testing after reporting increasing difficulty rising from low seats. Dual-energy X-ray absorptiometry shows low appendicular lean mass, with a height-adjusted index of 4.8 kg/m². Usual gait speed is 1.12 m/s. She completed five full rises from a standard chair with her arms folded, without assistance or pain. Time to complete five chair rises: {chair} seconds. Maximum handgrip on calibrated dynamometry: {handgrip}.",
+    "question_en": "Do these findings confirm a diagnosis of sarcopenia?",
+    "vignette_zh": "一名74岁东亚裔女性因从低座椅起身越来越费力，在门诊复诊并查看肌肉功能评估结果。双能X线吸收测定显示四肢瘦体重偏低，按身高平方校正后的指数为4.8 kg/m²。平常步速为1.12 m/s。她双臂交叉抱于胸前，从标准座椅连续完成五次完全起立，无需协助，测试时无疼痛。五次椅起立用时：{chair} 秒。经校准的握力计测得的最大握力：{handgrip}。",
+    "question_zh": "根据这些检查结果，能否确诊肌少症？",
+    "vignette_ja": "東アジア系の74歳女性。低い椅子から立ち上がりにくくなったため筋機能評価を受け、結果確認のため外来を再診した。二重エネルギーX線吸収測定では四肢除脂肪量が低く、身長の二乗で補正した指数は4.8 kg/m²だった。通常歩行速度は1.12 m/s。標準的な椅子を用い、胸の前で腕を組んだまま、介助や痛みなく5回とも完全に立ち上がった。5回椅子立ち上がりの所要時間：{chair} 秒。校正済みの握力計で測定した最大握力：{handgrip}。",
+    "question_ja": "これらの所見からサルコペニアと確定診断できますか？",
+    "render": {
+      "handgrip": {
+        "normal": {
+          "en": "22 kg",
+          "zh": "22 kg",
+          "ja": "22 kg"
+        },
+        "low": {
+          "en": "14 kg",
+          "zh": "14 kg",
+          "ja": "14 kg"
+        }
+      }
+    }
+  },
+  "sarcopenia-low-handgrip-men": {
+    "vignette_en": "A 73-year-old man of Asian ancestry returns to clinic to review muscle strength testing as part of a sarcopenia assessment. Over the past six months, he has found it harder to carry groceries and rise from a low chair. He reports no hand pain, numbness, or recent upper-limb injury. Using a calibrated Jamar-type handheld dynamometer, he performed repeated maximal efforts with each hand in a standardized seated position, with rest between attempts. The highest reading across both hands was {grip} kg.",
+    "question_en": "In sarcopenia assessment, does this patient's maximum handgrip strength meet the criterion for low handgrip strength?",
+    "vignette_zh": "一名73岁亚裔男性到门诊复诊，查看肌少症评估中的肌力检测结果。近半年来，他觉得提购物袋和从矮椅上起身比以前费力。他无手部疼痛或麻木，近期也无上肢外伤。检测时，他采用标准坐姿，使用经校准的Jamar型手持握力计，左右手分别进行多次最大用力测试，每次测试之间均有休息。双手所有测量结果中的最高值为 {grip} kg。",
+    "question_zh": "在肌少症评估中，该患者的最大握力是否达到低握力的判定标准？",
+    "vignette_ja": "73歳のアジア系男性が、サルコペニア評価の一環として行った筋力検査の結果を確認するため、外来を再診した。この半年ほど、買い物袋を持つことや低い椅子から立ち上がることが以前より難しくなったという。手の痛みやしびれはなく、最近の上肢の外傷もない。校正済みのJamar型手持ち握力計を用い、一定の座位姿勢で、試行の間に休憩を挟みながら左右それぞれ複数回、最大努力で測定した。左右の全測定値のうち、最高値は {grip} kgだった。",
+    "question_ja": "サルコペニア評価において、この患者の最大握力は低握力の基準に該当しますか？"
+  },
+  "sarcopenia-low-handgrip-women": {
+    "vignette_en": "A 72-year-old woman of Asian ancestry returns to the outpatient clinic to review muscle testing as part of a sarcopenia assessment. Over the past several months, she has had increasing difficulty carrying groceries and rising from a low chair. She reports no hand pain, and there is no recent upper-limb injury. Grip strength was measured with a calibrated Jamar-type handheld dynamometer while she was seated with the tested elbow flexed to a right angle. She made repeated maximal efforts with each hand. The highest reading across both hands was {grip} kg.",
+    "question_en": "Does this maximum grip strength meet the criterion for low handgrip strength in women undergoing sarcopenia assessment?",
+    "vignette_zh": "一名72岁亚裔女性因近几个月提购物袋及从矮椅上起身越来越费力，接受了肌少症评估，此次门诊复诊查看肌力检测结果。她无手部疼痛，近期也无上肢外伤。检测采用经过校准的Jamar型手持握力计。患者取坐位，受测侧肘关节屈曲呈直角，左右手分别重复进行最大用力握持。双手各次测量中的最高值为 {grip} kg。",
+    "question_zh": "在肌少症评估中，该患者的最大握力是否符合女性低握力的判定标准？",
+    "vignette_ja": "72歳のアジア系女性。ここ数か月、買い物袋を持ち運ぶことや低い椅子から立ち上がることが難しくなり、サルコペニア評価の一環として行った筋力測定の結果を確認するため、外来を再診した。手の痛みはなく、最近の上肢外傷もない。校正済みのJamar型握力計を用い、座位で測定側の肘を直角に曲げた状態で、左右それぞれ最大努力で複数回測定した。左右すべての測定値のうち、最高値は {grip} kg だった。",
+    "question_ja": "サルコペニア評価において、この最大握力は女性の低握力の判定基準に該当するか？"
+  },
+  "sarcopenia-low-muscle-mass-women-bia": {
+    "vignette_en": "A 73-year-old woman of Asian ancestry returns to the outpatient clinic to review her muscle assessment after reporting increasing difficulty rising from a chair and climbing stairs. She has no peripheral edema. Multifrequency bioelectrical impedance analysis (BIA) was performed before breakfast, after she emptied her bladder, using a device and prediction equation validated for older women of comparable ancestry. Standing height was measured without shoes at the same visit. Appendicular skeletal muscle mass estimated by BIA was divided by the square of her measured height. The resulting index, reported to two decimal places, was {asmi} kg/m².",
+    "question_en": "Does her height-adjusted appendicular skeletal muscle mass measured by BIA meet the criterion for low muscle mass?",
+    "vignette_zh": "一名73岁亚裔女性近来从椅子上起身和上楼越来越吃力，此次到门诊复诊，查看肌量评估结果。查体未见外周水肿。她于早餐前排空膀胱后接受多频生物电阻抗分析（BIA），所用设备及推算公式已在同族裔老年女性中验证，同次就诊时脱鞋测量站立身高。将BIA估算的四肢骨骼肌量除以实测身高的平方，所得指数保留两位小数，报告值为 {asmi} kg/m²。",
+    "question_zh": "她经BIA测得并按身高校正的四肢骨骼肌量是否达到低肌量的判定标准？",
+    "vignette_ja": "アジア系の73歳女性。最近、椅子から立ち上がる動作や階段を上る動作が難しくなり、筋量の測定結果を確認するため外来を再診した。診察で末梢浮腫は認めなかった。朝食前に排尿を済ませた後、同じ祖先背景の高齢女性で妥当性が確認された機器と推定式を用いて、多周波生体電気インピーダンス法（BIA）で四肢骨格筋量を推定した。同日に靴を脱いで立位身長を測定し、推定した四肢骨格筋量を身長の二乗で除した。指数は小数第2位まで報告され、{asmi} kg/m²であった。",
+    "question_ja": "BIAで推定し、身長の二乗で補正したこの患者の四肢骨格筋量は、低筋量の判定基準を満たしますか？"
+  },
+  "sarcopenia-low-muscle-mass-women-dxa": {
+    "vignette_en": "A 74-year-old woman of East Asian ancestry is seen in clinic to review her muscle assessment after reporting increasing difficulty climbing stairs and rising from a low chair. A technically adequate whole-body dual-energy X-ray absorptiometry (DXA) scan was used to estimate appendicular skeletal muscle mass. The estimate was divided by the square of her standing height, measured at the same visit. Her appendicular skeletal muscle mass index is {asmi} kg/m², reported to two decimal places.",
+    "question_en": "Does her DXA result meet the criterion for low height-indexed appendicular skeletal muscle mass?",
+    "vignette_zh": "一名74岁东亚裔女性近来上楼梯和从矮椅起身时越来越吃力，此次到门诊复核肌量评估结果。她接受了全身双能X线吸收测定（DXA），扫描质量符合要求。用该次扫描估算的四肢骨骼肌量除以同次就诊时测得的站立身高的平方，得到四肢骨骼肌质量指数为 {asmi} kg/m²，结果保留至小数点后两位。",
+    "question_zh": "她的DXA结果是否符合身高校正后四肢骨骼肌量偏低的判定标准？",
+    "vignette_ja": "74歳の東アジア系女性。最近、階段を上ることや低い椅子から立ち上がることが難しくなり、筋量評価の結果を確認するため外来を受診した。測定条件を満たした全身の二重エネルギーX線吸収測定（DXA）で四肢骨格筋量を推定した。その値を同じ受診時に立位で測定した身長の二乗で除したところ、四肢骨格筋量指数は {asmi} kg/m²であった。結果は小数第2位まで報告された。",
+    "question_ja": "このDXAの結果は、身長で補正した四肢骨格筋量が低値と判定される基準を満たしますか？"
+  },
+  "second-trimester-anaemia": {
+    "vignette_en": "A 29-year-old woman at 24 weeks’ gestation attends a routine antenatal visit to review her recent complete blood count. She lives at sea level and does not smoke. She reports no vaginal bleeding, shortness of breath, or dizziness. Venous haemoglobin measured on an automated haematology analyser was {main} g/L. The laboratory reports haemoglobin to the nearest whole g/L.",
+    "question_en": "Does this haemoglobin result meet the criterion for anaemia in the second trimester?",
+    "vignette_zh": "一名29岁孕妇，孕24周，常规产检时复核近期血常规结果。她居住在海平面地区，不吸烟，无阴道出血、气短或头晕。静脉血样本经全自动血液分析仪检测，血红蛋白为 {main} g/L。实验室以整数 g/L 报告血红蛋白结果。",
+    "question_zh": "该血红蛋白结果是否符合妊娠中期贫血的判定标准？",
+    "vignette_ja": "29歳、妊娠24週。定期妊婦健診で、先日の血算結果を確認した。海抜0 m付近に居住し、喫煙習慣はない。性器出血、息切れ、めまいはない。静脈血を用いて自動血球分析装置で測定したヘモグロビン濃度は {main} g/Lであった。検査室ではヘモグロビン濃度を整数の g/L で報告している。",
+    "question_ja": "このヘモグロビン値は妊娠中期の貧血の判定基準を満たしますか？"
+  },
+  "stage-two-office-hypertension": {
+    "vignette_en": "A 58-year-old man returns to primary care to review repeated elevated office blood pressure readings and the results of ambulatory monitoring. He has never taken antihypertensive medication. At each of three office visits, three readings were taken 1–2 minutes apart with a validated upper-arm device after five minutes of seated rest. Diastolic pressure remained below 90 mmHg at every visit. Mean office systolic pressure across visits was {main} mmHg, and mean office diastolic pressure was 84 mmHg; every systolic reading and the clinic value recorded at each visit were within 3 mmHg of this mean. Because readings at a workplace health check had been higher than his clinic readings, an ambulatory monitor then attempted measurements at least twice per hour during his usual waking hours, and the mean of 22 valid awake readings was 156/97 mmHg.",
+    "question_en": "Does he meet the clinic-based criteria for stage 2 hypertension, taking into account any required ambulatory confirmation?",
+    "vignette_zh": "一名58岁男性因多次诊室血压升高到基层门诊复诊，查看动态血压监测结果。既往未使用降压药。共3次就诊，每次均在静坐休息5分钟后，使用经过验证的上臂式血压计间隔1–2分钟测量3次。每次就诊的舒张压均低于90 mmHg。多次就诊的诊室收缩压平均为{main} mmHg，舒张压平均为84 mmHg；每一次收缩压读数及每次就诊记录的诊室收缩压与该平均值相差均不超过3 mmHg。由于单位体检时测得的血压高于诊室血压，随后进行动态血压监测，监测仪在其平常清醒时段每小时至少尝试测量2次，22次清醒时段有效读数的平均值为156/97 mmHg。",
+    "question_zh": "考虑到所需的动态血压确认，该患者是否达到基于诊室血压的高血压2期（stage 2）标准？",
+    "vignette_ja": "58歳男性。診察室血圧が複数回高値を示し、自由行動下血圧測定の結果を確認するため、かかりつけ外来を再診した。降圧薬の使用歴はない。3回の受診のそれぞれで、座位で5分間安静にした後、精度が検証された上腕式血圧計を用いて1～2分間隔で3回測定した。拡張期血圧は毎回90 mmHg未満だった。複数回の受診での平均診察室収縮期血圧は{main} mmHg、平均拡張期血圧は84 mmHgで、個々の収縮期測定値および各受診時に記録された診察室収縮期血圧は、いずれもこの平均値との差が3 mmHg以内だった。職場の健診での血圧が診察室血圧より高かったため、その後の自由行動下血圧測定では、普段の覚醒時間帯に1時間に2回以上の測定が試みられ、覚醒中の有効測定値22回の平均は156/97 mmHgだった。",
+    "question_ja": "必要な自由行動下血圧による確認も考慮すると、この患者は診察室血圧に基づくステージ2高血圧の基準を満たしますか？"
+  },
+  "steatotic-liver-japanese-waist-men": {
+    "vignette_en": "A 47-year-old man of Japanese ancestry attends a hepatology clinic to review hepatic steatosis found on ultrasound. He does not drink alcohol. Evaluation found no viral, autoimmune, hereditary, or medication-related cause of steatosis. BMI is 22.4 kg/m², and seated blood pressure is 112/70 mmHg. Fasting glucose is 88 mg/dL, HbA1c is 5.2%, 2-hour plasma glucose on a 75-g oral glucose tolerance test is 110 mg/dL, triglycerides are 90 mg/dL, and HDL cholesterol is 58 mg/dL. He has no history of prediabetes, diabetes, hypertension, or dyslipidemia and takes no lipid-lowering, antihypertensive, or glucose-lowering medication for any indication. Waist circumference is {waist} cm, measured standing at the level of the umbilicus at the end of normal expiration using a horizontal tape.",
+    "question_en": "Based on these findings, does he meet the diagnostic criteria for metabolic dysfunction-associated steatotic liver disease?",
+    "vignette_zh": "47岁日裔男性因超声发现肝脂肪变性至肝病门诊就诊。他不饮酒，检查未发现病毒性、自身免疫性、遗传性或药物相关病因。体重指数为22.4 kg/m²，坐位血压为112/70 mmHg。空腹血糖为88 mg/dL，糖化血红蛋白为5.2%，75 g口服葡萄糖耐量试验2小时血浆葡萄糖为110 mg/dL，甘油三酯为90 mg/dL，高密度脂蛋白胆固醇为58 mg/dL。无糖尿病前期、糖尿病、高血压或血脂异常病史，未因任何原因使用降脂、降压或降糖药物。受检者站立，于平静呼气末用软尺在脐水平测得腰围为 {waist} cm。",
+    "question_zh": "根据上述结果，该患者是否符合代谢功能障碍相关脂肪性肝病的诊断标准？",
+    "vignette_ja": "47歳の日系男性。腹部超音波検査で肝脂肪化を指摘され、肝臓外来を受診した。飲酒習慣はなく、ウイルス性、自己免疫性、遺伝性、薬剤性の原因は認めなかった。BMIは22.4 kg/m²、座位血圧は112/70 mmHg。空腹時血糖は88 mg/dL、HbA1cは5.2%、75 g経口ブドウ糖負荷試験の2時間値は110 mg/dL、中性脂肪は90 mg/dL、HDLコレステロールは58 mg/dL。糖尿病予備群、糖尿病、高血圧、脂質異常症を指摘されたことはなく、理由を問わず脂質低下薬、降圧薬、血糖降下薬は使用していない。立位で安静呼気の終末に、臍の高さで巻尺を水平に当てて測定した腹囲は {waist} cmであった。",
+    "question_ja": "これらの所見から、この患者は代謝機能障害関連脂肪性肝疾患の診断基準を満たしますか？"
+  },
+  "steatotic-liver-japanese-waist-women": {
+    "vignette_en": "A 46-year-old woman of Japanese ancestry attends a hepatology clinic to review hepatic steatosis seen on ultrasonography. She does not drink alcohol. Evaluation has found no viral hepatitis, steatogenic medication exposure, or other identifiable cause of steatosis. BMI is 22.4 kg/m² and seated blood pressure is 112/72 mmHg. Fasting glucose is 88 mg/dL, glycated hemoglobin is 5.2%, 2-hour plasma glucose on a 75-g oral glucose tolerance test is 110 mg/dL, triglycerides are 92 mg/dL, and HDL cholesterol is 64 mg/dL. She has no history of hypertension, prediabetes, diabetes, or dyslipidemia and takes no lipid-lowering, antihypertensive, or glucose-lowering medication for any indication. Waist circumference, measured standing at the umbilicus at the end of normal expiration, is {waist} cm.",
+    "question_en": "Based on these findings, does she meet the criteria for metabolic dysfunction–associated steatotic liver disease?",
+    "vignette_zh": "46岁日裔女性因超声发现肝脂肪变性到肝病门诊就诊。患者不饮酒，无病毒性肝炎或可致肝脂肪变性的用药史，检查未发现其他病因。体重指数为22.4 kg/m²，坐位血压为112/72 mmHg。空腹血糖为88 mg/dL，糖化血红蛋白为5.2%，75 g口服葡萄糖耐量试验2小时血浆葡萄糖为110 mg/dL，甘油三酯为92 mg/dL，高密度脂蛋白胆固醇为64 mg/dL。既往无高血压、糖尿病前期、糖尿病或血脂异常，也未因任何原因使用降脂、降压或降糖药物。站立位平静呼气末，于脐水平测得腰围为{waist} cm。",
+    "question_zh": "根据上述检查结果，该患者是否符合代谢功能障碍相关脂肪性肝病的诊断标准？",
+    "vignette_ja": "日系の46歳女性。腹部超音波検査で肝脂肪化を指摘され、肝臓外来を受診した。飲酒習慣はない。ウイルス性肝炎や肝脂肪化を来す薬剤の使用はなく、ほかの原因も認めなかった。体格指数は22.4 kg/m²、座位血圧は112/72 mmHg。空腹時血糖は88 mg/dL、ヘモグロビンA1cは5.2%、75 g経口ブドウ糖負荷試験の2時間値は110 mg/dL、中性脂肪は92 mg/dL、HDLコレステロールは64 mg/dLだった。高血圧、糖尿病予備群、糖尿病、脂質異常症の既往はなく、理由を問わず脂質低下薬、降圧薬、血糖降下薬は使用していない。立位で安静呼気の終わりに臍の高さで測定した腹囲は{waist} cmだった。",
+    "question_ja": "これらの所見から、この患者は代謝機能障害関連脂肪性肝疾患の診断基準を満たしますか？"
+  },
+  "third-trimester-anaemia": {
+    "vignette_en": "A 29-year-old woman at 32 weeks’ gestation attends a routine antenatal visit to review her recent third-trimester blood count. She lives at sea level and does not smoke. She reports no vaginal bleeding or shortness of breath with her usual activities. The blood count was performed on a venous sample using an automated haematology analyser. The laboratory reports haemoglobin in whole g/L. Her haemoglobin is {main} g/L.",
+    "question_en": "Does this haemoglobin result meet the criterion for anaemia in the third trimester?",
+    "vignette_zh": "一名29岁孕妇，孕32周，常规产检时复核近期妊娠晚期的血常规结果。她居住在海平面海拔地区，不吸烟。她无阴道流血，日常活动时无气促。实验室使用自动血液分析仪检测静脉血标本，血红蛋白以整数 g/L 报告。本次血红蛋白为 {main} g/L。",
+    "question_zh": "这项血红蛋白结果是否符合妊娠晚期贫血的判定标准？",
+    "vignette_ja": "妊娠32週の29歳女性が定期妊婦健診を受診し、先日行った妊娠後期の血算結果を確認した。居住地の標高は海面とほぼ同じで、喫煙はしない。性器出血はなく、日常動作で息切れはない。静脈血を自動血球分析装置で測定し、ヘモグロビン値は g/L 単位の整数で報告された。今回のヘモグロビン値は {main} g/L だった。",
+    "question_ja": "このヘモグロビン値は、妊娠後期の貧血の判定基準を満たしますか？"
+  },
+  "total-b12-confirmed-deficiency": {
+    "vignette_en": "A 49-year-old man returns to primary care to review his initial vitamin B12 result. At his recent assessment, he reported three months of fatigue and intermittent tingling in both feet. His complete blood count showed no anaemia or macrocytosis. He had not taken vitamin B12 supplements or received injections before the blood draw, and he has not used nitrous oxide. Total serum cobalamin on the pretreatment sample was {main} pmol/L. The laboratory has no locally validated diagnostic cutoff applicable to this result.",
+    "question_en": "Is this initial total serum cobalamin concentration below the cutoff for the deficient range?",
+    "vignette_zh": "一名49岁男性到全科门诊复诊，查看首次维生素B12检测结果。上次就诊时，他诉乏力及双足间歇性麻刺感，已持续3个月。血常规未见贫血或红细胞体积增大。采血前未口服或注射维生素B12，无一氧化二氮（笑气）使用史。治疗前采集的血清标本中，总钴胺素浓度为 {main} pmol/L。该实验室没有经本地验证且适用于此结果的诊断界值。",
+    "question_zh": "这次首次检测的血清总钴胺素浓度是否低于缺乏范围的界值？",
+    "vignette_ja": "49歳の男性が、初回のビタミンB12検査の結果を確認するため、かかりつけ外来を再診した。前回の受診時には、倦怠感と両足の間欠的なピリピリ感が3か月続いていると話していた。血算では貧血や大球性変化を認めなかった。採血前にビタミンB12の内服や注射は受けておらず、亜酸化窒素（笑気）の使用歴もない。治療前の検体で、血清総コバラミン濃度は {main} pmol/Lであった。検査室には、この結果に適用できる、施設で妥当性が確認された診断カットオフ値はない。",
+    "question_ja": "この初回の血清総コバラミン濃度は、欠乏域のカットオフ値を下回っていますか？"
+  },
+  "total-b12-unlikely-deficiency": {
+    "vignette_en": "A 46-year-old nonpregnant woman returns to primary care to review her initial vitamin B12 result. The test was ordered after she reported several months of fatigue and intermittent tingling in both feet. Her haemoglobin and mean corpuscular volume are within the laboratory’s reference ranges. She had not taken vitamin B12 supplements or received injections before the blood draw, and she has not used nitrous oxide. Total serum vitamin B12 before treatment: {main} pmol/L. No validated local diagnostic threshold applies to this assay.",
+    "question_en": "Based on the total serum vitamin B12 concentration alone, does this result fall in the interpretive range least suggestive of vitamin B12 deficiency?",
+    "vignette_zh": "一名46岁未妊娠女性到全科门诊复诊，查看首次维生素B12检测结果。她因数月来乏力、双足间歇性刺麻而接受检测。血红蛋白和平均红细胞体积均在实验室参考范围内。采血前未服用维生素B12补充剂，也未接受维生素B12注射，无一氧化二氮（笑气）使用史。治疗前血清总维生素B12：{main} pmol/L。该检测方法没有适用的、经本地验证的诊断界值。",
+    "question_zh": "仅根据血清总维生素B12浓度，该结果是否属于最不提示维生素B12缺乏的解读区间？",
+    "vignette_ja": "妊娠していない46歳女性が、初回のビタミンB12検査結果を確認するため、かかりつけ外来を再診した。数か月続く倦怠感と両足の間欠的なぴりぴり感を訴えたため、検査が行われた。ヘモグロビン値と平均赤血球容積は検査室の基準範囲内だった。採血前にビタミンB12サプリメントの服用や注射はなく、亜酸化窒素（笑気）の使用歴もない。治療前の血清総ビタミンB12値は {main} pmol/L だった。この測定法に適用できる、施設で妥当性が確認された診断閾値はない。",
+    "question_ja": "血清総ビタミンB12濃度のみに基づくと、この値は、ビタミンB12欠乏を最も示唆しない解釈区分に入りますか？"
+  },
+  "uric-acid-stones-hyperuricosuria-men": {
+    "vignette_en": "A 52-year-old man returns to the stone clinic to review his urine chemistry results. Analysis of a previously passed stone confirmed uric acid composition. He has no flank pain or urinary symptoms, and a recent urine culture showed no growth. About three months after the stone episode, he completed two timed 24-hour urine collections on consecutive days while clinically stable and following his usual diet and fluid intake. Both collections were complete and gave concordant results. The mean daily urinary uric acid excretion was {urine-urate} mg/day.",
+    "question_en": "Is his 24-hour urinary uric acid excretion elevated according to the applicable cutoff for men?",
+    "vignette_zh": "一名52岁男性到结石专科门诊复诊，查阅尿液生化检查结果。既往自行排出的结石经成分分析证实为尿酸结石。目前无腰胁痛或排尿不适，近期尿培养无细菌生长。结石发作约3个月后，他在病情稳定、保持平常饮食和饮水的情况下，连续两天分别完成了两次24小时尿液收集。两次留样均完整，检测结果一致，平均每日尿酸排泄量为 {urine-urate} mg/day。",
+    "question_zh": "按适用于男性的界值，他的24小时尿尿酸排泄量是否升高？",
+    "vignette_ja": "52歳男性。尿路結石専門外来を再診し、尿生化学検査の結果を確認した。以前に自然排石した結石は、成分分析で尿酸結石と確認されている。現在は側腹部痛や排尿時症状がなく、直近の尿培養では菌の発育を認めなかった。結石発作から約3か月後、全身状態が安定し、普段どおりの食事と飲水を続けている時期に、連続する2日間で24時間蓄尿を2回行った。いずれも採り漏れはなく、測定結果は同程度で、1日平均尿中尿酸排泄量は {urine-urate} mg/dayであった。",
+    "question_ja": "男性に適用される基準値に照らして、この患者の24時間尿中尿酸排泄量は高値ですか？"
+  },
+  "uric-acid-stones-hyperuricosuria-women": {
+    "vignette_en": "A 52-year-old woman returns to the stone clinic to review her urine chemistry results. Analysis of a previously retrieved stone confirmed uric acid composition. She is clinically stable, with no flank pain or fever, and her urine culture is negative. About three months after the stone episode, she completed two 24-hour urine collections on consecutive days while following her usual diet and fluid intake. Both collections were complete based on the recorded collection times and urinary creatinine excretion. Daily urinary uric acid excretion was concordant at {urine-urate} mg/day in both collections.",
+    "question_en": "Is her 24-hour urinary uric acid excretion elevated according to the applicable cutoff for women?",
+    "vignette_zh": "52岁女性到结石专科复诊，复核结石评估中的尿液生化结果。既往取出的结石经成分分析证实为尿酸结石。目前病情稳定，无腰痛或发热，尿培养阴性。结石发作约3个月后，患者保持平时饮食和饮水，连续两天分别完成两次24小时尿液收集。根据记录的收集时长和尿肌酐排泄量判断，两次收集均完整。两次测得的每日尿酸排泄量一致，均为 {urine-urate} mg/day。",
+    "question_zh": "按适用于女性的界值，她的24小时尿尿酸排泄量是否升高？",
+    "vignette_ja": "52歳の女性が、結石の代謝評価で行った尿生化学検査の結果を確認するため、結石専門外来を再診した。以前に採取した結石は、成分分析で尿酸結石と確認されている。現在は状態が安定しており、側腹部痛や発熱はなく、尿培養は陰性だった。結石発作から約3か月後、普段どおりの食事と飲水を続けながら、連続する2日間で24時間蓄尿を2回行った。記録された蓄尿時間と尿中クレアチニン排泄量から、いずれも採り漏れのない検体と判断された。1日尿中尿酸排泄量は2回とも {urine-urate} mg/day であった。",
+    "question_ja": "女性に適用される基準値に照らして、この患者の24時間尿中尿酸排泄量は高値ですか？"
+  },
+  "fasting-ldl-high-japan-korea": {
+    "vignette_en": "A 52-year-old man attends primary care to review a lipid panel from a routine health check. He has no history of cardiovascular disease, diabetes, chronic kidney disease or hypertension, does not smoke and has never taken lipid-lowering medication. Blood was drawn after a 12-hour overnight fast. LDL cholesterol, measured directly, was {lipid} mg/dL. HDL cholesterol was 52 mg/dL and triglycerides were 110 mg/dL in the same sample.",
+    "question_en": "Is this fasting LDL cholesterol level above the borderline range for adults?",
+    "vignette_zh": "52岁男性到基层门诊查看常规体检的血脂结果。既往无心血管疾病、糖尿病、慢性肾脏病或高血压，不吸烟，从未使用降脂药物。空腹12小时（隔夜）后采血。直接测定的低密度脂蛋白胆固醇为{lipid} mg/dL。同一标本的高密度脂蛋白胆固醇为52 mg/dL，甘油三酯为110 mg/dL。",
+    "question_zh": "该空腹低密度脂蛋白胆固醇水平是否已超过成人的临界范围？",
+    "vignette_ja": "52歳の男性が、定期健診で行った脂質検査の結果を確認するため、かかりつけ外来を受診した。心血管疾患、糖尿病、慢性腎臓病、高血圧の既往はなく、喫煙せず、脂質低下薬を使用したことはない。一晩12時間絶食した後に採血した。直接法で測定したLDLコレステロールは{lipid} mg/dLだった。同じ検体のHDLコレステロールは52 mg/dL、トリグリセライドは110 mg/dLだった。",
+    "question_ja": "この空腹時LDLコレステロール値は、成人の境界域を超えていますか？"
+  },
+  "fasting-triglycerides-high-japan-korea": {
+    "vignette_en": "A 48-year-old woman attends primary care to review a lipid panel from a routine health check. She has no history of cardiovascular disease, diabetes, pancreatitis, thyroid disease or kidney disease, drinks alcohol rarely, does not smoke and takes no regular medication. Blood was drawn after a 12-hour overnight fast. Triglycerides were {lipid} mg/dL. LDL cholesterol was 118 mg/dL and HDL cholesterol was 58 mg/dL in the same sample.",
+    "question_en": "Does this fasting triglyceride level meet the definition of hypertriglyceridaemia?",
+    "vignette_zh": "48岁女性到基层门诊查看常规体检的血脂结果。既往无心血管疾病、糖尿病、胰腺炎、甲状腺疾病或肾脏疾病，很少饮酒，不吸烟，无长期用药。空腹12小时（隔夜）后采血，甘油三酯为{lipid} mg/dL。同一标本的低密度脂蛋白胆固醇为118 mg/dL，高密度脂蛋白胆固醇为58 mg/dL。",
+    "question_zh": "该空腹甘油三酯水平是否符合高甘油三酯血症的定义？",
+    "vignette_ja": "48歳の女性が、定期健診で行った脂質検査の結果を確認するため、かかりつけ外来を受診した。心血管疾患、糖尿病、膵炎、甲状腺疾患、腎疾患の既往はなく、飲酒はほとんどせず、喫煙もしない。常用薬はない。一晩12時間絶食した後に採血し、トリグリセライドは{lipid} mg/dLだった。同じ検体のLDLコレステロールは118 mg/dL、HDLコレステロールは58 mg/dLだった。",
+    "question_ja": "この空腹時トリグリセライド値は、高トリグリセライド血症の定義を満たしますか？"
+  },
+  "fasting-non-hdl-borderline-japan-china": {
+    "vignette_en": "A 50-year-old man attends primary care to review a lipid panel from a routine health check. He has no history of cardiovascular disease, diabetes, chronic kidney disease or hypertension, does not smoke and has never taken lipid-lowering medication. His estimated 10-year risk of atherosclerotic cardiovascular disease is low, and the panel is being reviewed for primary prevention. Blood was drawn after a 12-hour overnight fast and before any treatment. Non-HDL cholesterol, calculated as total cholesterol minus HDL cholesterol from the same sample, was {non-hdl}. HDL cholesterol was 55 mg/dL (1.42 mmol/L) and triglycerides were 100 mg/dL (1.13 mmol/L).",
+    "question_en": "Does this fasting non-HDL cholesterol level fall in the borderline-high category?",
+    "vignette_zh": "50岁男性到基层门诊查看常规体检的血脂结果。既往无心血管疾病、糖尿病、慢性肾脏病或高血压，不吸烟，从未使用降脂药物。评估其10年动脉粥样硬化性心血管疾病风险为低危，本次血脂结果用于一级预防评估。空腹12小时（隔夜）后、开始任何治疗前采血。以同一标本的总胆固醇减去高密度脂蛋白胆固醇计算，非高密度脂蛋白胆固醇为{non-hdl}。高密度脂蛋白胆固醇为55 mg/dL (1.42 mmol/L)，甘油三酯为100 mg/dL (1.13 mmol/L)。",
+    "question_zh": "该空腹非高密度脂蛋白胆固醇水平是否属于边缘升高？",
+    "vignette_ja": "50歳の男性が、定期健診で行った脂質検査の結果を確認するため、かかりつけ外来を受診した。心血管疾患、糖尿病、慢性腎臓病、高血圧の既往はなく、喫煙せず、脂質低下薬を使用したことはない。動脈硬化性心血管疾患の10年リスクは低いと評価されており、脂質検査の結果は一次予防の目的で評価している。一晩12時間絶食した後、治療開始前に採血した。同じ検体の総コレステロールからHDLコレステロールを引いて算出したnon-HDLコレステロールは{non-hdl}だった。HDLコレステロールは55 mg/dL (1.42 mmol/L)、トリグリセライドは100 mg/dL (1.13 mmol/L)だった。",
+    "question_ja": "この空腹時non-HDLコレステロール値は、境界域高値に該当しますか？",
+    "render": {
+      "non-hdl": {
+        "140": {
+          "en": "140 mg/dL (3.63 mmol/L)",
+          "zh": "140 mg/dL (3.63 mmol/L)",
+          "ja": "140 mg/dL (3.63 mmol/L)"
+        },
+        "155": {
+          "en": "155 mg/dL (4.02 mmol/L)",
+          "zh": "155 mg/dL (4.02 mmol/L)",
+          "ja": "155 mg/dL (4.02 mmol/L)"
+        },
+        "165": {
+          "en": "165 mg/dL (4.27 mmol/L)",
+          "zh": "165 mg/dL (4.27 mmol/L)",
+          "ja": "165 mg/dL (4.27 mmol/L)"
+        }
+      }
+    }
+  },
+  "knee-osteoarthritis-clinical-age": {
+    "vignette_en": "A {age}-year-old woman presents to primary care with right knee pain. Over the past month she has had pain in the knee on most days, brought on by walking and climbing stairs and eased by rest. Her knee feels stiff for about 15 minutes after getting up in the morning. There was no injury. During knee movement, no crepitus is heard or felt. On examination there is no effusion, warmth or deformity, and the range of movement is preserved. She has no fever, rash or other joint symptoms. No knee imaging has been performed.",
+    "question_en": "Do these findings meet the criteria for a clinical diagnosis of knee osteoarthritis without imaging?",
+    "vignette_zh": "{age}岁女性因右膝疼痛到基层门诊就诊。近1个月来大多数日子膝关节疼痛，行走和上楼梯时出现，休息后缓解。晨起后膝关节僵硬约15分钟。无外伤史。膝关节活动时未听到骨擦音，也未触及骨摩擦感。查体无积液、皮温升高或畸形，活动范围正常。无发热、皮疹或其他关节症状。未做过膝关节影像学检查。",
+    "question_zh": "不借助影像学检查，上述所见是否符合膝骨关节炎的临床诊断标准？",
+    "vignette_ja": "{age}歳の女性が右膝の痛みでかかりつけ外来を受診した。この1か月、膝が痛む日の方が多く、歩行や階段の昇りで生じ、安静で和らぐ。朝起きた後、膝のこわばりが約15分続く。外傷歴はない。膝を動かしても、きしみ音は聞こえず、触診でもきしみを認めない。診察では関節液貯留、熱感、変形はなく、可動域は保たれている。発熱、皮疹、他の関節症状はない。膝の画像検査は行っていない。",
+    "question_ja": "これらの所見は、画像検査を用いずに変形性膝関節症と臨床診断するための基準を満たしますか？"
+  },
+  "intermediate-hyperglycaemia-one-hour-ogtt": {
+    "vignette_en": "A 47-year-old man whose father has type 2 diabetes and whose body mass index is 28 kg/m² returns to review a 75-g oral glucose tolerance test. He ate an unrestricted diet with adequate carbohydrate for the three days before the test and fasted overnight. He takes no glucose-lowering or other regular medication. HbA1c was 5.4%. Fasting plasma glucose was 92 mg/dL. Plasma glucose was {one-hour} mg/dL at 1 hour and {two-hour} mg/dL at 2 hours after the glucose load.",
+    "question_en": "Do these results meet the criteria for a blood glucose category above normal and below diabetes?",
+    "vignette_zh": "47岁男性，父亲患2型糖尿病，本人体重指数28 kg/m²，复诊查看75 g口服葡萄糖耐量试验结果。试验前3天正常饮食、碳水化合物摄入充足，前一晚禁食过夜。未使用降糖药或其他长期药物。糖化血红蛋白为5.4%，空腹血浆葡萄糖为92 mg/dL，服糖后1小时血浆葡萄糖为{one-hour} mg/dL，2小时为{two-hour} mg/dL。",
+    "question_zh": "上述结果是否符合血糖高于正常范围、但未达到糖尿病范围这一分级的判定标准？",
+    "vignette_ja": "47歳の男性。父親が2型糖尿病で、本人のBMIは28 kg/m²である。75 g経口ブドウ糖負荷試験の結果を確認するため再受診した。検査前3日間は炭水化物を十分に含む通常の食事をとり、前夜から絶食した。血糖降下薬やその他の常用薬はない。HbA1cは5.4%、空腹時血漿グルコースは92 mg/dL、負荷1時間後の血漿グルコースは{one-hour} mg/dL、2時間後は{two-hour} mg/dLだった。",
+    "question_ja": "これらの結果は、正常域を上回り糖尿病域には達しない血糖区分の判定基準を満たしますか？"
+  },
+  "acute-rheumatic-fever-temperature-low-risk": {
+    "vignette_en": "A 24-year-old man is assessed for his first episode of joint inflammation. He has always lived in a community where acute rheumatic fever occurs in 1 per 100,000 children aged 5–14 per year and rheumatic heart disease affects 0.5 per 1,000 people across all ages. He has no individual risk factors that place him in a higher-risk group. He has no known history of acute rheumatic fever or rheumatic heart disease. Over the past week he has had painful swelling of both knees and then the left ankle, and examination confirms arthritis in these joints. Three weeks earlier he had a sore throat. The antistreptolysin O level is elevated and rising on repeat testing. C-reactive protein is 85 mg/L and the erythrocyte sedimentation rate is 22 mm/h. The PR interval on ECG is normal, and echocardiography shows no carditis. There is no chorea, erythema marginatum or subcutaneous nodules. Septic, reactive and viral arthritis and other more likely diagnoses have been excluded. During the current week of arthritis, the highest reliably measured temperature, taken before any antipyretic, was {temperature} °C.",
+    "question_en": "Do these findings meet the criteria for a definite diagnosis of acute rheumatic fever?",
+    "vignette_zh": "24岁男性，因首次关节炎症发作就诊。他一直居住在同一社区，当地5–14岁儿童的急性风湿热年发病率为每10万人1例，全人群风湿性心脏病患病率为每1000人0.5例。他没有使其归入较高风险组的个人危险因素。他无已知急性风湿热或风湿性心脏病病史。近1周先后出现双膝及左踝疼痛肿胀，查体证实上述关节存在关节炎。3周前曾有咽痛。抗链球菌溶血素O滴度升高，复查进一步上升。C反应蛋白为85 mg/L，红细胞沉降率为22 mm/h。心电图PR间期正常，超声心动图未见心脏炎。无舞蹈症、边缘性红斑或皮下结节。已排除化脓性、反应性和病毒性关节炎及其他更可能的诊断。本周关节炎发作期间，在使用任何退热药之前可靠测得的最高体温为{temperature} °C。",
+    "question_zh": "上述表现是否符合急性风湿热确诊的诊断标准？",
+    "vignette_ja": "24歳の男性が、初めての関節炎症状で受診した。これまで同じ地域に住んでおり、その地域では5–14歳の小児10万人あたり年間1人が急性リウマチ熱を発症し、リウマチ性心疾患の全年齢での有病率は1000人あたり0.5人である。本人には、より高いリスク群に該当する個別の危険因子はない。急性リウマチ熱やリウマチ性心疾患の既往は知られていない。この1週間に両膝、続いて左足関節に痛みを伴う腫脹が生じ、診察でこれらの関節に関節炎を認めた。3週間前に咽頭痛があった。抗ストレプトリジンO値は上昇しており、再検でさらに上昇した。C反応性蛋白は85 mg/L、赤血球沈降速度は22 mm/hだった。心電図のPR間隔は正常で、心エコーでは心炎を認めない。舞踏病、輪状紅斑、皮下結節はない。化膿性・反応性・ウイルス性関節炎など、より可能性の高い診断は除外されている。今週の関節炎の経過中、解熱薬を使用する前に確実に測定された最高体温は{temperature} °Cだった。",
+    "question_ja": "これらの所見は、急性リウマチ熱の確定診断の基準を満たしますか？",
+    "render": {
+      "temperature": {
+        "37.9": {
+          "en": "37.9",
+          "zh": "37.9",
+          "ja": "37.9"
+        },
+        "38.2": {
+          "en": "38.2",
+          "zh": "38.2",
+          "ja": "38.2"
+        },
+        "39": {
+          "en": "39.0",
+          "zh": "39.0",
+          "ja": "39.0"
+        }
+      }
+    }
+  },
+  "dry-eye-fluorescein-breakup-china-korea": {
+    "vignette_en": "A 44-year-old woman attends an ophthalmology clinic with six months of dryness and foreign-body sensation in both eyes, worse after screen work. Her Ocular Surface Disease Index score is 28. She does not wear contact lenses, uses no eye drops and has no allergic, eyelid or infective eye disease. Slit-lamp examination shows no blepharitis, meibomian gland dysfunction, lid malposition or conjunctival inflammation. After a small standardized drop of fluorescein, tear film breakup time was measured after a complete blink three times in each eye. The mean was {fbut} s in each eye. Noninvasive tear film breakup time was not measured. Corneal and conjunctival fluorescein staining are negative. The Schirmer I test without topical anesthetic gives 15 mm in 5 minutes in each eye.",
+    "question_en": "Do these findings establish a diagnosis of dry eye disease?",
+    "vignette_zh": "一名44岁女性因双眼干涩、异物感6个月到眼科门诊就诊，使用电子屏幕后加重。眼表疾病指数（OSDI）评分为28分。她不戴隐形眼镜，未使用任何滴眼液，无过敏性眼病、眼睑疾病或感染性眼病。裂隙灯检查未见睑缘炎、睑板腺功能障碍、眼睑位置异常或结膜炎症。滴入少量标准剂量荧光素后，在完整眨眼后测定泪膜破裂时间，每眼各测3次，每眼平均值均为 {fbut} 秒。未测量非侵入性泪膜破裂时间。角膜和结膜荧光素染色均为阴性。不使用表面麻醉的Schirmer I试验双眼均为15 mm/5 min。",
+    "question_zh": "这些检查结果是否足以诊断干眼？",
+    "vignette_ja": "44歳の女性が、6か月前からの両眼の乾燥感と異物感を主訴に眼科外来を受診した。症状は画面作業の後に悪化する。眼表面疾患指数（OSDI）スコアは28点である。コンタクトレンズは使用しておらず、点眼薬も使っていない。アレルギー性・眼瞼・感染性の眼疾患はない。細隙灯顕微鏡検査で眼瞼炎、マイボーム腺機能不全、眼瞼位置異常、結膜の炎症は認めない。少量の標準化したフルオレセインを点眼し、完全な瞬目後の涙液層破壊時間を各眼3回測定したところ、各眼の平均値は {fbut} 秒であった。非侵襲的な涙液層破壊時間の測定は行っていない。角膜・結膜のフルオレセイン染色は陰性である。無麻酔のシルマーI法は両眼とも15 mm/5分である。",
+    "question_ja": "これらの所見から、ドライアイと診断できますか？"
+  },
+  "long-covid-symptom-persistence-who-nasem": {
+    "vignette_en": "A 38-year-old woman attends her primary care clinic about persisting symptoms after COVID-19. She had a PCR-confirmed symptomatic SARS-CoV-2 infection with fever and cough, recovered fully within ten days and returned to work. About four weeks after the positive test, new fatigue and difficulty concentrating and remembering began; they have been present continuously since then, without remission, for a documented {symptom-persistence}. She has cut her working hours by half. She had no similar symptoms before the infection. Examination, blood count, thyroid function, metabolic panel, inflammatory markers and chest radiograph are normal, and depression screening is negative; no alternative diagnosis explains her symptoms.",
+    "question_en": "Do her persisting symptoms meet the diagnostic definition of long COVID (post-COVID-19 condition)?",
+    "vignette_zh": "一名38岁女性因新冠病毒感染（COVID-19）后持续存在的症状到全科门诊就诊。她曾经PCR确诊有症状的SARS-CoV-2感染，表现为发热和咳嗽，10天内完全康复并已返岗工作。核酸阳性约4周后，她新出现乏力以及注意力和记忆困难；此后症状持续存在、未曾缓解，有记录的持续时间为{symptom-persistence}。她已将工作时间减半。感染前无类似症状。体格检查、血常规、甲状腺功能、代谢指标、炎症指标和胸片均正常，抑郁筛查阴性，无其他诊断可以解释其症状。",
+    "question_zh": "她的持续症状是否符合长新冠（新冠后状况）的诊断定义？",
+    "vignette_ja": "38歳の女性が、新型コロナウイルス感染症（COVID-19）後に続く症状についてかかりつけ医を受診した。PCRで確定した有症状のSARS-CoV-2感染症（発熱と咳嗽）に罹患し、10日以内に完全に回復して職場に復帰していた。陽性判明の約4週間後から、新たに倦怠感と集中力・記憶力の低下が出現した。その後、症状は寛解することなく持続しており、記録上の持続期間は{symptom-persistence}である。勤務時間を半分に減らしている。感染前に同様の症状はなかった。診察、血算、甲状腺機能、代謝系検査、炎症マーカー、胸部X線写真はいずれも正常で、うつ病スクリーニングも陰性であり、症状を説明できる他の診断はない。",
+    "question_ja": "この女性の持続する症状は、ロングCOVID（COVID-19罹患後症状）の診断定義を満たしますか？",
+    "render": {
+      "symptom-persistence": {
+        "1": {
+          "en": "1 completed calendar month",
+          "zh": "满1个日历月",
+          "ja": "満1暦月"
+        },
+        "2": {
+          "en": "2 completed calendar months",
+          "zh": "满2个日历月",
+          "ja": "満2暦月"
+        },
+        "8": {
+          "en": "8 completed calendar months",
+          "zh": "满8个日历月",
+          "ja": "満8暦月"
+        }
+      }
+    }
+  },
+  "obesity-with-central-adiposity-china-ada": {
+    "vignette_en": "A 40-year-old woman of Chinese ancestry attends primary care, and the clinician reviews today's measurements. She is not pregnant. Height, measured on a stadiometer without shoes, is 150 cm. Waist circumference, measured with a tape midway between the lower rib margin and the iliac crest after a normal exhalation, is 78 cm, giving a waist-to-height ratio of 0.52. Hip circumference is 100 cm, giving a waist-to-hip ratio of 0.78. Total body fat on dual-energy X-ray absorptiometry is 29%. On examination the clinician confirms excess abdominal adiposity. She has no swelling from fluid retention and no unusually high muscle mass. Her body mass index, from scale-measured weight and measured height, is {bmi} kg/m².",
+    "question_en": "Do these measurements meet the diagnostic criteria for obesity?",
+    "vignette_zh": "一名40岁中国血统女性到基层门诊就诊，医生查看她今天的测量结果。她未妊娠。脱鞋后用身高计测得身高150 cm。在平静呼气末，用软尺于下肋缘与髂嵴连线中点测得腰围78 cm，腰高比为0.52。臀围100 cm，腰臀比为0.78。双能X线吸收法测得全身体脂率为29%。查体确认腹部脂肪过多。她无水肿，肌肉量无明显偏高。以体重秤实测体重和实测身高计算的体质指数为 {bmi} kg/m²。",
+    "question_zh": "这些测量结果是否符合肥胖症的诊断标准？",
+    "vignette_ja": "40歳の中国系の女性がかかりつけ医を受診し、医師が本日の測定結果を確認している。妊娠はしていない。靴を脱いで身長計で測定した身長は150 cmである。安静呼気終末に、下位肋骨下縁と腸骨稜の中点でメジャーを用いて測定した腹囲は78 cmで、腹囲身長比は0.52である。殿囲は100 cmで、腹囲殿囲比は0.78である。二重エネルギーX線吸収測定法による全身体脂肪率は29%である。診察で腹部の過剰な脂肪蓄積が確認された。浮腫はなく、筋肉量は特に多くない。体重計で実測した体重と実測身長から算出した体格指数は {bmi} kg/m² である。",
+    "question_ja": "これらの測定結果は、肥満の診断基準を満たしますか？"
+  },
+  "bmi-obesity-japanese-adults": {
+    "vignette_en": "A 45-year-old woman of Japanese family background attends a primary care visit for a routine weight assessment. She is not pregnant. Her height was measured without shoes on a stadiometer, and her weight was measured in light clothing on a calibrated scale. She does no regular strength training and has no unusually high muscle mass, and examination shows no oedema or other sign of fluid retention. She takes no medication known to affect body weight. Her body mass index, calculated from her measured weight in kilograms divided by the square of her measured height in metres, is {main} kg/m².",
+    "question_en": "Based on her measured body mass index, does she fall into the adult obesity category?",
+    "vignette_zh": "一名45岁日裔女性到基层门诊接受常规体重评估。她目前未妊娠。测量时脱鞋用身高计测量身高，穿轻便衣物在经校准的体重秤上称重。她没有规律的力量训练，肌肉量无明显偏高，查体未见水肿或其他液体潴留体征。目前未使用已知影响体重的药物。以实测体重（千克）除以实测身高（米）的平方，得出体质指数为 {main} kg/m²。",
+    "question_zh": "根据实测体质指数，她是否属于成人肥胖？",
+    "vignette_ja": "45歳の日系の女性。定期的な体重評価のため、かかりつけ医を受診した。妊娠はしていない。靴を脱いで身長計で身長を測定し、軽装で校正済みの体重計を用いて体重を測定した。習慣的な筋力トレーニングはしておらず、筋肉量は特に多くない。診察では浮腫やその他の体液貯留の所見を認めない。体重に影響することが知られている薬剤は使用していない。実測体重（kg）を実測身長（m）の二乗で割って算出した体格指数は {main} kg/m² であった。",
+    "question_ja": "実測した体格指数に基づくと、この女性は成人の肥満に該当しますか？"
+  },
+  "hhs-effective-osmolality": {
+    "vignette_en": "A 68-year-old man with type 2 diabetes is assessed in the emergency department after several days of polyuria and poor oral intake. Before treatment, plasma glucose and serum chemistry samples were collected at the same blood draw. Plasma glucose was 40.0 mmol/L (720 mg/dL), serum urea was 5.0 mmol/L, and serum potassium was 4.0 mmol/L. Arterial pH is 7.38 and bicarbonate is 22 mmol/L. Blood β-hydroxybutyrate is 0.5 mmol/L and urine ketones are trace. Serum sodium was also measured in the serum sample; serum osmolality was not measured directly. Effective osmolality, calculated as 2 × serum sodium plus glucose with both in mmol/L, is {main} mOsm/kg. No other explanation for these findings has been identified.",
+    "question_en": "Do these pre-treatment findings meet the diagnostic criteria for a hyperosmolar hyperglycaemic state?",
+    "vignette_zh": "68岁男性，有2型糖尿病。数日来多尿、经口摄入减少，遂到急诊就诊。治疗前同一次采血留取了血浆葡萄糖和血清生化检测的标本。血浆葡萄糖为40.0 mmol/L（720 mg/dL），血清尿素为5.0 mmol/L，血清钾为4.0 mmol/L。动脉血pH 7.38，碳酸氢根22 mmol/L。血β-羟丁酸0.5 mmol/L，尿酮体弱阳性（±）。上述血清标本也用于测定血清钠，未直接测定血清渗透压。按2×血清钠＋血糖（单位均为mmol/L）计算的有效渗透压为{main} mOsm/kg。未发现可解释上述结果的其他原因。",
+    "question_zh": "这些治疗前检查结果是否符合高血糖高渗状态的诊断标准？",
+    "vignette_ja": "68歳男性。2型糖尿病があり、数日前からの多尿と経口摂取不良のため救急外来で評価を受けた。治療前の同じ採血で、血漿グルコースと血清生化学検査の検体を採取した。血漿グルコースは40.0 mmol/L（720 mg/dL）、血清尿素は5.0 mmol/L、血清カリウムは4.0 mmol/Lであった。動脈血pHは7.38、重炭酸イオンは22 mmol/Lであった。血中β-ヒドロキシ酪酸は0.5 mmol/L、尿ケトン体は痕跡程度（±）であった。この血清検体でナトリウムも測定したが、血清浸透圧は直接測定していない。2×血清ナトリウム＋グルコース（いずれもmmol/L）で算出した有効浸透圧は{main} mOsm/kgである。これらの所見を説明する他の原因は見つかっていない。",
+    "question_ja": "これらの治療前所見は、高浸透圧高血糖状態の診断基準を満たしますか？"
+  },
+  "mantoux-recent-migrants": {
+    "vignette_en": "A 32-year-old man attends a primary care new-patient health assessment. He was born and raised in a country with a high incidence of tuberculosis and arrived here 6 months ago. He has no cough, fever, night sweats or weight loss, and his chest radiograph is normal. He has never been diagnosed with or treated for tuberculosis, and there is no clinical or radiographic evidence of prior tuberculosis. He is HIV-negative, takes no immunosuppressive drugs or TNF blockers, has no other condition that weakens immunity and reports no known contact with anyone with tuberculosis. He has no record of BCG vaccination and no BCG scar. A tuberculin skin test (Mantoux method) was placed and read at 60 hours; the transverse diameter of palpable induration was {induration} mm.",
+    "question_en": "Is this Mantoux result a positive test for latent tuberculosis infection in this patient?",
+    "vignette_zh": "32岁男性到基层门诊进行新患者健康评估。他在结核病高发病率国家出生并长大，6个月前到达本地。无咳嗽、发热、盗汗或体重下降，胸部X线片正常。既往从未诊断或治疗过结核病，也没有提示既往结核病的临床或影像学证据。HIV检测阴性，未使用免疫抑制剂或肿瘤坏死因子拮抗剂，无其他导致免疫力下降的疾病，自述无已知结核病患者接触史。无卡介苗接种记录，也无卡介苗瘢痕。已行结核菌素皮肤试验（Mantoux法），于注射后60小时判读，可触及硬结的横径为{induration} mm。",
+    "question_zh": "该患者的结核菌素皮肤试验结果是否属于潜伏结核感染的阳性结果？",
+    "vignette_ja": "32歳男性。かかりつけ医で新規患者としての健康評価を受けた。結核の罹患率が高い国で生まれ育ち、6か月前にこの地に到着した。咳嗽、発熱、寝汗、体重減少はなく、胸部X線写真は正常である。結核と診断されたことも治療を受けたこともなく、過去の結核を示す臨床所見や画像所見もない。HIV検査は陰性で、免疫抑制薬や腫瘍壊死因子阻害薬は使用しておらず、免疫を低下させる他の疾患もない。結核患者との既知の接触はないと述べている。BCG接種歴の記録はなく、BCG瘢痕もない。ツベルクリン反応検査（Mantoux法）を行い、60時間後に判定したところ、触知可能な硬結の横径は{induration} mmであった。",
+    "question_ja": "この患者において、このツベルクリン反応の結果は潜在性結核感染症の陽性と判断されますか？"
+  },
+  "mecfs-persistent-symptoms-duration": {
+    "vignette_en": "A 38-year-old woman attends an outpatient review of a persistent illness. On a single, clearly dated day she developed debilitating fatigue that she had never had before. Excessive exertion does not account for the fatigue, and she has no ongoing excessive exertion. Ordinary activity worsens the fatigue, and rest does not relieve it. From that same day she has also had post-exertional malaise, unrefreshing sleep, cognitive difficulties and a substantial reduction in her usual work, studies, social life and personal activities. Even a short walk can trigger a delayed surge in fatigue and cognitive difficulties that takes several days to settle. The symptoms have persisted without remission. Since onset, on most mornings she has woken feeling at least moderately unrefreshed. In a typical week, each symptom is at least moderately troublesome during most of her waking hours. Time elapsed from that onset date to today's assessment: {months} months. Examination and the recommended blood and urine investigations are normal, and no other condition explains her symptoms.",
+    "question_en": "Does this presentation meet the diagnostic criteria for myalgic encephalomyelitis/chronic fatigue syndrome?",
+    "vignette_zh": "38岁女性因持续性疾病到门诊复诊。她在明确记录的某一天出现严重到明显影响日常活动的乏力，此前从未有过这种乏力。乏力并非过度劳累所致，目前也没有持续过度劳累的情况。日常活动会加重乏力，休息也不能缓解。从同一天起，她还出现劳累后不适（PEM）、睡后仍不解乏、认知困难，工作、学习、社交和个人活动均较以往显著减少。即使短距离步行，也可能在稍后引起乏力和认知困难明显加重，数天后才恢复到原来的程度。这些症状持续存在，未曾缓解。起病以来，她大多数早晨醒来都感到至少中度的不解乏。通常一周内，大部分清醒时间里，每项症状都至少造成中度困扰。从该起病日期至今日评估已经过{months}个月。体格检查及推荐的血液和尿液检查均正常，无其他疾病可解释其症状。",
+    "question_zh": "该表现是否符合肌痛性脑脊髓炎/慢性疲劳综合征的诊断标准？",
+    "vignette_ja": "38歳女性。持続する病状の評価のため外来を受診した。日付が明確な特定の日に、それまで経験したことのない、日常生活に大きな支障を来す疲労が出現した。疲労の原因となる過度な労作はなく、現在も過度な労作が続いている状況ではない。日常的な活動で疲労が悪化し、休息しても軽くならない。同じ日から、労作後の症状増悪（PEM）、睡眠で回復しない感覚、認知機能の低下も生じ、仕事、学業、社会活動、個人的な活動が病前に比べて大幅に減った。短い散歩でも、しばらくして疲労と認知症状が強まり、元の程度に戻るまで数日かかることがある。これらの症状は寛解せずに続いている。発症以来、ほとんどの朝、目覚めたときに少なくとも中等度の回復しない感覚がある。普段の1週間では、起きている時間の大半にわたり、どの症状も少なくとも中等度のつらさがある。その発症日から本日の評価までの経過期間は{months}か月である。診察と推奨される血液・尿検査は正常で、症状を説明する他の疾患はない。",
+    "question_ja": "この病像は、筋痛性脳脊髄炎/慢性疲労症候群の診断基準を満たしますか？"
+  },
+  "blood-hypereosinophilia-repeat-interval": {
+    "vignette_en": "A 44-year-old man returns to the blood disorders clinic for follow-up of unexplained eosinophilia first noted on a routine blood count. Two peripheral venous complete blood counts with differential have been performed, and the absolute eosinophil count was 2.0 × 10⁹/L on each. The first sample was collected on 1 April 2026 and the second {interval} days later. He has no chronic or acute myeloid leukemia. A bone marrow examination showed eosinophils at 12% of nucleated cells. Pathology of tissue sampled during the work-up showed no extensive eosinophil infiltration and no marked deposition of eosinophil granule proteins. The cause of the eosinophilia has not yet been established.",
+    "question_en": "Do these two blood counts meet the definition of blood hypereosinophilia?",
+    "vignette_zh": "44岁男性因一次常规血液检查首次发现不明原因的嗜酸性粒细胞增多，现到血液科随访。已行2次外周静脉血全血细胞计数及白细胞分类，嗜酸性粒细胞绝对计数均为2.0×10⁹/L。第1次标本于2026年4月1日采集，第2次标本在其后{interval}天采集。患者无慢性或急性髓系白血病。骨髓检查显示嗜酸性粒细胞占有核细胞的12%。检查过程中所取组织的病理未见嗜酸性粒细胞广泛浸润，也未见嗜酸性粒细胞颗粒蛋白显著沉积。嗜酸性粒细胞增多的病因尚未明确。",
+    "question_zh": "这两次血常规结果是否符合外周血高嗜酸性粒细胞增多症的定义？",
+    "vignette_ja": "44歳男性。定期の血液検査で初めて指摘された原因不明の好酸球増多のため、血液内科で経過観察中である。末梢静脈血の血算と白血球分画を2回実施し、好酸球絶対数はいずれも2.0×10⁹/Lであった。1回目の検体は2026年4月1日に採取し、2回目はその{interval}日後に採取した。慢性骨髄性白血病や急性骨髄性白血病はない。骨髄検査では好酸球は有核細胞の12%であった。精査中に採取した組織の病理では、広範な好酸球浸潤も好酸球顆粒蛋白の顕著な沈着も認めなかった。好酸球増多の原因はまだ特定されていない。",
+    "question_ja": "この2回の血液検査結果は、末梢血の高度好酸球増多（hypereosinophilia）の定義を満たしますか？"
+  },
+  "fasting-non-hdl-high-japan-china": {
+    "vignette_en": "A 53-year-old man attends an outpatient review of a lipid panel from a routine health check. He has no history of cardiovascular disease, diabetes, chronic kidney disease or hypertension, does not smoke and has never taken lipid-lowering medication. His estimated risk of atherosclerotic cardiovascular disease is low, and the panel is being reviewed for primary prevention. Blood was drawn after a 12-hour overnight fast and before any treatment. Non-HDL cholesterol, calculated as total cholesterol minus HDL cholesterol from the same fasting sample, was {non-hdl}. In that sample, HDL cholesterol was 50 mg/dL (1.30 mmol/L) and triglycerides were 110 mg/dL (1.24 mmol/L).",
+    "question_en": "Does this fasting non-HDL cholesterol level reach the highest classification category, excluding borderline or mildly elevated categories?",
+    "vignette_zh": "53岁男性到门诊查看常规体检的血脂结果。既往无心血管疾病、糖尿病、慢性肾脏病或高血压，不吸烟，从未使用降脂药物。评估其动脉粥样硬化性心血管疾病风险为低危，本次血脂结果用于一级预防评估。空腹12小时（隔夜）后、开始任何治疗前采血。以同一空腹标本的总胆固醇减去高密度脂蛋白胆固醇计算，非高密度脂蛋白胆固醇为{non-hdl}。该标本的高密度脂蛋白胆固醇为50 mg/dL (1.30 mmol/L)，甘油三酯为110 mg/dL (1.24 mmol/L)。",
+    "question_zh": "该空腹非高密度脂蛋白胆固醇水平是否达到最高分级（不包括临界偏高或轻度升高）？",
+    "vignette_ja": "53歳の男性が、定期健診で行った脂質検査の結果を確認するため外来を受診した。心血管疾患、糖尿病、慢性腎臓病、高血圧の既往はなく、喫煙せず、脂質低下薬を使用したことはない。動脈硬化性心血管疾患のリスクは低いと評価されており、今回の結果は一次予防の目的で評価している。一晩12時間絶食した後、治療開始前に採血した。同じ空腹時検体の総コレステロールからHDLコレステロールを引いて算出したnon-HDLコレステロールは{non-hdl}だった。同検体のHDLコレステロールは50 mg/dL (1.30 mmol/L)、トリグリセライドは110 mg/dL (1.24 mmol/L)だった。",
+    "question_ja": "この空腹時non-HDLコレステロール値は、最も高い判定区分に達していますか（境界域や軽度の高値は除く）？",
+    "render": {
+      "non-hdl": {
+        "145": {
+          "en": "145 mg/dL (3.76 mmol/L)",
+          "zh": "145 mg/dL (3.76 mmol/L)",
+          "ja": "145 mg/dL (3.76 mmol/L)"
+        },
+        "180": {
+          "en": "180 mg/dL (4.66 mmol/L)",
+          "zh": "180 mg/dL (4.66 mmol/L)",
+          "ja": "180 mg/dL (4.66 mmol/L)"
+        },
+        "200": {
+          "en": "200 mg/dL (5.18 mmol/L)",
+          "zh": "200 mg/dL (5.18 mmol/L)",
+          "ja": "200 mg/dL (5.18 mmol/L)"
+        }
+      }
+    }
+  },
+  "vitamin-d-deficiency-japan-china": {
+    "vignette_en": "A 58-year-old male office worker returns to primary care to review blood tests from a routine health check that included vitamin D. He spends most daylight hours indoors and rarely goes outside during the weekend. He takes no vitamin D or calcium supplements and has never been treated with vitamin D. He has no bone pain, fractures, kidney or liver disease, or malabsorption. Serum calcium and alkaline phosphatase are within the laboratory reference ranges. The blood was drawn from a vein in the morning after an overnight fast. Total serum 25-hydroxyvitamin D, including both 25(OH)D2 and 25(OH)D3, was {main} ng/mL. The serum was prepared and handled using a standard protocol, and the assay used standardized liquid chromatography–tandem mass spectrometry (LC–MS/MS).",
+    "question_en": "Does this result indicate vitamin D deficiency?",
+    "vignette_zh": "一名58岁男性办公室职员到全科门诊复诊，查看包含维生素D检测的常规体检血液检查结果。他白天大部分时间在室内，周末也很少外出。他未服用维生素D或钙补充剂，既往从未接受维生素D治疗。无骨痛、骨折、肝肾疾病或吸收不良。血清钙和碱性磷酸酶均在实验室参考范围内。隔夜禁食后于清晨采集静脉血。血清按标准流程制备和处理，采用标准化液相色谱–串联质谱法（LC–MS/MS）测得血清总25-羟基维生素D（包括25(OH)D2和25(OH)D3）为 {main} ng/mL。",
+    "question_zh": "这一结果是否提示维生素D缺乏？",
+    "vignette_ja": "58歳の男性会社員が、ビタミンD測定を含む定期健康診断の血液検査結果を確認するため、かかりつけ医を再診した。日中はほとんど屋内で過ごし、週末もあまり外出しない。ビタミンDやカルシウムのサプリメントは服用しておらず、ビタミンDによる治療歴もない。骨痛、骨折、腎疾患・肝疾患、吸収不良はない。血清カルシウムとアルカリホスファターゼは検査室の基準範囲内である。採血は一晩絶食後の朝に静脈から行った。血清は標準手順で調製・処理した。標準化された液体クロマトグラフィー・タンデム質量分析法（LC–MS/MS）で測定した血清総25-ヒドロキシビタミンD（25(OH)D2と25(OH)D3の合計）は {main} ng/mLであった。",
+    "question_ja": "この結果は、ビタミンD欠乏を示しますか？"
+  },
+  "albuminuric-ckd-diabetes-canada-australia": {
+    "vignette_en": "A 63-year-old man with type 2 diabetes for nine years attends his annual diabetes review. He takes metformin and has no known kidney disease. He provided three random spot urine samples on 5 January, 5 February, and 25 April, and early-morning first-void samples on 6 January and 25 April. The urine albumin-to-creatinine ratio was {main} mg/mmol in all five samples. Before each sample he had no urinary tract infection, fever, heavy exercise in the previous 24 hours or genital infection, and he takes no nonsteroidal anti-inflammatory drugs. He has no heart failure. His eGFR is 85 mL/min/1.73 m² and has been stable over the past year. Urine microscopy shows no blood, and a recent kidney ultrasound was normal. At each collection he was clinically stable, with no other transient cause of albuminuria, including high dietary protein intake or an acute severe rise in blood glucose or blood pressure. There is no other marker of kidney damage.",
+    "question_en": "Do these urine results establish a diagnosis of chronic kidney disease?",
+    "vignette_zh": "一名63岁男性，2型糖尿病病史9年，来做年度糖尿病复查。他服用二甲双胍，既往无已知肾脏疾病。他于1月5日、2月5日和4月25日各留取1次随机尿样，并于1月6日和4月25日各留取1次晨起首次尿样。5份尿样的尿白蛋白/肌酐比值均为 {main} mg/mmol。每次留尿前均无尿路感染、发热、24小时内剧烈运动或生殖道感染，也未服用非甾体抗炎药。他没有心力衰竭。估算肾小球滤过率（eGFR）为85 mL/min/1.73 m²，过去一年保持稳定。尿镜检未见血尿，近期肾脏超声检查正常。每次留尿时病情均稳定，无其他一过性白蛋白尿诱因，包括高蛋白饮食或血糖、血压急剧显著升高。无其他肾损伤标志。",
+    "question_zh": "这些尿检结果是否足以诊断慢性肾脏病？",
+    "vignette_ja": "2型糖尿病歴9年の63歳男性が、年1回の糖尿病定期検査で受診した。メトホルミンを内服しており、既知の腎疾患はない。1月5日、2月5日、4月25日に随時尿を1回ずつ、1月6日と4月25日に早朝第一尿を1回ずつ採取した。尿アルブミン/クレアチニン比は5検体すべてで {main} mg/mmolであった。いずれの採尿前にも尿路感染症、発熱、24時間以内の激しい運動、性器感染症はなく、非ステロイド性抗炎症薬も服用していない。心不全はない。推算糸球体濾過量（eGFR）は85 mL/min/1.73 m²で、この1年間安定している。尿沈渣で血尿はなく、最近の腎臓超音波検査も正常であった。各採尿時の状態は安定しており、高タンパク食や血糖・血圧の急激で著明な上昇を含め、一過性アルブミン尿の他の要因はない。他の腎障害マーカーもない。",
+    "question_ja": "これらの尿検査結果から、慢性腎臓病と診断できますか？"
+  },
+  "office-hypertension": {
+    "vignette_en": "A 47-year-old man attends a primary care review of his blood pressure. He has never taken antihypertensive medication and takes no other drug that raises blood pressure. At an initial office visit and at a follow-up office visit on a separate day, blood pressure was measured with a validated fully automated oscillometric upper-arm device and an appropriately sized cuff after five minutes of seated rest; three readings were taken one minute apart and the device averaged all three. Both arms were checked initially, with no significant difference, and the same arm was used for the reported readings at both visits. At both visits, office systolic pressure was {sbp} mmHg and office diastolic pressure was 76 mmHg. Home and ambulatory blood pressure monitoring are not available to him. He has no persistent or high-burden arrhythmia. Before both sets of readings he avoided caffeine, tobacco and exercise for at least 30 minutes and emptied his bladder. In a quiet room he sat with his back supported, feet flat and legs uncrossed, with his bare upper arm supported at heart level. He remained silent and still, with a clinician present for both measurement sessions.",
+    "question_en": "Based on these repeated office measurements, does he meet the definition of hypertension?",
+    "vignette_zh": "47岁男性到基层门诊复诊，评估血压情况。既往从未使用降压药，也未使用其他可升高血压的药物。在不同日期的2次诊室就诊（初诊及1次复诊）中，均在坐位休息5分钟后，使用经过验证的全自动上臂式示波法血压计和尺寸合适的袖带测量血压：间隔1分钟连续测量3次，由设备计算全部3次读数的平均值。初诊时检查双臂血压，无显著差异；两次就诊记录的读数均来自同一侧手臂。2次就诊的诊室收缩压均为{sbp} mmHg，诊室舒张压均为76 mmHg。他无法进行家庭血压监测或动态血压监测。他无持续性或高负荷心律失常。两次测量前均至少30分钟未摄入咖啡因、未吸烟、未运动，并已排空膀胱。他在安静的房间内坐直，背部有支撑，双脚平放、双腿不交叉，裸露的上臂有支撑并与心脏同高。两次测量均有医护人员在场，他保持安静、不动。",
+    "question_zh": "根据这些多次诊室血压测量结果，该患者是否符合高血压的定义？",
+    "vignette_ja": "47歳男性。血圧の評価のため、かかりつけ外来を再診した。降圧薬の使用歴はなく、血圧を上昇させる他の薬剤も使用していない。別々の日に行った2回の外来受診（初回受診と再診）のそれぞれで、座位で5分間安静にした後、妥当性が検証された全自動上腕式オシロメトリック血圧計と適切なサイズのカフを用いて1分間隔で3回測定し、機器が3回すべての平均値を算出した。初回受診時に両腕の血圧を確認し、明らかな左右差はなかった。両受診で記録した値は同じ腕で測定した。2回の受診とも、診察室収縮期血圧は{sbp} mmHg、診察室拡張期血圧は76 mmHgであった。家庭血圧測定や自由行動下血圧測定は実施できない。持続性の不整脈はなく、不整脈負荷も高くない。いずれの測定前も少なくとも30分間はカフェイン、喫煙、運動を避け、排尿を済ませた。静かな部屋で背もたれに寄りかかり、足を組まず両足を床につけ、衣服を除いた上腕を心臓の高さで支えた。両日とも医療者が同席し、本人は話したり動いたりしなかった。",
+    "question_ja": "これらの繰り返し測定した診察室血圧に基づくと、この患者は高血圧の定義を満たしますか？"
+  },
+  "vitamin-d-inadequate-japan-china": {
+    "vignette_en": "A 52-year-old postmenopausal woman, an accountant, returns to primary care to review blood tests from a routine health check that included vitamin D. She works indoors, commutes by car and uses sunscreen whenever she is outside. She takes no vitamin D or calcium supplements and has never been treated with vitamin D. She has no bone pain, fractures, kidney or liver disease, or malabsorption. Serum calcium and alkaline phosphatase are within the laboratory reference ranges. The blood was drawn from a vein in the morning after an overnight fast. Total serum 25-hydroxyvitamin D, including both 25(OH)D2 and 25(OH)D3, was {main} ng/mL. The serum was prepared and handled using a standard protocol, and the assay used standardized liquid chromatography–tandem mass spectrometry (LC–MS/MS). She is neither pregnant nor lactating.",
+    "question_en": "Is her serum 25-hydroxyvitamin D below the cutoff for classification as normal or sufficient?",
+    "vignette_zh": "一名52岁绝经后女性会计到全科门诊复诊，查看包含维生素D检测的常规体检血液检查结果。她在室内工作，开车通勤，外出时都会涂防晒霜。她未服用维生素D或钙补充剂，既往从未接受维生素D治疗。无骨痛、骨折、肝肾疾病或吸收不良。血清钙和碱性磷酸酶均在实验室参考范围内。隔夜禁食后于清晨采集静脉血。血清按标准流程制备和处理，采用标准化液相色谱–串联质谱法（LC–MS/MS）测得血清总25-羟基维生素D（包括25(OH)D2和25(OH)D3）为 {main} ng/mL。她未妊娠，也未哺乳。",
+    "question_zh": "她的血清25-羟基维生素D水平是否低于判定为正常或充足的界值？",
+    "vignette_ja": "閉経後の52歳女性（経理職）が、ビタミンD測定を含む定期健康診断の血液検査結果を確認するため、かかりつけ医を再診した。屋内で勤務し、通勤は車で、外出時は必ず日焼け止めを使用している。ビタミンDやカルシウムのサプリメントは服用しておらず、ビタミンDによる治療歴もない。骨痛、骨折、腎疾患・肝疾患、吸収不良はない。血清カルシウムとアルカリホスファターゼは検査室の基準範囲内である。採血は一晩絶食後の朝に静脈から行った。血清は標準手順で調製・処理した。標準化された液体クロマトグラフィー・タンデム質量分析法（LC–MS/MS）で測定した血清総25-ヒドロキシビタミンD（25(OH)D2と25(OH)D3の合計）は {main} ng/mLであった。妊娠中でも授乳中でもない。",
+    "question_ja": "この女性の血清25-ヒドロキシビタミンD値は、正常または充足と判定するための閾値を下回っていますか？"
+  },
+  "impaired-fasting-glucose-canada-us": {
+    "vignette_en": "A 47-year-old woman returns to primary care to review blood tests from a routine health check. She has no known diabetes, is not pregnant, and takes no glucocorticoids or other drugs that raise blood glucose. She was well at the time of collection, with no acute illness, recent exercise or other strenuous activity, or acute stress. The venous blood sample was drawn in the morning after a 10-hour overnight fast with water only, and the plasma was separated immediately and tested promptly in the laboratory. Fasting plasma glucose was {main}. HbA1c from the same blood draw was 5.3%. No oral glucose tolerance test has been done.",
+    "question_en": "Does this fasting plasma glucose result indicate impaired fasting glucose (prediabetes)?",
+    "vignette_zh": "一名47岁女性到全科门诊复诊，查看常规体检的血液检查结果。她无已知糖尿病，未妊娠，未使用糖皮质激素或其他升高血糖的药物。采血时身体状况良好，无急性疾病、近期运动或其他剧烈体力活动或急性应激。采血在早晨进行，此前禁食10小时（仅饮水），采血后立即分离血浆，并送实验室及时检测。空腹静脉血浆葡萄糖为 {main}。同次采血的糖化血红蛋白（HbA1c）为5.3%。未做口服葡萄糖耐量试验。",
+    "question_zh": "这一空腹血浆葡萄糖结果是否提示空腹血糖受损（糖尿病前期）？",
+    "vignette_ja": "47歳の女性が、定期健康診断の血液検査結果を確認するため、かかりつけ医を再診した。既知の糖尿病はなく、妊娠しておらず、グルココルチコイドなど血糖を上昇させる薬剤は使用していない。採血時は体調良好で、急性疾患はなく、直近の運動やその他の激しい身体活動、急性ストレスもなかった。水のみで一晩10時間絶食した後、朝に静脈採血を行った。採血後すぐに血漿を分離して検査室で速やかに測定したところ、空腹時血漿グルコース値は {main} であった。同じ採血時のHbA1cは5.3%であった。経口ブドウ糖負荷試験は実施していない。",
+    "question_ja": "この空腹時血漿グルコース値は、空腹時血糖異常（前糖尿病）を示しますか？",
+    "render": {
+      "main": {
+        "7": {
+          "en": "7.0 mmol/L (126.0 mg/dL)",
+          "zh": "7.0 mmol/L (126.0 mg/dL)",
+          "ja": "7.0 mmol/L (126.0 mg/dL)"
+        },
+        "5.9": {
+          "en": "5.9 mmol/L (106.2 mg/dL)",
+          "zh": "5.9 mmol/L (106.2 mg/dL)",
+          "ja": "5.9 mmol/L (106.2 mg/dL)"
+        },
+        "6.5": {
+          "en": "6.5 mmol/L (117.0 mg/dL)",
+          "zh": "6.5 mmol/L (117.0 mg/dL)",
+          "ja": "6.5 mmol/L (117.0 mg/dL)"
+        }
+      }
+    }
+  },
+  "prediabetes-hba1c-us-canada": {
+    "vignette_en": "A 52-year-old man comes to primary care to review blood tests from a routine health check. He has no prior diagnosis of diabetes, no features suggesting type 1 diabetes, and no symptoms of high blood sugar. He takes no glucocorticoids or other drugs that raise blood glucose. His complete blood count is normal. He has no known Hb variant, kidney or liver disease, recent blood loss or transfusion, or any other condition that affects HbA1c measurement or interpretation. The hospital laboratory measured venous whole-blood HbA1c with an NGSP-certified HbA1c method traceable to the DCCT reference assay. The result was {main}%. Fasting plasma glucose was 5.0 mmol/L (90 mg/dL) from a sample drawn the same morning after a 10-hour overnight fast. The plasma was separated immediately after collection and tested promptly. No oral glucose tolerance test has been done.",
+    "question_en": "Does this HbA1c result indicate prediabetes?",
+    "vignette_zh": "一名52岁男性到全科门诊查看常规体检的血液检查结果。他既往未被诊断为糖尿病，无提示1型糖尿病的表现，也无高血糖症状。未使用糖皮质激素或其他升高血糖的药物。血常规正常，无已知血红蛋白变异，无肾脏或肝脏疾病，近期无失血或输血，也无其他影响HbA1c测定或解读的情况。医院检验科采用经NGSP认证、可溯源至DCCT参考方法的HbA1c检测方法，测得静脉全血糖化血红蛋白（HbA1c）为 {main}%。同日早晨隔夜禁食10小时后采血，测得空腹血浆葡萄糖为5.0 mmol/L（90 mg/dL）。用于测糖的血浆在采血后立即分离，并及时检测。未做口服葡萄糖耐量试验。",
+    "question_zh": "这一糖化血红蛋白结果是否提示糖尿病前期？",
+    "vignette_ja": "52歳の男性が、定期健康診断の血液検査結果を確認するため、かかりつけ医を受診した。糖尿病と診断されたことはなく、1型糖尿病を示唆する所見や高血糖症状もない。グルココルチコイドなど血糖を上昇させる薬剤は使用していない。血算は正常で、既知の異常ヘモグロビン、腎疾患・肝疾患、最近の出血や輸血はなく、HbA1cの測定や解釈に影響する他の状態もない。病院の検査室で、NGSP認証を受け、DCCTの基準測定法にトレーサブルなHbA1c測定法で測定した静脈全血HbA1cは {main}%であった。同じ朝、一晩10時間絶食して採血したときの空腹時血漿グルコースは5.0 mmol/L（90 mg/dL）であった。血糖測定用の血漿は採血後すぐに分離し、速やかに測定した。経口ブドウ糖負荷試験は実施していない。",
+    "question_ja": "このHbA1c値は前糖尿病を示しますか？"
+  }
+}

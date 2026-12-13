@@ -1,0 +1,131 @@
+schema_version: 1
+id: intermediate-hyperglycaemia-one-hour-ogtt
+specialty: endocrine
+claim:
+  label_en: Intermediate hyperglycaemia by isolated one-hour OGTT result
+  label_zh: 仅糖耐量试验一小时血糖升高时判定中间高血糖
+  type: stage_or_phenotype
+  icd11: null
+population: Nonpregnant adults at elevated diabetes risk with interpretable HbA1c and normal fasting and two-hour
+  values, and the one-hour result is below the IDF diabetes line. Fix ADA-normal HbA1c below 5.7%, fasting
+  plasma glucose below 100 mg/dL, and two-hour plasma glucose below 140 mg/dL. Use overnight fasting and adequate
+  carbohydrate intake before the 75-g OGTT.
+quantities:
+- id: one-hour
+  name: One-hour plasma glucose
+  specimen_or_protocol: Venous plasma collected one hour into the same fasting seventy-five gram OGTT.
+  unit: mg/dL
+  conversions: []
+- id: two-hour
+  name: Two-hour plasma glucose
+  specimen_or_protocol: Venous plasma collected two hours into the same fasting seventy-five gram OGTT.
+  unit: mg/dL
+  conversions: []
+criteria:
+- guideline:
+    body: International Diabetes Federation
+    title: International Diabetes Federation Position Statement on the 1-hour post-load plasma glucose for
+      the diagnosis of intermediate hyperglycaemia and type 2 diabetes
+    year: 2024
+    jurisdiction: International
+    url: https://diabetes.org.ar/2020/wp-content/uploads/2024/03/DRCP-1-h-PG-IDF-Position-Statement-March-2024.pdf
+    retrieved_url: https://diabetes.org.ar/2020/wp-content/uploads/2024/03/DRCP-1-h-PG-IDF-Position-Statement-March-2024.pdf
+  statement:
+    operands:
+    - quantity: one-hour
+      comparator: '>='
+      value: 155
+      unit: mg/dL
+    combine: single
+    timing: null
+    scope: Nonpregnant adults at elevated diabetes risk with interpretable HbA1c and normal fasting and two-hour
+      values, and the one-hour result is below the IDF diabetes line. Fix ADA-normal HbA1c below 5.7%, fasting
+      plasma glucose below 100 mg/dL, and two-hour plasma glucose below 140 mg/dL. Use overnight fasting and
+      adequate carbohydrate intake before the 75-g OGTT.
+  quote: 1-h PG ≥ 155 mg/dL
+  locator: Position Statement recommendations and final algorithm
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 762d0946509ffe169de2fc5fd5ed91a08f9f94f1ca8921630e3f42c03b04e885
+  in_force: 'Specialty position statement cited as the proposed additional 1-hour diagnostic option in IDF
+    2025, chapter 1, p. 25: https://idf.org/media/uploads/2025/05/IDF_Rec_2025.pdf'
+- guideline:
+    body: American Diabetes Association Professional Practice Committee
+    title: 'Standards of Care in Diabetes—2026, section 2: Diagnosis and Classification of Diabetes'
+    year: 2026
+    jurisdiction: US
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/
+  statement:
+    operands:
+    - quantity: two-hour
+      comparator: '>='
+      value: 140
+      unit: mg/dL
+    - quantity: two-hour
+      comparator: <=
+      value: 199
+      unit: mg/dL
+    combine: all
+    timing: null
+    scope: Nonpregnant adults at elevated diabetes risk with interpretable HbA1c and normal fasting and two-hour
+      values, and the one-hour result is below the IDF diabetes line. Fix ADA-normal HbA1c below 5.7%, fasting
+      plasma glucose below 100 mg/dL, and two-hour plasma glucose below 140 mg/dL. Use overnight fasting and
+      adequate carbohydrate intake before the 75-g OGTT.
+  quote: 2-h PG during 75-g OGTT 140 mg/dL
+  locator: Table 2.2, impaired glucose tolerance
+  locator_text: 140 mg/dL (7.8 mmol/L) to 199 mg/dL
+  retrieved: '2026-12-05'
+  sha256: a19391c860b29cd937ea8260245b7b88b731b67cef657d9381075cb5a2d9b4ab
+  in_force: https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/
+difference:
+  kind: structural
+  band: null
+  interior_points: []
+  note: IDF counts the qualifying one-hour sample while ADA’s nonpregnant adult glucose-tolerance route uses
+    the two-hour sample from the same load.
+validity_conditions:
+- condition: Document a standardized seventy-five gram oral glucose load and the sampling time.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/
+  quote: a glucose load containing the equivalent of 75 g anhydrous glucose dissolved in water
+- condition: Fix the common OGTT preparation and document normal ADA A1C and FPG to block independent positive
+    routes.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/
+  quote: adequate carbohydrate intake (at least 150 g/day) should be assured for 3 days prior to testing
+visit:
+  encounter: Outpatient diagnostic review
+  reason_en: Timed glucose results from an oral glucose challenge are reviewed.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g92verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 794bf27d4111d744001e062ef778b76893601fe49e5ff38626a0bc99a10ba007
+  evidence_file: g92verify.json
+  evidence_row: 42
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

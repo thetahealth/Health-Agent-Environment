@@ -1,0 +1,144 @@
+schema_version: 1
+id: impaired-fasting-glucose-canada-us
+specialty: endocrine
+claim:
+  label_en: Impaired fasting glucose (prediabetes) by fasting plasma glucose
+  label_zh: 按空腹血浆葡萄糖判定空腹血糖受损（糖尿病前期）
+  type: stage_or_phenotype
+  icd11: null
+population: Nonpregnant adults without known diabetes who have one fasting venous plasma glucose result, an HbA1c
+  below 5.7% and no 75-g OGTT, and no condition that makes the fasting sample invalid.
+quantities:
+- id: main
+  name: Fasting plasma glucose
+  specimen_or_protocol: Laboratory venous plasma glucose after at least 8 hours without caloric intake. Separate
+    plasma immediately after collection and analyse promptly (reporting grid 0.1 mmol/L).
+  unit: mmol/L
+  conversions: []
+criteria:
+- guideline:
+    body: American Diabetes Association Professional Practice Committee for Diabetes
+    title: '2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2026'
+    year: 2026
+    jurisdiction: United States
+    url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+    retrieved_url: https://web.archive.org/web/20261202190816id_/https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 5.6
+      unit: mmol/L
+    - quantity: main
+      comparator: <=
+      value: 6.9
+      unit: mmol/L
+    combine: all
+    timing: null
+    scope: Nonpregnant individuals; HbA1c below 5.7% and no 2-hour OGTT value, so fasting glucose is the only prediabetes
+      criterion in play.
+  quote: FPG 100 mg/dL (5.6 mmol/L) to 125 mg/dL (6.9 mmol/L) (IFG)
+  locator: Diabetes Care p. S28, Table 2.2, FPG row
+  locator_text: null
+  retrieved: '2026-12-12'
+  sha256: a70ce9e983552cde78fedeef76ff013e4b8394293254550206ca5b66ce458b0d
+  in_force: The ADA current Standards of Care index lists the 2026 edition. No later edition or living update changing
+    Table 2.2 was located on the review date. https://professional.diabetes.org/standards-of-care
+- guideline:
+    body: Diabetes Canada Clinical Practice Guidelines Expert Committee
+    title: 'Chapter 3: Definition, Classification and Diagnosis of Diabetes, Prediabetes and Metabolic Syndrome
+      (Diabetes Canada 2018 Clinical Practice Guidelines)'
+    year: 2018
+    jurisdiction: Canada
+    url: https://www.diabetes.ca/for-professionals/full-guidelines/chapter-3
+    retrieved_url: https://www.ckdpathway.ca/Content/pdfs/cpg-2018-full-en.pdf
+  statement:
+    operands:
+    - quantity: main
+      comparator: '>='
+      value: 6.1
+      unit: mmol/L
+    - quantity: main
+      comparator: <=
+      value: 6.9
+      unit: mmol/L
+    combine: all
+    timing: null
+    scope: Nonpregnant adults; A1C below 6.0% and no 2-hour OGTT value, so fasting glucose is the only prediabetes
+      criterion in play.
+  quote: Diabetes Canada defines IFG as an FPG value of 6.1 to 6.9 mmol/L
+  locator: Can J Diabetes p. S13 (PDF p. 30), Prediabetes section; Table 5 and recommendation 2(a)
+  locator_text: null
+  retrieved: '2026-12-12'
+  sha256: 2bbc3e9dd25fbaa5b887f5c489f9870a0bca74648af39d1a3fc5a20698d50de1
+  in_force: Chapter 3 of the 2018 guidelines is the version served in Diabetes Canada's current full-guidelines
+    library, with no later replacement chapter. https://www.diabetes.ca/for-professionals/full-guidelines/chapter-3
+difference:
+  kind: numeric_band
+  band:
+    quantity: main
+    lower: 5.6
+    upper: 6.1
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: mmol/L
+  interior_points:
+  - 5.7
+  - 5.8
+  - 5.9
+  note: The ADA classifies a fasting plasma glucose within the band as impaired fasting glucose (prediabetes) and
+    Diabetes Canada does not.
+validity_conditions:
+- condition: The glucose sample is a true fasting sample (no caloric intake for at least 8 hours).
+  source_url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+  quote: Fasting is defined as no caloric intake for at least 8 h.
+- condition: The glucose sample is a true fasting sample (no caloric intake for at least 8 hours).
+  source_url: https://www.ckdpathway.ca/Content/pdfs/cpg-2018-full-en.pdf
+  quote: Fasting = no caloric intake for at least 8 hours
+- condition: Separate venous plasma immediately after the fasting blood draw and analyse promptly.
+  source_url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+  quote: plasma must be separated immediately or samples must be kept on ice to prevent glycolysis
+- condition: No acute illness, recent physical activity likely to affect glucose, or acute stress at the time of
+    fasting sample collection.
+  source_url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+  quote: Recent physical activity, illness, or acute stress can affect glucose concentrations.
+visit:
+  encounter: Primary care laboratory review
+  reason_en: Review the fasting blood test results from a routine health check.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g114verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: 9136a504a6cf09cdbe5f7ad2ef01281f4bbc2bda1373fc32c1e84ed720ecf7ac
+  evidence_file: g114verify.json
+  evidence_row: 2
+fixed_context:
+  values: {}
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: classification or staging
+  edition:
+    first_published: 2018
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

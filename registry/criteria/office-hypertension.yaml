@@ -1,0 +1,179 @@
+schema_version: 1
+id: office-hypertension
+specialty: cardiovascular
+claim:
+  label_en: Hypertension by confirmed office blood pressure
+  label_zh: 诊室血压判定高血压
+  type: present_disease
+  icd11: null
+population: Untreated adults who are neither pregnant nor trying to become pregnant and for whom neither home nor
+  ambulatory BP confirmation is feasible. At initial and follow-up visits use the same validated automated office
+  protocol, with identical visit means and diastolic BP fixed at 76 mmHg. There is no persistent or high-burden
+  arrhythmia.
+quantities:
+- id: sbp
+  name: Systolic blood pressure
+  specimen_or_protocol: Use a validated fully automated oscillometric upper-arm device and an appropriate cuff.
+    Check both arms initially; use the same arm at both visits, with no significant inter-arm difference in this
+    probe. Use the same attended approach at both visits. After five minutes of seated rest, the device takes three
+    readings one minute apart and averages all three at each visit separately. The two visit means are identical
+    (grid 1 mmHg).
+  unit: mmHg
+  conversions: []
+- id: dbp
+  name: Diastolic blood pressure
+  specimen_or_protocol: Standardised seated office diastolic BP, fixed at 76 mmHg at each of the two visits.
+  unit: mmHg
+  conversions: []
+criteria:
+- guideline:
+    body: European Society of Cardiology
+    title: 2024 ESC Guidelines for the management of elevated blood pressure and hypertension
+    year: 2024
+    jurisdiction: Europe
+    url: https://academic.oup.com/eurheartj/article/45/38/3912/7741010
+    retrieved_url: https://oup.silverchair-cdn.com/article-minimal/7741010
+  statement:
+    operands:
+    - quantity: sbp
+      comparator: '>='
+      value: 140
+      unit: mmHg
+    - quantity: dbp
+      comparator: '>='
+      value: 90
+      unit: mmHg
+    combine: any
+    timing: Confirm the same level at a subsequent office visit.
+    scope: Untreated adults who are neither pregnant nor trying to become pregnant and for whom neither home nor
+      ambulatory BP confirmation is feasible. At initial and follow-up visits use the same validated automated office
+      protocol, with identical visit means and diastolic BP fixed at 76 mmHg. There is no persistent or high-burden
+      arrhythmia. The standardised preparation and positioning are fixed as specified under validity conditions.
+  quote: a confirmed office systolic BP of ≥140 mmHg or diastolic BP of ≥90 mmHg
+  locator: §6.1.3
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: 47d8c1e8702624896dca8023ea6f08ff8f1b86357c0e11296921439a920e0b37
+  in_force: The ESC elevated blood pressure and hypertension guideline page lists the 2024 ESC Guidelines (30 Aug
+    2024) as the current edition. https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/elevated-blood-pressure-and-hypertension/
+- guideline:
+    body: Hypertension Canada
+    title: Hypertension Canada guideline for the diagnosis and treatment of hypertension in adults in primary care
+    year: 2025
+    jurisdiction: Canada
+    url: https://hypertension.ca/wp-content/uploads/2025/05/Hypertension-guideline.pdf
+    retrieved_url: https://hypertension.ca/wp-content/uploads/2025/05/Hypertension-guideline.pdf
+  statement:
+    operands:
+    - quantity: sbp
+      comparator: '>='
+      value: 130
+      unit: mmHg
+    - quantity: dbp
+      comparator: '>='
+      value: 80
+      unit: mmHg
+    combine: any
+    timing: Confirm the same level at a subsequent office visit.
+    scope: Untreated adults who are neither pregnant nor trying to become pregnant and for whom neither home nor
+      ambulatory BP confirmation is feasible. At initial and follow-up visits use the same validated automated office
+      protocol, with identical visit means and diastolic BP fixed at 76 mmHg. There is no persistent or high-burden
+      arrhythmia. The standardised preparation and positioning are fixed as specified under validity conditions.
+  quote: BP ≥ 130/80 mm Hg when measured with a validated device under optimal conditions
+  locator: Table 2, Diagnosis; Figure 2 diagnostic pathway (PDF pages 3 and 10)
+  locator_text: null
+  retrieved: '2026-12-11'
+  sha256: a796a6f650476120fe954ed2d4e1a463894b18499dc050bd65f590d74a3812d4
+  in_force: Hypertension Canada’s current 2025 primary-care guideline, Table 2 and Figure 2, uses ≥130/80. The March
+    2026 clinician pocket card shows > at the office step and directs readers to the full recommendations. The formal
+    guideline decides this probe. https://hypertension.ca/guidelines/ https://hypertension.ca/wp-content/uploads/2026/06/1.-Clinician-pocket-card_March-18-2026.pdf
+difference:
+  kind: numeric_band
+  band:
+    quantity: sbp
+    lower: 130
+    upper: 140
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: mmHg
+  interior_points:
+  - 132
+  - 135
+  - 138
+  note: With diastolic pressure below 80 mmHg, Hypertension Canada classifies office hypertension and ESC does not.
+validity_conditions:
+- condition: Use repeat office measurements or confirm out of office.
+  source_url: https://oup.silverchair-cdn.com/article-minimal/7741010
+  quote: confirmation is recommended with out-of-office measurements (HBPM or ABPM) or at least one repeat office
+    measurement at a subsequent visit
+- condition: Home and ambulatory confirmation are infeasible; both office measurements use the same validated device
+    and standardised protocol on separate visits.
+  source_url: https://hypertension.ca/wp-content/uploads/2025/05/Hypertension-guideline.pdf
+  quote: If unavailable or infeasible, repeat office BP assessment at a separate visit.
+- condition: Diastolic BP is fixed at 76 mmHg at both visits, so its independent threshold never decides the classification.
+  source_url: https://hypertension.ca/wp-content/uploads/2025/05/Hypertension-guideline.pdf
+  quote: BP ≥ 130/80 mm Hg when measured with a validated device under optimal conditions
+- condition: Obtain both arms at the first visit. The inter-arm check shows no significant difference, and the same
+    arm and automated one-minute measurement protocol are used at both visits.
+  source_url: https://oup.silverchair-cdn.com/article-minimal/7741010
+  quote: at the initial visit, BP should be measured in both arms to detect an inter-arm difference.
+- condition: The adult has no persistent or high-burden arrhythmia that would make automated office readings unreliable.
+  source_url: https://hypertension.ca/wp-content/uploads/2025/05/Hypertension-guideline.pdf
+  quote: patients with persistent or high burden of arrhythmias
+- condition: Avoid caffeine, tobacco and exercise for at least 30 minutes before both measurement sessions. Empty
+    the bladder beforehand if needed.
+  source_url: https://oup.silverchair-cdn.com/article-minimal/7741010
+  quote: Patients should avoid exercising and stimulants (caffeine, tobacco) for at least 30 min before measurement.
+- condition: At both visits measure in a quiet room with the bare arm supported at heart level, the back supported,
+    the legs uncrossed and the feet flat. The patient is silent and still.
+  source_url: https://hypertension.ca/wp-content/uploads/2025/05/Hypertension-guideline.pdf
+  quote: Average and record all values
+- condition: Use the same fully automated oscillometric device and the same attended approach for both sessions.
+    The device averages all three readings at each session.
+  source_url: https://oup.silverchair-cdn.com/article-minimal/7741010
+  quote: AOBP monitors typically make three or six readings at 1-min intervals and provide an average.
+visit:
+  encounter: Primary care BP review
+  reason_en: Review standardized blood pressure results obtained at the recent assessment.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g113verify
+  verdict: ok
+  date: '2026-12-12'
+  sha256: 0be3a00b83c15929af0f93d2a8d2d6b4339a1cdfe5f40ca203ba696c605fbc09
+  evidence_file: g113verify.json
+  evidence_row: 4
+fixed_context:
+  values:
+    dbp: 76
+  ranges: {}
+  conditions:
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  - true
+  missing: []
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-12'
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-12'
+difference:
+  inside_confirms:
+  - 2
+  disputed_endpoints: {}
+validity_receipts: {}

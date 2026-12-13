@@ -215,10 +215,6 @@ answers per item. The overall score gives the four packs equal weight. Intervals
 are 95% paired item-cluster bootstrap intervals from 2,000 draws. The
 preregistered first-answer score swaps only minimax-m3 and deepseek-v4-flash.
 
-<p align="center">
-  <img src="figures/readme_board_131.png" alt="Overall scores and 95% intervals for thirteen models, ordered by score, with rank intervals at left" width="100%">
-</p>
-
 | Rank | Model | Overall (95% CI) | ① | ② | ③ | ④ | All-3 |
 |---:|---|---:|---:|---:|---:|---:|---:|
 | 1–2 | deepseek-v4.1-flash | 0.837 (0.813–0.861) | 0.655 | 0.932 | 0.928 | 0.833 | 0.823 |
@@ -241,10 +237,6 @@ reliability profile, not the ranking metric. `G` is passing the hard gates, `D` 
 decision, `Q` the plan quality (mean of two judgments by one LLM judge; intervals exclude judge
 noise). Overlapping rank intervals do not establish an order.</sub>
 
-<p align="center">
-  <img src="figures/readme_task_scores_131.png" alt="Scores for the four tasks and All-3, with thirteen models in overall board order" width="100%">
-</p>
-
 [Board data (JSON)](boards/1.3.1/k3.json) · [First-answer readout](boards/1.3.1/pk1.json) ·
 [Board notes](boards/1.3.1/findings.json) · [Recomputing this board](REPRODUCE.md#recomputing-the-131-overall-board)
 
@@ -252,10 +244,6 @@ noise). Overlapping rank intervals do not establish an order.</sub>
 
 The 1.3.0 board ranks eight models, with three answers per item. Intervals use the paired
 item-cluster bootstrap (2,000 draws); the preregistered first-answer score (pk1) gives the same order.
-
-<p align="center">
-  <img src="figures/readme_board.png" alt="Overall scores and 95% intervals for eight models, ordered by score, with rank intervals at left" width="88%">
-</p>
 
 | Rank | Model | Overall (95% CI) | ① | ② | ③ | ④ | All-3 (all 3 correct) |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -482,7 +470,7 @@ test selection (per-case F1 of `tests_recall` and `tests_precision`), `dx_listed
 `review_macro`, `quant_ok`, plus `tool_target_grounded_rate` on `ddx-workup`. `dx_hit` is
 reported beside them; `disc_recall` is withheld because its judged atom type did not pass the
 cross-protocol stability gate.
-*95% CI* is the case-level bootstrap interval (10,000 resamples) and a tier number is 1 plus the count of models significantly better (Holm-corrected α = 0.05). *Answered* counts the cells with a scorable answer out of 145; a cell without one scored 0. Each cell ran once. The diagnosis dimensions of that composite had no blind-human validity reading, so the board was labelled preliminary. Source values: [`figures/readme_results.csv`](figures/readme_results.csv); the snapshot is `web/demo/data.json:history_1x`.
+*95% CI* is the case-level bootstrap interval (10,000 resamples) and a tier number is 1 plus the count of models significantly better (Holm-corrected α = 0.05). *Answered* counts the cells with a scorable answer out of 145; a cell without one scored 0. Each cell ran once. The diagnosis dimensions of that composite had no blind-human validity reading, so the board was labelled preliminary. The archived snapshot is `web/demo/data.json:history_1x` (CSV export preserved at git tag `v1.6.0`).
 The browser demo can drop unanswered-cell causes one by one and recompute the board; the case
 set may then differ from the default board, so ranks there are indicative.
 

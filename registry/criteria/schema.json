@@ -1,0 +1,863 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Criterion comparison package",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "specialty": {
+      "enum": [
+        "cardiovascular",
+        "endocrine",
+        "nephrology-urology",
+        "haematology",
+        "obstetrics-gynaecology",
+        "gastro-hepatology",
+        "respiratory-sleep",
+        "infectious-disease",
+        "rheumatology-bone",
+        "geriatrics",
+        "neurology-psychiatry",
+        "other"
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "label_en": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "label_zh": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "type": {
+          "enum": [
+            "present_disease",
+            "lab_interpretation",
+            "stage_or_phenotype"
+          ]
+        },
+        "icd11": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label_en",
+        "label_zh",
+        "type",
+        "icd11"
+      ],
+      "additionalProperties": false
+    },
+    "population": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "quantities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "specimen_or_protocol": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "unit": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "conversions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "factor": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "unit",
+                "factor"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "reporting_step": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minimum": {
+            "type": "number"
+          },
+          "maximum": {
+            "type": "number"
+          },
+          "graph_quantity": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "specimen_or_protocol",
+          "unit",
+          "conversions"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "guideline": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "title": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 1900
+              },
+              "jurisdiction": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "retrieved_url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "required": [
+              "body",
+              "title",
+              "year",
+              "jurisdiction",
+              "url",
+              "retrieved_url"
+            ],
+            "additionalProperties": false
+          },
+          "statement": {
+            "type": "object",
+            "properties": {
+              "operands": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "quantity": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "comparator": {
+                      "enum": [
+                        ">=",
+                        ">",
+                        "<=",
+                        "<",
+                        "=="
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "number",
+                        "string",
+                        "boolean"
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "quantity",
+                    "comparator",
+                    "value",
+                    "unit"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 12,
+                "uniqueItems": true
+              },
+              "combine": {
+                "enum": [
+                  "single",
+                  "all",
+                  "any",
+                  "k_of_n"
+                ]
+              },
+              "timing": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                ]
+              },
+              "scope": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "k": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "routes": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "purpose": {
+                "enum": [
+                  "screening",
+                  "diagnosis",
+                  "classification or staging",
+                  "severity grading",
+                  "research definition",
+                  "payment or coverage",
+                  "treatment or referral trigger",
+                  null
+                ]
+              }
+            },
+            "required": [
+              "operands",
+              "combine",
+              "timing",
+              "scope",
+              "purpose"
+            ],
+            "additionalProperties": false
+          },
+          "quote": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "locator": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "locator_text": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            ]
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "in_force": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "number_aliases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "literal": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "literal",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "edition": {
+            "type": "object",
+            "properties": {
+              "first_published": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 1900
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_amendment": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "date_checked": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "first_published",
+              "latest_amendment",
+              "date_checked"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "guideline",
+          "statement",
+          "quote",
+          "locator",
+          "locator_text",
+          "retrieved",
+          "sha256",
+          "in_force",
+          "edition"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "difference": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "numeric_band",
+            "boundary_inclusion",
+            "structural",
+            "timing"
+          ]
+        },
+        "band": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "quantity": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "lower": {
+                  "type": "number"
+                },
+                "upper": {
+                  "type": "number"
+                },
+                "lower_inclusive": {
+                  "type": "boolean"
+                },
+                "upper_inclusive": {
+                  "type": "boolean"
+                },
+                "unit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "quantity",
+                "lower",
+                "upper",
+                "lower_inclusive",
+                "upper_inclusive",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "interior_points": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 0
+        },
+        "note": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "inside_confirms": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disputed_endpoints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lower": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "disputed"
+                },
+                "evidence": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "status",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "upper": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "disputed"
+                },
+                "evidence": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "status",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "band",
+        "interior_points",
+        "note",
+        "inside_confirms",
+        "disputed_endpoints"
+      ],
+      "additionalProperties": false
+    },
+    "validity_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "quote": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "receipt": {
+            "type": "object",
+            "properties": {
+              "guideline": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "retrieved_url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "locator": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "retrieved": {
+                "type": "string",
+                "format": "date"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "authority": {
+                "type": "object",
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "title": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "year": {
+                    "type": "integer",
+                    "minimum": 1900
+                  },
+                  "jurisdiction": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  "retrieved_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  }
+                },
+                "required": [
+                  "body",
+                  "title",
+                  "year",
+                  "jurisdiction",
+                  "url",
+                  "retrieved_url"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "guideline",
+              "retrieved_url",
+              "locator",
+              "retrieved",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "condition",
+          "source_url",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "visit": {
+      "type": "object",
+      "properties": {
+        "encounter": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "reason_en": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "encounter",
+        "reason_en"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "const": "verified"
+    },
+    "probe": {
+      "type": "object",
+      "properties": {
+        "claim": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "guidelines": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "numerator": {
+                    "type": "string"
+                  },
+                  "denominator": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "numerator",
+                  "denominator"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "claim",
+        "guidelines",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "patient_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sex": {
+          "enum": [
+            "F",
+            "M"
+          ]
+        },
+        "age": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 18
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "verdict": {
+          "const": "ok"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_file": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+[.]json$"
+        },
+        "evidence_row": {
+          "type": "integer",
+          "minimum": 2
+        }
+      },
+      "required": [
+        "run_id",
+        "verdict",
+        "date",
+        "sha256",
+        "evidence_file",
+        "evidence_row"
+      ],
+      "additionalProperties": false
+    },
+    "fixed_context": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "ranges": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "lower": {
+                "type": "number"
+              },
+              "lower_exclusive": {
+                "type": "number"
+              },
+              "upper": {
+                "type": "number"
+              },
+              "upper_exclusive": {
+                "type": "number"
+              }
+            },
+            "minProperties": 1,
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "values",
+        "conditions",
+        "missing",
+        "ranges"
+      ],
+      "additionalProperties": false
+    },
+    "reporting_steps": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "categories": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "specialty",
+    "claim",
+    "population",
+    "quantities",
+    "criteria",
+    "difference",
+    "validity_conditions",
+    "visit",
+    "status",
+    "review",
+    "fixed_context",
+    "reporting_steps",
+    "categories"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,134 @@
+schema_version: 1
+id: knee-osteoarthritis-clinical-age
+specialty: rheumatology-bone
+claim:
+  label_en: Clinical knee osteoarthritis without imaging or crepitus
+  label_zh: 无影像和骨擦音时按年龄判定膝骨关节炎
+  type: present_disease
+  icd11: null
+population: Adults with typical recurrent activity-related knee pain for a month and brief morning stiffness,
+  without crepitus, available diagnostic imaging or atypical features. Require morning stiffness to be present
+  and last no longer than 30 minutes, with definite recurrent knee pain during the previous month and the other
+  two Chinese table items absent.
+quantities:
+- id: age
+  name: Age
+  specimen_or_protocol: Completed whole years at clinical assessment.
+  unit: years
+  conversions: []
+criteria:
+- guideline:
+    body: National Institute for Health and Care Excellence
+    title: 'Osteoarthritis in over 16s: diagnosis and management, NG226'
+    year: 2022
+    jurisdiction: UK
+    url: https://www.nice.org.uk/guidance/ng226/chapter/Recommendations
+    retrieved_url: https://www.nice.org.uk/guidance/ng226/chapter/Recommendations
+  statement:
+    operands:
+    - quantity: age
+      comparator: '>='
+      value: 45
+      unit: years
+    combine: single
+    timing: null
+    scope: Adults with typical recurrent activity-related knee pain for a month and brief morning stiffness,
+      without crepitus, available diagnostic imaging or atypical features. Require morning stiffness to be
+      present and last no longer than 30 minutes, with definite recurrent knee pain during the previous month
+      and the other two Chinese table items absent.
+  quote: are 45 or over
+  locator: NG226 1.1.1, clinical diagnosis without imaging
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: e34c6fecdddf3ba69f935c8fc966431c7c7e403dc99ce05bf52562655142bd80
+  in_force: https://www.nice.org.uk/guidance/ng226/chapter/Recommendations
+- guideline:
+    body: 中国老年保健协会疼痛病学分会
+    title: 中国骨关节炎诊疗指南（2024版）
+    year: 2024
+    jurisdiction: China
+    url: https://io.ctdm.org.cn/upload/ueditor/file/20260228/1772274039721025931.pdf
+    retrieved_url: https://io.ctdm.org.cn/upload/ueditor/file/20260228/1772274039721025931.pdf
+  statement:
+    operands:
+    - quantity: age
+      comparator: '>='
+      value: 50
+      unit: years
+    combine: single
+    timing: null
+    scope: Adults with typical recurrent activity-related knee pain for a month and brief morning stiffness,
+      without crepitus, available diagnostic imaging or atypical features. Require morning stiffness to be
+      present and last no longer than 30 minutes, with definite recurrent knee pain during the previous month
+      and the other two Chinese table items absent.
+  quote: 年龄 ≥ 50 岁
+  locator: 表3，膝关节，第2项及末行诊断组合
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: d741a5e4980638ec5a9d47d564412581b8bbe0af5c37eb061f36842e77414e7c
+  in_force: https://doi.org/10.3760/cma.j.cn101658-20240618-00074
+difference:
+  kind: numeric_band
+  band:
+    quantity: age
+    lower: 45
+    upper: 50
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: years
+  interior_points:
+  - 46
+  - 47
+  - 49
+  note: NICE establishes clinical knee osteoarthritis inside the band while the Chinese clinical combination
+    remains one criterion short.
+validity_conditions:
+- condition: Confirm activity-related joint pain and no atypical findings.
+  source_url: https://www.nice.org.uk/guidance/ng226/chapter/Recommendations
+  quote: have activity-related joint pain
+- condition: In the Chinese table the index pain item needs two other listed findings.
+  source_url: https://io.ctdm.org.cn/upload/ueditor/file/20260228/1772274039721025931.pdf
+  quote: 满足 1 + 其它任意 2 条即可诊断
+- condition: Record the positive supporting item in the Chinese Table 3 combination. Keep crepitus and qualifying
+    radiographic findings absent.
+  source_url: https://io.ctdm.org.cn/upload/ueditor/file/20260228/1772274039721025931.pdf
+  quote: 晨僵 ≤ 30 分钟
+visit:
+  encounter: Outpatient diagnostic review
+  reason_en: Persistent activity-related knee pain and the examination findings are reviewed.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g92verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 24a8af839198817457cfaa7580ed88b11aac8d8ef491309b93b44ed17d5e45bf
+  evidence_file: g92verify.json
+  evidence_row: 43
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2024
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

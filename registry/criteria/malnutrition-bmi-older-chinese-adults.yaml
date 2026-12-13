@@ -1,0 +1,118 @@
+schema_version: 1
+id: malnutrition-bmi-older-chinese-adults
+specialty: geriatrics
+claim:
+  label_en: Malnutrition by the BMI route in older Chinese adults
+  label_zh: 中国老年成人低BMI路径判定营养不良
+  type: present_disease
+  icd11: null
+population: Chinese adult patients aged 70 or older with stable measured weight, preserved muscle mass, a
+  positive nutritional screen and a documented GLIM-compatible etiologic criterion.
+quantities:
+- id: bmi
+  name: Body mass index
+  specimen_or_protocol: Measured weight divided by measured standing height squared
+  unit: kg/m²
+  conversions: []
+criteria:
+- guideline:
+    body: CSPEN/CNS Nutrition Branch/CPAM Nutrition and Health Branch
+    title: Diagnostic and application guidelines for malnutrition in adult patients (2025 edition)
+    year: 2025
+    jurisdiction: China
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12490954/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12490954/
+  statement:
+    operands:
+    - quantity: bmi
+      comparator: <
+      value: 20
+      unit: kg/m²
+    combine: single
+    timing: null
+    scope: Positive nutrition screen and established etiologic criterion in the older Chinese population.
+  quote: BMI <20 kg/m2 for patients aged ≥70 years
+  locator: Recommendation 22, low BMI phenotype
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 47b1697b45d1b4b7931331ce722a6ff72d0036aa2861f9b3965085c93d78732f
+  in_force: Diagnostic and application guidelines for malnutrition in adult patients (2025 edition)
+- guideline:
+    body: NICE
+    title: 'Nutrition support for adults: oral nutrition support, enteral tube feeding and parenteral nutrition
+      (CG32)'
+    year: 2017
+    jurisdiction: UK
+    url: https://www.nice.org.uk/guidance/cg32/chapter/Recommendations
+    retrieved_url: https://www.nice.org.uk/guidance/cg32/chapter/Recommendations
+  statement:
+    operands:
+    - quantity: bmi
+      comparator: <
+      value: 18.5
+      unit: kg/m²
+    combine: single
+    timing: null
+    scope: Adults with stable measured weight and no competing weight-loss route.
+  quote: a BMI of less than 18.5 kg/m 2
+  locator: Recommendation 1.3.1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: c803505044a62df75abda167c3a8a572744ad9b1eb72f5d04b99f8f532a9c987
+  in_force: https://www.nice.org.uk/guidance/cg32
+difference:
+  kind: numeric_band
+  band:
+    quantity: bmi
+    lower: 18.5
+    upper: 20
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: kg/m²
+  interior_points:
+  - 18.8
+  - 19.2
+  - 19.6
+  note: The Chinese nutrition guideline diagnoses malnutrition in this BMI band with the documented etiologic
+    feature, while NICE's isolated-BMI criterion remains unmet.
+validity_conditions:
+- condition: Apply the two-step GLIM process and document the etiologic criterion.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12490954/
+  quote: The GLIM malnutrition diagnostic process adopts a two-step approach.
+visit:
+  encounter: clinical assessment
+  reason_en: Review measured weight and nutrition assessment after a positive nutrition screen.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 19816a504b1cde1c061a81a9514ab63fd0701e9bfe6e21467298e537b4fe2482
+  evidence_file: g89verify.json
+  evidence_row: 70
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps: {}
+criteria:
+- purpose: diagnosis
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: diagnosis
+  edition:
+    first_published: 2017
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 1
+  disputed_endpoints: {}
+validity_receipts: {}

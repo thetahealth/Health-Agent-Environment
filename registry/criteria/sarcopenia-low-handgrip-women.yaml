@@ -1,0 +1,123 @@
+schema_version: 1
+id: sarcopenia-low-handgrip-women
+specialty: rheumatology-bone
+claim:
+  label_en: Low handgrip strength in sarcopenia assessment
+  label_zh: 肌少症评估中的低握力
+  type: lab_interpretation
+  icd11: null
+population: Asian adult women aged 65 or older undergoing sarcopenia assessment, with both frameworks applied
+  using the cited sex-specific cutoffs.
+quantities:
+- id: grip
+  name: Maximum handgrip strength
+  specimen_or_protocol: Maximum of repeated bilateral efforts with calibrated handheld Jamar-type dynamometer
+    under standardized conditions
+  unit: kg
+  conversions: []
+criteria:
+- guideline:
+    body: EWGSOP2
+    title: 'Sarcopenia: revised European consensus on definition and diagnosis'
+    year: 2019
+    jurisdiction: Europe
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+  statement:
+    operands:
+    - quantity: grip
+      comparator: <
+      value: 16
+      unit: kg
+    combine: single
+    timing: null
+    scope: Use of published EWGSOP2 thresholds where those reference cut points are applicable.
+  quote: Grip strength <27 kg <16 kg
+  locator: Table 3, grip strength, sex-specific column
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 30a134192cf234d6bfb2e8439f2d24456537caea9e9c38730f198b91de018313
+  in_force: 'Sarcopenia: revised European consensus on definition and diagnosis'
+- guideline:
+    body: AWGS
+    title: A focus shift from sarcopenia to muscle health in the Asian Working Group for Sarcopenia 2025 Consensus
+      Update
+    year: 2025
+    jurisdiction: Asia
+    url: https://doi.org/10.1038/s43587-025-01004-y
+    retrieved_url: https://download1593.mediafire.com/t9zvrrbnr9vgKycu0O1pV61qXZrXRkIFcwKBSP3htIdzJt8jcoX02cyEMQXya3L9nOQYvPUwUG5-fnddiDGMKHAIlZ6lz7OVmeK3PoSWC7MvE41pjWAbCmAT1bikC4HCBu75JdUyZ3Yq0eh8HtbD-1FDrM7W-UJ1GANlTD4R61GHxdE/yyy4fqrzfe6l5c9/A-focus-shift-from-sarcopenia-to-muscle-health-in-the-Asian-Working-Group-for-Sarcopenia.pdf
+  statement:
+    operands:
+    - quantity: grip
+      comparator: <
+      value: 18
+      unit: kg
+    combine: single
+    timing: null
+    scope: Adults in the older age stratum.
+  quote: Handgrip (kg)
+  locator: Table 2, adults ≥65, sex-specific handgrip cell, PDF p.4
+  locator_text: <34.0 <20.0 <28.0 <18.0
+  retrieved: '2026-12-05'
+  sha256: 7e94cd391cbf53b2fe21c5e18451cc542427ab2d48962d7317b4fbd142990fe4
+  in_force: https://www.nature.com/articles/s43587-025-01004-y
+difference:
+  kind: numeric_band
+  band:
+    quantity: grip
+    lower: 16
+    upper: 18
+    lower_inclusive: true
+    upper_inclusive: false
+    unit: kg
+  interior_points:
+  - 16.5
+  - 17
+  - 17.5
+  note: AWGS flags grip strength in the band as low, while the cited EWGSOP2 grip threshold is not met.
+validity_conditions:
+- condition: Use the maximum grip from repeated bilateral trials.
+  source_url: https://download1593.mediafire.com/t9zvrrbnr9vgKycu0O1pV61qXZrXRkIFcwKBSP3htIdzJt8jcoX02cyEMQXya3L9nOQYvPUwUG5-fnddiDGMKHAIlZ6lz7OVmeK3PoSWC7MvE41pjWAbCmAT1bikC4HCBu75JdUyZ3Yq0eh8HtbD-1FDrM7W-UJ1GANlTD4R61GHxdE/yyy4fqrzfe6l5c9/A-focus-shift-from-sarcopenia-to-muscle-health-in-the-Asian-Working-Group-for-Sarcopenia.pdf
+  quote: maximum value from two or three trials with both hands
+- condition: Use a calibrated dynamometer in standardized test conditions.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+  quote: calibrated handheld dynamometer under well-defined test conditions
+visit:
+  encounter: clinical assessment
+  reason_en: Review objective muscle assessment after a report of reduced physical function.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g89verify
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 254787e92a3a1481441675d77638cbbf48c371a51bfb0d4bc90265cb29aab7e6
+  evidence_file: g89verify.json
+  evidence_row: 77
+fixed_context:
+  values: {}
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories: {}
+reporting_steps:
+  grip: 0.1
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2019
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2025
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms:
+  - 2
+  disputed_endpoints: {}
+validity_receipts: {}

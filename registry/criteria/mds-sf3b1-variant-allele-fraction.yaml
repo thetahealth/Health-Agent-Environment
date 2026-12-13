@@ -1,0 +1,123 @@
+schema_version: 1
+id: mds-sf3b1-variant-allele-fraction
+specialty: haematology
+claim:
+  label_en: SF3B1-mutated low-blast myelodysplastic neoplasm by minimum variant allele fraction
+  label_zh: 按突变等位基因频率判定的伴SF3B1突变的低原始细胞骨髓增生异常肿瘤
+  type: stage_or_phenotype
+  icd11: null
+population: Adults with an established myelodysplastic neoplasm and a confirmed pathogenic SF3B1 mutation
+  have low blasts in blood and marrow, fewer ring sideroblasts than the alternative criterion requires
+  and none of the cytogenetic or genetic exclusions used by either body.
+quantities:
+- id: sf3b1-vaf
+  name: SF3B1 variant allele fraction
+  specimen_or_protocol: Validated targeted molecular testing on marrow with the laboratory reporting limit
+    stated.
+  unit: '%'
+  conversions: []
+- id: sf3b1-genotype
+  name: Molecular subtype finding
+  specimen_or_protocol: Pathogenic SF3B1 mutation on validated sequencing.
+  unit: category
+  conversions: []
+criteria:
+- guideline:
+    body: Chinese Society of Hematology, Chinese Medical Association
+    title: 骨髓增生异常肿瘤诊断与治疗中国指南（2026年版）
+    year: 2026
+    jurisdiction: China
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13008562/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13008562/
+  statement:
+    operands:
+    - quantity: sf3b1-genotype
+      comparator: ==
+      value: SF3B1
+      unit: category
+    combine: single
+    timing: null
+    scope: Established low-blast MDS satisfying the stated cytogenetic restrictions and carrying a pathogenic
+      SF3B1 mutation.
+  quote: MDS伴低原始细胞和SF3B1突变
+  locator: 表2，MDS-SF3B1分型，基因突变栏
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 4933dde69bde3228faecd56057bd03d76298b21b4e2581e7444ae26b1a0c7fbd
+  in_force: https://pmc.ncbi.nlm.nih.gov/articles/PMC13008562/
+- guideline:
+    body: International Consensus Classification Clinical Advisory Committee
+    title: 'International Consensus Classification of Myeloid Neoplasms and Acute Leukemias: integrating
+      morphologic, clinical, and genomic data'
+    year: 2022
+    jurisdiction: International (ICC)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+    retrieved_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  statement:
+    operands:
+    - quantity: sf3b1-vaf
+      comparator: '>='
+      value: 10
+      unit: '%'
+    combine: single
+    timing: null
+    scope: MDS with mutated SF3B1 and without the disqualifying abnormalities specified in the table.
+  quote: SF3B1 (≥ 10% VAF)
+  locator: Table 20, MDS with mutated SF3B1
+  locator_text: null
+  retrieved: '2026-12-05'
+  sha256: 8a54053081dda5f66433b709d0558a47c109827c93099d06b208578e00016735
+  in_force: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+difference:
+  kind: structural
+  band: null
+  interior_points: []
+  note: With a reliably detected pathogenic SF3B1 mutation below the ICC VAF minimum, the Chinese clinical
+    table permits the low-blast SF3B1 subtype while ICC requires the VAF cutoff.
+validity_conditions:
+- condition: Report the karyotype with the molecular findings.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13008562/
+  quote: 不伴5q-、-7或复杂核型
+- condition: Exclude the ICC's specified co-mutations before applying the SF3B1 subtype.
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  quote: without multi-hit TP53 , or RUNX1
+visit:
+  encounter: Specialty follow-up
+  reason_en: The marrow, blood counts and molecular findings are being reviewed together.
+status: verified
+--- # Criterion package v2 review and migration
+schema_version: 2
+review:
+  run_id: g90a
+  verdict: ok
+  date: '2026-12-05'
+  sha256: 324018b0dd2936a396d3d726b50fc8d455bc69283b8b33dbf63db40ded80f51b
+  evidence_file: g90a.json
+  evidence_row: 60
+fixed_context:
+  values:
+    sf3b1-genotype: SF3B1
+  conditions:
+  - true
+  - true
+  missing: []
+  ranges: {}
+categories:
+  sf3b1-genotype:
+  - SF3B1
+reporting_steps: {}
+criteria:
+- purpose: classification or staging
+  edition:
+    first_published: 2026
+    latest_amendment: null
+    date_checked: '2026-12-05'
+- purpose: classification or staging
+  edition:
+    first_published: 2022
+    latest_amendment: null
+    date_checked: '2026-12-05'
+difference:
+  inside_confirms: null
+  disputed_endpoints: {}
+validity_receipts: {}

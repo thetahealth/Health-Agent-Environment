@@ -13,8 +13,8 @@ type: software
 authors:
   - name: Theta Health
     website: https://github.com/thetahealth
-version: 1.6.0
-date-released: 2026-10-31
+version: 1.7.0
+date-released: 2026-12-13
 license: MIT
 repository-code: https://github.com/thetahealth/Health-Agent-Environment
 url: https://github.com/thetahealth/Health-Agent-Environment

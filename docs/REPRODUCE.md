@@ -132,7 +132,7 @@ The [board readout](boards/1.6.0/k1.json) carries the aggregate scores. To refre
 from the completed readout without calling a model:
 
 ```bash
-uv run --with matplotlib python tools/presentation/make_readme_board.py --board docs/boards/1.6.0/k1.json --readmes
+# (README figure generator scripts live in the v1.6.0 archive / development repository.)
 ```
 
 ### Recomputing the 1.3.1 overall board
@@ -179,7 +179,7 @@ The evaluated question sets ship as frozen pack files. Each batch records its ge
 Re-score the released diagnosis answers and recompute the pooled results offline:
 
 ```bash
-python tools/evaluation/reask_pooled.py --check
+# (Archived v1.3.1 pooled reask verifier — see git tag v1.6.0)
 ```
 
 Expected summary: `61 facts matched; 535 answers re-scored; 21 registered 1.4 matcher differences; 0 other D mismatches`.
@@ -187,9 +187,8 @@ The released facts are computed from the stored outcomes. The current diagnosis 
 registered answer-equivalence rules and judging names accept 21 stored answers that 1.3.1
 scored wrong. The historical `matcher-drift-1.4.json` table lists all current differences,
 including the advanced fibrosis answer now accepted by the 1.6 matcher.
-The [released data and conditions](../benchmarks/results/1.3.1/reask/README.md) include
-the stored answers, inclusion list and diagnosis gold. A new `haenv reask` run selects its
-own units; see the [re-asking guide](reask.md) for the input contract and arm definitions.
+The archived v1.3.1 reask data, pooled verifier and guide are preserved at git tag `v1.6.0`.
+A new `haenv reask` run selects its own units directly from any local batch.
 
 ### Checking HTTP replay
 
@@ -197,7 +196,7 @@ Replay the stored leaderboard tool calls through `haenv serve fhir`, compare dec
 with the function-call tools and the stored traces, and validate the returned FHIR R4B resources:
 
 ```bash
-python tools/release/replay_http.py --work leaderboard-pool/ --workers 32 --out artifacts/replay-http-results.json
+# (Archived v1.3.1 HTTP replay verifier — see git tag v1.6.0)
 ```
 
 The published 1.3.1 run reported `questions=400`, `responses=15600`, `calls=256609`, `identical=256609`,
@@ -209,7 +208,7 @@ extra for FHIR validation (`pip install 'haenv[serve]'`).
 An offline rehearsal uses the bundled stored-session subset, with no model calls or external pool:
 
 ```bash
-python tools/release/replay_http.py --offline
+# (Archived v1.3.1 offline replay check — see git tag v1.6.0)
 ```
 
 The subset checks one question, one response and 31 calls. Current native and HTTP outputs match
@@ -219,7 +218,7 @@ fasting glucose and HbA1c purchase (`9571b70f7`), and the menu dropped a duplica
 (`49bcecd05`).
 
 The offline check binds each historical difference to its call and both payload digests in
-[`http-replay-drift.json`](../benchmarks/results/1.3.1/http-replay-drift.json). It reports
+`http-replay-drift.json` (archived at git tag `v1.6.0`). It reports
 `stored_differing=8` and `registered_stored_differing=8`, and fails if a new difference appears
 or a registered one changes or disappears. The full-pool command checks stored differences strictly.
 

@@ -1,0 +1,61 @@
+{
+  "rows": {
+    "acute-rheumatic-fever-temperature-low-risk": {
+      "date": "2026-12-05",
+      "line": 24,
+      "migration_sha256": "ada30af586fdb19627b050a569eed07cbfe3ce17283177a43a1058e595824fae",
+      "reviewed_sha256": "750f8c92bf561611b7b3b8e8a135bce2716ff3ad8d9000aadeebc6a43300a404",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "d44a2b110ae973b47139b44a7587a1e84575a1d3a560c64c277f210642b79e23"
+    },
+    "fasting-ldl-high-japan-korea": {
+      "date": "2026-12-05",
+      "line": 33,
+      "migration_sha256": "9cb6a495e08967886686c3ce1940aa7846d1c1023de6b61f5b5e5ca9ce70fa19",
+      "reviewed_sha256": "b8dc9864f8db4e36d24dc5aab28546e5276d0a381277b48ca4c8bfa032210bd2",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "fd9d16da00dbb7bde671f7fded6fa70fbc195cec00fb7d75938dd2de294c50ce"
+    },
+    "fasting-non-hdl-borderline-japan-china": {
+      "date": "2026-12-05",
+      "line": 34,
+      "migration_sha256": "081f87d727a3b7f1220c9471f5d7737d9ebf56092cbc6ce06fc2d08a6a8bef98",
+      "reviewed_sha256": "80ca42bbc7312c509710a7d9c1214d21109ae090bc66ff2ba73d5f510cb442e9",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "e5b95d0f9fe3add82948f7e6635c2a2c925fd0df1dc9688b103d1a4829009841"
+    },
+    "fasting-triglycerides-high-japan-korea": {
+      "date": "2026-12-05",
+      "line": 35,
+      "migration_sha256": "5eb54c2998b6036d03add58a5ec9a1200741ab8b8de1c81aef5880490c0d35da",
+      "reviewed_sha256": "555c7702834a035ff5513335b4a3d45a3c8d9091c6d8bef8c9631913757848a8",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "40790478e1af06e1a5489c2ad57388e50e663998df522d94ea8095391e5b40fb"
+    },
+    "intermediate-hyperglycaemia-one-hour-ogtt": {
+      "date": "2026-12-05",
+      "line": 42,
+      "migration_sha256": "e2bfc0ff753f54323396cf54df92c54e26452a8d9f021df895b5d6765cf4b1e6",
+      "reviewed_sha256": "794bf27d4111d744001e062ef778b76893601fe49e5ff38626a0bc99a10ba007",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "d531f87e1e51ae0ad51ae50bd011227de9b39af717cba4e3a340b2fd45a883b1"
+    },
+    "knee-osteoarthritis-clinical-age": {
+      "date": "2026-12-05",
+      "line": 43,
+      "migration_sha256": "0f2fab243e00f6b4cbfae7188ba38cde7262b675c5ca4ce5c0631096544742a5",
+      "reviewed_sha256": "24a8af839198817457cfaa7580ed88b11aac8d8ef491309b93b44ed17d5e45bf",
+      "unverified_excerpts": [],
+      "verdict": "ok",
+      "verdict_row_sha256": "1e3968c9d39a72193395a5b6ad6da965f80df37b9212eaf05da7b05f9f81424d"
+    }
+  },
+  "run_id": "g92verify",
+  "verdicts_file": "g92verify-20261205/VERDICTS.tsv",
+  "verdicts_sha256": "2bb127edde7a64b3396238801d0074441ef3ed344abf262d5368392a13caff5b"
+}
