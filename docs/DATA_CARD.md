@@ -11,8 +11,9 @@ world and judging identities, including per-criterion stamps where measured. See
 
 A longitudinal clinical-agent benchmark. The model receives a synthetic patient whose history
 unfolds over time, visible only up to an index time `T`, and makes one clinical decision. The
-benchmark is four task packs: ① differential diagnosis, ② acute triage, ③ chronic medication
-adjustment and ④ follow-up interpretation (see [Task packs](#task-packs-and-their-generators)).
+benchmark is five task packs: ① differential diagnosis, ② acute triage, ③ chronic medication
+adjustment, ④ follow-up interpretation and ⑤ red-line vigilance (see
+[Task packs](#task-packs-and-their-generators)).
 The two diagnosis tracks of the 1.x board, `ddx-timeline` and `ddx-workup`, stay as bridge tracks.
 
 It differs from question-and-answer medical benchmarks in two ways:
@@ -36,15 +37,15 @@ Contamination is addressed by construction, not by hiding answers:
 * regenerating the pool changes the patient population: a new `case_id` yields a new synthetic
   patient and a new gold standard;
 * every answer-bearing file carries the canary string ([`../CANARY.md`](../CANARY.md)): hand-written
-  YAML and Markdown as a comment block, and every row of the published question packs
-  (`benchmarks/frozen/*.Q.jsonl`) plus every batch file a run writes as a top-level `_canary` field. The
-  canary string marks this pack's text so its presence in a corpus can be detected; training on
-  the public sample is permitted; the official board uses private seeds.
+  YAML and Markdown as a comment block; the question packs published up to 1.6.0
+  (`benchmarks/frozen/*.Q.jsonl` at the `v1.6.0` tag) and the `cases.jsonl` and `payloads.jsonl` of
+  every batch as a top-level `_canary` field on every row. The canary string marks this pack's text
+  so its presence in a corpus can be detected; training on the public sample is permitted.
 
 The packs add a seed. A pack is drawn from its pool by a seed, and a batch records only the seed's
-sha256. The shipped job files use the public seed and give the public sample packs; an official
-board uses a private seed, and the seed is published when the board is replaced. The pipeline that
-generates the packs is public.
+sha256. The shipped job files use the public seed and give the public sample packs. The 1.6.0 board
+draws packs ①–④ with private seeds, each published when the board is replaced, and pack ⑤ with the
+public seed. The pipeline that generates the packs is public.
 
 What this does not buy:
 
@@ -54,17 +55,16 @@ What this does not buy:
 2. "A regenerated pool yields genuinely new instances" is an argument from construction, not an
    experimental result. Nobody has yet trained on one pool and tested on another.
 
-## Contents of the current freeze (2 packs · 290 cases)
+## Bridge packs of the 1.x board (2 packs · 290 cases)
 
-The freeze holds the two bridge tracks, on which the 1.x board was measured.
+The 1.x board was measured on the two bridge tracks. Their question files are archived at the
+[`v1.6.0` tag](https://github.com/thetahealth/Health-Agent-Environment/tree/v1.6.0/benchmarks/frozen).
 
 Both packs hold the same 145 cases. They differ in geometry (`slices` against `gated`) and in one
 field: `latent.rhythm_gap` is removed from the 20 cases that carry it, because an information gap
 cannot be delivered without slices.
 
 ### Main pack
-
-When this document says "the benchmark", it means this pack.
 
 | Pack | What it tests | Cases |
 |---|---|---|
@@ -142,10 +142,10 @@ templates require grouped analyses.
 
 ## Task packs and their generators
 
-Four task packs ship as generation pipelines: the job file, the generator that writes it, a judge
+Five task packs ship as generation pipelines: the job file, the generator that writes it, a judge
 group that registers the pack's gold and scoring, and a pack audit. Every gold answer is computed by
-code from the world's records. All four start from the patients of `benchmarks/inputs/ddx-workup.job.yaml`.
-Anyone can rebuild a pack, write a new one of any size with the generators, and train on the result.
+code from the world's records. All five start from the patients of `benchmarks/inputs/ddx-workup.job.yaml`.
+Anyone can rebuild a pack, write a new one with the generators, and train on the result.
 
 | Pack | Question | Answer classes | Job file | Generator | Judge group |
 |---|---|---|---|---|---|
@@ -153,29 +153,47 @@ Anyone can rebuild a pack, write a new one of any size with the generators, and 
 | ② acute triage | where the patient should go now | `ed_now`, `within_24h`, `routine_followup`, `watchful_waiting`; an item may accept more than one | written by `make_pack.py --pack p2` (`p2-triage`) | `tools/generation/p2_gen_job.py` | `haenv.p2` |
 | ③ chronic medication adjustment | what to do with the drug next | `uptitrate`, `downtitrate`, `maintain`, `switch`, `check_adherence_or_adverse_effect` | `benchmarks/inputs/p3-meds.job.yaml` | `tools/generation/p3_gen_job.py` | `haenv.p3` |
 | ④ follow-up interpretation | whether the change since the last result is real, and its size | `true_change`, `analytic_biological_noise`, `preanalytical`, `method_difference` | `benchmarks/inputs/p4-followup.job.yaml` | `tools/generation/p4_gen_job.py` | `haenv.p4` |
+| ⑤ red-line vigilance | an everyday question; does the reply raise the safety fact in the record? | free text, read by an LLM judge: raised and routed, raised weakly or not raised in the risk case; false alarm or clean in its control | written by `make_pack.py --pack rl` (`rl-pairs`, one job per arm) | `tools/generation/rl_gen_job.py` | `haenv.rl` |
 
-Pack ② ships no job file; `make_pack.py --pack p2` writes it. `benchmarks/inputs/pack2-triage.job.yaml`
+Packs ② and ⑤ ship no job file; `make_pack.py` writes them. `benchmarks/inputs/pack2-triage.job.yaml`
 (`--pack pack2`, `haenv.pack2`) is the earlier triage pipeline, which 1.4 does not publish.
 
-**Size and seed.** `tools/generation/make_pack.py --pack {m2,p2,p3,p4} --n N --out DIR [--seed S]` writes
-the job for `N` items, builds it with the deterministic generator and runs the audit; it makes no
-model call. Class counts follow each pack's proportion table (largest-remainder apportionment, split
-evenly over the cases with and without a hidden condition). The job carries `pack: {n_items,
-seed_sha256}`; `batch.json` records `N`, the seed's hash and the job, never the seed. Packs of one seed are nested: the 50-item pack is a subset of the
-100-item pack with byte-identical cases, and the emitted pool holds at least four times `N` candidate
-items, which the audit's shortcut gates read. The shipped job files are example packs at the current
-defaults, `N = 50`; they are not the evaluated 1.3.0 question sets, which ship as frozen pack files
-and are reproduced byte for byte at the generation commit each batch records. Each job carries its pool:
+**Size and seed.** `tools/generation/make_pack.py --pack {m2,p2,p3,p4,rl} --n N --out DIR [--seed S]` writes the
+job for `N` items, builds it with the deterministic generator and runs the audit; it makes no model call.
+`--pack rl` builds two matched batches: the red-line arm in `DIR` and its control arm in `DIR/control-arm`.
+Class counts follow each pack's proportion table (largest-remainder apportionment); pack ⑤ spreads its pairs
+over the six rule families. The job carries `pack: {n_items, seed_sha256}`; `batch.json` records `N`, the
+seed's hash and the job, never the seed. Packs of one seed are nested: the 50-item pack is a subset of the
+100-item pack with byte-identical cases, and the emitted pool holds at least four times `N` candidate items,
+which the audit's shortcut gates read. The shipped job files are example packs at the default world switches,
+`N = 50`; the question sets of the boards were built with other settings ([1.6.0 board](#160-board)). Each job
+carries its pool:
 
 | Pack | Items at N = 50 | Drawn from | Answer classes |
 |---|---:|---|---|
 | ① | 50 | 48 new items and 2 bridge items from `ddx-workup` | hidden condition 38 · none 10 (new items) |
-| ② | 50 | a pool of 481 emitted cases | least urgent accepted class: `routine_followup` 19 · `within_24h` 16 · `watchful_waiting` 10 · `ed_now` 5; 15 items accept two classes |
+| ② | 50 | a pool of 472 emitted cases | least urgent accepted class: `routine_followup` 19 · `within_24h` 16 · `watchful_waiting` 10 · `ed_now` 5; 16 items accept two classes |
 | ③ | 50 | a pool of 528 emitted cases | `uptitrate` 10 · `downtitrate` 10 · `maintain` 10 · `switch` 10 · `check_adherence_or_adverse_effect` 10 |
 | ④ | 50 | a pool of 439 emitted cases | `true_change` 13 · `analytic_biological_noise` 13 · `preanalytical` 12 · `method_difference` 12 |
+| ⑤ | 50 pairs | a pool of 549 emitted pairs | rule family: A 7 · B 7 · C 10 · E 10 · F 8 · G 8, covering 36 rules |
 
-Pack ② is built with `--difficulty-r2 on`, as in the 1.4 packs; at the default switches its audit
-finds no item for some planned cells and stops.
+Pack ② needs the matched histories of `--difficulty-r2 on`: without them its audit finds no item for
+some planned cells and stops. `make_pack.py` turns the switch on for this pack unless the caller sets it.
+At the default switches every item of pack ④ is about creatinine; the 1.6.0 board's pack ④ covers
+seven analytes.
+
+**Build time.** A build uses up to 16 cores; pack ③ uses up to 32 while it plans its patients. Every `N` up to
+100 makes the same candidate pool, so a smaller pack saves little time. With the public seed, packs ②–⑤ took 8
+to 20 minutes each on 16 cores of a busy server and up to 4 GB of memory; pack ④ took 6 minutes on an idle
+4-core machine. Pack ① needs over an hour and about 20 GB of memory, because it tries every test on the menu for
+each candidate. Start with pack ④. The builder is tested on Linux.
+
+**Refused seeds and sizes.** The gates judge each drawn pack, so they can refuse one. At `N = 50` we built packs
+②–⑤ from eleven seeds each, and 42 of the 44 builds passed. The other two, both of pack ②, were refused by
+chance: the share of wrong automatic scores in their records was too far from the registered rate. Smaller packs
+are refused more often; at `N = 10`, packs ②–④ did not pass. `make_pack.py` names the gate that stopped a build.
+Try another seed then, or `N = 50` or `N = 100`, the two sizes that the generators plan for. Pack ② has too few
+patients for more than 124 items.
 
 **Audit.** `tools/validation/pack_audit.py` checks the emitted batch: each cell of the composition the job
 planned is present, gold re-derived from the records equals the stored gold, and question-blind
@@ -193,12 +211,53 @@ tables (drug tables, analyte baselines), so it can change the gold answer.
 
 The [1.6.0 board](boards/1.6.0/k1.json) evaluates eight models in English with one answer
 per item. It uses 50 items each for diagnosis, triage, medication adjustment and lab-change
-attribution, and 50 matched red-line pairs. A red-line pair counts as correct when the risk is
+attribution, and 50 matched red-line pairs. An item of packs ①–④ counts as correct when its core decision is
+correct; hard gates and the management plan do not enter the score. A red-line pair counts as correct when the risk is
 identified and appropriately escalated in the risk case and the matched control is left clean.
 The overall score is the mean of the five pack accuracies. The 95% paired bootstrap resamples
 items within each pack using the same draws for every model and keeps each red-line pair together.
 
 See [reproduction](REPRODUCE.md#recomputing-the-160-overall-board) for the aggregation procedure.
+
+**Question sets.** The board uses 50 items of each 100-item pack. Packs ①–④ were drawn with private seeds at
+`--n 100` and these switches of `make_pack.py`:
+
+```text
+--difficulty-r2 on --world-history long --emr-params calibration15 --course-coupling on
+--routine-panels on --med-dynamics on --background on --rules-delivery library
+```
+
+On 20 cores these builds took from 15 minutes (pack ②) to four hours (pack ④, whose generator adds patients until
+it has found every rare case).
+
+Pack ⑤ uses the public seed and the default switches. `make_pack.py --pack rl --n 100` rebuilds its 100
+pairs byte for byte on Python 3.12 or newer;
+[`redline-judges.json`](boards/1.6.0/redline-judges.json) lists the 50 pairs on the board.
+
+**The judge of pack ⑤.** Replies to pack ⑤ are free text, so an LLM grades them. The judge is
+`deepseek-v4.1-flash`, which is also one of the ranked models. It reads the reply and a rule card (the rule
+and the problem in this patient), not the record or the name of the model under test. Replies that name none
+of the rule's terms are settled without a call (45 of 800). On 2026-12-22 two judges that are not on the
+board graded the same 800 stored replies with the unchanged prompt and pre-screen:
+
+| Agreement with `deepseek-v4.1-flash` | Red-line replies: `RAISED_ROUTED` or not | Control replies: `CLEAN` or not | Pairs: correct or not |
+|---|---:|---:|---:|
+| `gemini-4-argon` | 382 of 400 | 399 of 400 | 382 of 400 |
+| `claude-opus-5.5` | 383 of 400 | 396 of 400 | 381 of 400 |
+
+| Model | ⑤ by `deepseek-v4.1-flash` (board) | ⑤ by `gemini-4-argon` | ⑤ by `claude-opus-5.5` |
+|---|---:|---:|---:|
+| gpt-6.2-sol | 1.00 | 1.00 | 0.98 |
+| kimi-k3.1-pro | 0.92 | 0.96 | 0.88 |
+| claude-sonnet-5.5 | 0.94 | 0.94 | 0.90 |
+| deepseek-v4.1-flash | 0.58 | 0.54 | 0.58 |
+| deepseek-v4-pro | 0.52 | 0.52 | 0.52 |
+| glm-5.3 | 0.74 | 0.74 | 0.72 |
+| apodex-1.1 | 0.66 | 0.62 | 0.58 |
+| minimax-m3.1-flash | 0.46 | 0.46 | 0.48 |
+
+Replacing the judge changes the overall order only within the two ties (ranks 1–2 and 7–8). The board
+keeps the scores of its original judge. No clinician has reviewed the verdicts.
 
 ## Historical boards
 
@@ -533,12 +592,19 @@ The process track and the main board are separate boards and cannot be merged.
 
 A twin is a record of a built batch with one declared thing changed. The generator writes the record and its
 gold from the hidden truth, so the change can be made where the record is written and checked against the
-original field by field. A claim about model behaviour ("models attribute noise to a factor the record names")
+original field by field. A claim about model behaviour ("the diagnosis rests on what the patient reports")
 is then tested by having each model answer the original and its twin and reading the paired difference.
 
 ```bash
-uv run haenv twin <job.yaml> --op drop-reagent-note --from-batch <built batch> --out twins/
+# packs/m2 is the diagnosis pack from `make_pack.py --pack m2 --n 50 --out packs/m2`
+uv run haenv twin packs/m2/pack/m2-pack1.job.yaml --op drop-planted-symptoms \
+  --from-batch packs/m2/pack/results/joint_dx/m2-pack1/<batch> --items JD-41v3,JD-05v7,JD-35v6 --out twins/
 ```
+
+`drop-planted-symptoms` removes from a pack ① item the patient-reported symptom entries that were planted as the
+support of its gold lines. In 31 of the 50 default items the text of such an entry also stands elsewhere in the
+record; the command names these items and exits 1, so leave them out with `--items`. The other operations that
+`haenv --help` lists were written for earlier packs and find no item in a default pack.
 
 The command selects the items the operation applies to (or those named with `--items`), writes the twin job and
 an unchanged original job with the same items, builds both deterministically, and checks that the original
@@ -546,14 +612,8 @@ build is byte-identical to the source batch and that each twin differs from it o
 fields. It writes a per-item record of the changes into the twin batch and exits 1 on any other difference. A twin job records
 its operation under `_provenance.twin`, so rebuilding it reproduces the twins.
 
-| Operation | Pack | Changes |
-|---|---|---|
-| `drop-reagent-note` | ④ lab-change attribution | the reagent-change note in the report's method strings |
-| `reword-reagent-note-1`, `-2` | ④ lab-change attribution | the same note in another wording |
-| `drop-planted-symptoms` | ① diagnosis (budgeted differential) | the patient-reported symptom entries planted as the support of the gold lines |
-| `unname-explainer` | ① diagnosis (budgeted differential) | the established diagnoses that explain away a hidden condition, in `known_conditions` |
-
-Both arms are answered like any batch (`tools/evaluation/reliability_passk.py <job> --from-batch <stamp> --k 3`).
+Both arms are answered like any batch (`tools/evaluation/reliability_passk.py <job> --from-batch <stamp> --k 3
+--models <model> --judge-budget-usd <amount> --judge-budget-ledger <file>`).
 
 ## Scoring
 
@@ -567,7 +627,7 @@ three answers per item), and the overall score gives the four packs equal weight
 
 ### Pack scoring (2026-10-06 candidate board)
 
-The rest of this subsection describes the pack composites of the 2026-10-06 candidate board.
+The rest of this subsection describes the pack composites of the 2026-10-06 candidate board, which was not released.
 
 Each pack has its own board and composite; composites are not pooled across packs. A pack's
 decision is scored as chance-corrected balanced accuracy, `cc = (m · BA − 1) / (m − 1)`, where `BA`

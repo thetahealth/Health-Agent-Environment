@@ -77,6 +77,8 @@
   "tests/runtime/test_relay_accounting.py",
   "tests/app/test_report_semantic_state.py",
   "tests/reporting/test_reliability_budget_handoff.py",
+  "tests/rl/test_rl_billing.py",
+  "tests/app/test_help_texts.py",
   "tests/provenance/test_restamp_abort_rederive.py",
   "tests/scoring/test_referral_contracts.py",
   "tests/app/test_row_key_renames.py",
@@ -119,5 +121,8 @@
   "tests/contracts/test_h_label_rule.py",
   "tests/world/generation/test_build_cache.py",
   "tests/world/generation/test_pack_balance.py",
-  "tests/invariants/test_juris_pluralism_invariants.py"
+  "tests/invariants/test_juris_pluralism_invariants.py",
+  "tests/release/test_redline_judges.py",
+  "tests/world/generation/test_rl_gen_defaults.py",
+  "tests/world/validation/test_make_pack_defaults.py"
 ]

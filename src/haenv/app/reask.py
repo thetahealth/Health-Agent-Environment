@@ -15,7 +15,7 @@ def parser():
         "Reproduce the experiment's mechanism per unit: re-ask failed stored diagnosis responses "
         "before their final answer, with neutral tool-result injection. The pooled 1.3.1 results "
         "are recomputed from the shipped package (stored answers, inclusion list and diagnosis "
-        "gold) with tools/evaluation/reask_pooled.py --check; a new run selects its own units."))
+        "gold) with tools/evaluation/reask_pooled.py --check at git tag v1.6.0; a new run selects its own units."))
     ap.add_argument("source", type=Path, help="stored run/batch directory or responses.jsonl")
     ap.add_argument("--sources", type=Path, action="append", default=[], metavar="DIR",
                     help="additional recorded result corpus (repeatable; needed to reproduce the same candidate pool)")

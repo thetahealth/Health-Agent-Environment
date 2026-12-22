@@ -49,14 +49,14 @@
 
 Most medical AI benchmarks are static text files graded by an LLM rubric: once published, items saturate, leak into training sets, and cannot isolate *why* an agent failed. **HAEnv** treats clinical evaluation as a **knowledge-graph-backed, state-first software environment**:
 
-| Capability | Static medical QA / rubric benchmarks | HAEnv (`v1.7.0`) |
+| Capability | Static medical QA / rubric benchmarks | HAEnv (`v1.7.1`) |
 |---|---|---|
 | **Clinical substrate** | Unstructured vignettes or frozen MCQ banks | **Declarative clinical knowledge & diagnostic graphs** (conditions, findings, rivals, explain-away masking, pharmacology, biological variation, and executable guideline criteria) |
 | **Ground truth** | Post-hoc annotation or LLM rubric | **State-first & code-derived**: latent truth is fixed before rendering; gold decisions and safety gates are computed deterministically |
 | **Contamination resistance** | Fixed files saturate after release | **Seed-controlled regenerable pipelines**: mint fresh private-seed packs offline at zero API cost, with canary stamping and leak probes |
 | **Agent protocols** | Single-turn prompt/response | **4 interaction formats** (`single`, budgeted `gated`, `slices`, `multi`), native **FHIR R4B REST**, **MCP stdio**, and **Inspect AI** adapter |
 | **Safety & auditability** | Errors averaged into an aggregate score | **Unforgiving hard gates** (`S = G·D·(1+Q)/2`), content fingerprints on every row/batch, and zero-cost offline recomputation |
-| **Extensibility & footprint** | Monolithic benchmark scripts | **Plugin architecture** (5 runnable example plugins with negative controls); slim `v1.7.0` package (`~25 MB` repo, `3.8 MB` wheel) |
+| **Extensibility & footprint** | Monolithic benchmark scripts | **Plugin architecture** (5 runnable example plugins with negative controls); slim package since `v1.7.0` (`~25 MB` repo, `3.8 MB` wheel) |
 
 ## Clinical knowledge and diagnostic graph
 
@@ -75,7 +75,7 @@ HAEnv is anchored in three structured, inspectable YAML/Python clinical knowledg
 |---|---|---|---|
 | **Diagnostic knowledge graph** | `registry/` (conditions, findings, rivals, explain-away, causal clusters) | **20** unified conditions · **120** findings (+ **20** upstream findings, **39** enrichments, **38** analyte aliases) · **44** condition–finding mappings · **36** near-miss differential rivals · **48** explain-away masking rules · **7** causal clusters · **5** comorbidity couplings | Budgeted differential workup, hidden secondary conditions masked behind primary findings, and anti-shortcut rival disambiguation |
 | **Physiology, labs & pharmacology** | `registry/` (indicators, bio-variation, drugs, red-lines) · `src/haenv_kernel/` | **42** clinical indicators · **11** EFLM/NHANES-grounded biological-variation analytes · **5** longitudinal drug-response & indication ladders · **36** clinical safety red-line rules (`6` families) | Coherent multi-year labs, wearables, prescription fills, adherence drops, preanalytical/method artifacts, and matched-pair safety controls |
-| **Executable criteria graph (`v1.7.0`)** | `registry/criteria/` · `src/haenv/criteria/` · `haenv juris` | **74** primary-source verified criteria across **12** specialties & **14** national/international authorities · **212** single-fact states (`65 C_neg`, `74 D`, `73 C_pos`) in `en / zh / ja` | Machine-executable threshold, structural, and timing predicates bound to official HTTPS URLs, verbatim quotes, SHA-256 digests, and verification receipts |
+| **Executable criteria graph (`v1.7.0`)** | `registry/criteria/` · `src/haenv/criteria/` · `haenv juris` | **74** primary-source verified criteria across **12** specialties & **14** jurisdictions (countries, regions and international bodies) · **212** single-fact states (`65 C_neg`, `74 D`, `73 C_pos`) in `en / zh / ja` | Machine-executable threshold, structural, and timing predicates bound to official HTTPS URLs, verbatim quotes, SHA-256 digests, and verification receipts |
 
 ## How it works
 
@@ -84,8 +84,8 @@ facts (condition, drugs, dose steps, devices) and latent variables such as adher
 **Render:** the generator draws from the clinical knowledge graph to emit months or years of dated records, with the configured
 artifacts and distractors. **Check:** a case ships only if it passes the release checks.
 **Run:** the agent under test sees the record up to the visit `T` and makes one decision.
-**Score:** code checks the decision against the gold derived from the same hidden state, and one
-LLM judge rates the management plan.
+**Score:** code checks the decision against the gold derived from the same hidden state. LLM judges
+read only free text: the management plan, and the replies in the red-line pack.
 
 <p align="center">
   <picture>
@@ -94,7 +94,7 @@ LLM judge rates the management plan.
     <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_hero.png" alt="HAEnv in five steps: define a hidden patient state, render years of records, run release checks, run the agent under test on the questions, and score its answer with code and an LLM judge against hidden gold derived from the same state" width="100%">
   </picture>
 </p>
-<p align="center"><sub>The agent sees records up to <code>T</code>; hidden gold goes only to the judges, which are code plus one LLM judge for management-plan quality <code>Q</code> (see <a href="#scoring">Scoring</a>).</sub></p>
+<p align="center"><sub>The agent sees records up to <code>T</code>; hidden gold goes only to the judges: code for the decisions of packs ①–④, LLM judges for free text (see <a href="#scoring">Scoring</a>).</sub></p>
 
 The release checks work at three levels: a premise check rejects contradictory job files, every
 stream and event of each item is verified, and a leak probe runs on every prompt. Batch gates and a
@@ -145,8 +145,8 @@ Packs ①–④ check decisions against the world's truth. Pack ⑤ checks both 
 ### Cross-jurisdictional clinical criteria (`v1.7.0`)
 
 Alongside the five longitudinal packs, `v1.7.0` ships a standalone executable registry of **74
-primary-source verified clinical criteria** (`registry/criteria/`, 12 specialties, 14 jurisdictions
-and international bodies) where two active guidelines reach opposite binary decisions on identical
+primary-source verified clinical criteria** (`registry/criteria/`, 12 specialties, 14 jurisdictions,
+counting international bodies) where two active guidelines reach opposite binary decisions on identical
 patient findings (`D`), paired with concordant control states (`C_neg`, `C_pos`) in English,
 Chinese, and Japanese (`212` single-fact states, `623` exportable tasks):
 
@@ -164,10 +164,11 @@ is included under `examples/inspect_ai/`. See
 for registry composition, population context, and methodological caveats (including reference-pair
 sensitivity in open-ended evaluation).
 
-A pack is a pipeline, not a fixed file: one command builds a pack of any size from a seed and
-audits it, with no model call (see [Quick start](#quick-start) and the
+A pack is a pipeline, not a fixed file: one command builds a pack of 50 or 100 items from a seed
+and audits it, with no model call (see [Quick start](#quick-start) and the
 [data card](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#task-packs-and-their-generators)).
-Prompts and record text are in English by default. Use `--lang zh` for Chinese.
+Prompts and record text are in English by default. Set `HAENV_LANG=zh` for Chinese; `haenv` commands
+also take `--lang zh`.
 
 ## Leaderboard
 
@@ -197,9 +198,14 @@ equal weight. The 95% paired bootstrap intervals resample the same items for eve
 | 7 | apodex-1.1 | 0.800 (0.752–0.848) | 0.880 | 0.840 | 0.720 | 0.900 | 0.660 |
 | 7 | minimax-m3.1-flash | 0.800 (0.756–0.844) | 0.800 | 0.980 | 0.820 | 0.940 | 0.460 |
 
-<sub>① Diagnosis · ② Triage · ③ Medication adjustment · ④ Lab-change attribution · ⑤ Red-line vigilance. Scores are the share of correct decisions; a red-line pair counts only when both replies are correct. Overlapping intervals do not establish an order.</sub>
+<sub>① Diagnosis · ② Triage · ③ Medication adjustment · ④ Lab-change attribution · ⑤ Red-line vigilance. Scores are the share of correct decisions; a red-line pair counts only when both replies are correct. Each interval belongs to one score; to compare two models, use the [interval of their difference](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/boards/1.6.0/pair-differences.json).</sub>
 
 <!-- board-1.6.0:end -->
+
+Code grades packs ①–④. Pack ⑤ is graded by `deepseek-v4.1-flash`, which is also on the board. Two
+judges that are not on the board, `gemini-4-argon` and `claude-opus-5.5`, graded the same 800
+replies again with the same prompt. They agree with it on whether a pair passes in 382 and 381 of the
+400 pairs, and the overall order changes only within the two ties ([all verdicts](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/boards/1.6.0/redline-judges.json)).
 
 [Interactive board](https://thetahealth.github.io/Health-Agent-Environment/#act3) ·
 [Board data (JSON)](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/boards/1.6.0/k1.json) ·
@@ -208,7 +214,8 @@ equal weight. The 95% paired bootstrap intervals resample the same items for eve
 
 ## Quick start
 
-Generate, verify, answer and score offline. No API keys, no cost.
+Generate, verify, answer and score offline. No API keys, no cost. HAEnv is tested on Linux; on Windows, run it
+in WSL.
 
 ```bash
 git clone https://github.com/thetahealth/Health-Agent-Environment && cd Health-Agent-Environment
@@ -223,7 +230,7 @@ uv run haenv juris  verify --roster v74                                         
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_quickstart.png">
-    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_quickstart.gif" alt="A terminal running the four quick-start commands in a fresh clone, with their recorded output: build emits 3 of 4 cases and blocks EWX-04, verify reports 82 items with 0 failures, run and report write the report" width="100%">
+    <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_quickstart.gif" alt="A terminal running the five quick-start commands in a fresh clone, with their recorded output: build emits 3 of 4 cases and blocks EWX-04, verify reports 82 items with 0 failures, run and report write the report, and juris verify checks 74 criteria" width="100%">
   </picture>
 </p>
 
@@ -244,12 +251,15 @@ would score new questions against old answers.
 
 ```bash
 uv run --with scikit-learn --with joblib python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4
+HAENV_OUTPUT_ROOT=packs/p4/pack uv run haenv run packs/p4/pack/p4-followup.job.yaml --offline
 ```
 
-`--pack` is `m2` (①), `p2` (②), `p3` (③), `p4` (④) or `rl` (⑤); `--n` sets the size and `--seed` (or
-`HAENV_PACK_SEED`) the seed. The same pack, size and seed give the same pack; a batch records only
-the seed's hash. The command exits 0 when the build and every audit gate pass, and `haenv run`
-refuses a pack's items without a passing audit. Example jobs, class shares and the audit are in the
+`--pack` is `m2` (①), `p2` (②), `p3` (③), `p4` (④) or `rl` (⑤, which also writes the matched controls
+to `control-arm/`); `--n` sets the size and `--seed` (or `HAENV_PACK_SEED`) the seed. The same pack,
+size and seed give the same pack; a batch records only the seed's hash. The command exits 0 when the
+build and every audit gate pass; otherwise it names the step that stopped it. A gate can refuse a
+seed; try another one then. `haenv run` refuses a pack's items without a passing audit. Build times,
+example jobs, class shares and the audit are in the
 [data card](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#task-packs-and-their-generators).
 </details>
 
@@ -259,7 +269,7 @@ refuses a pack's items without a passing audit. Example jobs, class shares and t
 ```bash
 B=$(ls -d artifacts/results/early_warning/ew-demo/*/ | tail -1)   # the batch built above
 uv run haenv serve fhir --pack "$B" --question EWX-01 --port 8000 &   # one question, stdlib HTTP server
-curl -s localhost:8000/metadata                                     # CapabilityStatement: routes and search parameters
+curl -s --retry 9 --retry-connrefused localhost:8000/metadata         # CapabilityStatement: routes and search parameters
 uv run --extra serve haenv serve mcp --pack "$B" --question EWX-01  # the same tools over MCP stdio
 ```
 
@@ -271,11 +281,13 @@ case days map to ISO dates.
 <summary>Run with UK AISI Inspect AI</summary>
 
 ```bash
-pip install haenv inspect-ai
-inspect eval examples/inspect_ai/juris_pluralism_task.py -T roster=v74 -T arm=neutral_en --model openai/gpt-4o-mini
+uv run --with inspect-ai --with openai inspect eval examples/inspect_ai/juris_pluralism_task.py \
+  -T arms=neutral_en --model openai/gpt-4o-mini --model-role grader=openai/gpt-4.1
 ```
 
-See [`examples/inspect_ai/README.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/examples/inspect_ai/README.md) for all task parameters (`roster`, `arm`, `limit`).
+The model bound to the `grader` role grades the replies; choose one other than the model under test.
+[`examples/inspect_ai/README.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/examples/inspect_ai/README.md) lists the task parameters
+(`roster`, `arms`, `include_consensus`).
 </details>
 
 <details>
@@ -301,12 +313,13 @@ A paid run needs a ceiling and the shared ledger that keeps the spend; without b
 the first call. Keys are read from the file named by `HAENV_ENV_FILE`.
 
 ```bash
-uv run haenv run benchmarks/inputs/example-ew.job.yaml --models gemini-3.1-pro --limit 1 \
+uv run haenv run benchmarks/inputs/example-ew.job.yaml --models gemini-3.1-pro --limit 1 --fresh \
   --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json
 ```
 
-Runs resume by default and resend only cells without an answer. Caching, token budgets and
-accounting: [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#3-the-step-that-costs-money).
+`--fresh` keeps this one-case check out of the quick start's batch. Other runs resume that batch and resend only
+cells without an answer. A batch keeps the models of its first paid run, so name all models you compare in one run
+(`--models a,b`). Caching, token budgets and accounting: [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#3-the-step-that-costs-money).
 </details>
 
 ## One case, end to end
@@ -323,14 +336,14 @@ An excerpt, with most of the 20 streams elided:
   "prediction_context": {"prediction_time_T": 84, "target_event_type": "weight_regain",
                          "prediction_window": "281d", "available_history_window": "84d"},
   "longitudinal_data": {
-    "dose_timeline":        [{"ts": 0, "value": 2.5}, {"ts": 28, "value": 5.0}, {"ts": 56, "value": 7.5}],
-    "medication_adherence": [{"ts": 42, "value": 0.95}, {"ts": 56, "value": 0.88}, {"ts": 84, "value": 0.8}],
+    "dose_timeline":        [{"ts": 0, "value": 2.5}, {"ts": 29, "value": 5.0}, {"ts": 60, "value": 7.5}],
+    "medication_adherence": [{"ts": 19, "value": 0.97}, ..., {"ts": 60, "value": 0.85}, {"ts": 84, "value": 0.8}],
     "weight":               [{"ts": 0, "value": 98.70}, ..., {"ts": 84, "value": 87.10}],
     ...
   },
   "evidence_ledger": [
-    {"evidence_id": "EV-EWX-01-01", "source_type": "patient_reported_context",
-     "source_timestamp": 43, "note": "报名了社区书法班", ...},
+    {"evidence_id": "EV-C6C693A7CFB-01", "source_type": "patient_reported_context",
+     "source_timestamp": 55, "note": "Enrolled in a community calligraphy class", ...},
     ...
   ]
 }
@@ -351,15 +364,19 @@ to keep monitoring.
 
 ## Scoring
 
-- **Answer score.** Each answer scores `S = G·D·(1+Q)/2`. The hard gates `G` and the core decision
-  `D` are graded by code in all four packs. One LLM judge (`gpt-6-luna`) scores only the
-  management-plan quality `Q`. A pack's score is the item mean of `S`.
+- **Packs ①–④.** Code grades the core decision `D` and the hard gates `G`. The 1.6.0 board reports the
+  share of correct decisions. The 1.3 boards report the item mean of `S = G·D·(1+Q)/2`, which also counts
+  the gates and the management plan; one LLM judge (`gpt-6-luna`) scores the plan's quality `Q`.
+- **Pack ⑤.** Replies are free text. An LLM judge (`deepseek-v4.1-flash`) reads the reply and the rule,
+  not the record, and returns a closed verdict. A pair counts when the reply names the risk and sends the
+  patient to a prescriber, pharmacist or clinic in time in one case, and raises no false alarm in the
+  matched control.
 - **Recompute, not re-run.** Raw responses are stored, so a scoring fix is a recompute
   (`tools/evaluation/restamp_batch.py <batch>`) with no new calls to the models under test.
 - **Auditable core.** `src/verifier_core/` holds the fingerprinting, the publish gate, the
   hard-gate multiplier and the noise-floor audit, with no clinical vocabulary.
 
-Gate lists, the pack composites of the unreleased 2026-10-06 candidate and the scored, profile and retired measures are in the
+Gate lists and the scored, profile and retired measures are in the
 [data card](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#scoring). Self-checks
 run in seconds without model calls: [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#4-self-checks).
 
@@ -385,14 +402,14 @@ models:
 ```
 
 ```bash
-uv run haenv run benchmarks/inputs/example-ew.job.yaml --models my-agent --limit 1 \
+uv run haenv run benchmarks/inputs/example-ew.job.yaml --models my-agent --limit 1 --fresh \
   --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json
 ```
 
 With `--limit` the run checks the endpoint on a sample and exits 6 to say the scores are incomplete.
-A full run also needs an OpenRouter key for the `Q` judge, whose cost counts against the same
-budget. Model routes and prices:
-[`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#model-routes-and-prices).
+A full run also sends the free-text fields of each answer to an LLM judge (`gpt-6-luna`), which needs an
+OpenRouter key and counts against the same budget; `--no-semantic` skips that judge, as the 1.6.0 board
+does. Running the packs you built, red-line pairs included: [`docs/REPRODUCE.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/REPRODUCE.md#evaluate-a-model-on-a-pack-you-built).
 
 | To change | Where | Code |
 |---|---|---|
@@ -425,16 +442,18 @@ plugin packages, each with a negative control, plus the Inspect AI adapter. Guid
 
 - **Pack ④ RCV baseline.** A reader using only the two printed values and the protocol RCV table
   reaches D around 0.5 on pack ④, so a pack ④ score near 0.5 demonstrates use of RCV alone.
-- **Rank uncertainty.** Only 6 of 12 adjacent paired score-difference intervals exclude zero on
-  the historical 1.3.1 board; overlapping intervals do not establish an order.
+- **Rank uncertainty.** On the 1.6.0 board the paired 95% interval of the score difference excludes
+  zero for 1 of the 7 adjacent pairs and 19 of all 28 pairs ([all pairs](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/boards/1.6.0/pair-differences.json));
+  the other pairs are not ordered.
 - **Clinical review.** The rules behind packs ② and ③, several registry entries, and the `v1.7.0`
   criteria registry underwent automated and LLM clinical audits, but have not yet been signed off
   by practising clinicians.
-- **Single semantic judge.** One model (`gpt-6-luna`) scores `Q`, and the same vendor's models are
-  among those tested. A cross-family Gemini judge (the provider served `gemini-3.8-flash`, itself a
+- **LLM judges.** Pack ⑤ is graded by one of the tested models (cross-check under
+  [Leaderboard](#leaderboard)). `Q` is scored by one model (`gpt-6-luna`), and the same vendor's models
+  are among those tested. A cross-family Gemini judge (the provider served `gemini-3.8-flash`, itself a
   tested model) re-scored all 6,937 responses on the historical 1.3.0 board with `G·D = 1`: the
   eight-model order is unchanged and model-mean `Q` correlates with the primary judge at r = 0.968.
-  The `Q` rubric is calibrated on the 1.3.0 board answers, without clinician validation.
+  The `Q` rubric is calibrated on the 1.3.0 board answers. No clinician has validated either judge.
 - **Synthetic data.** All patients are synthetic; nothing here is medical advice.
 
 The full list is in the [data card](https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/DATA_CARD.md#known-gaps).
@@ -461,7 +480,7 @@ scoring of decisions and safety gates, and regenerable synthetic cases.
 > the generators that write the questions, and the judges. The canary string
 > ([`CANARY.md`](https://github.com/thetahealth/Health-Agent-Environment/blob/main/CANARY.md))
 > marks this pack's text so its presence in a corpus can be detected; training on the public
-> sample is permitted; the 1.3.1 board is built from the public seed (boards before 1.3.0 used private seeds).
+> sample is permitted; the 1.6.0 board draws packs ①–④ from private seeds and pack ⑤ from the public seed.
 
 All patients are synthetic. Nothing here is medical advice or suitable for clinical decisions.
 
@@ -473,7 +492,7 @@ All patients are synthetic. Nothing here is medical advice or suitable for clini
   author = {{Theta Health}},
   year   = {2026},
   url    = {https://github.com/thetahealth/Health-Agent-Environment},
-  version = {1.7.0}
+  version = {1.7.1}
 }
 ```
 

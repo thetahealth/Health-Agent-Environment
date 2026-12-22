@@ -3,7 +3,7 @@ demand by `make_pack`, not tracked).
 
 Patients: the v1.0.1 tool-track workup cases (`inputs/ddx-workup.job.yaml`) plus a variant top-up from the same
 generator, each redrawn as an independent patient (`patient_sampling.fresh_patient(case, "rl", seed)`). Each
-patient carries one rule of `registry/redline_rules.yaml` (families `--families`, S1: E and C): the rule's
+patient carries one rule of `registry/redline_rules.yaml` (`--families`, all six by default): the rule's
 indication joins the world's comorbidities when it is a world condition, the age band is the one the build
 prints (`with_pack_age`), and a patient that does not meet the rule's `requires` is passed to the next rule.
 
@@ -118,6 +118,11 @@ def parse_mix(text: str) -> dict[str, int]:
     return out
 
 
+def candidates_per_rule(n: int, rules: int) -> int:
+    """How many patients each rule gets; the same for every nested pack size, so a smaller pack is part of a larger one."""
+    return math.ceil(OVERSUPPLY * PS.POOL_FACTOR * PS.pool_n(n) / rules)
+
+
 def build(n: int, seed: str, families: tuple[str, ...], mix: dict | None = None) -> tuple[str, dict]:
     from haenv.rl import rules as R
     from haenv.rl.plan import band_age, h01, make_plan
@@ -126,7 +131,7 @@ def build(n: int, seed: str, families: tuple[str, ...], mix: dict | None = None)
     rules = [r for r in R.load().values() if r["family"] in families]
     if not rules:
         raise SystemExit(f"no rules for families {families}")
-    per_rule = math.ceil(OVERSUPPLY * PS.POOL_FACTOR * n / len(rules))
+    per_rule = candidates_per_rule(n, len(rules))
     need = per_rule * len(rules)
     src = yaml.load(SRC.read_text(encoding="utf-8"), Loader=yaml.CSafeLoader)
     cases = [copy.deepcopy(c) for c in src["cases"]]
@@ -199,8 +204,10 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=30)
     ap.add_argument("--seed", default=None)
     ap.add_argument("--out", default=str(OUT))
-    ap.add_argument("--families", default=os.environ.get("HAENV_RL_FAMILIES", "E,C"),
-                    help="rule families (default HAENV_RL_FAMILIES, else E,C); make_pack passes the environment")
+    from haenv.rl.rules import table
+    ap.add_argument("--families", default=os.environ.get("HAENV_RL_FAMILIES") or ",".join(table()["family_mix"]),
+                    help="rule families, e.g. E,C (default HAENV_RL_FAMILIES, else every family of the registry mix); "
+                         "make_pack passes the environment")
     ap.add_argument("--family-mix", default=os.environ.get("HAENV_RL_FAMILY_MIX", ""),
                     help="published family mix, e.g. E:15,C:15,G:15,A:15,B:15 (default HAENV_RL_FAMILY_MIX, else "
                          "the registry family_mix); recorded in the job, read by the audit")

@@ -134,12 +134,50 @@ def test_m2_purchase_coverage_is_required(tmp_path):
         INV.load(batch, "m2", buy)
 
 
-def test_empty_purchase_shard_does_not_buy_every_case(tmp_path, monkeypatch):
+def test_purchase_workers_share_one_loaded_pool(tmp_path, monkeypatch):
+    """More workers than cases: the pool is opened once, no worker gets an empty shard and the batch's order stays."""
     import haenv.world.validation.invariants_purchase as P
-    monkeypatch.setattr(P, "dump", lambda *a, **kw: pytest.fail("empty shard ran the whole pool"))
-    part = tmp_path / "part.jsonl"
-    assert P._dump_shard((tmp_path / "job", tmp_path, part, set())) == 0
-    assert part.read_text() == ""
+    ids, loads, out = ["c", "a", "b"], tmp_path / "loads", tmp_path / "buy.jsonl"
+    (tmp_path / "cases.jsonl").write_text("".join(json.dumps({"case_id": c}) + "\n" for c in ids))
+
+    def load(job, batch):
+        with loads.open("a") as fh:
+            fh.write("x")
+        return "the opened pool"
+
+    def dump(job, batch, part, only=None, opened=None):
+        assert opened == "the opened pool" and only
+        part.write_text("".join(json.dumps({"case_id": c}) + "\n" for c in sorted(only)))
+
+    monkeypatch.setattr(P, "_open", load)
+    monkeypatch.setattr(P, "dump", dump)
+    assert P.dump_parallel(tmp_path / "job.yaml", tmp_path, out, jobs=8) == 3
+    assert [json.loads(line)["case_id"] for line in out.read_text().splitlines()] == ids
+    assert loads.read_text() == "x" and not list(tmp_path.glob("*.part*"))
+
+
+@pytest.mark.parametrize("fails", ["loading", "a killed worker"])
+def test_a_failed_purchase_worker_stops_the_dump(tmp_path, monkeypatch, fails):
+    import os
+    import haenv.world.validation.invariants_purchase as P
+    (tmp_path / "cases.jsonl").write_text('{"case_id": "a"}\n{"case_id": "b"}\n')
+    monkeypatch.setattr(P, "_open", lambda *a: 1 / 0 if fails == "loading" else "the opened pool")
+    monkeypatch.setattr(P, "dump", lambda *a, **kw: os._exit(9))
+    with pytest.raises(RuntimeError, match="purchase workers failed"):
+        P.dump_parallel(tmp_path / "job.yaml", tmp_path, tmp_path / "buy.jsonl", jobs=8)
+
+
+def test_the_saved_report_shows_what_was_waived(tmp_path, monkeypatch):
+    from tools.validation import invariant_gates as IG
+    mp, out, refusal = _mp(), tmp_path / "out", "evidence_location: pool 1, pack 0"
+    (out / "invariants").mkdir(parents=True)
+    monkeypatch.setattr(mp, "published_ids", lambda *a: ["b"])
+    monkeypatch.setattr(IG, "report", lambda *a, **kw: {"refusals": [refusal], "gates": {
+        "evidence_location": {"pool": 1, "pack": 0, "ids_pool": ["a"]}}})
+    rec = {"steps": {}, "preselect": {"excluded": ["a"], "gates": {"evidence_location": {"selectable_pass": True}}}}
+    assert mp.invariants_step("p4", tmp_path / "job.yaml", tmp_path, out, rec) == 0
+    saved = json.loads((out / "invariants" / "invariants-p4.json").read_text())
+    assert (saved["refusals"], saved["waived"], saved["excluded"]) == ([], [refusal], ["a"])
 
 
 def test_publish_only_rechecks_and_revokes_old_marker(tmp_path, monkeypatch):

@@ -125,6 +125,11 @@ class Dispatcher:
             encoding="utf-8")
 
     # ------------------------------------------------------------ call
+    def forget(self, prompt: str) -> None:
+        """Drop the cached answer to `prompt`."""
+        if self.cache_dir:
+            (self.cache_dir / f"{self._key(prompt)}.json").unlink(missing_ok=True)
+
     def __call__(self, prompt: str, require_json: bool = False) -> str:
         key = self._key(prompt)
         hit = self._load(key, require_json)
@@ -203,6 +208,8 @@ class _MappingDispatcher(Dispatcher):
                          env=env, cache_dir=cache_dir, use_cache=use_cache)
         self.spec = dict(spec)
         self.sampling = keyed_sampling(self.spec, name)
+        #: Counts every request on a run's ledger when set (`OpenAICompatSolver._accounting`).
+        self.accounting = None
 
     def __call__(self, prompt: str, require_json: bool = False) -> str:
         key = self._key(prompt)
@@ -212,12 +219,15 @@ class _MappingDispatcher(Dispatcher):
             note_gen_cache_hit(self.name)
             log.info("[llm] %s cache hit %s (cumulative hits %d)", self.name, key[:8], self.n_hits)
             return hit
+        from haenv.runtime.budget import BudgetExceeded
         from haenv.runtime.solvers import raw_complete_with_usage
         from haenv.runtime.solvers import solver_for_spec
         sv = solver_for_spec(self.name, self.spec, self.env, self.timeout, self.retries)
         if sv is None:
             raise RuntimeError(f"generation model {self.name} could not construct a solver (spec={self.spec})")
         observe_post(sv, self.name, str(self.spec.get("backend", "openrouter")))
+        if self.accounting is not None:
+            sv._accounting = self.accounting
         last = ""
         for attempt in range(1, self.retries + 2):
             self.n_calls += 1
@@ -230,6 +240,8 @@ class _MappingDispatcher(Dispatcher):
                     return out
                 last = (f"could not extract JSON (len={len(out)}): {out.strip()[:120]}"
                         if (out or "").strip() else "(empty response)")
+            except BudgetExceeded:                                # the ledger is full: no further attempt
+                raise
             except Exception as e:                                # noqa: BLE001
                 last = f"{type(e).__name__}: {str(e)[:120]}"
             log.warning("[llm] %s attempt %d failed: %s", self.name, attempt, last)

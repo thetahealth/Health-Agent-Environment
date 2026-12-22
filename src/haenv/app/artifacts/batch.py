@@ -34,6 +34,11 @@ STAMP_RE = re.compile(r"^\d{8}-\d{6}(?:-(?:pk|rep)\d{1,2})?$")
 SAMPLE_SUFFIX_RE = re.compile(r"^-(?:pk|rep)\d{1,2}$")
 
 
+def source_batch(name: str) -> str:
+    """The batch that a repeat sample `<batch>-pk<n>` / `<batch>-rep<n>` was drawn from; any other name unchanged."""
+    return name[:15] if STAMP_RE.match(name) else name
+
+
 def sample_dirs(batch: Path) -> list[Path]:
     """The repeat-sample directories `<batch>-pk<n>` / `<batch>-rep<n>` next to `batch`."""
     batch = Path(batch)
@@ -484,6 +489,14 @@ def record_usage(job, rows: list[dict] | None = None) -> Path | None:
     return p
 
 
+def record_language(job) -> None:
+    """Note the language of a batch that has no record: a run with `--limit` on a new batch saves no cases and
+    registers nothing, and a batch without a record is read as Chinese."""
+    p = job.results_dir / "batch.json"
+    if not p.is_file():
+        p.write_text(json.dumps({"batch": job.batch, "language": job.language}, indent=2) + "\n", encoding="utf-8")
+
+
 def register(job, cfg: dict, n_cases: int, n_emitted: int, cmd: str,
              case_digests: dict | None = None, generator: str | None = None,
              gate_report: dict | None = None) -> Path:
@@ -613,7 +626,12 @@ def register(job, cfg: dict, n_cases: int, n_emitted: int, cmd: str,
 
 
 def latest(root: Path, task_type: str, job_id: str) -> str | None:
-    prior = _existing(root, task_type, job_id)
+    """The job's most recent batch. Repeat samples of the noise-floor tool do not count: a run or a report without
+    `--batch` goes back to the batch they were taken from. Neither does a folder without saved cases: a run with
+    `--limit` on a new batch is a sample of its own, and a run that stopped early leaves an empty folder."""
+    base = Path(root) / "results" / task_type / job_id
+    prior = [s for s in _existing(root, task_type, job_id)
+             if not SAMPLE_SUFFIX_RE.match(s[15:]) and (base / s / "cases.jsonl").is_file()]
     return prior[-1] if prior else None
 
 

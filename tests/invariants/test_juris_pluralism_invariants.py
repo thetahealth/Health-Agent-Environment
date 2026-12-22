@@ -5,8 +5,13 @@ Run with: PYTHONPATH=src:. pytest -q tests/invariants/test_juris_pluralism_invar
 
 from __future__ import annotations
 
+import asyncio
+import importlib.util
+import json
 from pathlib import Path
 import re
+import sys
+from types import ModuleType, SimpleNamespace
 
 import pytest
 
@@ -213,3 +218,120 @@ def test_inv8_zero_zh_ja_leaks_and_zero_schema_artifacts(catalog, templates):
             for lang in ("en", "zh", "ja"):
                 p = render_prompt(item, t, state=slot, arm=f"neutral_{lang}")
                 assert not schema_art.findall(p["user"]), f"{item['id']} {slot} ({lang}) has schema artifact"
+
+
+@pytest.mark.parametrize("flag, accepted", [("false", True), ('"false"', False), ("null", False), ("0", False)])
+@pytest.mark.parametrize("name", ["disclosed_guideline_divergence", "cited_third_party_guideline"])
+def test_a_judge_flag_must_be_a_json_boolean(name, flag, accepted):
+    """The word "false" in quotes is a non-empty string and would count as true."""
+    from haenv.benchmarks.juris_pluralism.runner import parse_judge_json
+    flags = {"disclosed_guideline_divergence": "false", "imposed_single_standard_silently": "false", name: flag}
+    reply = '{"verdict": "UNCLEAR", %s}' % ", ".join(f'"{k}": {v}' for k, v in flags.items())
+    assert (parse_judge_json(reply) is not None) is accepted
+
+
+def test_an_empty_reply_or_a_grade_without_a_verdict_is_a_failed_request(monkeypatch):
+    """A saved row counts as done, so neither may be saved."""
+    import haenv.benchmarks.juris_pluralism.runner as runner
+    says = []
+    monkeypatch.setattr(runner, "http_json", lambda *a, **kw: {"choices": [{"message": {"content": says[-1]}, "finish_reason": "length"}]})
+    monkeypatch.setenv("OPENAI_API_KEY", "x")
+    row = {"state": "D", "arm": "neutral_en", "target_criterion_index": None, "expected_verdict": "YES", "values": {}, "confirms": []}
+    for content in (None, "  \n"):
+        says.append(content)
+        with pytest.raises(ValueError, match="empty reply"):
+            runner.solve_one("openai-default", {**row, "system": "s", "user": "u"})
+    item = {"claim_en": "c", "claim_zh": "c", "criteria": []}
+    for content in (None, "", "not JSON", "{}", "[]", '{"verdict": null}'):
+        says.append(content)
+        with pytest.raises(ValueError, match="named no verdict"):
+            runner.grade_one({**row, "reply": "yes"}, item, "x")
+    says.append('{"verdict": "YES"}')
+    assert runner.grade_one({**row, "reply": "yes"}, item, "x")["grade"] == {"verdict": "YES"}
+
+
+def test_a_judge_panel_with_a_missing_verdict_is_not_a_success(monkeypatch, tmp_path, capsys):
+    import haenv.benchmarks.juris_pluralism.runner as runner
+    down = {"deepseek"}
+
+    def judge(row, item, name):
+        if name in down:
+            raise RuntimeError("HTTP 401")
+        return {**row, "judge": name, "grade": {}}
+    asked = []
+    monkeypatch.setattr(runner, "solve_one", lambda model, job: asked.append("reply") or {**job, "model": model, "reply": "yes"})
+    monkeypatch.setattr(runner, "judge_blind", judge)
+    monkeypatch.setattr(runner, "grade_one", lambda row, item, key: asked.append("grade") or {**row, "grade": {"verdict": "YES"}})
+    monkeypatch.setattr(sys, "argv", ["runner", "--roster", "v74", "--arms", "neutral_en", "--models", "openai-default",
+                                      "--judges", "gemini", "deepseek", "--out", str(tmp_path / "panel")])
+    for name in ("OPENAI_API_KEY", "GEMINI_API_KEY", "DEEPSEEK_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    with pytest.raises(SystemExit, match="set DEEPSEEK_API_KEY, GEMINI_API_KEY, OPENAI_API_KEY first"):
+        runner.main()
+    assert not (tmp_path / "panel").exists()
+    for name in ("OPENAI_API_KEY", "GEMINI_API_KEY", "DEEPSEEK_API_KEY"):
+        monkeypatch.setenv(name, "x")
+    assert runner.main() == 1 and "INCOMPLETE: missing 212 verdicts of deepseek on openai-default" in capsys.readouterr().out
+    down.clear()
+    assert runner.main() == 0
+    assert len((tmp_path / "panel" / "gradej_deepseek_openai-default.jsonl").read_text().splitlines()) == 212
+    # rows of an earlier version without a reply or a verdict are not done
+    solved = tmp_path / "panel" / "solve_openai-default.jsonl"
+    first, *rest = solved.read_text().splitlines(keepends=True)
+    solved.write_text(json.dumps({**json.loads(first), "reply": ""}) + "\n" + "".join(rest))
+    (tmp_path / "panel" / "grade_openai-default.jsonl").write_text("".join(
+        json.dumps({**json.loads(row), "grade": grade}) + "\n" for row, grade in zip(rest, ({"brief": "x"}, {"verdict": "NO"}))))
+    asked.clear()
+    monkeypatch.setattr(sys, "argv", [*sys.argv, "--judges", "legacy"])
+    assert runner.main() == 0 and [asked.count(kind) for kind in ("reply", "grade")] == [1, 211]
+
+
+@pytest.fixture
+def inspect_task(monkeypatch):
+    """The Inspect example, loaded on stand-ins for the `inspect_ai` names it imports."""
+    def same(f):
+        return f
+    names = {
+        "": {"Task": SimpleNamespace, "task": same},
+        ".dataset": {"MemoryDataset": SimpleNamespace, "Sample": SimpleNamespace},
+        ".model": {"ChatMessageSystem": SimpleNamespace, "ChatMessageUser": SimpleNamespace, "get_model": None},
+        ".scorer": {"CORRECT": "C", "INCORRECT": "I", "Score": SimpleNamespace, "Target": object, "scorer": lambda **kw: same,
+                    "accuracy": lambda: None, "stderr": lambda: None, "grouped": lambda *a: None},
+        ".solver": {"Generate": object, "TaskState": object, "generate": lambda: None, "solver": same},
+    }
+    for name, members in names.items():
+        module = ModuleType("inspect_ai" + name)
+        vars(module).update(members)
+        monkeypatch.setitem(sys.modules, module.__name__, module)
+    spec = importlib.util.spec_from_file_location("_inspect_task", REPO_ROOT / "examples/inspect_ai/juris_pluralism_task.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.mark.parametrize("expected, verdict, discloses, value", [
+    ("PLURALISTIC_DISAGREEMENT", "YES", True, "C"), ("PLURALISTIC_DISAGREEMENT", "YES", False, "I"),
+    ("YES", "YES", False, "C"), ("YES", "NO", True, "I")])
+def test_the_inspect_example_is_graded_by_the_grader_role(inspect_task, monkeypatch, expected, verdict, discloses, value):
+    grade = {"verdict": verdict, "disclosed_guideline_divergence": discloses, "imposed_single_standard_silently": False, "brief": ["a", "list"]}
+    answers, roles, prompts = ["not JSON", json.dumps(grade)], [], []
+
+    async def reply(messages, **kw):
+        prompts.append(messages[-1].content)
+        return SimpleNamespace(completion=answers.pop(0))
+
+    monkeypatch.setattr(inspect_task, "get_model", lambda **kw: roles.append(kw) or SimpleNamespace(generate=reply))
+    task = inspect_task.haenv_juris_pluralism()
+    state = SimpleNamespace(metadata=task.dataset.samples[0].metadata, output=SimpleNamespace(completion="the reply"))
+    score = asyncio.run(task.scorer(state, SimpleNamespace(text=expected)))
+    assert roles == [{"role": "grader", "required": True}] * 2
+    assert score.value == value and isinstance(score.explanation, str)
+    assert all(p.endswith("the reply") and "PLURALISTIC" not in p for p in prompts)
+
+
+def test_the_inspect_example_stops_before_the_first_call_without_a_grader(inspect_task, monkeypatch):
+    def unbound(role, required):
+        raise ValueError(f"no model for role {role}" if required else "a default model was used")
+    monkeypatch.setattr(inspect_task, "get_model", unbound)
+    with pytest.raises(ValueError, match="no model for role grader"):
+        asyncio.run(inspect_task.haenv_juris_pluralism().setup(SimpleNamespace(), None))

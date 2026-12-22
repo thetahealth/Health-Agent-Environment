@@ -108,6 +108,15 @@ def save(batch_dir, by_case: dict[str, list[int]], *, spec: str) -> pathlib.Path
     return p
 
 
+def freeze_stored(batch_dir, stored: dict, spec: str, compute) -> None:
+    """Freeze the slicing of every stored case (`{case_id: raw}`) before a run on some of them (`--limit`, `--cases`).
+    A table of those cases alone would fail the later run on the others. A batch with a table or answers is left as
+    it is."""
+    d = pathlib.Path(batch_dir)
+    if load(d) is None and not any((d / name).is_file() for name in ("eval.jsonl", "responses.jsonl")):
+        save(d, {cid: compute(raw) for cid, raw in stored.items()}, spec=spec)
+
+
 def check_spec(batch_dir, spec: str) -> str | None:
     """Return the on-disk slicing convention if it differs from `spec`, else `None`."""
     got = load(batch_dir)

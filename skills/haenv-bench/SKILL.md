@@ -20,21 +20,33 @@ been run.
 ## 1. Running it
 
 ```bash
-uv run haenv run benchmarks/inputs/example-ew.job.yaml --offline        # smoke test: only offline deterministic stubs, zero cost
-uv run haenv run benchmarks/inputs/example-ew.job.yaml --models A --limit 1   # real model, verify one cell first
-uv run haenv run benchmarks/inputs/example-ew.job.yaml                  # full run (config.default_models x every case)
+# smoke test: only offline deterministic stubs, zero cost
+uv run haenv run benchmarks/inputs/example-ew.job.yaml --offline
+# real model, one cell first, in a batch of its own (exits 6: a sample is not judged semantically)
+uv run haenv run benchmarks/inputs/example-ew.job.yaml --models gemini-3.1-pro --limit 1 --fresh \
+  --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json
+# full run (config.default_models x every case)
+uv run haenv run benchmarks/inputs/example-ew.job.yaml \
+  --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json
 ```
+
+A paid run stops before its first request without a cap and a ledger. All runs that name the same ledger share
+its cap. The full run also asks an LLM judge (`gpt-6-luna`, OpenRouter key) to read the free-text fields;
+`--no-semantic` leaves it out.
 
 Don't leave a long run attached to your session:
 
 ```bash
-nohup uv run haenv run benchmarks/inputs/example-ew.job.yaml > /tmp/haenv.out 2>&1 &
+nohup uv run haenv run benchmarks/inputs/example-ew.job.yaml \
+  --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json > /tmp/haenv.out 2>&1 &
 ```
 
 **Resumable runs are the default** -- re-running only backfills the (case x model) cells that haven't run yet.
 `--fresh` starts a new batch (the old batch is neither deleted nor overwritten) · `--batch <stamp>` resumes or
-regenerates the report for a given batch · `--models A,B` backfills a different model list in stages ·
-`--limit N` samples a subset for a quick look (**never overwrites the batch's cases.jsonl**).
+regenerates the report for a given batch · `--models <key>,<key>` runs other models of `config.yaml` than
+`config.default_models` (a paid batch keeps the list it was created with; `--fresh` starts one with another list and,
+with the default generator, the same questions) · `--limit N` samples a subset for a quick look (**never overwrites
+the batch's cases.jsonl**).
 
 ## 2. Artifacts (`<B>` = the batch timestamp, also printed at the top of the report)
 
@@ -110,22 +122,22 @@ The report opens with the item-generation and emission-gate summary, before the 
 ## 5. How to read cost
 
 * `batch.json` records `eval_usage` (evaluation) and `gen_usage` (question generation) separately;
-* only tokens are recorded, not dollars. A per-query price list exists for the budgeted geometry
-  (`registry/gated_pricing.yaml`, the menu the agent buys from); what a batch costs is not derivable from it,
-  so estimate ahead of time instead;
+* `batch.json` holds tokens. The dollars are in the ledger, which counts every request for an answer or a verdict
+  before it is sent and again when the price is known: `uv run haenv spend --ledger ~/.haenv/budget.json`. Question
+  generation with `--gen llm` is not on it. The price list of the budgeted geometry (`registry/gated_pricing.yaml`)
+  is the menu the agent buys from, not the cost of a batch;
 * a cache hit on the question-generation side is recorded as `absent:cache_only`, which is a genuine zero
   calls, not a missed measurement;
-* to estimate ahead of time: run `--models <one> --limit 1` for one cell, look at `usage`, and multiply by the
-  cell count.
+* to estimate ahead of time: run `--models <one> --limit 1 --fresh` for one cell, look at what the ledger says it cost,
+  and multiply by the cell count.
 
 ## 6. Three things worth knowing before you run
 
 1. **A pack the batch gate blocks cannot be turned into a board**: the batch is marked
    `blocked_by_batch_gate` and `run`/`report` refuse it. That's by design; see `haenv-synth` for details;
 2. **`--offline` needs no key at all**, good for CI and a first run;
-3. **Credentials are read from the file `config.yaml:env_file` points to**, values are never logged or written
-   into artifacts. If that file doesn't exist, you only get one warning => a real evaluation can silently run
-   without credentials, so confirm the file is there first.
+3. **Credentials are read from the file `config.yaml:env_file` points to** (`$HAENV_ENV_FILE`), values are never
+   logged or written into artifacts. A paid run that lacks a key stops before its first request and names it.
 
 ## 7. After a run finishes
 

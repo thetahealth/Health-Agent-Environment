@@ -4,7 +4,7 @@
 
 ```bash
 git clone <repo> Health-Agent-Environment && cd Health-Agent-Environment
-uv run haenv --help                 # uv sets up the environment on first run; the only runtime dependency is pyyaml
+uv run haenv --help                 # uv sets up the environment on first run
 ```
 
 Four commands run the whole pipeline (zero model calls, no cost):
@@ -23,7 +23,7 @@ uv run python tools/testing/verify_selftest.py
 uv run python tools/testing/leak_probe_selftest.py
 ```
 
-CI runs these on Python 3.10 and 3.12, plus the tests below, a wheel install into a clean environment and
+CI runs these on Python 3.10, 3.12 and 3.14, plus the tests below, a wheel install into a clean environment and
 the five example plugin packages under `examples/`, each with its negative control
 ([`examples/README.md`](examples/README.md)).
 
@@ -41,10 +41,11 @@ keys; readers take private copies. Ordinary test edits and commits reuse them.
 Use the component gate while working, the public surface for code changes,
 and the full default suite once before a push:
 ```bash
+uv sync --group test                # pytest and what the tests import; `uv run haenv` does not need them
 export UV_NO_SYNC=1 UV_FROZEN=1 PYTHONPATH=src:.:plugins
 .venv/bin/python tools/dev/affected_tests.py --run src/haenv/p2/rules.py
 .venv/bin/python tools/dev/affected_tests.py --public --run
-.venv/bin/python -m pytest tests -n 64 --ff --durations=30
+.venv/bin/python -m pytest tests -n auto --ff --durations=30
 ```
 
 ---
@@ -66,8 +67,9 @@ produced under. Files in `haenv/` and parts of `registry/` fall into two segment
 `judging`); changing either one moves that segment's fingerprint. Report which behavior changed
 and rerun the relevant self-checks or offline example.
 
-When intentionally recording a new source version, the snapshot can be refreshed without
-evaluation artifacts:
+You do not need to refresh this snapshot in a pull request. Maintainers do it when they merge the change:
+the command compares the code with earlier revisions of the development repository, which this repository
+does not contain.
 
 ```bash
 uv run python tools/release/make_freeze.py --revision <current+1> --segments-only \
@@ -128,10 +130,11 @@ onto it. Work in progress does not land on `main`.
 * Code is MIT (`LICENSE`); data is CC BY 4.0 (`LICENSE-DATA`).
 * The gold standard is published alongside the questions. Contamination is handled in two ways:
   1. every answer-bearing file carries the canary string ([`CANARY.md`](CANARY.md)): hand-written
-     YAML and Markdown as a comment block, and every row of the published question packs
-     (`frozen/*.Q.jsonl`) plus every batch file a run writes as a top-level `_canary` field. The
-     canary string marks this pack's text so its presence in a corpus can be detected; training
-     on the public sample is permitted; the official board uses private seeds;
+     YAML and Markdown as a comment block; the question packs published up to 1.6.0
+     (`benchmarks/frozen/*.Q.jsonl` at the `v1.6.0` tag) and the `cases.jsonl` and `payloads.jsonl` of
+     every batch as a top-level `_canary` field on every row. The canary string marks this pack's text
+     so its presence in a corpus can be detected; training on the public sample is permitted; the
+     official board draws packs ①–④ with private seeds;
   2. regenerating the pool changes the patient population: a new `case_id` yields a new synthetic
      patient and a new gold standard.
 

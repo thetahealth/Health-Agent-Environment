@@ -57,7 +57,7 @@ separate responsibilities; their directory names do not identify duplicate proje
 | `src/haenv/` | Main application and its owned capabilities. |
 | `src/haenv_kernel/` | Simulation, latent controls, case construction, noise and baseline verification. |
 | `src/verifier_core/` | Domain-independent score audits, version consistency and gate/ceiling checks. |
-| `plugins/rare/` | Optional rare-disease coding project with its own package metadata and commands. |
+| `plugins/rare/` | Optional rare-disease coding project with its own package metadata and commands, retained in the development repository. |
 | `benchmarks/` | Fixed job inputs, task cards, narrative source cases, question framings and saved replay material. |
 | `registry/` | Clinical policies, provenance anchors, formal validity resources and shared references. |
 | `artifacts/` | Default writable root for results, reports, caches and extracted jobs. |

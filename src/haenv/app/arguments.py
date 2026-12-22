@@ -95,7 +95,8 @@ def parser_for(maintenance: set[str], twin_ops: list[str]) -> argparse.ArgumentP
                          "verifier-only section, and feeding the whole file would show the "
                          "extractor the answer; real case text does not need this")
     ap.add_argument("--gen", choices=["llm", "deterministic"],
-                    help="question generator (default: config.synth.generator); deterministic = formulaic, free and CI-safe")
+                    help="question generator (default: config.synth.generator); deterministic = formulaic, free and "
+                         "CI-safe; llm = paid requests that --judge-budget-usd does not count")
     ap.add_argument("--gen-model", metavar="KEY",
                     help="model key used for question generation (config.synth.gen_model is the only default source; there is no fallback in the code)")
     ap.add_argument("--gen-workers", type=int, metavar="N", default=0,

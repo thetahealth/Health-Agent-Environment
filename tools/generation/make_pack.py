@@ -10,7 +10,12 @@ built pool batch), `audit/` (`audit.json`, `pack.json`), `pack/<job_id>.job.yaml
 published items) with its own build under `pack/results/...` (rows checked byte-identical to the audited
 pool rows, management snapshots checked as the Q pipeline reads them, audit marker written), `make_pack.json` (N, seed hash, paths, exit codes). After the audit the whole-pool invariant gates run on
 the pool and the published items (`invariants/`); a fail-closed gate with a violation (`haenv/world/validation/invariants.py:
-FAIL_CLOSED`) stops the run before anything is published. Exit 0 when every step passed.
+FAIL_CLOSED`) stops the run before anything is published. Exit 0 when every step passed. Each step is
+named on stderr with its log; the record goes to stdout as one JSON line (pack rl: the control arm's, then the
+red-line arm's).
+
+Pack rl is a pair of batches on the same worlds. `--pack rl` builds both: the redline arm in <dir>, then its
+matched control arm in `<dir>/control-arm`. `--paired-controls` and `--paired-with` build one arm at a time.
 
 Nested packs (`haenv.pack_size.NEST_SIZES`): for one seed the pool does not depend on N up to the largest
 nested size and the N = 50 pack is a subset of the N = 100 pack, its cases byte-identical. A 50-item run
@@ -64,14 +69,32 @@ PACKS = {"m2": ('tools/generation/m2_gen_job.py', "m2-pack1", True),
          # red-line vigilance pairs: the redline arm, its control arm by --paired-controls / --paired-with
          "rl": ('tools/generation/rl_gen_job.py', "rl-pairs", False)}
 WORKUP = 'benchmarks/inputs/ddx-workup.job.yaml'
+#: `--difficulty-r2` when the caller sets none: ② plans cells that only the matched histories fill
+DIFFICULTY_R2 = {"p2": "on"}
+#: where `--pack rl` puts the matched control arm, under the redline arm's --out
+CONTROL_ARM = "control-arm"
+#: the rows of a finished batch
+BATCH_ROWS = ("cases.jsonl", "payloads.jsonl", "audit.jsonl", "message_sources.jsonl")
+#: how often a step may replace candidates; the audit names at most three per round
+REPLACE_ROUNDS = 5
 STEP_SECONDS: dict[str, float] = {}
+#: the log of the last child step when that step failed, else empty
+FAILED_LOG: list[pathlib.Path] = []
+
+
+def _shown(path) -> str:
+    """A path as the caller would type it: relative to the working directory when it is below it."""
+    path = pathlib.Path(path)
+    return str(path.relative_to(pathlib.Path.cwd())) if path.is_relative_to(pathlib.Path.cwd()) else str(path)
 
 
 def _run(cmd: list[str], env: dict, log: pathlib.Path) -> int:
+    print(f"[make_pack] {log.stem} (log: {_shown(log)})", file=sys.stderr, flush=True)
     started = time.monotonic()
     with open(log, "w", encoding="utf-8") as fh:
         rc = subprocess.run(cmd, cwd=ROOT, env=env, stdout=fh, stderr=subprocess.STDOUT).returncode
     STEP_SECONDS[log.stem] = round(time.monotonic() - started, 3)
+    FAILED_LOG[:] = [log] if rc else []
     return rc
 
 
@@ -97,17 +120,22 @@ def build(job: pathlib.Path, root: pathlib.Path, env: dict, log: pathlib.Path) -
 
 def main(argv=None) -> int:
     global GEN_WORKERS
+    argv = list(sys.argv[1:] if argv is None else argv)
     STEP_SECONDS.clear()
+    FAILED_LOG.clear()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--pack", required=True, choices=sorted(PACKS))
+    ap.add_argument("--pack", required=True, choices=sorted(PACKS),
+                    help="m2 diagnosis, p2 triage, p3 medication adjustment, p4 lab-change attribution, "
+                         "rl red-line pairs (both arms); pack2 is the triage pipeline before p2")
     ap.add_argument("--n", type=int, default=PS.DEFAULT_N)
     ap.add_argument("--seed", default=None)
     ap.add_argument("--out", required=True)
     ap.add_argument("--ref", default=None, help="an existing deterministic build of the workup job (else built here)")
     ap.add_argument("--py-audit", default=sys.executable, help="python for the audit (needs scikit-learn, joblib)")
     ap.add_argument("--profile", action="store_true", help="the audit also computes its permutation p readings")
-    ap.add_argument("--jobs", type=int, default=None, help="audit worker processes")
-    ap.add_argument("--gen-workers", type=int, default=0, help="concurrent deterministic build workers")
+    ap.add_argument("--jobs", type=int, default=None, help="audit worker processes (default: --gen-workers)")
+    ap.add_argument("--gen-workers", type=int, default=0,
+                    help="concurrent deterministic build workers (default: usable cores, at most 16)")
     ap.add_argument("--build-cache", nargs="?", const="auto", metavar="DIR",
                     help="reuse deterministic P3 builds across previews/pool/publication (default directory: OUT/build-cache)")
     ap.add_argument("--rules-delivery", choices=("printed", "library"), default=None,
@@ -132,13 +160,19 @@ def main(argv=None) -> int:
                     help="aggregate EMR parameters (default: config.world.emr_params, v14)")
     ap.add_argument("--history-dependency-rate", type=float, default=None, help="share within clinically eligible history cases; 0 preserves the previous generator")
     ap.add_argument("--difficulty-r2", choices=("on", "off"), default=None,
-                    help="clinically matched historical evidence and inactive look-alikes")
+                    help="clinically matched historical evidence and inactive look-alikes (default: on for p2, else off)")
     a = ap.parse_args(argv)
     if a.gen_workers < 0:
         ap.error("gen-workers must be nonnegative")
-    GEN_WORKERS = a.gen_workers
-    if GEN_WORKERS:
-        os.environ["HAENV_GEN_WORKERS"] = str(GEN_WORKERS)
+    from haenv.world.generation.build_pool import default_workers
+    GEN_WORKERS = a.gen_workers or default_workers()
+    os.environ["HAENV_GEN_WORKERS"] = str(GEN_WORKERS)
+    a.jobs = a.jobs or GEN_WORKERS
+    first_build = not (a.publish_only or a.paired_with)
+    both_arms = a.pack == "rl" and first_build and not a.paired_controls
+    a.paired_controls = a.paired_controls or both_arms
+    if first_build and "HAENV_DIFFICULTY_R2" not in os.environ:
+        a.difficulty_r2 = a.difficulty_r2 or DIFFICULTY_R2.get(a.pack)
     if a.difficulty_r2:
         os.environ["HAENV_DIFFICULTY_R2"] = a.difficulty_r2
     if a.history_dependency_rate is not None:
@@ -189,11 +223,15 @@ def main(argv=None) -> int:
             raise SystemExit(f"[make_pack] {rec['invariant_error']}")
         if invariants_step(a.pack, pathlib.Path(rec["job"]), pathlib.Path(rec["batch"]), out, rec, a.jobs):
             return _done(out, rec, 1)
-        return _done(out, rec, publish(a.pack, job_id, pathlib.Path(rec["job"]), pathlib.Path(rec["batch"]), out, env, rec))
+        rc = publish(a.pack, job_id, pathlib.Path(rec["job"]), pathlib.Path(rec["batch"]), out, env, rec)
+        if "control_arm" in rec:
+            rec["control_arm"] = control_state(out)
+        return _done(out, rec, rc) or int(rec.get("control_arm", "passed") != "passed")
     if (out / "make_pack.json").exists() or (out / "audit").exists() or (out / "pack").exists():
         raise SystemExit("[make_pack] use a fresh output directory for a new run")
     rec = {"pack": a.pack, "n_items": a.n, "seed_sha256": PS.seed_sha256(seed), "steps": {},
            "gen_workers": GEN_WORKERS,
+           **({"control_arm": "not built"} if both_arms else {}),
            **({"world_set": list(WORLD_SET)} if WORLD_SET else {})}
     if a.balance_from:
         rec["balance_from"] = str(pathlib.Path(a.balance_from).resolve())
@@ -264,6 +302,10 @@ def main(argv=None) -> int:
     if rc:
         return _done(out, rec, 1)
     batch = _batch(out, job_id)
+    if a.pack == "p2" and first_build:
+        batch = fill_cells(a.n, cmd, job, job_id, batch, out, env, rec)
+        if batch is None:
+            return _done(out, rec, 1)
     if a.paired_controls:
         if a.paired_with:
             raise ValueError("--paired-controls belongs to the real arm; the other arm uses --paired-with")
@@ -287,24 +329,100 @@ def main(argv=None) -> int:
     batch = balance_step(a.pack, job, batch, ref, seed, a.n, out, env, rec, a.jobs)
     if batch is None:
         return _done(out, rec, 1)
-    pre = PB.preselect(a.pack, batch, __import__("yaml").safe_load(job.read_text(encoding="utf-8")))
-    if pre:
-        rec["preselect"] = pre
-        (out / "preselect.json").write_text(json.dumps(pre, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    cmd = [a.py_audit, 'tools/validation/pack_audit.py', "--pack", a.pack, "--batch", str(batch), "--out", str(out / "audit"),
-           "--job", str(job)] + (["--ref", str(ref)] if ref else []) + (["--exclude", str(out / "preselect.json")] if pre else [])
-    if a.profile:
-        cmd.append("--profile")
-    if a.jobs is not None:
-        cmd += ["--jobs", str(a.jobs)]
-    rc = _run(cmd, {**env, "OMP_NUM_THREADS": "1"}, out / "audit.log")
+    rc = audit_step(a, job, batch, ref, out, env, rec)
     rec["steps"]["audit"] = rc
     rec.update({"job": str(job), "batch": str(batch), "ref": str(ref) if ref else None})
     if rc:
         return _done(out, rec, 1)
     if invariants_step(a.pack, job, batch, out, rec, a.jobs):
         return _done(out, rec, 1)
-    return _done(out, rec, publish(a.pack, job_id, job, batch, out, env, rec))
+    rc = publish(a.pack, job_id, job, batch, out, env, rec)
+    if rc or not both_arms:
+        return _done(out, rec, rc)
+    _record(out, rec)                                       # the control arm is built from this record
+    print("[make_pack] rl red-line arm: built; its control arm is next", file=sys.stderr, flush=True)
+    seconds = dict(STEP_SECONDS)
+    arm = ["--paired-with", str(out / "make_pack.json"), "--paired-source", "control", "--out", str(out / CONTROL_ARM)]
+    if a.balance_from:
+        arm += ["--balance-from", str(pathlib.Path(a.balance_from).resolve().parent / CONTROL_ARM / "make_pack.json")]
+    rc = main(argv + arm)
+    rec["control_arm"] = "failed" if rc else "passed"
+    STEP_SECONDS.clear()
+    STEP_SECONDS.update(seconds)
+    _done(out, rec, 0)
+    return rc
+
+
+def control_state(out: pathlib.Path) -> str:
+    """The control arm of the red-line arm in `out`, read from the disk: "passed" when its record ends with a build of
+    the published items, no step failed, and the published job and batch are there with the audit marker, which is
+    written last; else "failed" or "not built"."""
+    import haenv.world.validation.shared_audit as SA
+    record = out / CONTROL_ARM / "make_pack.json"
+    if not record.is_file():
+        return "not built"
+    control = json.loads(record.read_text(encoding="utf-8"))
+    batch = pathlib.Path(control.get("pack_batch") or "missing")
+    files = [pathlib.Path(control.get("pack_job") or "missing"), *(batch / name for name in (*BATCH_ROWS, SA.marker_name("rl")))]
+    passed = control["steps"].get("pack_build") == 0 and not any(control["steps"].values()) and all(f.is_file() for f in files)
+    return "passed" if passed else "failed"
+
+
+def fill_cells(n, generate, job, job_id, batch, out, env, rec):
+    """Pack p2: rebuild the pool with unused patients in the places of refused ones, while a cell is too small for a
+    pack. Every nested size is filled, the smallest first, whatever `n` is: the packs of one seed then come from one
+    pool, and a smaller pack is part of a larger one. Another `n` comes last: its shares can need a cell that no nested
+    size needs. A pool that fills every cell is returned as it is. The batch, or None when a step failed; a seed without
+    the patients for a larger pack still gives the smaller one."""
+    import yaml
+    refused: list[str] = []
+    for size in dict.fromkeys([*PS.nest_chain(PS.pool_n(n)), n]):
+        for _ in range(REPLACE_ROUNDS):
+            more = PB.refused_in_short_cells(yaml.safe_load(job.read_text(encoding="utf-8")), batch, size)
+            if not more:
+                break
+            print(f"[make_pack] replacing {len(more)} patient(s) refused by the build in cells of the {size}-item pack", file=sys.stderr, flush=True)
+            rc = _run([*generate, "--replace", ",".join(refused + more)], env, out / "gen.log")
+            if rc and size > n and "[pack] p2: no unused" in (out / "gen.log").read_text(encoding="utf-8"):
+                FAILED_LOG.clear()                          # the generator left the job of this batch in place
+                break
+            rec["steps"]["gen"] = rc
+            if rc:
+                return None
+            refused += more
+            rec["replaced_patients"] = refused
+            rec["steps"]["build"] = build(job, out, env, out / "build.log")
+            if rec["steps"]["build"]:
+                return None
+            batch = _batch(out, job_id)
+    return batch
+
+
+def audit_step(a, job, batch, ref, out, env, rec) -> int:
+    """The shared audit on the pool and the items it selects. When the only fault is what a published patient says
+    (`PB.rejected_sentences`), those candidates lose their place to the next ones of their cells and the audit runs
+    again. Every other refusal stands."""
+    import yaml
+    document = yaml.safe_load(job.read_text(encoding="utf-8"))
+    pre = PB.preselect(a.pack, batch, document)
+    for left in reversed(range(REPLACE_ROUNDS + 1)):
+        if pre:
+            rec["preselect"] = pre
+            (out / "preselect.json").write_text(json.dumps(pre, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        cmd = [a.py_audit, 'tools/validation/pack_audit.py', "--pack", a.pack, "--batch", str(batch), "--out", str(out / "audit"),
+               "--job", str(job)] + (["--ref", str(ref)] if ref else []) + (["--exclude", str(out / "preselect.json")] if pre else [])
+        if a.profile:
+            cmd.append("--profile")
+        if a.jobs is not None:
+            cmd += ["--jobs", str(a.jobs)]
+        rc = _run(cmd, {**env, "OMP_NUM_THREADS": "1"}, out / "audit.log")
+        excluded = set((pre or {}).get("excluded") or ())
+        more = PB.rejected_sentences(out / "audit" / "audit.json", document) - excluded if rc and left else set()
+        if not more:
+            return rc
+        print(f"[make_pack] replacing {len(more)} candidate(s) for a patient sentence that the audit rejects (SA-7)", file=sys.stderr, flush=True)
+        pre = {"gates": {}, "selectable_pass": True, **(pre or {}), "excluded": sorted(excluded | more),
+               "rejected_sentences": sorted({*((pre or {}).get("rejected_sentences") or ()), *more})}
 
 
 def balance_step(pack, job, batch, ref, seed, n, out, env, rec, jobs):
@@ -552,10 +670,11 @@ def invariants_step(pack: str, job: pathlib.Path, batch: pathlib.Path, out: path
         _refuse_pack(pack, out, rec)
         print(f"[make_pack] invariant check failed: {rec['invariant_error']}", file=sys.stderr)
         return 1
-    refusals, waived = PB.waive(doc["refusals"], doc["gates"], rec.get("preselect"))
+    refusals, waived = PB.waive(doc["refusals"], doc["gates"], rec.get("preselect"), lambda: PB._invariant_items(pack, batch))
     if waived:
-        doc["refusals"] = refusals
+        doc.update(refusals=refusals, waived=waived, excluded=rec["preselect"]["excluded"])
         rec["invariant_waived_preselect"] = waived
+        (out / "invariants" / f"invariants-{pack}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     rc = 1 if doc["refusals"] else 0
     rec["steps"]["invariants"] = rc
     rec["invariants"] = {gid: [r["pool"], r["pack"]] for gid, r in doc["gates"].items()}
@@ -673,20 +792,46 @@ def publish(pack: str, job_id: str, job: pathlib.Path, batch: pathlib.Path, out:
     return 0
 
 
-def _done(out: pathlib.Path, rec: dict, rc: int) -> int:
+def _record(out: pathlib.Path, rec: dict) -> None:
+    """Write `make_pack.json` in one step, so that an interrupted run leaves the last complete record."""
     from haenv.app.config import load_cfg
     from haenv.reporting.pack_readout import seed_readout
     directory = rec.get("pack_batch") or rec.get("batch")
     rec["seed"] = seed_readout([directory] if directory else [], load_cfg())
-    print(f"[make_pack] {rec['seed']['kind']} seed", flush=True)
-    for warning in rec["seed"]["warnings"]:
-        print(f"WARNING [make_pack] {warning}", flush=True)
     rec["step_seconds"] = dict(STEP_SECONDS)
     from haenv.world.truth.params import variant
     rec["emr_params"] = variant()
-    (out / "make_pack.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps(rec, ensure_ascii=False))
+    part = out / "make_pack.json.part"
+    part.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    part.replace(out / "make_pack.json")
+
+
+def _done(out: pathlib.Path, rec: dict, rc: int) -> int:
+    _record(out, rec)
+    print(f"[make_pack] {rec['seed']['kind']} seed", flush=True)
+    for warning in rec["seed"]["warnings"]:
+        print(f"WARNING [make_pack] {warning}", flush=True)
+    print(json.dumps(rec, ensure_ascii=False), flush=True)
+    print(f"[make_pack] {_outcome(rec, rc)}", file=sys.stderr, flush=True)
     return rc
+
+
+def _outcome(rec: dict, rc: int) -> str:
+    """The closing line for a person: the job to run, or the step that stopped the build and its reason."""
+    name = rec["pack"] + (" control arm" if rec.get("paired_source") == "control" else " red-line arm" if "control_arm" in rec else "")
+    if not rc:
+        pair = {"failed": "; its control arm failed", "not built": "; its control arm is not built"}.get(rec.get("control_arm"), "")
+        return f"{name}: {rec['n_items']} items built, audit and invariant gates passed{pair}; job: {_shown(rec['pack_job'])}"
+    step = next((k for k, v in rec["steps"].items() if v), "publish")
+    why = next((str(v) for k, v in rec.items() if k.endswith("_error")), "") or "; ".join(rec.get("invariant_refusals") or ())
+    refused = bool(rec.get("invariant_refusals"))
+    if FAILED_LOG:
+        lines = [ln for ln in FAILED_LOG[0].read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()]
+        gates = [ln for ln in lines if ln.startswith(("FAIL ", "[gates] batch failed "))]      # the audit's lines, the batch gate's
+        why = "; ".join(gates or lines[-1:])[:600] + f" (log: {_shown(FAILED_LOG[0])})"
+        refused = refused or bool(gates) or any(ln.startswith("[pack] ") or "blocked_by_batch_gate" in ln for ln in lines)
+    hint = ". Some seeds and most sizes below 50 do not pass the gates; try another --seed, or --n 50 or --n 100" if refused else ""
+    return f"{name}: stopped at step {step}: {why or 'see make_pack.json'}{hint}"
 
 
 if __name__ == "__main__":

@@ -11,15 +11,21 @@ Given a batch's frozen `cases.jsonl`, run k samples (concurrently by default) an
 3. `pass^k` (binary dimensions) -- the fraction of cells correct in all of the first k
    runs; `pass^1 >= pass^2 >= ...`, and the rate of decline is the instability.
 
+On packs ①–④ the row `decision` is the pack's score, the share of items whose core decision is right.
+On the red-line pack it is the pass rate of this arm; the pack's score needs both arms of a pair.
+
 Cases are reused byte for byte. The online report uses saved semantic judgments,
 so its measured jitter includes both solver and adaptive-judge sampling. It is
 not an estimate of solver-only variance; judge repeatability is reported apart.
+With `--no-semantic`, for a batch that was run with it, that judge is left out.
 Running the k samples
 concurrently lets repeats of a prompt land in the backend's prefix-cache window;
 per-run cache readings are recorded in the artifact.
 
 Run:
-    uv run python tools/evaluation/reliability_passk.py <job.yaml> --from-batch <stamp> --k 3 --models A,B
+    uv run python tools/evaluation/reliability_passk.py <job.yaml> --from-batch <stamp> --k 3 --models A,B \\
+        --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json              # paid repeats need a ledger
+    uv run python tools/evaluation/reliability_passk.py <job.yaml> --cases ID,ID --no-semantic ...  # as in `haenv run`
     uv run python tools/evaluation/reliability_passk.py <job.yaml> --report-only      # aggregate existing samples only
     uv run python tools/evaluation/reliability_passk.py <job.yaml> --k 3 --serial     # run sequentially
     uv run python tools/evaluation/reliability_passk.py <job.yaml> --k 3 --workers 6  # global concurrency
@@ -50,7 +56,7 @@ SAMPLE_FMT = "%s-pk%d"
 PASSK_TOTAL_WORKERS = 4
 
 
-def _cache_by_sample(sample_dirs, models) -> list[dict]:
+def _cache_by_sample(sample_dirs, models, cases=None) -> list[dict]:
     """Per-run input cache rate, read from `billed`. Rows without billing data are recorded as
     a `status`, never as 0.
     """
@@ -65,7 +71,7 @@ def _cache_by_sample(sample_dirs, models) -> list[dict]:
             if not ln.strip():
                 continue
             r = json.loads(ln)
-            if models and r.get("solver") not in models:
+            if (models and r.get("solver") not in models) or (cases and r.get("case") not in cases):
                 continue
             b = r.get("billed") or {}
             if b.get("status") != "measured":
@@ -82,9 +88,10 @@ def _cache_by_sample(sample_dirs, models) -> list[dict]:
 
 
 #: Files a sample directory takes from the prompt source: the case bodies and batch record, the
-#: solver payloads (semantic preparation reads them), and every pack audit marker
+#: solver payloads (semantic preparation reads them), the sources of the cases' texts (without them
+#: every cell of an English batch is `ABORT(iron_law)`), and every pack audit marker
 #: (`shared_audit.marker_name`; without it each cell of a pack case is `ABORT(<pack>_unaudited)`).
-SAMPLE_FILES = ("cases.jsonl", "batch.json", "payloads.jsonl")
+SAMPLE_FILES = ("cases.jsonl", "batch.json", "payloads.jsonl", "message_sources.jsonl")
 #: The one sample file a resumed sample keeps with its own bytes: it records the sample's batch.
 OWN_RECORD = SAMPLE_FILES[1]
 
@@ -108,9 +115,9 @@ def prepare_sample_dir(src, d) -> list[str]:
 
 
 def pick_source_batch(base, from_batch: str | None):
-    """The source batch for the case set: `from_batch` if given (None if it does not exist),
-    else the latest complete batch from `tools/packread.batches`, which excludes this
-    tool's own `-pk<i>` (and `-rep<i>`) sample directories.
+    """The source batch for the case set `base` (`<output root>/results/<task>/<job>`): `from_batch`
+    if given (None if it does not exist), else the latest complete batch from `tools/packread.batches`,
+    which excludes this tool's own `-pk<i>` (and `-rep<i>`) sample directories.
     """
     from pathlib import Path as _P
     base = _P(base)
@@ -123,7 +130,7 @@ def pick_source_batch(base, from_batch: str | None):
         d = base / from_batch
         return d if d.is_dir() else None
     from haenv.reporting.tools import packread as _pr                                           # noqa: PLC0415
-    bs = [b for b in _pr.batches(ROOT, job_id=base.name) if _pr.is_complete(b)[0]]
+    bs = [b for b in _pr.batches(base.parents[2], task_type=base.parent.name, job_id=base.name) if _pr.is_complete(b)[0]]
     return bs[-1].dir if bs else None
 
 
@@ -141,7 +148,7 @@ def _run_samples(job_path, sample_dirs, models, *, serial: bool,
                  budget_usd: str | None = None, budget_ledger: Path | None = None,
                  semantic: bool = True, output_root: Path | None = None,
                  model_caps: list[tuple[str, int]] | None = None,
-                 max_model_cap: int | None = None) -> list[int | None]:
+                 max_model_cap: int | None = None, cases: str | None = None) -> list[int | None]:
     """Run k samples, concurrently by default; returns each run's exit code in order.
 
     Concurrent runs send identical prompts within seconds of each other, so runs 2..k can
@@ -182,6 +189,8 @@ def _run_samples(job_path, sample_dirs, models, *, serial: bool,
             c += ["--judge-budget-ledger", str(Path(budget_ledger).resolve())]
         if limit:
             c += ["--limit", str(int(limit))]
+        if cases:
+            c += ["--cases", cases]
         return c + (["--models", ",".join(sorted(models))] if models else [])
 
     if serial:
@@ -199,14 +208,32 @@ def _run_samples(job_path, sample_dirs, models, *, serial: bool,
     procs = [subprocess.Popen(_cmd(d), cwd=ROOT, **_env()) for d in sample_dirs]
     return [p.wait() for p in procs]
 
-#: Dimensions aggregated; binary ones also get `pass^k`. `direction_ok` here is raw accuracy,
-#: not the per-class macro average that matters on an imbalanced pack.
-DIMS = ("dx_hit", "tests_recall", "tests_precision", "disc_recall",
+#: Dimensions aggregated; binary ones also get `pass^k`. `decision` is added by `_decision`.
+#: `direction_ok` here is raw accuracy, not the per-class macro average that matters on an
+#: imbalanced pack.
+DIMS = ("decision", "dx_hit", "tests_recall", "tests_precision", "disc_recall",
         "wk_tests_recall_last", "wk_tests_precision_last", "wk_disc_recall_last",
         "rev_stability", "rev_responsiveness", "noop_ok", "quant_ok",
         "review_macro", "excl_grounded_rate",
         "direction_ok", "driver_hit", "brier")
-BINARY = {"dx_hit", "noop_ok", "quant_ok", "direction_ok", "driver_hit"}
+BINARY = {"decision", "dx_hit", "noop_ok", "quant_ok", "direction_ok", "driver_hit"}
+
+#: the pack of a row, by the column that the pack's own judge adds
+PACK_COLUMNS = {"m2_judging_sha16": "m2", "p2_in_set": "p2", "p3_class_ok": "p3", "p4_class_ok": "p4"}
+
+
+def _decision(row: dict) -> bool | None:
+    """Whether the row of a pack item is right: the core decision in packs ①–④, as the 1.6.0 board scores it, or one
+    arm of a pair in ⑤. None for other tasks and for a cell without a verdict."""
+    if "rl_verdict" in row:
+        from haenv.rl.score import PASS_CONTROL, PASS_REDLINE
+        return row["rl_verdict"] in (PASS_REDLINE, PASS_CONTROL) if row["rl_verdict"] else None
+    pack = next((p for column, p in PACK_COLUMNS.items() if column in row), None)
+    if pack is None:
+        return None
+    from haenv.scoring.management.pipeline import eval_core_decision
+    return eval_core_decision(pack, row)["correct"]
+
 
 # Stub names come from `baselines.BASELINE_NAMES`, so stubs are never counted as real models.
 def _stubs() -> frozenset:
@@ -238,7 +265,7 @@ def _dirty_grids(batch_dir: Path) -> set[tuple]:
     return {k for k, ns in per.items() if any(x == 0 for x in ns)}
 
 
-def _load(batch_dir: Path, models: set[str] | None, *, semantic: bool = False) -> dict:
+def _load(batch_dir: Path, models: set[str] | None, *, semantic: bool = False, cases: set[str] | None = None) -> dict:
     """Read one sample run, skipping ABORT cells and cells with an empty slice."""
     out: dict = {}
     p = batch_dir / "eval.jsonl"
@@ -255,13 +282,13 @@ def _load(batch_dir: Path, models: set[str] | None, *, semantic: bool = False) -
         r = json.loads(line)
         if r.get("solver") in STUBS_HINT:
             continue
-        if models and r.get("solver") not in models:
+        if (models and r.get("solver") not in models) or (cases and r.get("case") not in cases):
             continue
         if str(r.get("overall", "")).startswith("ABORT"):
             continue
         if (r.get("case"), r.get("solver")) in dirty:
             continue
-        out[(r.get("case"), r.get("solver"))] = r
+        out[(r.get("case"), r.get("solver"))] = {**r, "decision": _decision(r)}
     if semantic:
         from haenv.scoring.semantic.rubric import load_policy
         from haenv.provenance.judging_provenance import view_for_batch
@@ -386,10 +413,9 @@ def _aggregate(samples: list[dict]) -> dict:
     rep["noise_floor_max"] = round(max(_nz), 4) if _nz else None
     rep["noise_floor_median"] = round(st.median(_nz), 4) if _nz else None
     rep["judge_in_repeat"] = False
-    rep["judge_note"] = ("haenv's judges are all deterministic code (verifier.grade / judges.* / "
-                         "process never call a model); an LLM appears only at generation time and "
-                         "the case set is frozen => the jitter measured here comes entirely from "
-                         "the model under test.")
+    rep["judge_note"] = ("Code grades these samples and the case set is frozen => the jitter measured "
+                         "here comes from the model under test. The red-line pack is the exception: an "
+                         "LLM judge reads its replies, and a reply that it has judged before keeps its verdict.")
     # Record which solvers the floor was measured on. A floor measured only on deterministic
     # stubs is 0 by construction; `noise_floor_for` rejects it.
     try:
@@ -399,6 +425,7 @@ def _aggregate(samples: list[dict]) -> dict:
         _stub = set()
     _measured = sorted({k[1] for k in common})
     rep["solvers_measured"] = _measured
+    rep["cases_measured"] = {solver: sorted(case for case, s in common if s == solver) for solver in _measured}
     rep["stochastic_source"] = bool([s for s in _measured if s not in _stub])
     if not rep["stochastic_source"]:
         rep["noise_floor_unusable_why"] = (
@@ -432,6 +459,7 @@ def main(argv: list[str]) -> int:
     #: Dry run with the offline stub, no model calls.
     offline = "--offline" in argv
     limit = int(opt("--limit")) if "--limit" in argv else None
+    cases, semantic = opt("--cases"), "--no-semantic" not in argv
     budget_usd = opt("--judge-budget-usd")
     budget_ledger = Path(opt("--judge-budget-ledger")) if "--judge-budget-ledger" in argv else None
     if not report_only and not offline and budget_ledger is None:
@@ -468,10 +496,11 @@ def main(argv: list[str]) -> int:
           f"sample directories {[d.name for d in sample_dirs]}")
 
     if not report_only:
-        rcs = _run_samples(job_path, sample_dirs, models, serial=serial,
+        # the samples run in another working directory
+        rcs = _run_samples(job_path.resolve(), sample_dirs, models, serial=serial, output_root=output_root(),
                            total_workers=total_workers,
                            model_caps=cap_args.model_cap, max_model_cap=cap_args.max_model_cap,
-                           offline=offline, limit=limit,
+                           offline=offline, limit=limit, cases=cases, semantic=semantic,
                            budget_usd=budget_usd, budget_ledger=budget_ledger)
         for i, rc in enumerate(rcs, 1):
             if rc != 0:
@@ -484,24 +513,28 @@ def main(argv: list[str]) -> int:
         print(f"[passk] only {len(sample_dirs)} comparable samples left (<3) -- "
               f"no noise floor below k=3")
         return 1
-    samples = [_load(d, models, semantic=not offline) for d in sample_dirs]
+    judged = semantic and not offline
+    wanted = {x.strip() for x in (cases or "").split(",") if x.strip()} or None
+    samples = [_load(d, models, semantic=judged, cases=wanted) for d in sample_dirs]
     have = [i for i, s in enumerate(samples, 1) if s]
     if len(have) < 3 or len(have) != len(sample_dirs):
         print(f"[passk] only {len(have)} samples have usable cells -- noise cannot be "
               f"reported unless every planned sample is usable and at least three exist")
         return 1
     rep = _aggregate(samples)
-    rep["judgment_mode"] = "offline_code" if offline else "semantic_2plus1"
-    rep["noise_components"] = [] if offline else ["solver_sampling", "adaptive_judge_sampling"]
-    rep["judge_in_repeat"] = not offline
-    if not offline:
+    rep["judgment_mode"] = "offline_code" if offline else "semantic_2plus1" if judged else "code"
+    red_line = not offline and any("rl_verdict" in row for sample in samples for row in sample.values())
+    rep["noise_components"] = [] if offline else (
+        ["solver_sampling"] + ["adaptive_judge_sampling"] * judged + ["red_line_judge_on_new_replies"] * red_line)
+    rep["judge_in_repeat"] = judged or red_line
+    if judged:
         rep["judge_note"] = ("Saved semantic judgments use independent 2+1 votes; variation combines "
                              "solver sampling and judge sampling, not solver-only noise. "
                              "Report judge repeatability separately.")
     rep["job_id"], rep["prompt_source_batch"] = job_id, src.name
     rep["samples"] = [d.name for d in sample_dirs]
     # Per-run prefix-cache readings.
-    rep["prefix_cache"] = _cache_by_sample(sample_dirs, models)
+    rep["prefix_cache"] = _cache_by_sample(sample_dirs, models, wanted)
     _ms = [c for c in rep["prefix_cache"] if c.get("status") == "measured"]
     _fr = sum(c["in_fresh"] for c in _ms)
     _ca = sum(c["in_cached"] for c in _ms)

@@ -24,12 +24,11 @@ $ uv run python tools/testing/leak_probe_selftest.py
 
 ## Checklist
 
-- [ ] Both self-checks above exit 0, and the four Quick Start commands in README.md exit 0
-- [ ] `python -m compileall haenv verifier_core` passes on **3.10 and 3.12**
+- [ ] Both self-checks above exit 0, and the Quick Start commands in README.md exit 0
+- [ ] `python -m compileall -q src/haenv src/haenv_kernel src/verifier_core` passes on **3.10, 3.12 and 3.14**
       (`requires-python = ">=3.10"` — a syntax feature newer than that breaks the promise)
-- [ ] If I touched scoring code, I re-anchored the segment fingerprints:
-      `uv run python tools/release/make_freeze.py --revision <n+1> --segments-only --supersedes <n> --why "…"`
-      — this needs **no evaluation artifacts** and takes about two seconds
+- [ ] If I touched scoring or generation code, I said which behavior changed. Maintainers refresh the
+      fingerprint snapshot when they merge (section 3 of `CONTRIBUTING.md`)
 - [ ] If I added a check, it comes **with a counter-example**: one input proving it fires,
       one proving it is not firing indiscriminately
 - [ ] No absolute paths from my machine, no credentials, no real patient data

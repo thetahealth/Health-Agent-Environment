@@ -691,6 +691,7 @@ def emitted(pool_text: str, mode: str = "legacy") -> tuple[set[str], list[str], 
         built = [{**row, "case": source(restore(row["case"], messages.get(row["case_id"])))}
                  for ln in got[-1].read_text(encoding="utf-8").splitlines() if ln.strip()
                  for row in [json.loads(ln)]]
+        del messages             # several GB; `pool_items` loads its own copy
         from haenv.world.validation.difficulty_r2 import enabled
         if enabled():
             GATE["history_eligible"] = {b["case_id"] for b in built
@@ -725,6 +726,7 @@ def emitted(pool_text: str, mode: str = "legacy") -> tuple[set[str], list[str], 
                 f2[b["case_id"]] = f2_direction(
                     _raw_of(b), c["raw"].get("disease"), int(c["latent"]["index_time_T"]), c["raw"].get("drug") or "",
                     c["latent"].get("ddx_spec_id") if m2.get("arm") == "positive" else None)
+        del built
         unflagged = critical_unflagged(pool_items(job, got[-1].parent, env), pj, GATE["critical"])
         ok -= set(unflagged)
         GATE["critical_unflagged"] = unflagged

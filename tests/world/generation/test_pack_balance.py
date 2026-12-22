@@ -20,18 +20,89 @@ def test_choose_exclusions_keeps_smallest_id_per_group():
     assert PB.choose_exclusions([["PT-b", "PT-a"]], already={"PT-a"}) == set()
 
 
-def test_waive_only_when_published_and_selectable_pass():
+def test_a_pool_refusal_is_waived_only_when_the_candidates_that_are_left_pass(monkeypatch):
+    import haenv.world.validation.invariants as INV
+    monkeypatch.setattr(INV, "diversity", lambda items: ["twins"] * (len(items) - len({it["patient"] for it in items})))
     gates = {"diversity": {"pool": 1, "pack": 0}, "C3": {"pool": 1, "pack": 0}}
-    pre = {"gates": {"diversity": {"selectable_pass": True}}}
-    keep, waived = PB.waive(["diversity: pool 1, pack 0", "C3: pool 1, pack 0"], gates, pre)
-    assert waived == ["diversity: pool 1, pack 0"] and keep == ["C3: pool 1, pack 0"]
-    # a violation inside the published items is never waived
-    keep, waived = PB.waive(["diversity: pool 1, pack 1"], {"diversity": {"pool": 1, "pack": 1}}, pre)
-    assert keep and not waived
-    # without a logged exclusion, or when the selectable pool still violates, the refusal stands
-    assert PB.waive(["diversity: pool 1, pack 0"], gates, None) == (["diversity: pool 1, pack 0"], [])
-    bad = {"gates": {"diversity": {"selectable_pass": False}}}
-    assert PB.waive(["diversity: pool 1, pack 0"], gates, bad)[1] == []
+    refusals, pre = ["diversity: pool 1, pack 0", "C3: pool 1, pack 0"], {"excluded": ["b"]}
+    pool = lambda patients: lambda: [{"case_id": c, "patient": p} for c, p in zip("abcd", patients)]
+    assert PB.waive(refusals, gates, pre, pool("1123")) == (["C3: pool 1, pack 0"], ["diversity: pool 1, pack 0"])
+    assert PB.waive(refusals, gates, pre, pool("1233")) == (refusals, []), "the twins are now two other candidates"
+    assert PB.waive(refusals, {"diversity": {"pool": 1, "pack": 1}}, pre, pool("1123")) == (refusals, []), "a published item"
+    assert PB.waive(refusals, gates, None, pool("1123")) == (refusals, []), "nothing was excluded"
+
+
+def test_a_candidate_that_breaks_an_item_gate_is_excluded_and_its_pool_violation_waived(monkeypatch):
+    from types import SimpleNamespace
+    import haenv.world.validation.invariants as INV
+    items = [{"case_id": c, "pack": "p4"} for c in ("PT-a", "PT-b", "PT-c")]
+    check = lambda it: ["report@-9: no applicable method record"] if it["case_id"] == "PT-b" else []
+    monkeypatch.setattr(PB, "_invariant_items", lambda pack, batch: items)
+    monkeypatch.setattr(INV, "diversity", lambda items: [])
+    monkeypatch.setattr(INV, "GATES", [SimpleNamespace(id="evidence_location", packs=("p4",), check=check)])
+    pre = PB.preselect("p4", "/batch", {})
+    assert pre["excluded"] == ["PT-b"] and pre["selectable_pass"]
+    assert pre["gates"]["evidence_location"]["pool_violations"] == ["PT-b: report@-9: no applicable method record"]
+    gates = {"evidence_location": {"pool": 1, "pack": 0, "ids_pool": ["PT-b"]}}
+    assert PB.waive(["evidence_location: pool 1, pack 0"], gates, pre) == ([], ["evidence_location: pool 1, pack 0"])
+    gates["evidence_location"]["ids_pool"] = ["PT-b", "PT-new"]
+    assert PB.waive(["evidence_location: pool 2, pack 0"], gates, pre)[0], "PT-new was never excluded"
+    assert PB.waive(["evidence_location: pool 1, pack 1"], {"evidence_location": {"pool": 1, "pack": 1}}, pre)[0]
+    monkeypatch.setattr(INV, "GATES", [SimpleNamespace(id="evidence_location", packs=("p4",), check=lambda it: [])])
+    assert PB.preselect("p4", "/batch", {}) is None, "a clean pool is untouched"
+
+
+def test_refused_patients_are_named_only_in_cells_the_pack_needs(tmp_path, monkeypatch):
+    import json
+    import haenv.p2.audit as A
+    plan = {"PT-1": ("bp_drop", "atypical_eligible"), "PT-2": ("raised", "ordinary"), "PT-3": ("raised", "ordinary"), "PT-4": ("rest", "ordinary")}
+    job = {"cases": [{"case_id": c, "latent": {"p2": {"tier": t, "cohort": k}}} for c, (t, k) in plan.items()]}
+    monkeypatch.setattr(A, "quota_cells", lambda n: {("bp_drop", "atypical_eligible"): 1, ("raised", "ordinary"): 1})
+    (tmp_path / "cases.jsonl").write_text(json.dumps({"case_id": "PT-2"}) + "\n")
+    assert PB.refused_in_short_cells(job, tmp_path, 50) == ["PT-1"], "PT-3 has a stand-in, PT-4's cell is not needed"
+    job["cases"] += [{"case_id": c, "latent": {"p2": {"tier": "raised", "cohort": "ordinary"}}} for c in ("PT-5", "PT-6")]
+    monkeypatch.setattr(A, "quota_cells", lambda n: {("raised", "ordinary"): 3})
+    assert PB.refused_in_short_cells(job, tmp_path, 100) == ["PT-3", "PT-5"], "one is there, two are missing"
+
+
+def test_an_unused_patient_of_the_cohort_takes_the_refused_place():
+    from tools.generation import p2_gen_job as G
+    old = lambda c: {"case_id": c, "raw": {"age_range": "70-79"}}
+    young = lambda c: {"case_id": c, "raw": {"age_range": "30-39"}}
+    order = [old("a"), young("b"), young("c"), old("d"), old("e")]
+    tiers = lambda: {("bp_drop", "atypical_eligible"): [order[0]], ("raised", "ordinary"): [order[1]]}
+    cells = tiers()
+    assert G._stand_in(cells, order, "a", {"a"}) == "d"
+    assert [[c["case_id"] for c in cs] for cs in cells.values()] == [["d"], ["b"]]
+    assert G._stand_in(tiers(), order, "a", {"a", "d"}) == "e", "a refused stand-in is passed over"
+    assert G._stand_in(tiers(), order[:2] + order[3:] + order[2:3], "b", {"b"}) == "c", "the older patients fit fewer places"
+    assert G._stand_in(tiers(), order[:2] + order[3:], "b", {"b"}) == "d"
+    assert G._stand_in(tiers(), order, "d", {"a", "d"}) is None, "it holds no place"
+    with pytest.raises(SystemExit, match="no unused atypical_eligible patient"):
+        G._stand_in(tiers(), order[:3], "a", {"a"})
+
+
+def test_a_stand_in_changes_no_other_plan():
+    import collections
+    import math
+    from haenv.world.validation import pack_size as PS
+    from tools.generation import p2_gen_job as G
+    n_pool = math.ceil(G.PLAN_FACTOR * PS.pool_n(50))
+    cases, _ = G.supply("", n_pool)
+    plans = G.make_plans(cases, n_pool)
+    cell = lambda p: (p["tier"], p["cohort"])
+    largest = collections.Counter(map(cell, plans.values())).most_common(1)[0][0]
+    first, second = [c for c in sorted(plans) if cell(plans[c]) == largest][:2]
+    one, two = G.make_plans(cases, n_pool, [first]), G.make_plans(cases, n_pool, [first, second])
+    (new,) = set(one) - set(plans)
+    assert cell(one[new]) == cell(plans[first])
+    assert {c: p for c, p in one.items() if c != new} == {c: p for c, p in plans.items() if c != first}
+    assert {c: p for c, p in two.items() if c in one} == {c: p for c, p in one.items() if c != second}, \
+        "a larger pack that needs a second one keeps the first"
+    third = next(c for c in sorted(plans) if cell(plans[c]) != largest and plans[c]["cohort"] == plans[first]["cohort"])
+    both, again = (G.make_plans(cases, n_pool, [first, third, *more]) for more in ([], [new]))
+    assert {c: p for c, p in again.items() if c in both} == {c: p for c, p in both.items() if c != new}, \
+        "a stand-in that passed keeps its place when another one is refused"
 
 
 def test_preselect_skips_fixed_selections():

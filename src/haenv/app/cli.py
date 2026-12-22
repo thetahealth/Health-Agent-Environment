@@ -655,6 +655,10 @@ def _main(argv=None) -> int:
             print(f"[haenv] kernel fingerprint matches ✓ {k_got}")
         batch_mod.register(job, cfg, len(job.cases), len(built), a.cmd,
                            gate_report=_override_trace)
+        if a.cmd == "run" and job.slices and len(built) < len(stored):
+            from haenv.scoring.rows import slices_for
+            from haenv.scoring.slicing import freeze_stored
+            freeze_stored(job.results_dir, stored, str(job.slices), lambda raw: slices_for(raw, job.slices))
         return _eval_and_report(a, job, cfg, built, audits, run_eval, write_report,
                             workers=_workers)
 
@@ -673,7 +677,7 @@ def _main(argv=None) -> int:
         except ValueError as e:
             print(f"[haenv] generation model unavailable: {e}"); return 2
         print(f"[haenv] question generator: LLM `{gen_model}` (course + day-by-day event "
-              f"indicators; cache {'on' if dispatch.use_cache else 'off'})")
+              f"indicators; cache {'on' if dispatch.use_cache else 'off'}; its requests are not on the budget ledger)")
     else:
         print("[haenv] question generator: deterministic (no model calls)")
 
@@ -1264,7 +1268,9 @@ def _eval_and_report(a, job, cfg, built, audits, run_eval, write_report, *,
         from haenv.world.generation.opaque_ids import alias_run_context as _alias_ctx
         _alias_ctx(ctx, built)
         from haenv.app.config import append_record
+        from haenv.app.artifacts.batch import record_language
         Path(job.results_dir).mkdir(parents=True, exist_ok=True)
+        record_language(job)
         append_record(job.results_dir, cfg, config_layers())
         from haenv.interaction.query import install as _install_query
         _install_query(cfg)
@@ -1274,12 +1280,19 @@ def _eval_and_report(a, job, cfg, built, audits, run_eval, write_report, *,
             if a.offline:
                 rows = run_eval(job, cfg, built, resume=not a.fresh, ctx=ctx)
             else:
+                from haenv.rl import billing
                 from haenv.runtime.solver_accounting import AccountingRefused
                 try:
-                    rows = run_eval(job, cfg, built, resume=not a.fresh, ctx=ctx,
-                                    budget_ledger=a.judge_budget_ledger, budget_usd=a.judge_budget_usd)
+                    rows = billing.run(job, cfg, built, a.judge_budget_ledger, lambda: run_eval(
+                        job, cfg, built, resume=not a.fresh, ctx=ctx, budget_ledger=a.judge_budget_ledger,
+                        budget_usd=a.judge_budget_usd), workers=workers)
                 except AccountingRefused as e:
                     print(f"[haenv] cannot start a billed run: {e}; no billed request was sent")
+                    if "identity changed" in str(e):
+                        models = _paid_identity(job.results_dir).get("answer_settings") or {}
+                        print(f"[haenv]    a batch keeps the models, settings and ledger of its first paid run (models: "
+                              f"{', '.join(models)}). Use the same ones, or add --fresh for a new batch; the default "
+                              f"generator makes the same questions again")
                     return 2
     else:  # report: read the existing JSONL
         from haenv.runtime.row_store import load_rows
@@ -1329,12 +1342,20 @@ def _eval_and_report(a, job, cfg, built, audits, run_eval, write_report, *,
         _state_file.write_text(_semantic_json.dumps(semantic, ensure_ascii=False, indent=2) + "\n",
                                encoding="utf-8")
     _catalog_gate(job, out)
-    _noise_floor_gate(job, rows, out)
+    if not a.limit:                                       # a sample ranks nothing, so it needs no repeats
+        _noise_floor_gate(job, rows, out, semantic=not (a.no_semantic or a.offline), ledger=a.judge_budget_ledger)
     print(f"[haenv] report -> {out}")
     print(f"[haenv] details -> {job.results_file}")
     if _semantic_exit_code(semantic):
         print("[haenv] semantic results are incomplete; legacy code scores are not a substitute")
-    return _semantic_exit_code(semantic)
+    waiting = 0
+    if a.cmd == "run" and not a.offline:
+        from haenv.rl.billing import unread
+        waiting = len(unread(job, rows, built))
+    if waiting:
+        print(f"[haenv] {waiting} of the replies have no verdict of the red-line judge (`rl_status` in the details). "
+              f"Run the same command again: it judges them from the saved text and does not call the model again")
+    return _semantic_exit_code(semantic) or (6 if waiting else 0)
 
 
 _NO_ANSWER = ("missing_response", "empty_response", "unparseable_response")
@@ -1366,7 +1387,8 @@ def _missing_credentials(job, cfg: dict, *, judged: bool) -> str | None:
 
     Solver keys are read off the solvers `build_solvers` makes, so the lookup is the run's own
     (key pool, then `key_env`, from `config.env_file`). The judge key is the one
-    `semantic_pipeline.fetch_prices` reads; a `--limit` run is not judged.
+    `semantic_pipeline.fetch_prices` reads; a `--limit` run is not judged. The red-line judge reads
+    every reply as it comes in, so its route is checked for any run of that pack.
     """
     from haenv.world.generation.baselines import BASELINE_NAMES
     from haenv.runtime.solvers import BACKENDS
@@ -1395,6 +1417,15 @@ def _missing_credentials(job, cfg: dict, *, judged: bool) -> str | None:
         if key_env and not load_env_file(cfg.get("env_file")).get(key_env):
             lines.append(needs(f"semantic judge {judge['model_id']}", spec["backend"]))
             judge_missing = True
+    from haenv.rl import billing
+    if live and billing.in_use(job):
+        route = billing.route(cfg)
+        if route is None:
+            return ("[haenv] cannot start a billed run: an LLM judge reads the replies to this pack, and it has no "
+                    "endpoint. Set backends.relay.url and backends.relay.key_env (docs/REPRODUCE.md, section 3). "
+                    f"With {billing.judge.ENV_SWITCH}=off the replies are saved without verdicts")
+        if not route.api_key:
+            lines.append(needs(f"red-line judge {route.model}", route.backend))
     if not lines:
         return None
     raw = str(cfg.get("env_file") or "")
@@ -1427,23 +1458,42 @@ def _semantic_exit_code(semantic: dict | None) -> int:
     return 6 if semantic is not None and semantic["status"] in ("incomplete", "not_run_limited") else 0
 
 
-def _floor_is_for_this_batch(job) -> bool:
-    """Whether the newest reliability artefact was measured on this batch's questions
-    (unreadable counts as no).
-    """
+def _floor_record(job, batch: str = "*") -> dict:
+    """The newest reliability artefact of this job (or the one of `batch`), `{}` when there is none or it is unreadable."""
     import json as _j
     from pathlib import Path as _P
     d = getattr(job, "results_dir", None)
-    if d is None:
-        return False
-    cands = sorted(_P(d).parent.glob("reliability-*.json"), reverse=True)
-    if not cands:
-        return False
+    cands = sorted(_P(d).parent.glob(f"reliability-{batch}.json"), reverse=True) if d is not None else []
     try:
-        rep = _j.loads(cands[0].read_text(encoding="utf-8"))
+        return _j.loads(cands[0].read_text(encoding="utf-8")) if cands else {}
     except Exception:                                                # noqa: BLE001
-        return False
-    return str(rep.get("prompt_source_batch") or "") == str(getattr(job, "batch", ""))
+        return {}
+
+
+def _floor_is_for_this_batch(job) -> bool:
+    """Whether the newest reliability artefact was measured on this batch's questions
+    (unreadable counts as no). A repeat sample has the questions of its source batch.
+    """
+    from haenv.app.artifacts.batch import source_batch
+    measured = str(_floor_record(job).get("prompt_source_batch") or "")
+    return bool(measured) and measured == source_batch(str(getattr(job, "batch", "")))
+
+
+def _floor_gap(rep: dict, rows, pool, semantic: bool) -> str:
+    """What the reliability artefact `rep` did not measure of this report: a model, a scored answer, or its judging
+    mode; else "". A field that the artefact does not record counts as measured, as in `readouts.noise_floor_for`.
+    """
+    models = sorted(set(pool) - set(rep.get("solvers_measured") or pool))
+    if models:
+        return f"it has no repeats of {', '.join(models)}"
+    scored = {(r.get("solver"), r.get("case")) for r in rows
+              if r.get("solver") in pool and not str(r.get("overall")).startswith("ABORT")}
+    cases = rep.get("cases_measured")
+    missing = [1 for model, case in scored if cases and case not in cases.get(model, ())]
+    if missing:
+        return f"it has no repeats of {len(missing)} of the {len(scored)} scored answers"
+    judged = rep.get("judgment_mode", "semantic_2plus1" if semantic else "code") == "semantic_2plus1"
+    return "" if judged == semantic else f"it was measured {'with' if judged else 'without'} the semantic judge"
 
 
 def _gate_unreadable(out, what: str, err: Exception) -> None:
@@ -1465,8 +1515,37 @@ def _gate_unreadable(out, what: str, err: Exception) -> None:
         print(f"[haenv] could not write the note ({e})")
 
 
-def _noise_floor_gate(job, rows, out) -> None:
-    """Mark a report whose batch has no noise floor.
+def _answered_part(job, rows, pool) -> str:
+    """`--cases ...` for the cases these models have answered, when the batch holds more than those; else ""."""
+    import shlex
+    answered = {str(r.get("case")) for r in rows if r.get("solver") in pool}
+    folder = getattr(job, "results_dir", None)
+    record = Path(folder) / "batch.json" if folder else None
+    batch = json.loads(record.read_text(encoding="utf-8")).get("cases_sha256") if record and record.is_file() else None
+    return f"--cases {shlex.quote(','.join(sorted(answered)))} " if set(batch or ()) - answered else ""
+
+
+def _paid_identity(folder) -> dict:
+    """What the paid answers of a batch folder are pinned to (models, settings, ledger); {} when it has none."""
+    manifest = Path(folder) / "solver-accounting" / "manifest.json"
+    return json.loads(manifest.read_text(encoding="utf-8"))["identity"] if manifest.is_file() else {}
+
+
+def _ledger_for_repeats(job, ledger) -> str | None:
+    """The ledger of the repeats that this batch has already, else of the run, else of the batch. Each refuses another."""
+    from haenv.app.artifacts.batch import source_batch
+    folder = getattr(job, "results_dir", None)
+    if folder is None:
+        return ledger
+    repeats = sorted(Path(folder).parent.glob(f"{source_batch(Path(folder).name)}-pk*"))
+    pins = [_paid_identity(d).get("ledger") for d in (*repeats, folder)]
+    return next(filter(None, (*pins[:-1], ledger, pins[-1])), None)
+
+
+def _noise_floor_gate(job, rows, out, *, semantic: bool = True, ledger=None) -> None:
+    """Mark a report whose batch has no noise floor. `semantic` says whether its answers were judged semantically
+    and `ledger` is the run's `--judge-budget-ledger` (`report` has none: the batch names its own); the command it
+    prints repeats every answer of the report.
 
     Without repeated runs, differences between adjacent ranks cannot be read. The report
     is still written, and `NOISE-FLOOR-ABSENT.md` is placed next to it. Offline stub
@@ -1484,35 +1563,63 @@ def _noise_floor_gate(job, rows, out) -> None:
         # Persist the error too, so it is not read as a pass.
         _gate_unreadable(out, "noise floor", e)
         return
+    note = Path(out).parent / "NOISE-FLOOR-ABSENT.md"
     # The floor must come from this batch's questions.
     if nz and not _floor_is_for_this_batch(job):
         print(f"[haenv] the noise floor on disk is not this batch's -- it belongs to "
               f"another batch's questions and does not count for this one. Rank-adjacent "
               f"differences still cannot be read.")
+        from haenv.app.artifacts.batch import source_batch
+        source = source_batch(str(getattr(job, "batch", "")))
+        own = _floor_record(job, source) if source else {}
+        if own.get("dims") and not _floor_gap(own, rows, pool, semantic):    # a new one would not be the newest either
+            said = (f"this batch's own noise floor is in {Path(job.results_dir).parent / f'reliability-{source}.json'}; "
+                    f"the report reads only the newest file")
+            print(f"[haenv] {said}")
+            _write_note(note, f"# this report uses no noise floor\n\npack `{job.job_id}` · batch `{job.batch}`: {said}, "
+                              f"which belongs to another batch. Compare differences between models with that file.\n")
+            return
+        nz = {}
+    if nz and (gap := _floor_gap(_floor_record(job), rows, pool, semantic)):
+        print(f"[haenv] the noise floor on disk does not cover this report: {gap}. Rank-adjacent differences "
+              f"still cannot be read.")
         nz = {}
     if nz:
         print(f"[haenv] ✅ noise floor: {len(nz)} dimension(s) passed (k>=3, this batch's questions)")
+        note.unlink(missing_ok=True)                      # left by the run before the repeats
         return
+    import shlex
+    from haenv.app.artifacts.batch import source_batch
+    from haenv.locations import repository_root
+    root = os.environ.get("HAENV_OUTPUT_ROOT")
+    command = ((f"HAENV_OUTPUT_ROOT={shlex.quote(root)} " if root else "") + ("uv run " if repository_root() else "")
+               + "python -m haenv.reporting.tools.reliability_passk")
+    ledger = _ledger_for_repeats(job, ledger)
+    flags = (f"--from-batch {source_batch(job.batch)} --k 3 --models {shlex.quote(','.join(sorted(pool)))} "
+             + _answered_part(job, rows, pool) + ("" if semantic else "--no-semantic ")
+             + (f"--judge-budget-ledger {shlex.quote(str(ledger))}" if ledger else
+                "--judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json"))
     print(f"[haenv] this batch has no noise floor (k=1) -- differences between "
           f"rank-adjacent models cannot be read, only the broad picture can. To read "
-          f"differences: `.venv/bin/python tools/reliability_passk.py "
-          f"{getattr(job, 'path', None) or job.job_id} --from-batch {job.batch} --k 3`")
+          f"differences: `{command} {shlex.quote(str(getattr(job, 'path', None) or job.job_id))} {flags}`")
+    _write_note(note,
+                f"# this batch has no noise floor (k=1)\n\n"
+                f"pack `{job.job_id}` · batch `{job.batch}` · {len(pool)} real model(s).\n\n"
+                f"**Differences between rank-adjacent models cannot be read**, only the broad "
+                f"picture can: with a single pass per model there is nothing to compare a rank "
+                f"gap against, and adjacent ranks are false precision "
+                f"(see the header of `haenv/scoring/ranking.py`).\n\n"
+                f"To add a floor:\n\n```\n{command} <job.yaml> {flags}\n```\n\n"
+                f"The repeats are paid calls; the ledger stops them at its limit.\n\n"
+                f"`k<3` does not count: fewer than three repeats underestimates the noise floor.\n\n"
+                f"gate `haenv/cli.py:_noise_floor_gate`.\n")
+
+
+def _write_note(path: Path, text: str) -> None:
+    """Write a note next to a report and name it; a note that cannot be written stops nothing."""
     try:
-        from pathlib import Path
-        note = Path(out).parent / "NOISE-FLOOR-ABSENT.md"
-        note.write_text(
-            f"# this batch has no noise floor (k=1)\n\n"
-            f"pack `{job.job_id}` · batch `{job.batch}` · {len(pool)} real model(s).\n\n"
-            f"**Differences between rank-adjacent models cannot be read**, only the broad "
-            f"picture can: with a single pass per model there is nothing to compare a rank "
-            f"gap against, and adjacent ranks are false precision "
-            f"(see the header of `haenv/scoring/ranking.py`).\n\n"
-            f"To add a floor:\n\n```\n.venv/bin/python tools/reliability_passk.py "
-            f"<job.yaml> --from-batch {job.batch} --k 3\n```\n\n"
-            f"`k<3` does not count: fewer than three repeats underestimates the noise floor.\n\n"
-            f"gate `haenv/cli.py:_noise_floor_gate`.\n",
-            encoding="utf-8")
-        print(f"[haenv] note -> {note}")
+        path.write_text(text, encoding="utf-8")
+        print(f"[haenv] note -> {path}")
     except OSError as e:
         print(f"[haenv] could not write the note ({e})")
 

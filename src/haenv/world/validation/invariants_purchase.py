@@ -77,19 +77,25 @@ def _user_text(wire: dict) -> str:
     return "\n".join(out)
 
 
-def dump(job_path: pathlib.Path, batch: pathlib.Path, out: pathlib.Path, only: set[str] | None = None) -> int:
-    """Write `out` (jsonl); return the number of cases."""
+def _open(job_path: pathlib.Path, batch: pathlib.Path) -> tuple:
+    """The job, its built cases and the run context of the production loop."""
     from haenv.app.job import load_job
     from haenv.app.artifacts.store import load_cases
     import haenv.app.artifacts.batch as batch_mod
-    import haenv.interaction.gated as G
     job_path, batch = pathlib.Path(job_path), pathlib.Path(batch)
     root = job_path.parent
     os.environ.setdefault("HAENV_OUTPUT_ROOT", str(root))
     job = load_job(job_path, root=root)
     job.batch, _ = batch_mod.resolve(root, job.task_type, job.job_id, fresh=False, batch=batch.name)
     built = load_cases(batch / "cases.jsonl")
-    ctx = _run_ctx(job, built)
+    return job, built, _run_ctx(job, built)
+
+
+def dump(job_path: pathlib.Path, batch: pathlib.Path, out: pathlib.Path, only: set[str] | None = None,
+         opened: tuple | None = None) -> int:
+    """Write `out` (jsonl); return the number of cases."""
+    import haenv.interaction.gated as G
+    job, built, ctx = opened or _open(job_path, batch)
     n = 0
     with open(out, "w", encoding="utf-8") as fh:
         for cid, raw in built.items():
@@ -133,14 +139,30 @@ def dump(job_path: pathlib.Path, batch: pathlib.Path, out: pathlib.Path, only: s
     return n
 
 
+#: the opened pool that the forked workers of `_dump_shards` read in place
+_OPENED: tuple | None = None
+
+
 def _dump_shard(args) -> int:
-    job_path, batch, part, only = args
-    if not only:
-        pathlib.Path(part).write_text("", encoding="utf-8")
-        return 0
+    part, only = args
+    return dump(None, None, part, only=only, opened=_OPENED)
+
+
+def _dump_shards(job_path, batch, tasks) -> None:
+    """Load the pool once, then fork one worker per shard. A pool of 600 diagnosis cases takes several GB; workers
+    that share it add little, workers that each load it need that much again."""
+    global _OPENED
+    import gc
     import logging
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor
     logging.disable(logging.CRITICAL)
-    return dump(job_path, batch, part, only=only)
+    _OPENED = _open(job_path, batch)
+    gc.collect()
+    gc.freeze()                     # the collector would write to every shared page
+    # an executor, not a Pool: it raises when a worker is killed, for example for lack of memory
+    with ProcessPoolExecutor(len(tasks), mp_context=mp.get_context("fork")) as pool:
+        list(pool.map(_dump_shard, tasks))
 
 
 def dump_parallel(job_path: pathlib.Path, batch: pathlib.Path, out: pathlib.Path, jobs: int = 1) -> int:
@@ -155,10 +177,15 @@ def dump_parallel(job_path: pathlib.Path, batch: pathlib.Path, out: pathlib.Path
         return dump(job_path, batch, out)
     parts = [out.with_name(f"{out.stem}.part{k}.jsonl") for k in range(jobs)]
     shards = [{c for c in ids if int(hashlib.sha256(c.encode()).hexdigest(), 16) % jobs == k} for k in range(jobs)]
-    with mp.get_context("fork").Pool(jobs) as pool:
-        pool.map(_dump_shard, [(job_path, batch, parts[k], shards[k]) for k in range(jobs)])
+    tasks = [(part, shard) for part, shard in zip(parts, shards) if shard]
+    # a process of its own: loading a job installs its plugin wrappers and sets the output root
+    loader = mp.get_context("fork").Process(target=_dump_shards, args=(job_path, batch, tasks))
+    loader.start()
+    loader.join()
+    if loader.exitcode:
+        raise RuntimeError(f"purchase workers failed (exit {loader.exitcode}); the traceback is above")
     lines = {}
-    for part in parts:
+    for part, _ in tasks:
         for line in open(part, encoding="utf-8"):
             cid = json.loads(line)["case_id"]
             if cid in lines:

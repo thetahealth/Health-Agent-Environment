@@ -1,4 +1,4 @@
-"""FHIR R4 REST projection of a single haenv tool session (stdlib only).
+"""FHIR R4B REST projection of a single haenv tool session (stdlib only).
 
 Day zero is 2000-01-01 unless an anchor is supplied. The public extension namespace
 is http://haenv.example/fhir/StructureDefinition/. `case-day` records the source
@@ -310,7 +310,7 @@ class FHIRServer(ThreadingHTTPServer):
                     if not any(p['name'] == key for p in r['searchParam']):
                         r['searchParam'].append({'name': key, 'type': typ})
         return {'resourceType': 'CapabilityStatement', 'status': 'active', 'date': DEFAULT_ANCHOR,
-                'kind': 'instance', 'fhirVersion': '4.0.1', 'format': ['json'],
+                'kind': 'instance', 'fhirVersion': '4.3.0', 'format': ['json'],
                 'implementation': {'description': 'Single synthetic question session; patient: Patient/'
                                     + _id(self.session.patient_id)},
                 'rest': [{'mode': 'server', 'resource': list(resources.values())}]}

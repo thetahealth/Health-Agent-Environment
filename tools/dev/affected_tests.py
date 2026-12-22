@@ -118,7 +118,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paths", nargs="*", help="changed source/test paths; default: git diff HEAD")
     parser.add_argument("--public", action="store_true", help="also select the exported public surface")
-    parser.add_argument("--run", action="store_true", help="run the selection with 64 workers")
+    parser.add_argument("--run", action="store_true", help="run the selection on every core, at most 64 workers")
     parser.add_argument("--base", default="HEAD", help="revision the changed paths are compared with")
     parser.add_argument("--allow-slow", action="store_true",
                         help="permit a selection that falls back to the whole test tree")
@@ -137,7 +137,8 @@ def main():
         return 0
     env = dict(os.environ, UV_NO_SYNC="1", UV_FROZEN="1",
                PYTHONPATH=os.pathsep.join(map(str, (ROOT / "src", ROOT, ROOT / "plugins"))))
-    command = [sys.executable, "-m", "pytest", *tests, "-n", "64", "--ff", "--durations=30"]
+    workers = str(min(64, os.cpu_count() or 1))
+    command = [sys.executable, "-m", "pytest", *tests, "-n", workers, "--ff", "--durations=30"]
     if args.public:
         command += ["-m", PUBLIC_MARKER]
     return subprocess.call(command, cwd=ROOT, env=env)

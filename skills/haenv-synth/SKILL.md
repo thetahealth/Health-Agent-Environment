@@ -66,15 +66,15 @@ thing that must never be mixed (`job.LATENT_REGISTRY` lists the keys):
 
 ```bash
 uv run python tools/generation/text_to_job.py \
-  --in benchmarks/raw_cases/joint_dx/rc-jd-*.md \
+  --in path/to/my-cases/*.md \
   --job-id my-job --task-type joint_dx \
   --gold text --input-kind retrospective \
   --out artifacts/derived/my-job.job.yaml
 ```
 
 What you get is an ordinary job file: build it like any other (section A), and the extracted gold
-rides along in its `_provenance` block. The CLI text-input path writes new jobs under the
-configured output root's `derived/`; fixed checked-in examples stay under `benchmarks/derived/`.
+rides along in its `_provenance` block. `haenv build` also takes the text itself (a file or a folder,
+with the same `--gold`) and writes the job under the configured output root's `derived/`.
 
 ### Four switches, each with a "what happens if you get it backwards"
 
@@ -83,7 +83,7 @@ configured output root's `derived/`; fixed checked-in examples stay under `bench
 | `--gold` (required) | `absent` discard / `text` transcribe / `llm` adjudicate / `clinician` physician-annotated | not having a default is deliberate -- where the gold standard comes from decides how trustworthy this batch is, and that should never be decided for you by a default. The `llm` tier flags it field by field and lists it separately in the batch summary |
 | `--input-kind` | `prospective` (default, strict tier) / `retrospective` | mis-declaring a prospective case as retrospective makes the extractor force-find an outcome in text that has none, and stamp `source_text` on it -- that's fabricated provenance |
 | `--cut-at <heading>` | truncates the input at that heading | our own raw case markdown has verifier-only sections; feeding the whole thing in means showing the extractor the answer |
-| `--extract-offline` | only allows replaying a fixture or an existing cache | this is the path for zero-cost reproduction; if neither is available it fails, it never goes online or falls back to an empty extraction (an empty `raw` would get padded by downstream defaults into a patient that doesn't come from this text) |
+| `--extract-offline` (of `haenv`, not of this script) | only allows replaying a fixture or an existing cache | this is the path for zero-cost reproduction; if neither is available it fails, it never goes online or falls back to an empty extraction (an empty `raw` would get padded by downstream defaults into a patient that doesn't come from this text) |
 
 The output carries a `_provenance` block, propagated all the way to the report -- "how many questions in this
 batch had a model-adjudicated gold standard" is a number in the report, not something you have to go

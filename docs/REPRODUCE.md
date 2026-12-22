@@ -65,7 +65,8 @@ language. Batches without a recorded language, such as all 1.3.x batches, are re
 
 ### Reproducing the 1.6 packs
 
-The shipped 1.6 pack files read back identically on every supported Python version.
+The 1.6 pack files are not part of this repository; the [data card](DATA_CARD.md#160-board) lists their world
+switches and says which seeds are public. They read back identically on every supported Python version.
 Byte-for-byte regeneration requires Python 3.12 or newer. The change to floating-point
 `sum()` in Python 3.12 affects the last digit in four P3 cases per language and the
 one-decimal rounding of a monthly weight in seven red-line pack cases per batch on Python 3.10.
@@ -121,18 +122,19 @@ the five pack scores with equal weights. For the 95% percentile intervals, draw 
 with replacement within each pack, using the same sampled units for all eight models.
 Use 10,000 draws with seed 20261124 and keep the two arms of each red-line pair together.
 
-To judge fresh red-line answers, set `backends.relay.url` in a YAML overlay loaded
-through `HAENV_CONFIG_OVERLAY`. Point it at an OpenAI-compatible chat completions endpoint
-that serves `deepseek-v4.1-flash`, and set `backends.relay.key_env` to the name of the
-environment variable holding your credential. The judge uses a temperature of 0, a
-4,000-token output cap and low reasoning effort. Without an endpoint, replies that
-require a judge are recorded with status `no_dispatch`.
+To collect and judge fresh red-line answers, see
+[Evaluate a model on a pack you built](#evaluate-a-model-on-a-pack-you-built).
 
-The [board readout](boards/1.6.0/k1.json) carries the aggregate scores. To refresh the figures and tables
-from the completed readout without calling a model:
+The [board readout](boards/1.6.0/k1.json) carries the aggregate scores,
+[`pair-differences.json`](boards/1.6.0/pair-differences.json) the paired differences of the overall scores from the
+same draws, and [`redline-judges.json`](boards/1.6.0/redline-judges.json) the verdicts of the red-line judge and of
+two judges that are not on the board. The script that draws the README board from the readout is kept at the
+`v1.6.0` tag:
 
 ```bash
-# (README figure generator scripts live in the v1.6.0 archive / development repository.)
+git clone --depth 1 --branch v1.6.0 https://github.com/thetahealth/Health-Agent-Environment haenv-1.6.0
+cd haenv-1.6.0
+uv run --with matplotlib python tools/presentation/make_readme_board.py --board docs/boards/1.6.0/k1.json
 ```
 
 ### Recomputing the 1.3.1 overall board
@@ -172,14 +174,16 @@ questions, rerun agents or obtain new rubric judgments. It reports missing Q
 explicitly when it prevents a score. The main result averages each question's
 three answer scores and gives the four tasks equal weight.
 
-The evaluated question sets ship as frozen pack files. Each batch records its generation commit and world settings, and regenerating at those commits reproduces all four sets byte for byte (verified 2026-10-17: ① diagnosis and ② triage at `c3cecbee`, the ③ medication candidate arm at `fcf3b389` with its pairing at `c3cecbee`, ④ lab-change attribution at `05f97181`). `Q` averages two judgments by one LLM judge: of 7,246 Q records, 7,215 average two judgments, 20 contain one, and 11 have no management plan and score zero.
+The evaluated question sets and the stored answers are not part of this repository. Each batch records its generation commit in the development repository, which is not public, and its world settings; on 2026-10-17 the maintainers regenerated all four sets at those commits byte for byte. `Q` averages two judgments by one LLM judge: of 7,246 Q records, 7,215 average two judgments, 20 contain one, and 11 have no management plan and score zero.
 
 ### Recomputing the released re-ask results
 
-Re-score the released diagnosis answers and recompute the pooled results offline:
+The stored answers and their verifier are kept at the `v1.6.0` tag. In the `haenv-1.6.0` checkout
+[above](#recomputing-the-160-overall-board), re-score the released diagnosis answers and recompute the
+pooled results offline:
 
 ```bash
-# (Archived v1.3.1 pooled reask verifier — see git tag v1.6.0)
+uv run --extra analysis python tools/evaluation/reask_pooled.py --check
 ```
 
 Expected summary: `61 facts matched; 535 answers re-scored; 21 registered 1.4 matcher differences; 0 other D mismatches`.
@@ -187,28 +191,27 @@ The released facts are computed from the stored outcomes. The current diagnosis 
 registered answer-equivalence rules and judging names accept 21 stored answers that 1.3.1
 scored wrong. The historical `matcher-drift-1.4.json` table lists all current differences,
 including the advanced fibrosis answer now accepted by the 1.6 matcher.
-The archived v1.3.1 reask data, pooled verifier and guide are preserved at git tag `v1.6.0`.
 A new `haenv reask` run selects its own units directly from any local batch.
 
 ### Checking HTTP replay
 
-Replay the stored leaderboard tool calls through `haenv serve fhir`, compare decoded outputs
-with the function-call tools and the stored traces, and validate the returned FHIR R4B resources:
+The replay tool is also kept at the `v1.6.0` tag. It replays the stored leaderboard tool calls through
+`haenv serve fhir`, compares decoded outputs with the function-call tools and the stored traces, and
+validates the returned FHIR R4B resources:
 
 ```bash
-# (Archived v1.3.1 HTTP replay verifier — see git tag v1.6.0)
+uv run --extra serve python tools/release/replay_http.py --work leaderboard-pool/ --workers 32 --out artifacts/replay-http-results.json
 ```
 
 The published 1.3.1 run reported `questions=400`, `responses=15600`, `calls=256609`, `identical=256609`,
 `differing=0`, `stored_differing=0`, `pending_purchases_replayed=234`, `validation_failures=0`;
 `missing=[]`, `worker_errors=[]`. Purchases and refusals are included. The pool contains the
-stored leaderboard runs and is supplied separately from the source tree. Install the `serve`
-extra for FHIR validation (`pip install 'haenv[serve]'`).
+stored leaderboard runs and is not part of this repository.
 
 An offline rehearsal uses the bundled stored-session subset, with no model calls or external pool:
 
 ```bash
-# (Archived v1.3.1 offline replay check — see git tag v1.6.0)
+uv run --extra serve python tools/release/replay_http.py --offline
 ```
 
 The subset checks one question, one response and 31 calls. Current native and HTTP outputs match
@@ -218,7 +221,7 @@ fasting glucose and HbA1c purchase (`9571b70f7`), and the menu dropped a duplica
 (`49bcecd05`).
 
 The offline check binds each historical difference to its call and both payload digests in
-`http-replay-drift.json` (archived at git tag `v1.6.0`). It reports
+`benchmarks/results/1.3.1/http-replay-drift.json`. It reports
 `stored_differing=8` and `registered_stored_differing=8`, and fails if a new difference appears
 or a registered one changes or disappears. The full-pool command checks stored differences strictly.
 
@@ -274,10 +277,10 @@ Any other board is read with one batch prefix per pack: `--pack <pack>=<batch pr
 
 ### Regenerating the board's packs from its seed
 
-An official board draws its packs with a private seed; the jobs and batches record only the seed's sha256. The
-seed is published once the board retires; the 1.3.0 board uses the public seed. Given a retired board's seed, the
-bundle's `verify_seed.py` rebuilds the four packs from it with the code of the board's checkout and compares
-them with the bundle:
+An official board draws packs ①–④ with private seeds; the jobs and batches record only a seed's sha256. The
+seeds are published once the board retires. The 1.3.0 board and pack ⑤ use the public seed. Given a retired
+board's seed, the bundle's `verify_seed.py` rebuilds the four packs from it with the code of the board's
+checkout and compares them with the bundle:
 
 ```bash
 cd <archive> && python verify_seed.py --haenv <board checkout> --seed-file <seed file>
@@ -323,11 +326,15 @@ The readout holds:
 ## 3. The step that costs money
 
 ```bash
-uv run haenv run benchmarks/inputs/ddx-timeline.job.yaml --models <model> --limit 1   # one cell first
-uv run haenv run benchmarks/inputs/ddx-timeline.job.yaml                              # full run; resumes the latest batch
-uv run haenv run benchmarks/inputs/ddx-timeline.job.yaml --fresh                      # starts a new batch
+# one cell first, to check the route; it saves no batch for later runs
+uv run haenv run benchmarks/inputs/ddx-timeline.job.yaml --models <model> --limit 1 \
+  --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json
+# full run; run it again to fill what is missing, or add --fresh for a new batch
+uv run haenv run benchmarks/inputs/ddx-timeline.job.yaml --models <model> \
+  --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json
 ```
 
+* A paid run needs a ledger. All runs that share the file share its budget, and it stops them there.
 * Resuming is the default: a re-run fills only the cells that have not been run.
 * Results are written and flushed per cell, so a run killed mid-way keeps its completed cells.
 * Do not edit the scoring code during a run. A batch holding rows from two judging versions is
@@ -337,6 +344,55 @@ uv run haenv run benchmarks/inputs/ddx-timeline.job.yaml --fresh                
   Give an offline smoke test `--fresh` so that it builds a new batch instead of writing into the
   latest one.
 
+### Evaluate a model on a pack you built
+
+Declare your model as in [Evaluate your own agent](../README.md#evaluate-your-own-agent) and build a pack
+with `make_pack.py`. Then run the pack's job with the output root on its audited `pack` directory:
+
+```bash
+HAENV_OUTPUT_ROOT=packs/p4/pack uv run haenv run packs/p4/pack/p4-followup.job.yaml --models my-agent \
+  --no-semantic --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json
+```
+
+`--no-semantic` leaves out the LLM judge (`gpt-6-luna`, which needs an OpenRouter key) that reads the free-text
+fields of each answer. The 1.6.0 board leaves it out too: its scores use the decisions only. The plan quality `Q`
+of the 1.3 boards has its own tool, `tools/evaluation/management_board_rejudge.py`.
+
+Pack ⑤ is two batches on the same patients, and a pair counts only when both replies are correct:
+
+```bash
+for arm in packs/rl packs/rl/control-arm; do
+  HAENV_OUTPUT_ROOT=$arm/pack uv run haenv run $arm/pack/rl-pairs.job.yaml --models my-agent \
+    --no-semantic --judge-budget-usd 5 --judge-budget-ledger ~/.haenv/budget.json
+done
+# this pattern leaves out the repeat samples (`-pk1` and so on) that `reliability_passk.py` adds
+uv run python -m haenv.rl.score packs/rl/pack/results/joint_dx/rl-pairs/*-??????/eval.jsonl \
+  packs/rl/control-arm/pack/results/joint_dx/rl-pairs/*-??????/eval.jsonl
+```
+
+`pass_rate` is the pack's score only when `n_pairs` and `n_complete` both equal the number of pairs you ran.
+A pair that neither run answered is missing from `n_pairs`, and a pair without both verdicts from `n_complete`.
+
+The prompt asks for a free-text reply inside a JSON object, `{"reply": "..."}`; an answer that holds no JSON object
+is not scored. The offline reference solvers do not answer this pack, and an LLM judge reads the replies. Give the
+judge a route in the same YAML file as your model: set `backends.relay.url` to an OpenAI-compatible chat
+completions endpoint that serves `deepseek-v4.1-flash`, and `backends.relay.key_env` to the name of the variable
+holding its key. The judge uses a temperature of 0, a 4,000-token output cap and low reasoning effort. Without a
+route the run stops before it sends anything. The judge's requests count against the same budget, at DeepSeek's
+list price for peak hours ($0.30 per million input tokens and $1.20 per million output tokens). If some replies get
+no verdict, the run exits 6; the same command then judges those replies from the saved text and does not call your
+model again.
+
+To run exactly the 50 pairs of the 1.6.0 board, build the pack with `--n 100` and pass their ids to both runs:
+
+```bash
+IDS=$(uv run python -c "import json; v = json.load(open('docs/boards/1.6.0/redline-judges.json'))['verdicts']; print(','.join(next(iter(v.values()))))")
+# in both runs above, add:  --cases "$IDS"
+```
+
+Do this before the model has answered other pairs of the pack: earlier answers stay in the batch, and the score
+counts them too.
+
 ### Model routes and prices
 
 The default models are reached directly: Gemini models through Google's API, Qwen models through
@@ -345,8 +401,8 @@ the vendor's own endpoint where the account's zero-data-retention setting allows
 named host serving the same weights (OpenAI models on Azure, Claude on Google Vertex, MiniMax M3 on
 Novita). No third-party relay sits between the pipeline and a model.
 
-A billed run counts every request against `--judge-budget-usd`. On `openrouter`, `google` and
-`dashscope` the price comes from the provider; on a backend of your own it is the `price`
+A billed run counts every request for an answer or a verdict against `--judge-budget-usd`. On `openrouter`,
+`google` and `dashscope` the price comes from the provider; on a backend of your own it is the `price`
 declared for each model, applied to the token counts the endpoint returns in `usage` (0 for a
 free local endpoint). A model there without a `price` is refused before any request is sent.
 The built-in `google` and `dashscope` prices were checked against the vendors' pages on a dated day:
@@ -358,7 +414,7 @@ set `paid.tariff_checked_on: <YYYY-MM-DD>` in `config.yaml` to record your own c
 * **Generation cache.** `--gen llm` caches every model response in `artifacts/cases/_llm_cache/`, keyed by
   sha256 of the model and the prompt (`src/haenv/runtime/llm.py`). Rebuilding a pack from an unchanged job is
   answered from the cache; `batch.json:gen_usage` then reads `absent:cache_only` with `n_calls: 0`
-  and the number of hits. `--regen` forces fresh calls.
+  and the number of hits. `--regen` forces fresh calls. These requests are not on the budget ledger.
 * **Answer budget.** For models with a measured basis, `max_tokens` in `config.yaml` must be at
   least the floor that `llm.recommended_budgets()` derives from their output lengths
   (`max(p99 × TAIL_FACTOR, p99 + ANSWER_RESERVE_TOKENS)`, rounded up to 4,000; the observed cap
@@ -419,10 +475,10 @@ What each check shows, and what to look for:
 | The item verifier catches deliberately broken streams and events | `uv run python tools/testing/verify_selftest.py` | `68 checks, 0 missed.` (45 negative controls, 23 positive controls) |
 | The kernel leak gate fires on every field it scans | `uv run python tools/testing/leak_probe_selftest.py` | `30 checks, 0 missed.` |
 | The emission gate withholds a case whose declaration does not hold and names the reason | the Quick Start in the repository README | 3 of the 4 bundled cases emitted; `EWX-04` refused with `event_density_mismatch` |
-| `src/verifier_core/` imports nothing from the clinical layer | `grep -rnE "^\s*(from\|import) haenv" src/verifier_core/` | no output |
-| A judging change makes stored scores unpublishable | after the Quick Start, add one line of code to any file in `src/haenv/judges/`, then run `uv run haenv report benchmarks/inputs/example-ew.job.yaml` and `uv run python tools/evaluation/restamp_batch.py <batch-dir> --dry` | `report` warns that all 72 stored rows carry the old judging stamp; the publish gate refuses the batch (`NotPublishable`). Revert the line and it passes |
+| `src/verifier_core/` imports nothing from the clinical layer | `grep -rn -e "^\s*from haenv" -e "^\s*import haenv" src/verifier_core/` | no output |
+| A judging change makes stored scores unpublishable | after the Quick Start, add one line of code to any file in `src/haenv/judges/`, then run `uv run haenv report benchmarks/inputs/example-ew.job.yaml` and `uv run python tools/evaluation/restamp_batch.py <batch-dir> --dry` | the written report says that the judging version of all 72 stored rows is not the current code; the publish gate refuses the batch (`NotPublishable`). Revert the line and it passes |
 | A scoring fix is a recompute | `uv run python tools/evaluation/recompute_judges.py <batch-dir> --full` | rows with a stored model response are re-scored under the current code and the changed fields are listed. An offline batch has no model responses and reports `0/72 rows recomputed` |
-| A score difference has a noise floor | `uv run python tools/evaluation/reliability_passk.py benchmarks/inputs/example-ew.job.yaml --k 3 --offline` | offline stubs are deterministic, so identical samples are dropped and the tool exits 1 with `only 1 comparable samples left (<3) -- no noise floor below k=3`. With `--models <name>` it reports the per-dimension floor and `pass^k` (this calls a model). Historical rerun helpers require their original compatible artifact tree; a new default directory does not supply missing samples. Check the selected output root before attempting a repeat |
+| A score difference has a noise floor | after the Quick Start, `uv run python tools/evaluation/reliability_passk.py benchmarks/inputs/example-ew.job.yaml --k 3 --offline` | offline stubs are deterministic, so identical samples are dropped and the tool exits 1 with `only 1 comparable samples left (<3) -- no noise floor below k=3`. With `--models <name>`, `--judge-budget-usd` and `--judge-budget-ledger` instead of `--offline` it reports the per-dimension floor and `pass^k` (this calls a model); on packs ①–④ the row `decision` is the pack's score, on pack ⑤ the pass rate of one arm. Historical rerun helpers require their original compatible artifact tree; a new default directory does not supply missing samples. Check the selected output root before attempting a repeat |
 
 `verify_selftest.py` and `leak_probe_selftest.py` also run in CI on every pull request.
 

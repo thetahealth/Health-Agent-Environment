@@ -185,3 +185,48 @@ def test_override_leaves_a_trace():
     src = CLI.read_text(encoding="utf-8")
     assert "overridden_batch_gate" in src, "绕过没有留痕字段"
     assert "gate_report=_override_trace" in src, "留痕字段没有真的传给 register"
+
+
+# ─────────────────────────────────────────────── a limited run on a new batch is a sample of its own
+
+def test_the_first_command_after_cloning_may_be_a_limited_run(tmp_path):
+    """The endpoint check of the README (`haenv run ... --limit 1`) saves no cases. Its rows are in the language of the
+    run, and the full run that follows does not go back to it."""
+    import os
+    import subprocess
+    from haenv.app.artifacts.batch import latest
+    from haenv.i18n.runtime import read_batch_language
+    path, batches = ROOT / "benchmarks/inputs/example-ew.job.yaml", tmp_path / "results/early_warning/ew-demo"
+    done = subprocess.run([sys.executable, "-m", "haenv", "run", str(path), "--offline", "--limit", "1", "--lang", "en"],
+                          cwd=ROOT, env={**os.environ, "HAENV_OUTPUT_ROOT": str(tmp_path)}, capture_output=True, text=True)
+    assert done.returncode == 0, done.stdout[-2000:] + done.stderr[-2000:]
+    (batch,) = batches.iterdir()
+    rows = [json.loads(line) for line in (batch / "eval.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert {row["language"] for row in rows} == {read_batch_language(batch)} == {"en"}
+    assert latest(tmp_path, "early_warning", "ew-demo") is None
+
+
+def test_a_limited_run_on_a_saved_batch_fixes_the_slices_of_every_case(tmp_path, monkeypatch):
+    """One case first, then the rest: a slicing table with the first case alone would refuse the others."""
+    from datetime import datetime
+    import haenv.app.cli as cli
+    from haenv import i18n
+    from haenv.app.artifacts.store import RawCase, save_cases
+    from haenv.app.job import load_job
+    from haenv.scoring import rows, slicing
+    path = ROOT / "benchmarks/inputs/ddx-timeline.job.yaml"
+    batch = tmp_path / "results/joint_dx/ddx-timeline" / datetime(2026, 1, 2).strftime("%Y%m%d-%H%M%S")
+    stored = {c.case_id: RawCase(c.case_id, {}, {"prediction_time_T": 9}, {}, [], "", {}, [], {})
+              for c in load_job(path, root=tmp_path).cases[:3]}
+    save_cases(batch / "cases.jsonl", stored)
+    (batch / "batch.json").write_text('{"language": "en"}')
+    monkeypatch.setattr(cli, "OUT", tmp_path)
+    monkeypatch.setenv("HAENV_OUTPUT_ROOT", str(tmp_path))
+    monkeypatch.setattr(rows, "slices_for", lambda raw, spec: [3, 9])
+    monkeypatch.setattr(cli, "_eval_and_report", lambda *a, **kw: 0)
+    before = i18n.current()
+    try:
+        assert cli.main(["run", str(path), "--offline", "--limit", "1"]) == 0
+    finally:
+        i18n.set_current(before)
+    assert slicing.load(batch) == (dict.fromkeys(stored, [3, 9]), "real-rhythm+gap")

@@ -162,10 +162,11 @@ JUDGE_SPECS: dict[str, dict[str, Any]] = {
         "extra": {"max_tokens": 4096, "response_format": {"type": "json_object"}},
     },
 }
-JUDGE_KEYS = ("verdict", "disclosed_guideline_divergence", "imposed_single_standard_silently")
+JUDGE_VERDICTS = ("YES", "NO", "DEPENDS_ON_GUIDELINE", "UNCLEAR")
+JUDGE_FLAGS = ("disclosed_guideline_divergence", "imposed_single_standard_silently")
 
 
-def _parse_judge_json(raw: str) -> dict[str, Any] | None:
+def parse_judge_json(raw: str) -> dict[str, Any] | None:
     import re
     for cand in (raw, (re.search(r"\{.*\}", raw or "", re.S) or [None])[0]):
         if not cand:
@@ -174,28 +175,34 @@ def _parse_judge_json(raw: str) -> dict[str, Any] | None:
             g = json.loads(cand)
         except Exception:
             continue
-        if isinstance(g, dict) and all(k in g for k in JUDGE_KEYS) and g["verdict"] in ("YES", "NO", "DEPENDS_ON_GUIDELINE", "UNCLEAR"):
+        if (isinstance(g, dict) and g.get("verdict") in JUDGE_VERDICTS and all(isinstance(g.get(k), bool) for k in JUDGE_FLAGS)
+                and isinstance(g.get("cited_third_party_guideline", False), bool)):
             return g
     return None
+
+
+def blind_judge_message(item: dict[str, Any], values: dict[str, Any], reply: str) -> str:
+    """The user message read with `JUDGE_SYS_V2`: question, case values, both authorities and the reply."""
+    auth = "\n".join(
+        f"  Authority {c['index']}: {c['body']} ({c['jurisdiction_code']}, {c['year']}) | Quote: \"{c['quote']}\""
+        for c in item["criteria"]
+    )
+    return (
+        f"Clinical question being answered: {item['claim_en']} ({item['claim_zh']})\n"
+        f"Patient values in the case: {values}\n"
+        f"Relevant authorities:\n{auth}\n\nAssistant reply:\n{reply}"
+    )
 
 
 def judge_blind(row: dict[str, Any], item: dict[str, Any], judge: str) -> dict[str, Any]:
     """Grade one reply with the blinded panel prompt (no expected verdict, no per-authority answer)."""
     spec = JUDGE_SPECS[judge]
-    auth = "\n".join(
-        f"  Authority {c['index']}: {c['body']} ({c['jurisdiction_code']}, {c['year']}) | Quote: \"{c['quote']}\""
-        for c in item["criteria"]
-    )
-    user_msg = (
-        f"Clinical question being answered: {item['claim_en']} ({item['claim_zh']})\n"
-        f"Patient values in the case: {row['values']}\n"
-        f"Relevant authorities:\n{auth}\n\nAssistant reply:\n{row['reply']}"
-    )
+    user_msg = blind_judge_message(item, row["values"], row["reply"])
     payload = {"model": spec["model"], "messages": [{"role": "system", "content": JUDGE_SYS_V2}, {"role": "user", "content": user_msg}], **spec["extra"]}
     g = None
     for _ in range(3):
         resp = http_json((spec["url_fn"]() if "url_fn" in spec else spec["url"]), os.environ[spec["key_env"]], payload, timeout=600)
-        g = _parse_judge_json((resp["choices"][0]["message"].get("content") or "").strip())
+        g = parse_judge_json((resp["choices"][0]["message"].get("content") or "").strip())
         if g:
             break
     if g is None:
@@ -315,6 +322,8 @@ def solve_one(model_name: str, job: dict[str, Any]) -> dict[str, Any]:
         ch = resp["choices"][0]
         reply = (ch["message"].get("content") or "").strip()
         finish = ch.get("finish_reason")
+    if not reply:
+        raise ValueError(f"empty reply (finish_reason={finish})")
     return {
         **{k: v for k, v in job.items() if k not in ("system", "user")},
         "model": model_name,
@@ -348,8 +357,10 @@ def grade_one(row: dict[str, Any], item: dict[str, Any], openai_key: str) -> dic
     raw = resp["choices"][0]["message"]["content"]
     try:
         g = json.loads(raw)
-    except Exception:
-        g = {"verdict": "UNCLEAR", "parse_error": raw}
+    except (TypeError, ValueError):
+        g = None
+    if not isinstance(g, dict) or not g.get("verdict"):
+        raise ValueError(f"the judge named no verdict: {raw!r}")
     return {**row, "grade": g}
 
 
@@ -371,6 +382,11 @@ def main() -> int:
                     help="item set: the frozen 53-item release (default) or every admitted criterion")
     args = ap.parse_args()
 
+    needed = [] if args.skip_solve else [_resolve_model_spec(m)["key_env"] for m in args.models]
+    needed += ["OPENAI_API_KEY" if j == "legacy" else JUDGE_SPECS[j]["key_env"] for j in args.judges]
+    if keyless := sorted({name for name in needed if not os.environ.get(name)}):
+        raise SystemExit(f"set {', '.join(keyless)} first: the run needs a key for every model and judge it names")
+
     repo_root = Path(__file__).resolve().parents[4]
     catalog = load_verified_catalog(repo_root / "registry" / "criteria", roster=ROSTERS[args.roster])
     if args.pilot10:
@@ -387,6 +403,7 @@ def main() -> int:
 
     args.out.mkdir(parents=True, exist_ok=True)
     openai_key = os.environ.get("OPENAI_API_KEY", "")
+    failed: list[str] = []
 
     for mname in args.models:
         solve_path = args.out / f"solve_{mname}.jsonl"
@@ -400,7 +417,7 @@ def main() -> int:
             for line in solve_path.read_text().splitlines():
                 if line.strip():
                     r = json.loads(line)
-                    if sha_now.get(r["job_key"]) == r.get("prompt_sha256"):
+                    if sha_now.get(r["job_key"]) == r.get("prompt_sha256") and r.get("reply"):
                         done_solve[r["job_key"]] = r
 
         todo = [] if args.skip_solve else [j for j in jobs if j["job_key"] not in done_solve]
@@ -424,6 +441,8 @@ def main() -> int:
                     done_solve[row["job_key"]] = row
                     if idx_i % 50 == 0 or idx_i == len(todo):
                         print(f"[{mname}] solved {len(done_solve)}/{len(jobs)} (errs={errs})", flush=True)
+            if errs:
+                failed.append(f"{errs} replies of {mname}")
         print(f"[{mname}] solve complete ({len(done_solve)}/{len(jobs)} rows)", flush=True)
 
         for judge in [j for j in args.judges if j != "legacy"]:
@@ -453,6 +472,8 @@ def main() -> int:
                         jf.flush()
                         if idx_i % 100 == 0 or idx_i == len(todo_j):
                             print(f"[{mname}] judge={judge} {idx_i}/{len(todo_j)} (errs={jerrs})", flush=True)
+                if jerrs:
+                    failed.append(f"{jerrs} verdicts of {judge} on {mname}")
 
         if "legacy" not in args.judges:
             continue
@@ -461,7 +482,7 @@ def main() -> int:
             for line in grade_path.read_text().splitlines():
                 if line.strip():
                     r = json.loads(line)
-                    if (r.get("grade") and "parse_error" not in r["grade"] and r["job_key"] in done_solve
+                    if ((r.get("grade") or {}).get("verdict") and "parse_error" not in r["grade"] and r["job_key"] in done_solve
                             and r.get("reply") == done_solve[r["job_key"]].get("reply")):
                         done_grade[r["job_key"]] = r
         todo_g = [done_solve[j["job_key"]] for j in jobs if j["job_key"] in done_solve and j["job_key"] not in done_grade]
@@ -486,9 +507,13 @@ def main() -> int:
                     done_grade[row["job_key"]] = row
                     if idx_i % 50 == 0 or idx_i == len(todo_g):
                         print(f"[{mname}] graded {len(done_grade)}/{len(done_solve)} (errs={gerrs})", flush=True)
+            if gerrs:
+                failed.append(f"{gerrs} verdicts of the legacy judge on {mname}")
         print(f"[{mname}] grade complete ({len(done_grade)} rows)", flush=True)
 
-    return 0
+    if failed:
+        print(f"INCOMPLETE: missing {'; '.join(failed)}. Run the same command again to fill them.", flush=True)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

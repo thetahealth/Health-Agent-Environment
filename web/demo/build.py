@@ -23,6 +23,7 @@ import argparse
 import json
 import os
 import pathlib
+import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 TPL = HERE / "_template.html"
@@ -34,6 +35,8 @@ OUT = HERE / "index.html"
 #: The board shown in the third act (`export_board.py`, from the board readout).
 BOARD = HERE / "board.json"
 READOUT = HERE.parent.parent / "docs/boards/1.6.0/k1.json"
+#: The package version shown on the page, read as text: Python 3.10 has no TOML reader.
+PYPROJECT = HERE.parent.parent / "pyproject.toml"
 #: English display text for the case's Chinese strings (`translate_en.py`); optional.
 TR = HERE / "translations.en.json"
 
@@ -50,12 +53,12 @@ def main(argv: list[str] | None = None) -> int:
     out = args.out
     if args.draft_readout and HERE.parent.parent in out.resolve().parents:
         parser.error("draft previews need --out outside the repository")
-    for p in (TPL, DATA, GEN, BOARD, READOUT):
+    for p in (TPL, DATA, GEN, BOARD, READOUT, PYPROJECT):
         if not p.is_file():
             print(f"missing {p.relative_to(HERE.parent.parent)}")
             return 2
     tpl = TPL.read_text(encoding="utf-8")
-    for slot in ("__DATA__", "__GEN__", "__TR__", "__BOARD__"):
+    for slot in ("__DATA__", "__GEN__", "__TR__", "__BOARD__", "__VERSION__"):
         if slot not in tpl:
             print(f"the template has no `{slot}` placeholder; the page would be an empty shell")
             return 2
@@ -81,7 +84,9 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("a pending board must not contain scores")
     board_data["current_readout"] = readout
     board = json.dumps(board_data, ensure_ascii=False, indent=1)
-    html = (BANNER + tpl.replace("__GEN__", gen)
+    version = re.search(r'(?m)^version = "([^"]+)"$', PYPROJECT.read_text(encoding="utf-8"))[1]
+    html = (BANNER + tpl.replace("__VERSION__", version)
+            .replace("__GEN__", gen)
             .replace("__TR__", tr.replace("</", "<\\/"))
             .replace("__BOARD__", board.replace("</", "<\\/"))
             .replace("__DATA__", raw.replace("</", "<\\/")))

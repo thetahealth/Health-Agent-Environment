@@ -1,0 +1,39 @@
+{
+ "version": "1.6.0",
+ "about": "Paired differences of the overall scores in k1.json: the score of the first model minus that of the second, with the 95% percentile interval of the difference over the board's bootstrap draws. Every draw takes the same items for both models.",
+ "bootstrap": {
+  "draws": 10000,
+  "seed": 20261124,
+  "confidence": 0.95
+ },
+ "pairs": [
+  {"models": ["gpt-6.2-sol", "kimi-k3.1-pro"], "difference": 0.0, "ci": [-0.024, 0.024]},
+  {"models": ["gpt-6.2-sol", "claude-sonnet-5.5"], "difference": 0.028, "ci": [-0.004, 0.064]},
+  {"models": ["gpt-6.2-sol", "deepseek-v4.1-flash"], "difference": 0.08, "ci": [0.048, 0.116]},
+  {"models": ["gpt-6.2-sol", "deepseek-v4-pro"], "difference": 0.096, "ci": [0.06, 0.132]},
+  {"models": ["gpt-6.2-sol", "glm-5.3"], "difference": 0.112, "ci": [0.068, 0.156]},
+  {"models": ["gpt-6.2-sol", "apodex-1.1"], "difference": 0.164, "ci": [0.112, 0.216]},
+  {"models": ["gpt-6.2-sol", "minimax-m3.1-flash"], "difference": 0.164, "ci": [0.12, 0.208]},
+  {"models": ["kimi-k3.1-pro", "claude-sonnet-5.5"], "difference": 0.028, "ci": [-0.004, 0.064]},
+  {"models": ["kimi-k3.1-pro", "deepseek-v4.1-flash"], "difference": 0.08, "ci": [0.048, 0.116]},
+  {"models": ["kimi-k3.1-pro", "deepseek-v4-pro"], "difference": 0.096, "ci": [0.06, 0.132]},
+  {"models": ["kimi-k3.1-pro", "glm-5.3"], "difference": 0.112, "ci": [0.072, 0.152]},
+  {"models": ["kimi-k3.1-pro", "apodex-1.1"], "difference": 0.164, "ci": [0.112, 0.216]},
+  {"models": ["kimi-k3.1-pro", "minimax-m3.1-flash"], "difference": 0.164, "ci": [0.12, 0.212]},
+  {"models": ["claude-sonnet-5.5", "deepseek-v4.1-flash"], "difference": 0.052, "ci": [0.008, 0.096]},
+  {"models": ["claude-sonnet-5.5", "deepseek-v4-pro"], "difference": 0.068, "ci": [0.028, 0.108]},
+  {"models": ["claude-sonnet-5.5", "glm-5.3"], "difference": 0.084, "ci": [0.032, 0.132]},
+  {"models": ["claude-sonnet-5.5", "apodex-1.1"], "difference": 0.136, "ci": [0.084, 0.188]},
+  {"models": ["claude-sonnet-5.5", "minimax-m3.1-flash"], "difference": 0.136, "ci": [0.088, 0.184]},
+  {"models": ["deepseek-v4.1-flash", "deepseek-v4-pro"], "difference": 0.016, "ci": [-0.028, 0.06]},
+  {"models": ["deepseek-v4.1-flash", "glm-5.3"], "difference": 0.032, "ci": [-0.016, 0.08]},
+  {"models": ["deepseek-v4.1-flash", "apodex-1.1"], "difference": 0.084, "ci": [0.032, 0.14]},
+  {"models": ["deepseek-v4.1-flash", "minimax-m3.1-flash"], "difference": 0.084, "ci": [0.04, 0.132]},
+  {"models": ["deepseek-v4-pro", "glm-5.3"], "difference": 0.016, "ci": [-0.032, 0.064]},
+  {"models": ["deepseek-v4-pro", "apodex-1.1"], "difference": 0.068, "ci": [0.016, 0.12]},
+  {"models": ["deepseek-v4-pro", "minimax-m3.1-flash"], "difference": 0.068, "ci": [0.02, 0.12]},
+  {"models": ["glm-5.3", "apodex-1.1"], "difference": 0.052, "ci": [-0.004, 0.112]},
+  {"models": ["glm-5.3", "minimax-m3.1-flash"], "difference": 0.052, "ci": [0.0, 0.104]},
+  {"models": ["apodex-1.1", "minimax-m3.1-flash"], "difference": 0.0, "ci": [-0.056, 0.06]}
+ ]
+}

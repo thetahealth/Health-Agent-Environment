@@ -179,9 +179,26 @@ def atypical_eligible(c: dict) -> bool:
     return _age_lo(c) >= 65 or _diabetic(c)
 
 
-def make_plans(cases: list[dict], n_pool: int) -> dict:
-    from haenv.p2 import rules as R
-    tab = R.table()
+def _stand_in(by_tier: dict, order: list[dict], cid: str, refused) -> str | None:
+    """Give the place of the refused patient `cid` to the next unused patient of its cohort: the newcomer's id, or
+    None when `cid` holds no place. An ordinary place takes an atypical-eligible patient only when no other is left."""
+    dealt = {c["case_id"] for cs in by_tier.values() for c in cs}
+    spare = [c for c in order if c["case_id"] not in dealt and c["case_id"] not in refused]
+    for (t, cohort), cs in by_tier.items():
+        for k, c in enumerate(cs):
+            if c["case_id"] == cid:
+                fits = list(filter(atypical_eligible, spare)) if cohort == "atypical_eligible" else sorted(spare, key=atypical_eligible)
+                if not fits:
+                    raise SystemExit(f"[pack] p2: no unused {cohort} patient is left for tier {t}")
+                cs[k] = fits[0]
+                return fits[0]["case_id"]
+    return None
+
+
+def make_plans(cases: list[dict], n_pool: int, refused=()) -> dict:
+    """{case id: plan} of the pool. A stand-in for a refused patient is planned on its own, in the order of `refused`:
+    every other patient keeps its plan, and an earlier stand-in does not change when a later one is refused or a larger
+    pack needs more."""
     from haenv.p2.audit import quota_cells
     cells = quota_cells(n_pool)
     order = sorted(cases, key=lambda c: u01("p2-deal", c["case_id"]))
@@ -191,13 +208,26 @@ def make_plans(cases: list[dict], n_pool: int) -> dict:
     chosen = reserved[:need]
     used = {c["case_id"] for c in chosen}
     ordinary = [c for c in order if c["case_id"] not in used][:n_pool - need]
-    plans = {}
     by_tier = collections.defaultdict(list)
     for cohort, patients in (("atypical_eligible", chosen), ("ordinary", ordinary)):
         labels = sorted(((k + 0.5) / n, u01("p2-tier", t, cohort), t)
                         for (t, c), n in cells.items() if c == cohort for k in range(n))
         for c, (_, _, t) in zip(patients, labels):
             by_tier[t, cohort].append(c)
+    plans = plan_items(by_tier, cases)
+    for k, cid in enumerate(refused, 1):
+        new = _stand_in(by_tier, order, cid, set(refused[:k]))
+        if new:
+            del plans[cid]
+            plans[new] = plan_items(by_tier, cases)[new]
+    return plans
+
+
+def plan_items(by_tier: dict, cases: list[dict]) -> dict:
+    """The plan of every patient of the tier x cohort cells `by_tier`."""
+    from haenv.p2 import rules as R
+    tab = R.table()
+    plans = {}
     for (t, cohort), cs in by_tier.items():
         strata = [s for s in tab["strata"][t] if s != "atypical"]
         if cohort == "atypical_eligible" and "atypical" in tab["strata"][t]:
@@ -347,12 +377,12 @@ def world_case(case: dict, plan: dict) -> dict:
     return c
 
 
-def build(n: int, seed: str) -> tuple[str, dict]:
+def build(n: int, seed: str, refused=()) -> tuple[str, dict]:
     from haenv.p2.reading import config as reading_config, enabled as reading_enabled
     factor = reading_config()["coverage"]["candidate_pool_factor"] if reading_enabled() else PLAN_FACTOR
     n_pool = math.ceil(factor * PS.pool_n(n))
     cases, st = supply(seed, n_pool)
-    plans = make_plans(cases, n_pool)
+    plans = make_plans(cases, n_pool, refused)
     kept = [world_case(c, plans[c["case_id"]]) for c in cases if c["case_id"] in plans]
     head = CANARY.block().splitlines() + [
         "# Generated file -- do not edit by hand. Rebuild: python tools/generation/p2_gen_job.py",
@@ -370,7 +400,8 @@ def build(n: int, seed: str) -> tuple[str, dict]:
                             "table_sha16": table_sha16(), "supply": st,
                             "instances": ("seed window (haenv.pack_size.variant_base), W6" if st["window_base"]
                                           else "ddx-workup copies + top-up variants (public seed)"),
-                            "alloc_sha16": hashlib.sha256(json.dumps(plans, sort_keys=True).encode()).hexdigest()[:16]},
+                            "alloc_sha16": hashlib.sha256(json.dumps(plans, sort_keys=True).encode()).hexdigest()[:16],
+                            **({"replaced": sorted(refused)} if refused else {})},
             "cases": kept}
     buf = io.StringIO()
     yaml.safe_dump(body, buf, allow_unicode=True, sort_keys=False, width=120)
@@ -387,12 +418,14 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--background", choices=("on", "off"), default=None, help="background layer (default on; env HAENV_P2_BACKGROUND)")
+    ap.add_argument("--replace", default="", metavar="IDS",
+                    help="comma-separated patients that a build of this job refused, oldest first: unused patients take their places")
     a = ap.parse_args(argv)
     if a.background:
         import os
         os.environ["HAENV_P2_BACKGROUND"] = a.background
     seed = PS.cli_seed(a.seed)
-    txt, st = build(a.n, seed)
+    txt, st = build(a.n, seed, [c for c in a.replace.split(",") if c])
     out = pathlib.Path(a.out)
     if a.check:
         same = out.is_file() and out.read_text(encoding="utf-8") == txt

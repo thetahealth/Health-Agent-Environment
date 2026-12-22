@@ -376,7 +376,7 @@ body.world .goldrow .gold-ans{filter:none;transition:filter .25s}
 .term .th button:hover{color:var(--foreground);border-color:var(--foreground)}
 .term pre{margin:0;padding:15px 16px;font:12.5px/1.75 var(--mono);overflow-x:auto;color:var(--foreground)}
 .term pre .pr{color:var(--accent);user-select:none}
-.term .out{border-top:1px solid var(--border);color:var(--muted-fg);background:var(--card)}
+.term .out{border-top:1px solid var(--border);color:var(--muted-fg);background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* archived board auxiliary styles */
 .colhead{font-size:13px;font-weight:600;padding:0 0 4px;min-height:42px}
@@ -497,6 +497,7 @@ footer a{text-decoration:none} footer a:hover{color:var(--foreground)}
 const D = JSON.parse(document.getElementById("haenv-data").textContent);
 const BD = JSON.parse(document.getElementById("haenv-board").textContent);
 const CURRENT_BOARD = BD.current_readout;
+const PACKAGE_VERSION = "__VERSION__";
 const TR = (JSON.parse(document.getElementById("haenv-tr").textContent || "{}") || {}).entries || {};
 const G = globalThis.HaenvGen, K = D.kernel;
 const $ = (s, r) => (r || document).querySelector(s);
@@ -533,7 +534,7 @@ en: {
   viewAgent: "Agent view", viewWorld: "Ground truth",
   heroKicker: "HAEnv",
   heroH1: "Health Agent Environment",
-  heroLede: "A synthetic-patient benchmark for health agents. Each case is generated from an underlying clinical course; models see only pre-visit records, and ground truth is scored directly by code.",
+  heroLede: "A synthetic-patient benchmark for health agents. Each case is generated from an underlying clinical course; models see only pre-visit records. Code scores their decisions against the ground truth; an LLM judge grades the free-text replies of the red-line pack.",
   ctaQuick: "Quick start", ctaBoard: v => v + " leaderboard", copied: "Copied",
   stagePatient: "Patient", stageOutcome: "Outcome", playStart: "Play timeline", playPause: "Pause",
   goldFixed: "Ground truth", sideAtVisit: d => "At visit · day " + d,
@@ -574,7 +575,7 @@ en: {
   releaseBoardData: "Board data",
   lbRank: "#", lbOverall: "Overall score",
   lb_m2: "Diagnosis", lb_p2: "Triage", lb_p3: "Medication", lb_p4: "Lab change", lb_rl: "Red line",
-  lbNote160: "Scores are the share of correct decisions; a red-line pair counts only when both replies are correct. Intervals are 95% paired bootstrap; overlapping intervals do not establish an order.",
+  lbNote160: "Scores are the share of correct decisions; a red-line pair counts only when both replies are correct. Bars are 95% paired bootstrap intervals of single scores; to compare two models, use the intervals of their differences linked in the README. Code scores the first four packs. Red-line replies are graded by deepseek-v4.1-flash, which is also on the board; two judges that are not on the board graded them again (see the README).",
   pk_rl: "Red-line vigilance",
   act: n => "0" + n,
   a1H: "Build a patient",
@@ -751,7 +752,7 @@ zh: {
   viewAgent: "模型视角", viewWorld: "完整病程",
   heroKicker: "HAEnv",
   heroH1: "Health Agent Environment",
-  heroLede: "面向健康智能体的合成病人评测环境。每个病例由底层病程生成，模型只看就诊前病历，标准答案由代码直接判定。",
+  heroLede: "面向健康智能体的合成病人评测环境。每个病例由底层病程生成，模型只看就诊前病历。临床决定由代码对照标准答案判定，红线题包的自由文本回答由 LLM 裁判判分。",
   ctaQuick: "快速开始", ctaBoard: v => v + " 榜单", copied: "已复制",
   stagePatient: "病人", stageOutcome: "结局", playStart: "播放病程", playPause: "暂停",
   goldFixed: "标准答案", sideAtVisit: d => "本次就诊 · 第 " + d + " 天",
@@ -792,7 +793,7 @@ zh: {
   releaseBoardData: "榜单数据",
   lbRank: "#", lbOverall: "总分",
   lb_m2: "限额诊断", lb_p2: "分诊", lb_p3: "用药调整", lb_p4: "化验归因", lb_rl: "红线识别",
-  lbNote160: "分数为临床决定正确率；红线题为成对病例，需成对全对才计分。横线为 95% 置信区间（配对自助法），区间重叠时不区分先后。",
+  lbNote160: "分数为临床决定正确率；红线题为成对病例，需成对全对才计分。横线为单个分数的 95% 置信区间（配对自助法）；要比较两个模型，请看 README 所附的分差区间。前四包由代码判分；红线回答由 deepseek-v4.1-flash 判分，它自己也在榜上，另有两个榜外裁判复核（见 README）。",
   pk_rl: "红线识别",
   act: n => "0" + n,
   a1H: "造一个病人",
@@ -971,7 +972,7 @@ en: {
     + "<p>A patient production would refuse is not drawn. The page re-applies the gate's checks to the course it computed: the weight range and the weekly limit (<code>max_weekly_delta</code> × 1.05) on the course, the declared start and lowest weights (±0.5 kg), the outcome the label rule reads, and the condition × drug pair in <code>registry/drug_indications.yaml</code>. The dose follows that pair's ladder with <code>med_course.dose_course</code>.</p>"
     + "<p>Missed weigh-ins, scale noise and copied readings use each patient's fixed random layer, so the same seed always produces the same record. They change the record only; the course and the ground truth stay as generated. The regain rule reads a 7-reading centred median and needs a rise of at least 5% of the weight lost (at least 0.75 kg) that lasts 8 weeks.</p>"
     + "<p>Build the same patient from the command line with <code>haenv build &lt;job.yaml&gt; --gen deterministic</code>.</p>",
-  tech2: (ids) => "<p>Build a pack: <code>python tools/make_pack.py --pack {m2|p2|p3|p4|rl} --n 50 --out &lt;dir&gt;</code>. The command runs the shared audit. Default parameters give example packs; the evaluated sets ship as frozen pack files and are reproduced byte for byte at the generation commit each batch records.</p><p>Shown items: " + ids + ". Pack ④ is the 1.3.0 board item used in the two first-answer tool-call sequences. Each mark is a stored tool call; a diamond marks the first return of decisive evidence.</p>",
+  tech2: (ids) => "<p>Build a pack: <code>uv run --with scikit-learn --with joblib python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4</code>. <code>--pack</code> takes <code>m2</code>, <code>p2</code>, <code>p3</code>, <code>p4</code> or <code>rl</code>. The command runs the shared audit. Default parameters give example packs; <code>docs/DATA_CARD.md</code> lists the settings of the 1.6.0 board's packs.</p><p>Shown items: " + ids + ". Pack ④ is the 1.3.0 board item used in the two first-answer tool-call sequences. Each mark is a stored tool call; a diamond marks the first return of decisive evidence.</p>",
   tech3: boot => "<p>The 1.6.0 board evaluates the ranked models in English with one answer per item and 50 items per pack, scoring each pack by the share of correct decisions and averaging all five packs equally. Paired item-cluster bootstrap draws give the overall and pack intervals.</p><p>Historical boards (1.3.x) used k3 mean <code>S = G·D·(1+Q)/2</code> across three answers with " + boot + " paired bootstrap draws. <code>web/demo/export_board.py</code> copies released scores, intervals, ranks, profiles and adjacent differences.</p>",
 },
 zh: {
@@ -979,7 +980,7 @@ zh: {
     + "<p>正式生成器会拒收的病人不画出来。页面对自己算出的病程重做一遍闸门检查：病程上的体重范围与每周上限（<code>max_weekly_delta</code> × 1.05）、声明的起始与最低体重（±0.5 kg）、判定规则读出的结局，以及疾病 × 药物在 <code>registry/drug_indications.yaml</code> 里的登记。剂量沿该登记的阶梯，由 <code>med_course.dose_course</code> 生成。</p>"
     + "<p>漏称、秤噪声和照抄都取自每个病人固定的随机层，同一个种子总是生成同一份病历。它们只改病历，病程和金标保持不变。判定反弹时取 7 个读数的居中中位数，要求回升至少达到减重量的 5%（且不少于 0.75 kg），并持续 8 周。</p>"
     + "<p>在命令行造同一个病人：<code>haenv build &lt;job.yaml&gt; --gen deterministic</code>。</p>",
-  tech2: (ids) => "<p>生成题包：<code>python tools/make_pack.py --pack {m2|p2|p3|p4|rl} --n 50 --out &lt;dir&gt;</code>。命令会跑共享审计。用默认参数得到的是示例包；评测题集以冻结题包文件发布，在各批次记录的生成提交上可逐字节复现。</p><p>展示样题：" + ids + "。题包 ④ 与两条首次作答轨迹是 1.3.0 的榜题。每个标记是已记录的工具调用，菱形表示决定性证据首次返回。</p>",
+  tech2: (ids) => "<p>生成题包：<code>uv run --with scikit-learn --with joblib python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4</code>。<code>--pack</code> 可取 <code>m2</code>、<code>p2</code>、<code>p3</code>、<code>p4</code> 或 <code>rl</code>。命令会跑共享审计。用默认参数得到的是示例包；1.6.0 榜单题包的生成设置见 <code>docs/DATA_CARD.md</code>。</p><p>展示样题：" + ids + "。题包 ④ 与两条首次作答轨迹是 1.3.0 的榜题。每个标记是已记录的工具调用，菱形表示决定性证据首次返回。</p>",
   tech3: boot => "<p>1.6.0 榜单在英文下评测参评模型，每包 50 题、每题一次作答，按决定正确率计分并五包等权平均。配对题簇自助法给出总分与分包区间。</p><p>历史榜单（1.3.x）为每题三次 <code>S = G·D·(1+Q)/2</code> 的平均（k3），由 " + boot + " 次配对题簇自助法给出区间。<code>web/demo/export_board.py</code> 拷入发布读数中的分数、区间、名次、画像与相邻分差。</p>",
 },
 };
@@ -1820,7 +1821,7 @@ function quickStartHtml(){
     + '<div class="qs"><ul><li><b>' + esc(T("qsB1")) + "</b>" + esc(T("qsB1T")) + "</li><li><b>" + esc(T("qsB2")) + "</b>" + esc(T("qsB2T")) + "</li><li><b>" + esc(T("qsB3")) + "</b>" + esc(T("qsB3T")) + "</li></ul>"
     + '<div class="term"><div class="th"><span>shell</span><button type="button" data-copy="' + esc(cmds) + '">' + esc(T("qsCopy")) + "</button></div>"
     + '<pre><span class="pr">$</span> pip install haenv\n<span class="pr">$</span> git clone https://github.com/thetahealth/Health-Agent-Environment\n<span class="pr">$</span> cd Health-Agent-Environment\n<span class="pr">$</span> uv run --with scikit-learn --with joblib \\\n    python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4</pre>'
-    + '<pre class="out">[haenv] pack p4: 50 items built · audit passed · 0 leaks</pre></div></div></div>';
+    + '<pre class="out">[make_pack] p4: 50 items built, audit and invariant gates passed; job: packs/p4/pack/p4-followup.job.yaml</pre></div></div></div>';
 }
 
 function leaderboardTable(host, opts){
@@ -2106,7 +2107,7 @@ function adjacentPairs(host){
 const selfcheck = G.selfCheck(D);
 function sHero(s){
   const ver = (CURRENT_BOARD && CURRENT_BOARD.version) || BD.version;
-  s.innerHTML = '<div class="wrap hero"><div class="eyebrow"><span class="ver">' + esc(T("heroKicker")) + ' · v' + esc(ver) + "</span></div>"
+  s.innerHTML = '<div class="wrap hero"><div class="eyebrow"><span class="ver">' + esc(T("heroKicker")) + ' · v' + esc(PACKAGE_VERSION) + "</span></div>"
     + "<h1>" + T("heroH1") + '</h1><p class="lede">' + T("heroLede") + "</p>"
     + '<div class="cta-row"><a class="pill primary" data-cta="hero-quickstart" href="#quickstart">' + esc(T("ctaQuick")) + "</a>"
     + '<button class="pill code" type="button" data-copy="pip install haenv"><span>$</span> pip install haenv</button>'

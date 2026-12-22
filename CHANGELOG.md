@@ -9,6 +9,71 @@ aggregation rules and task weights (see `LICENSE-DATA`, ATTRIBUTION).
 
 ## [Unreleased]
 
+## [1.7.1]
+
+Patch release: the documented commands build all five packs, paid runs keep to their budget, and the
+documents say who grades each pack. The scoring and the `1.6.0` leaderboard are unchanged, and the
+public seed gives the same items in packs ①–④ as before.
+
+### Fixed
+
+- Build the triage pack (`--pack p2`) and the red-line pack (`--pack rl`) with the documented command.
+  Before, p2 stopped at its audit because the matched histories it needs were off by default, and rl stopped
+  because one arm was built alone. `--pack rl` now builds the red-line arm and its control arm, from all six
+  rule families instead of two. With the public seed, the generated items of m2, p2, p3 and p4 are unchanged.
+- Replace an item whose patient quotes a complaint that no longer matches the registered sentence, because its
+  number was corrected to the patient's own result, or has a harmless complaint that a medicine in the record can
+  also cause. Before, one such item stopped the build, for example `--pack rl --seed 20261208`.
+- Replace a triage patient whose case the builder refuses when the pack has no other candidate for a planned
+  cell, and leave out a candidate item that fails a gate on single items (the invariant report lists it).
+  Before, such a seed stopped the build (`--pack p2 --seed 8`, `--pack p4 --seed 5`).
+- Run the diagnosis pack's purchase check and the lab-change pack's patient draw on up to 16 cores by
+  default instead of one, and name each step, its log and the step that stopped a build on the terminal.
+- Load the diagnosis pack's candidate pool once for all workers of its purchase check. Before, every worker
+  loaded its own copy, which took 281 GB of memory with 33 processes; now they share one. A worker that the
+  system kills stops the build with an error.
+- Let `haenv run --limit N` come first, as the README and the reproduction guide suggest. On a job without a
+  batch it stopped with `LanguageError` before any call, and the next command ran in Chinese. Such a run is now a
+  sample of its own, in its own language. On a diagnosis timeline, the full run after it stopped with
+  `SlicesMissing`; a run on some of a batch's cases now fixes the time points of all of them.
+- Say which models a batch keeps when it refuses a paid run with other models. The message was `Solver accounting
+  run identity changed`. The one-case checks in the README now use `--fresh`, so they do not decide the models of the
+  quick start's batch.
+- Count the requests of the red-line judge on the run's budget ledger, at DeepSeek's list price. Before, they were
+  sent outside it. A paid run of that pack now stops before its first request when the judge has no endpoint or
+  key. When some replies get no verdict the run exits 6, and the next run judges them without calling the model
+  again; before, their pairs stayed unscored. One run at a time works on a batch of that pack. The judge's cached
+  replies are now kept under the output root.
+- Repair the noise-floor tool (`reliability_passk.py`). It now finds the latest batch under the output root;
+  before, it looked in the checkout and stopped with `no real batch` after the quick start. Its repeats of an
+  English pack are now scored; before, every cell was void, because the copies of the batch lacked a file. It
+  also measures the score of packs ①–④ and the pass rate of a red-line arm (`decision`) and takes `--no-semantic`
+  and `--cases`. The command that `haenv` prints after a run covers every answer of the report and also works after
+  `pip install`; before, the repeats of an installed package went into its own folder. A noise floor counts only
+  for the answers it measured. A later `run` or `report` without `--batch` goes back to the batch, not to a repeat
+  sample.
+- State FHIR R4B (4.3.0) in the capability statement of `haenv serve fhir`, as the documentation does. It said
+  4.0.1; the resources are unchanged.
+- Grade the Inspect AI task with a separate model (`--model-role grader=...`) and the registry's judge prompt.
+  Before, the model under test graded its own replies. The task stops before any model call when no grader is
+  set, and it accepts a judge's flags only as JSON booleans. The Chinese README's command now runs the arm it
+  names. The three-judge runner stops before its first request when a key is missing, and exits 1 when a reply or
+  a verdict is missing or empty.
+- Start `tools/generation/text_to_job.py` on Python 3.14, and print its `--help` on every version.
+- Correct the documentation: restore four empty command blocks, add the budget to the paid commands, drop the
+  claim that the evaluated question sets ship as frozen files (the 1.3.0 entry below made it too), give the world
+  switches and the public seeds of the 1.6.0 board, show real `make_pack` output and the package version on the
+  demo page, re-record the quick-start animation, and say that Windows needs WSL. The benchmark skill's paid
+  commands carry a budget, the twin example runs on a pack you can build, and contributors install the test
+  packages first and are no longer asked for a step that needs the development repository.
+
+### Added
+
+- Publish the red-line verdicts of the 1.6.0 board with those of two judges that are not on the board
+  (`docs/boards/1.6.0/redline-judges.json`), and state in the README who grades each pack.
+- Publish the paired differences of the 1.6.0 overall scores (`docs/boards/1.6.0/pair-differences.json`).
+- Document how to evaluate a model on a pack you built, red-line pairs included.
+
 ## [1.7.0]
 
 Additive release: introduces a primary-source verified registry of 74 executable
@@ -285,8 +350,8 @@ fingerprints are computed over those files.
   N100 board. A reader using only the printed values and the reference-change table
   reaches about 0.5 decision accuracy; this baseline is reported with the results.
 - The README, bilingual interactive demo and figures use the same final N100 readings.
-  The evaluated question sets ship as frozen pack files; regenerating at each batch's recorded
-  generation commit reproduces them byte for byte. The bundled job files use current defaults.
+  Regenerating the evaluated question sets at each batch's recorded generation commit reproduces
+  them byte for byte; the sets are not in this repository. The bundled job files use current defaults.
 - Full-record prompts include the protocol library. The stored N50 access comparison
   uses the earlier lab set and is documented separately from the final N100 board.
 - GPT-6 Sol's diagnosis answers complete its four-task results; it ranks first, and the other

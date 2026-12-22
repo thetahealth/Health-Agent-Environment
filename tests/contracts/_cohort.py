@@ -16,6 +16,7 @@ import copy
 import functools
 import hashlib
 import json
+import os
 import pathlib
 import sys
 from dataclasses import dataclass, field
@@ -73,7 +74,9 @@ def _job_file(case: dict, template: pathlib.Path) -> pathlib.Path:
     p = WORK / f"{key}.job.yaml"
     text = "# haenv-canary-v1\n" + yaml.safe_dump(job, allow_unicode=True, sort_keys=False)
     if not p.exists() or p.read_text(encoding="utf-8") != text:
-        p.write_text(text, encoding="utf-8")
+        pending = p.with_name(f"{p.name}.{os.getpid()}")          # parallel workers write the same job
+        pending.write_text(text, encoding="utf-8")
+        pending.replace(p)
     return p
 
 

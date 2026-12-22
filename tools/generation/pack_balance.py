@@ -9,7 +9,10 @@ shared audit. Zero model calls; deterministic (no seed is read).
    per duplicate group the smallest case id stays, the others are excluded; the exclusion is logged
    in `make_pack.json` and `<out>/preselect.json`. The invariant stays fail-closed: the published
    items must pass it, and so must the selectable pool (pool minus the exclusions); otherwise the
-   pack is refused as before. A pool without a violation is untouched.
+   pack is refused as before. A pool without a violation is untouched. Two per-item faults are
+   handled in the same way: candidates that break a gate of `PRESELECT_ITEM_GATES` are excluded before
+   the audit, and after an audit whose only fault is what a patient says, `rejected_sentences` names the
+   published items to exclude and the audit runs again.
 
 2. Shortcut balance (`shortcut_balance`). SA-6 (`src/haenv/world/validation/shared_audit.py:surface_classifier`) trains
    a GBM on content-free features of the emitted pool and refuses the pack when its chance-corrected
@@ -40,6 +43,10 @@ import re
 
 #: whole-pool invariants whose violating candidates are excluded before selection
 PRESELECT_GATES = ("diversity",)
+#: per-item invariants: a candidate that breaks one is excluded, the others stay selectable
+PRESELECT_ITEM_GATES = ("evidence_location",)
+#: the SA-7 counts that find fault with one patient sentence
+SENTENCE_FAULTS = ("not_said_by_patient", "side_effect_complaint")
 #: share of the current pool removed per shortcut-balance round
 BALANCE_STEP = 0.02
 BALANCE_MAX_ROUNDS = 40
@@ -93,14 +100,21 @@ def choose_exclusions(groups, already=()) -> set:
 
 
 def preselect(pack: str, batch, job_doc: dict) -> dict | None:
-    """Exclusions for `PRESELECT_GATES` on the pool `batch`, or None when nothing is excluded (or the
-    job fixes the published ids, so there is no selection to exclude from)."""
+    """Exclusions for `PRESELECT_ITEM_GATES` and `PRESELECT_GATES` on the pool `batch`, or None when nothing is
+    excluded (or the job fixes the published ids, so there is no selection to exclude from)."""
     prov = job_doc.get("_provenance") or {}
     if prov.get("pack_ids") or prov.get("paired_pack_ids"):
         return None
     import haenv.world.validation.invariants as INV
     items = _invariant_items(pack, batch)
     excluded, detail = set(), {}
+    for gate in INV.GATES:
+        if gate.id in PRESELECT_ITEM_GATES and pack in gate.packs:
+            bad = {it["case_id"]: v for it in items if (v := gate.check(it))}
+            if bad:
+                excluded |= set(bad)
+                detail[gate.id] = {"pool_violations": [f"{c}: {'; '.join(v)}" for c, v in sorted(bad.items())],
+                                   "excluded": sorted(bad), "selectable_violations": [], "selectable_pass": True}
     for gid in PRESELECT_GATES:
         fn = getattr(INV, gid)
         bad = fn(items)
@@ -117,18 +131,55 @@ def preselect(pack: str, batch, job_doc: dict) -> dict | None:
             "selectable_pass": all(d["selectable_pass"] for d in detail.values())}
 
 
-def waive(refusals: list[str], gates: dict, pre: dict | None) -> tuple[list[str], list[str]]:
-    """Refusals that remain, and those of a `PRESELECT_GATES` gate whose published items pass and
-    whose selectable pool passes after the logged exclusion (the pool violation was never selectable)."""
+def refused_in_short_cells(job_doc: dict, batch, n: int) -> list[str]:
+    """Pack p2 plans some cells with a single patient. Among the planned patients that the emission gates refused, as
+    many as the emitted ones of their cell lack to fill its share of an `n`-item pack."""
+    from haenv.p2.audit import quota_cells
+    cell = {c["case_id"]: (c["latent"]["p2"]["tier"], c["latent"]["p2"]["cohort"])
+            for c in job_doc["cases"] if c["latent"].get("p2")}
+    lines = (pathlib.Path(batch) / "cases.jsonl").read_text(encoding="utf-8").splitlines()
+    emitted = {json.loads(line)["case_id"] for line in lines}
+    have, refused = collections.Counter(cell[c] for c in emitted if c in cell), collections.defaultdict(list)
+    for c in sorted(set(cell) - emitted):
+        refused[cell[c]].append(c)
+    return sorted(c for k, n_k in quota_cells(n).items() for c in refused[k][:max(0, n_k - have[k])])
+
+
+def rejected_sentences(report, job_doc: dict) -> set[str]:
+    """The published ids to replace after an audit whose only fault is a patient sentence (SA-7), else none.
+
+    `not_said_by_patient`: the world corrects a value a patient quotes to the patient's own result ("my fasting glucose
+    was 6.9" becomes 9.6), and SA-7 compares whole sentences, so a registered complaint can fall outside the registered
+    list. `side_effect_complaint`: the draw gave the patient a harmless complaint that a medicine of the record can also
+    cause. A job that fixes its published ids has no candidate to put in their place."""
+    prov = job_doc.get("_provenance") or {}
+    report = pathlib.Path(report)
+    if prov.get("pack_ids") or prov.get("paired_pack_ids") or not report.is_file():
+        return set()
+    gates = json.loads(report.read_text(encoding="utf-8"))["gates"]
+    counts = (gates.get("SA-7") or {}).get("counts") or {}
+    if [gid for gid, g in gates.items() if not g.get("pass")] != ["SA-7"] or any(n for k, n in counts.items() if k not in SENTENCE_FAULTS):
+        return set()
+    return {cid for fault in SENTENCE_FAULTS for cid, _ in gates["SA-7"]["examples"].get(fault) or ()}
+
+
+def waive(refusals: list[str], gates: dict, pre: dict | None, pool=None) -> tuple[list[str], list[str]]:
+    """Refusals that remain, and those of a `PRESELECT_GATES` or `PRESELECT_ITEM_GATES` gate whose published items pass
+    and whose violations lie in the excluded candidates alone, so they were never selectable. An item gate names its
+    candidates. A whole-pool gate is run again without the excluded ones, on `pool()`: the items as they are now, which a
+    later `--publish-only` may judge with another gate than the run that excluded them."""
+    import haenv.world.validation.invariants as INV
     keep, waived = [], []
+    excluded = set((pre or {}).get("excluded") or ())
     for r in refusals:
         gid = r.split(":", 1)[0]
-        g = gates.get(gid) or {}
-        if (pre and gid in PRESELECT_GATES and g.get("pack", 1) == 0
-                and (pre["gates"].get(gid) or {}).get("selectable_pass")):
-            waived.append(r)
-        else:
-            keep.append(r)
+        g, passes = gates.get(gid) or {}, False
+        if excluded and g.get("pack") == 0:
+            if gid in PRESELECT_ITEM_GATES:
+                passes = bool(g.get("ids_pool")) and excluded.issuperset(g["ids_pool"])
+            elif gid in PRESELECT_GATES:
+                passes = not getattr(INV, gid)([it for it in pool() if it["case_id"] not in excluded])
+        (waived if passes else keep).append(r)
     return keep, waived
 
 
