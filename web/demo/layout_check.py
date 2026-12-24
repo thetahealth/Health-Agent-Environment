@@ -319,6 +319,7 @@ def audit(browser, page_path: pathlib.Path, width: int, lang: str, scheme: str,
         if pg.locator("#tip").evaluate("(tip) => Number(tip.style.opacity)") != 1:
             fails.append({"kind": "board-hover", "detail": "leaderboard row did not show its interval"})
         pg.mouse.move(0, 0)
+        pg.evaluate("() => window.scrollTo(0, 0)")        # the hover scrolled the table under the sticky page header
         again("() => document.querySelectorAll('details').forEach(d => d.open = true)")
     again("""() => { const scroller = document.querySelector('#board0 .tablewrap');
         if (scroller) scroller.scrollLeft = scroller.scrollWidth; }""")
