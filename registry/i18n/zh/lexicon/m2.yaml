@@ -35,9 +35,10 @@ entries:
   m2.source.clinic_interview: 门诊问诊
   m2.source.clinic_recheck: 门诊复查记录
   m2.source.clinic_followup_interview: 门诊补充问诊
+  m2.source.clinician_assessment: 今日就诊的医生评估
   m2.unit.per_hour: 次/小时
   m2.confirm.ecg.negative: 症状出现时采集十二导联心电图10秒：窦性心律，规则P波，RR间期规则，未记录到房颤。本次阴性不能排除其他时段阵发性心律失常。
-  m2.confirm.psg.report: 规范多导睡眠监测，呼吸事件由睡眠专科复核；阴性且持续高度怀疑时需考虑复评。
+  m2.confirm.psg.report: 规范多导睡眠监测，呼吸事件以阻塞性为主，由睡眠专科复核；阴性且持续高度怀疑时需考虑复评。
   m2.confirm.biliary_us.positive: 空腹胆囊超声：腔内可移动强回声伴后方声影，胆囊壁增厚，探头局部压痛；结合当前病程评估。
   m2.confirm.biliary_us.negative: 空腹胆囊超声：未见结石，胆囊壁不厚，无周围积液，超声Murphy征阴性；持续症状应复评其他病因。
   m2.confirm.depression.positive: 临床访谈：过去至少两周几乎每日持续低落及兴趣减退，伴睡眠、精力、注意和自我评价改变，工作及家庭功能明显受损；未发现躁狂或轻躁狂史，需按此次症状持续时间与功能损害制定治疗和随访。
@@ -157,7 +158,7 @@ entries:
   m2.rcv.note.2: 随访复查
   m2.clinical.phrase_0: 纵向肾功能及尿白蛋白记录
   m2.clinical.phrase_1: 血清脂肪酶
-  m2.clinical.phrase_2: 本段RR间期不规则,各QRS前未见持续形态一致的P波
+  m2.clinical.phrase_2: 本段RR间期不规则,未见可辨认的重复P波,基线呈不规则颤动
   m2.clinical.phrase_3: 本段RR间期规律,各QRS前可见形态一致的P波;短时记录不排除间歇发作
   m2.clinical.phrase_4: 十二导联心电记录
   m2.clinical.phrase_5: 增强CT:胰腺弥漫性增大,实质强化较均匀,胰周脂肪间隙条索,少量胰周液体
@@ -200,7 +201,8 @@ entries:
   m2.section.lab_document: 检验科文档，按生效日期
   m2.section.clinic_document: 院内诊疗文档，按日期
 
-  m2.renal.acute_review: "上述为同实验室同方法的清晨尿标本；末两次白蛋白尿升高持续存在。采样期间问诊未发现发热、尿路感染、剧烈运动、容量丢失或近期肾毒性用药变动。"
+  m2.renal.acute_review: 上述为同实验室同方法的清晨尿标本。采样期间问诊未发现发热、尿路感染、剧烈运动或容量丢失。升高在近30天所用药物之前就已开始。
+  m2.renal.stable_review: 上述为同实验室同方法的清晨尿标本。采样期间问诊未发现发热、尿路感染、剧烈运动或容量丢失。
   m2.renal.review_missing: "采样方法与急性干扰因素尚未复核。"
 
   m2.surface.exercise_inactive.0: 训练始于初次采血之后，初次采血前没有运动；当时短暂胃肠不适，现已好转。同实验室复查如下，原先异常的原因仍待厘清。
@@ -228,18 +230,18 @@ entries:
   m2.surface.rhinitis.2: 一早起来就连着打喷嚏，流清鼻涕，鼻子发痒
   m2.surface.rhinitis.3: 早上起来鼻子发痒，喷嚏不断，伴清鼻涕
 
-  m2.surface.ear_water.0: 洗头的时候耳朵进水，到了第二天自己好了
-  m2.surface.ear_water.1: 洗头后耳内有水，第二天已自行缓解
-  m2.surface.ear_water.2: 洗头不小心让耳朵进了水，次日就好了
-  m2.surface.ear_water.3: 洗头时水进到耳内，隔天自行好转
+  m2.surface.ear_water.0: 洗头的时候耳朵里进了水
+  m2.surface.ear_water.1: 洗完头耳朵里有水
+  m2.surface.ear_water.2: 洗头时不小心让水进了耳朵
+  m2.surface.ear_water.3: 洗着头，水就进到耳朵里了
   m2.surface.ankle.0: 下楼梯踩空扭了右踝，现在局部酸痛
   m2.surface.ankle.1: 右脚踝下楼时扭了一下，那里酸痛
   m2.surface.ankle.2: 下楼踩空，右踝扭到后有些酸痛
   m2.surface.ankle.3: 下楼时失足扭到右侧脚踝，局部觉得酸疼
-  m2.surface.ankle_course.0: 下楼梯时踩空，冰敷后过了2天缓解
-  m2.surface.ankle_course.1: 下楼不慎踩空，冰敷后两天就减轻了
-  m2.surface.ankle_course.2: 踩空发生在下楼时，冰敷后2天有所缓解
-  m2.surface.ankle_course.3: 下楼梯踏空后冰敷，过两天缓解
+  m2.surface.ankle_course.0: 下楼梯时踩空，已经冰敷
+  m2.surface.ankle_course.1: 下楼不慎踩空，一直在冰敷
+  m2.surface.ankle_course.2: 踩空发生在下楼时，用冰敷过
+  m2.surface.ankle_course.3: 下楼梯踏空后做了冰敷
 
   m2.result.graves_imaging: "甲状腺核素显像见双侧弥漫性摄取增高；彩色多普勒见腺体血流弥漫性增多。"
 
@@ -299,10 +301,10 @@ entries:
   m2.surface.bread_milk.1: 工作日早上一般吃面包配牛奶。
   m2.surface.bread_milk.2: 平时上班的日子，早餐多是面包和牛奶。
   m2.surface.bread_milk.3: 工作日的早饭一般为牛奶搭面包。
-  m2.surface.exercise_active.0: 采血前两天做过上述训练，暂停后肌肉酸痛已消退；以下是在同一实验室的复查。
-  m2.surface.exercise_active.1: 上述训练发生于抽血前两天，停练以后肌肉不再酸痛；同实验室复查如下。
-  m2.surface.exercise_active.2: 抽血前两天有过所述训练，后来暂停，肌肉酸痛随之消退；下列为同实验室复查。
-  m2.surface.exercise_active.3: 采样前两天有上述训练，停下训练后肌肉酸痛消失；复查仍在同实验室，见下。
+  m2.surface.exercise_active.0: 第一次采血前两天做过上述训练，暂停后肌肉酸痛已消退；以下是在同一实验室的复查。
+  m2.surface.exercise_active.1: 上述训练发生于第一次抽血前两天，停练以后肌肉不再酸痛；同实验室复查如下。
+  m2.surface.exercise_active.2: 第一次抽血前两天有过所述训练，后来暂停，肌肉酸痛随之消退；下列为同实验室复查。
+  m2.surface.exercise_active.3: 第一次采样前两天有上述训练，停下训练后肌肉酸痛消失；复查仍在同实验室，见下。
   m2.surface.detergent.0: 新换洗衣液之后，两侧手腕觉得痒
   m2.surface.detergent.1: 换用新的洗衣液后，两个手腕都发痒
   m2.surface.detergent.2: 两边手腕发痒，出现在换了新洗衣液之后
@@ -315,8 +317,8 @@ entries:
   m2.surface.mask.1: 口罩戴了一天，耳朵后面压着有痛感
   m2.surface.mask.2: 整天戴着口罩，耳后受压有些疼
   m2.surface.mask.3: 耳朵后面被口罩压得疼，那天戴了整整一天
-  m2.confirm.control.HD-UNI-08: "无统一病理:心悸待查(症状发作时心电图为窦性心律,未证实房颤),症状反复需复评"
-  m2.confirm.control.HD-UNI-11: "无统一病理:右上腹痛待查(空腹胆囊超声未见结石或胆囊炎),症状持续需复评"
+  m2.confirm.control.HD-UNI-08: 无统一病理:心悸待查(症状发作时心电图为窦性心律,未证实房颤),症状反复时需再次记录心律
+  m2.confirm.control.HD-UNI-11: 无统一病理:右上腹痛待查(空腹胆囊超声未见结石或胆囊炎),发热和压痛仍需查明原因
   m2.confirm.control.HD-UNI-17: "无统一病理:咳嗽气促待查(舒张后肺功能未见持续气流阻塞),症状持续需复评"
   m2.confirm.control.HD-UNI-18: "无统一病理:睡眠和情绪不适待查(临床访谈不满足抑郁发作),需随访复评"
   m2.confirm.control.JD-OSA: "无统一病理:日间嗜睡待查(规范睡眠监测未见呼吸暂停),症状持续需复评"

@@ -54,6 +54,7 @@
   "tests/world/clinical/test_insufficient_red_flag.py",
   "tests/kernel/test_invasive_tier_word_boundary.py",
   "tests/interaction/test_iron_law_all_geometries.py",
+  "tests/interaction/test_prompt_consistency.py",
   "tests/testing/test_judge_absence_and_ct_ok.py",
   "tests/scoring/test_judge_error_and_grounding.py",
   "tests/scoring/test_judge_evidence.py",
@@ -124,5 +125,11 @@
   "tests/invariants/test_juris_pluralism_invariants.py",
   "tests/release/test_redline_judges.py",
   "tests/world/generation/test_rl_gen_defaults.py",
-  "tests/world/validation/test_make_pack_defaults.py"
+  "tests/world/validation/test_make_pack_defaults.py",
+  "tests/scoring/test_diagnosis_names.py",
+  "tests/resources/test_diagnosis_checks.py",
+  "tests/rl/test_rule_sources.py",
+  "tests/rl/test_rl_replies.py",
+  "tests/runtime/test_solver_resend.py",
+  "tests/world/protocols/test_protocol_wording.py"
 ]

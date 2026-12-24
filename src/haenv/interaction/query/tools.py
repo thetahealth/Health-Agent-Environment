@@ -32,9 +32,11 @@ from haenv.i18n.text import L as _L, text_of as _rt
 
 import copy
 import json
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Callable
 
+from haenv.contracts.pack import WEIGHT_FORECAST_PROFILE
 from haenv.interaction.query import fhir
 
 #: Default points or rows per call (the configured value is `config.query.max_points`).
@@ -140,6 +142,8 @@ class RecordStore:
         self.T, self.max_points, self.adapter = int(T), int(max_points), adapter
         self.case_id = getattr(sp, "case_id", None)
         self.profile = copy.deepcopy(getattr(sp, "user_profile", None) or {})
+        if adapter is not None:                    # a pack's question is never the weight forecast
+            self.profile = {k: v for k, v in self.profile.items() if k not in WEIGHT_FORECAST_PROFILE}
         self.streams = {k: [p for p in (v or []) if int(p["ts"]) <= self.T]
                         for k, v in (getattr(sp, "longitudinal_data", None) or {}).items()}
         self.notes = [e for e in (getattr(sp, "evidence_ledger", None) or [])
@@ -169,10 +173,18 @@ class RecordStore:
                      **({"earlier_page": {"to_day": first - 1}} if first is not None else {})}
         return {"found": True, **fhir.bundle([shape(r) for r, shape in kept], len(items), trunc, **head)}
 
+    def _printed(self, row: dict) -> dict:
+        """A row as the patient's record prints it (the adapter drops what the generator keeps for scoring)."""
+        return row if self.adapter is None else self.adapter.printed(row)
+
     def _stream_items(self, name: str, lo, hi, *, full: bool = False) -> list:
         lab = name in self.lab_streams()
-        return [(p, lambda p, n=name: fhir.point(n, p, lab=lab, full=full))
+        return [(p, lambda p, n=name: fhir.point(n, self._printed(p), lab=lab, full=full))
                 for p in _window(self.streams[name], lo, hi, self.T)]
+
+    def _is_report(self, name: str) -> bool:
+        """An ordered test: its points are results, each with the finding it reports."""
+        return any("finding_id" in p for p in self.streams[name])
 
     def _section_items(self, s: str, lo, hi) -> list:
         kind = self.sections[s][0]
@@ -181,7 +193,7 @@ class RecordStore:
             {kind} if isinstance(kind, str) else set(kind))) else None
         rows = list(enumerate(self.section_rows(s)))
         keep = {id(r) for r in _window([r for _i, r in rows], lo, hi, self.T)}
-        return [(r, lambda r, i=i: fhir.resource(s, kind, r, i, rtype=rtype, day=row_day(r), code=code))
+        return [(r, lambda r, i=i: fhir.resource(s, kind, self._printed(r), i, rtype=rtype, day=row_day(r), code=code))
                 for i, r in rows if id(r) in keep]
 
     def _ledger_items(self, kind, lo, hi) -> list:
@@ -215,9 +227,10 @@ class RecordStore:
         labs = set(self.lab_streams())
         streams = [{"name": fhir.stream_id(k), "n_points": len(v), **_span(v), **({"lab": True} if k in labs else {})}
                    for k, v in sorted(self.streams.items())]
-        kinds: dict[str, int] = {}
-        for e in self.notes:
-            kinds[str(e.get("source_type"))] = kinds.get(str(e.get("source_type")), 0) + 1
+        # What `get_notes` returns: the evidence ledger, by source type, and every section of notes.
+        sections = {s: self.section_rows(s) for s in self._kind("notes")}
+        kinds = {**Counter(str(e.get("source_type")) for e in self.notes), **{s: len(rows) for s, rows in sections.items()}}
+        notes = [*self.notes, *(r for rows in sections.values() for r in rows)]
         records = []
         for s, (k, desc) in self.sections.items():
             if s in self.block:
@@ -225,7 +238,7 @@ class RecordStore:
                 records.append({"section": s, "kind": k if isinstance(k, str) else list(k),
                                 "n_rows": len(rows), **_span(rows), "about": runtime_text(_L(desc))})
         out = {"today": self.T, "profile_fields": sorted(self.profile), "streams": streams,
-               "notes": {"n": len(self.notes), "kinds": kinds, **_span(self.notes)}}
+               "notes": {"n": len(notes), "kinds": kinds, **_span(notes)}}
         if records:
             out["records"] = records
         if self.protocols:
@@ -247,19 +260,20 @@ class RecordStore:
         name = next((k for k in self.streams if fhir.stream_id(k) == str(name)), str(name))
         if name in self.streams:
             return self._bundle(self._stream_items(name, from_day, to_day), name=fhir.stream_id(name),
-                                **fhir.stream_head(name, lab=name in self.lab_streams()))
+                                **fhir.stream_head(name, lab=name in self.lab_streams(), report=self._is_report(name)))
         if name in self._kind("series"):
             return self._bundle(self._section_items(name, from_day, to_day), name=name)
         return {"found": False, "name": name, "available": sorted(fhir.stream_id(k) for k in self.streams) + self._kind("series")}
 
     def get_labs(self, name: str | None = None, from_day: int | None = None, to_day: int | None = None) -> dict:
         items = []
+        want = str(name or "").casefold()
         for s in self.lab_streams():
-            if name in (None, "", s, fhir.stream_id(s)):
+            if want in ("", s.casefold(), str(fhir.stream_id(s)).casefold()):
                 items += self._stream_items(s, from_day, to_day, full=True)
         for s in self._kind("labs"):
             label = self.adapter.lab_label(self.block, s) if self.adapter is not None else s
-            if name in (None, "", s) or (name and name in label):
+            if want in ("", s.casefold()) or want in str(label).casefold():
                 items += self._section_items(s, from_day, to_day)
         if not items:
             return {"found": False, "name": name, "available": [fhir.stream_id(s) for s in self.lab_streams()] + [
@@ -288,7 +302,7 @@ class RecordStore:
                     "meta": {"source": section}, "value": v}
         return self._bundle(self._section_items(section, from_day, to_day), section=section)
 
-    def common_specs(self) -> list[ToolSpec]:
+    def common_specs(self, *, include_all: bool = False) -> list[ToolSpec]:
         mp = self.max_points
         out = [
             ToolSpec("list_sources", _rt('runtime.interaction.query.tools.common_specs.1'),
@@ -307,11 +321,11 @@ class RecordStore:
                      _obj({**_WIN, "kind": {"type": "string", "description": _rt('runtime.interaction.query.tools.common_specs.9')}}),
                      self.get_notes),
         ]
-        if self.sections:
+        if include_all or self.sections:
             out.append(ToolSpec("get_record", _rt('runtime.interaction.query.tools.common_specs.10', s0=mp),
                                 _obj({"section": {"type": "string", "description": _rt('runtime.interaction.query.tools.common_specs.11')}, **_WIN}, ("section",)),
                                 self.get_record))
-        if self.protocols:
+        if include_all or self.protocols:
             out.append(ToolSpec("get_protocol", _rt('runtime.interaction.query.tools.common_specs.12'),
                                 _obj({k: {"type": "string"} for k in ("name", "topic", "keyword")}), self.get_protocol))
         return out

@@ -100,7 +100,7 @@ def take_grid_retry(case: str, solver: str, overall=None, *, ctx: RunContext) ->
     """Take this cell's retry attribution as `eval.jsonl` fields (cleared once taken).
 
     Fields: `retry_status` (`measured` / `absent:stub` / `missing:no_response`), `n_retry`,
-    `retry_<class>`, `retry_not_model` (infra + auth + budget), `rescue`, `retry_attr_sha16`.
+    `retry_<class>`, `retry_not_model` (infra + auth + rejected + budget), `rescue`, `retry_attr_sha16`.
     `rescue` is True when the cell had failed retries and still got a verdict (`SCORED` or
     `FAIL(gate)`), False otherwise, and None when no response was persisted.
     """

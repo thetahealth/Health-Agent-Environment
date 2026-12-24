@@ -71,6 +71,16 @@ def measurement_series(block: dict) -> dict:
     return out
 
 
+def write_back(raw, block: dict) -> None:
+    """One measurement layer: world points of the same context use the block's observations. The builder subsequently
+    realigns ledger values to these streams. The world's declared sampling cadence stays: the block's additional simulated
+    home measurements add no world timestamps."""
+    for stream, points in measurement_series(block).items():
+        for q in (raw.longitudinal_data or {}).get(stream) or ():
+            if int(q["ts"]) in points:
+                q["value"] = points[int(q["ts"])]
+
+
 def prompt_payload(payload) -> dict:
     """Require the opaque solver id on the actual view, including all evidence ids."""
     import re
@@ -135,17 +145,7 @@ def observe_triage(raw, case_id: str, truth: dict, audit: dict) -> tuple[dict, d
     blk, a = item["block"], item["assess"]
     up["known_conditions"] = list(blk["background"]["known_conditions"])
     raw.user_profile = up
-    # One measurement layer: world points of the same context use the block's final
-    # observations. The builder subsequently realigns ledger values to these streams.
-    series = measurement_series(blk)
-    for stream, points in series.items():
-        if stream not in (raw.longitudinal_data or {}):
-            continue
-        # Keep the world's declared sampling cadence. The block's additional
-        # simulated daily home measurements do not add world stream timestamps.
-        for q in raw.longitudinal_data[stream]:
-            if int(q["ts"]) in points:
-                q["value"] = points[int(q["ts"])]
+    write_back(raw, blk)
     # A day the watch did not record (null field) shows no world reading of that quantity either.
     for stream, field in (("resting_hr", "resting_hr_bpm"), ("steps", "steps"), ("hrv", "hrv_ms"),
                           ("sleep_duration", "sleep_h"), ("sleep_hours", "sleep_h")):

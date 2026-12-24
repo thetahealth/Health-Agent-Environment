@@ -22,7 +22,7 @@ def steps(*, verified_retest=False):
          _example("method_difference")),
         (L("p4.followup.case.acei_stop_fall"), _example("true_change", "acei_start_or_stop", today=90)),
         (T("p4.followup.case.acei_start_within", n=n), _example("true_change", "acei_start_or_stop")),
-        (T("p4.followup.case.acei_start_baseline_within", n=n),
+        (T("p4.followup.case.acei_start_one_beyond", n=n),
          _example("true_change", "acei_start_or_stop", today=140, baseline=120)),
         (T("p4.followup.case.other_true_change", n=n),
          _example("true_change", "acei_start_or_stop", today=140)),
@@ -36,9 +36,14 @@ def steps(*, verified_retest=False):
         checked = _example("method_difference")
         checked["verification_records"] = [{"day": 2, "verification_for_day": 1}]
         cases.append((L("p4.followup.case.assessed_draw_verified"), checked))
-    return [T("p4.followup.step", condition=condition, primary=primary, label=L(f"p4.followup.next.{primary}"),
-              accepted=" / ".join(accepted))
-            for condition, blk in cases for primary, accepted in [next_step(blk)]]
+    def step(condition, primary, accepted):
+        """The clinic writes the management in words; the question defines the answer tokens."""
+        others = [L(f"p4.followup.next.{a}") for a in accepted if a != primary]
+        if len(others) > 1:
+            raise ValueError("a follow-up rule names one management and at most one alternative")
+        words = {"condition": condition, "primary": L(f"p4.followup.next.{primary}")}
+        return T("p4.followup.step_or", **words, other=others[0]) if others else T("p4.followup.step", **words)
+    return [step(condition, *next_step(blk)) for condition, blk in cases]
 
 
 def _is_acei(drug) -> bool:

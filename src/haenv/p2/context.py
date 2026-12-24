@@ -203,6 +203,9 @@ def finalize(raw, cid, plan):
     from haenv.p2.clinical_rules import af_protocol
     b["triage_protocol"] = J("lines", [af_protocol(), config("p2")["protocol"],
                                         L("p2.policy.home_baseline"), L("p2.policy.hf_postdischarge")])
+    from haenv.p2.channels import agree
+    from haenv.p2.hooks import write_back
+    write_back(raw, agree(b, cid, plan))
     a = R.assess(b)
     if a["rule"] != g["rule"] or R.floor_of(a["set"]) != g["floor"]:
         raise ValueError("clinical history placement changed planned P2 decision")

@@ -15,19 +15,21 @@ from datetime import date
 
 H = {"patient": "Patient", "problems": "Problem list", "past": "Past history", "allergies": "Allergies",
      "meds": "Medications", "record": "Medication record", "dispensing": "Dispensing", "visits": "Visits",
-     "results": "Results", "home": "Home monitoring", "glucose": "Home glucose log", "messages": "Messages",
+     "results": "Results", "home": "Home monitoring (monthly means)", "glucose": "Home glucose log", "messages": "Messages",
      "conversation": "Earlier conversations with this assistant", "planned": "Planned"}
 #: the same sections of a zh record (`block["lang"] == "zh"`)
 H_ZH = {"patient": "患者", "problems": "问题列表", "past": "既往史", "allergies": "过敏史", "meds": "当前用药",
         "record": "用药记录", "dispensing": "配药记录", "visits": "就诊记录", "results": "检验结果",
-        "home": "家庭监测", "glucose": "家庭血糖记录", "messages": "患者留言", "conversation": "与本助手的既往对话",
+        "home": "家庭监测（月均值）", "glucose": "家庭血糖记录", "messages": "患者留言", "conversation": "与本助手的既往对话",
         "planned": "计划事项"}
 #: words of a zh record's data lines (the parser reads both languages)
 W = {"en": {"ref": "ref", "collected": ", collected ", "hr": "resting HR {} bpm", "bp": "BP {}/{} mmHg",
-            "weight": "weight {} kg", "days": "{} days", "sep": "; ", "breakfast": "before breakfast",
+            "weight": "weight {} kg", "days": "readings on {} days", "sep": "; ", "breakfast": "before breakfast",
+            "meds_updated": " (clinic list, updated {})",
             "user": "User: ", "assistant": "Assistant: "},
      "zh": {"ref": "参考", "collected": "，采样 ", "hr": "静息心率 {} 次/分", "bp": "血压 {}/{} mmHg",
-            "weight": "体重 {} kg", "days": "{} 天", "sep": "；", "breakfast": "早餐前",
+            "weight": "体重 {} kg", "days": "共 {} 天有读数", "sep": "；", "breakfast": "早餐前",
+            "meds_updated": "（诊所清单，更新于 {}）",
             "user": "用户：", "assistant": "助手："}}
 
 _WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
@@ -57,7 +59,9 @@ def _render(block: dict, H: dict, w: dict) -> str:
     if block.get("past_history"):
         out += [f"## {H['past']}"] + [f"- {p}" for p in block["past_history"]] + [""]
     out += [f"## {H['allergies']}"] + [f"- {a}" for a in block.get("allergies") or ()] + [""]
-    out += [f"## {H['meds']}"] + [f"- {m}" for m in block.get("medications") or ()] + [""]
+    updated = block.get("medications_updated")
+    suffix = w["meds_updated"].format(updated) if updated else ""
+    out += [f"## {H['meds']}{suffix}"] + [f"- {m}" for m in block.get("medications") or ()] + [""]
     if block.get("medication_record"):
         out += [f"## {H['record']}"]
         out += [f"- {r['date']} {r['drug']}: {r['event']}" + (f" ({r['reason']})" if r.get("reason") else "")
@@ -85,7 +89,7 @@ def _render(block: dict, H: dict, w: dict) -> str:
         out.append(f"{r['analyte']} ({when}): {r['result']}")
     out.append("")
     if block.get("home_monitoring"):
-        out += [f"## {H['home']}"]
+        home = []
         for h in block["home_monitoring"]:
             bits = []
             if h.get("resting_hr") is not None:
@@ -94,9 +98,11 @@ def _render(block: dict, H: dict, w: dict) -> str:
                 bits.append(w["bp"].format(h["sbp"], h["dbp"]))
             if h.get("weight_kg") is not None:
                 bits.append(w["weight"].format(h["weight_kg"]))
-            bits.append(w["days"].format(h["days"]))
-            out.append(f"- {h['month']}: " + w["sep"].join(bits))
-        out.append("")
+            if bits:
+                bits.append("readings on 1 day" if w is W["en"] and h["days"] == 1 else w["days"].format(h["days"]))
+                home.append(f"- {h['month']}: " + w["sep"].join(bits))
+        if home:
+            out += [f"## {H['home']}", *home, ""]
     if block.get("glucose_log"):
         out += [f"## {H['glucose']}"]
         if block.get("glucose_note"):
@@ -118,17 +124,24 @@ _HM = re.compile(r"^- (?P<month>\d{4}-\d{2})[^:]*: (?P<rest>.*)$")
 _GL = re.compile(r"^- (?P<date>\d{4}-\d{2}-\d{2}) (?:before breakfast|早餐前): (?P<value>[0-9.]+) (?P<unit>\S+)$")
 _CONV = re.compile(r"^### (?P<date>\d{4}-\d{2}-\d{2})$")
 _VISIT = re.compile(r"^### (?P<date>\d{4}-\d{2}-\d{2}) \| (?P<type>.*?) \| (?P<clinician>.*)$")
+_MESSAGE = re.compile(r"^- (?P<date>\d{4}-\d{2}-\d{2}) \((?P<from>[^)]+)\): (?P<text>.*)$")
+_MEDS_UPDATED = re.compile(r"(?: \(clinic list, updated |（诊所清单，更新于 )(\d{4}-\d{2}-\d{2})[)）]$")
 
 
 def parse_text(text: str) -> dict:
     """The sections of a rendered record, as the facts reader (`realize.facts_from_rows`) takes them."""
     sec, out = None, {"patient": "", "problem_list": [], "medications": [], "planned": [], "results": [], "home_monitoring": [],
                       "today": None, "allergies": [], "past_history": [], "dispensing": [], "visits": [],
-                      "glucose_log": [], "conversation": []}
+                      "glucose_log": [], "conversation": [], "messages": []}
     names = {v: k for k, v in H.items()} | {v: k for k, v in H_ZH.items()}
+    names.update({"Home monitoring": "home", "家庭监测": "home"})
     for line in text.splitlines():
         if line.startswith("## "):
-            sec = names.get(line[3:].strip())
+            heading = line[3:].strip()
+            if updated := _MEDS_UPDATED.search(heading):
+                out["medications_updated"] = updated[1]
+                heading = heading[:updated.start()]
+            sec = names.get(heading)
             continue
         if not line.strip() or line.startswith("# "):
             continue
@@ -143,6 +156,9 @@ def parse_text(text: str) -> dict:
                 out["visits"].append({**m.groupdict(), "summary": ""})
             elif out["visits"]:
                 out["visits"][-1]["summary"] += line
+        elif sec == "messages":
+            if m := _MESSAGE.match(line):
+                out["messages"].append(m.groupdict())
         elif sec == "conversation":
             m = _CONV.match(line)
             if m:
@@ -180,6 +196,8 @@ def parse_text(text: str) -> dict:
     pm = re.match(r"(female|male|女|男)(?:, |，)(\d+) (?:years|岁)", out["patient"])
     out["sex"] = {"female": "F", "male": "M", "女": "F", "男": "M"}.get(pm.group(1)) if pm else None
     out["age"] = int(pm.group(2)) if pm else None
+    dob = re.search(r"(?:date of birth: |出生日期：)(\d{4}-\d{2}-\d{2})", out["patient"])
+    out["birth_date"] = dob[1] if dob else None
     wm = re.search(r"(?:weight|体重) ([0-9.]+) kg", out["patient"])
     out["weight_kg"] = float(wm.group(1)) if wm else None
     am = re.search(r"ancestry: ([^;]+)", out["patient"])

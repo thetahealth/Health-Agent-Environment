@@ -266,7 +266,8 @@ def test_synonym_entries_are_explained_and_well_formed():
 
 def test_every_synonym_anchor_is_a_registered_alias():
     """An anchor no spec or thread carries is dead weight (and hides a typo)."""
-    used = set()
+    from haenv.m2.confirmation import rules
+    used = {str(a).lower() for p in rules()["profiles"].values() for a in p.get("also_refuted", ())}
     for sid, spec in overlay.condition_registry(include_draft=True).items():
         used.add(str(spec["diagnosis"]).lower())
         used |= {str(a).lower() for a in spec.get("aliases") or ()}

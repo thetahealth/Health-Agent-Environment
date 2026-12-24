@@ -50,6 +50,9 @@ ROUTE_KEYS = ("backend", "model", "proxy", "endpoint_sha256", "max_tokens_field"
               "provider")
 #: Upstream provider of the direct (non-routing) backends.
 DIRECT_UPSTREAM = {"google": "google", "dashscope": "alibaba-dashscope"}
+#: Body keys the pipeline writes itself.
+_OWN_BODY_KEYS = frozenset({"model", "messages", "input", "tools", "tool_choice", "max_tokens", "max_completion_tokens",
+                            "max_output_tokens", "reasoning", "reasoning_effort", "response_format", "temperature"})
 #: Body keys of an OpenAI-compatible request that only route or transport it.
 _OPENAI_ROUTE_BODY_KEYS = {"provider", "stream", "stream_options"}
 #: Keys of a model's `sampling` block (`config.models.<m>.sampling`, part of the answer view).
@@ -87,6 +90,18 @@ def check_sampling(name: str, backend: str, sampling) -> dict | None:
 #: sampling). A judge built from the same `config.models` entry does not inherit them: its
 #: request is defined by the judging policy.
 SOLVER_ONLY_KEYS = ("provider", "sampling")
+
+
+def check_extra_body(name: str, extra) -> dict | None:
+    """Validate `config.models.<name>.extra_body`: fields the pipeline sets itself cannot be replaced."""
+    if not extra:
+        return None
+    if not isinstance(extra, dict):
+        raise ValueError(f"config.models.{name}.extra_body must be a mapping of request fields")
+    taken = sorted(set(extra) & (_OWN_BODY_KEYS | _OPENAI_ROUTE_BODY_KEYS))
+    if taken:
+        raise ValueError(f"config.models.{name}.extra_body cannot set {', '.join(taken)}; use the model's own settings")
+    return dict(extra)
 
 
 def judge_spec(spec: dict) -> dict:
@@ -175,6 +190,8 @@ def answer_view(settings: dict) -> dict:
     # `query` (how a query-mode solver is asked: tool surface, round and call limits) is part of
     # the answer view only when set, so the identity of every single-prompt solver is unchanged.
     query = {"query": dict(settings["query"])} if settings.get("query") else {}
+    if settings.get("extra_body"):                 # likewise only when set
+        query["extra_body"] = dict(settings["extra_body"])
     if "model_canonical" in settings:
         return {**{k: settings.get(k) for k in ANSWER_KEYS}, **query}
     backend = settings.get("backend")
@@ -250,6 +267,8 @@ def _openai_message(m: dict, backend: str) -> dict:
         out["tool_calls"] = calls
     if backend == "openrouter" and native.get("reasoning_details"):
         out["reasoning_details"] = native["reasoning_details"]
+    if native.get("reasoning_content"):
+        out["reasoning_content"] = native["reasoning_content"]
     return out
 
 
@@ -408,8 +427,12 @@ def verify_wire(solver, body: bytes, prompt: str) -> None:
         problems.append("temperature")
     if seen["thinking_budget"] != (sampling or {}).get("thinking_budget"):
         problems.append("thinking_budget")
-    if seen["unexpected_keys"]:
-        problems.append("unexpected body keys " + ",".join(seen["unexpected_keys"]))
+    extra = getattr(solver, "extra_body", None) or {}
+    if extra and any(json.loads(body).get(k) != v for k, v in extra.items()):
+        problems.append("extra_body")
+    unexpected = [k for k in seen["unexpected_keys"] if k not in extra]
+    if unexpected:
+        problems.append("unexpected body keys " + ",".join(unexpected))
     if problems:
         raise WireMismatch("request body differs from the accounted request ("
                            + "; ".join(problems) + "); not sent")

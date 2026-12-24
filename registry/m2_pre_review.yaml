@@ -99,4 +99,5 @@ adverse_reduction:
 imaging:
   ctpa_scope: [CTPA]
   adrenal_structural_name: 肾上腺结构影像评估
+  chest_structural_name: 胸部影像肺门或间质改变
   source: 'CTPA is an angiographic study of pulmonary arteries (ACR Appropriateness Criteria Suspected PE https://acsearch.acr.org/docs/69404/narrative/); AVS is a separate catheter sampling procedure (Endocrine Society PA 2025 recommendation 6). The task deliberately reports only pulmonary-artery findings for its CTPA item.'

@@ -44,7 +44,7 @@ def test_error_body_then_success_is_retried(solver, monkeypatch):
     out = solver.solve(_payload())
     assert out._raw_text.startswith("{")
     assert len(out._failed_attempts) == 1
-    assert "HTTP 200" in out._failed_attempts[0]["error"]
+    assert out._failed_attempts[0]["error"] == "ProviderRefusal: temporarily rate-limited upstream (code 429)"
 
 
 def test_error_body_every_attempt_leaves_failures_recorded(solver, monkeypatch):

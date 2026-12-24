@@ -124,7 +124,7 @@ def read_again(job, built: dict, waiting: list[tuple], *, workers: int = 1) -> N
     """Judge the saved replies `waiting` and put the verdicts into their rows. The pair score reads one row per reply,
     so the rows are replaced and not repeated."""
     from haenv_kernel.build import build_instance
-    from haenv_kernel.solver import _extract_json
+    from haenv.rl.hooks import read_reply
     replies = {}
     with (Path(job.results_dir) / "responses.jsonl").open(encoding="utf-8") as saved:
         for line in filter(str.strip, saved):
@@ -135,7 +135,7 @@ def read_again(job, built: dict, waiting: list[tuple], *, workers: int = 1) -> N
             for case in {case for case, _ in replies}}
 
     def read(key):
-        return judge.judge(SimpleNamespace(_raw=_extract_json(replies[key]), _raw_text=replies[key]), gold[key[0]])
+        return judge.judge(SimpleNamespace(_raw=read_reply(replies[key]), _raw_text=replies[key]), gold[key[0]])
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         verdicts = dict(zip(replies, pool.map(read, replies)))

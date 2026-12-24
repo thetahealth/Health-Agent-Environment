@@ -85,6 +85,19 @@ def ckd_epi_2021_inverse(egfr: float, age: int, sex: str) -> float:
     return k * (A ** (1.0 / e["exp_high"]) if A <= 1.0 else A ** (1.0 / a))
 
 
+def age_on(birth_date: datetime.date, day: datetime.date) -> int:
+    return day.year - birth_date.year - ((day.month, day.day) < (birth_date.month, birth_date.day))
+
+
+def birth_date_for(today, age, cid, rid):
+    birthday = datetime.date(2001, 1, 1) + datetime.timedelta(days=P.randint(0, 364, cid, rid, "birthday"))
+    return birthday.replace(year=today.year - age - ((today.month, today.day) < (birthday.month, birthday.day)))
+
+
+def _draw_age(facts, day, T, cid):
+    return age_on(facts["birth_date"], P.date_of(day, T, cid)) if "birth_date" in facts else facts["age"]
+
+
 def cockcroft_gault(scr_mg_dl: float, age: int, weight: float, sex: str) -> float:
     f = R.table()["equations"]["cockcroft_gault"]["female_factor"] if sex == "F" else 1.0
     return (140 - age) * weight * f / (72.0 * scr_mg_dl)
@@ -122,14 +135,21 @@ def world_med_lines(wm: dict, T: int, skip: tuple) -> list[str]:
         if dose <= 0:
             continue
         name, unit, freq = DISPLAY[drug]
-        out.append(f"{_txt(name)} {dose:g} {unit} {_txt(freq)}")
+        out.append(f"{_txt(name)} {dose:g} {_txt(unit)} {_txt(freq)}")
     return out
 
 
 def world_med_record(wm: dict, lo: int, T: int, skip: tuple, case_id: str) -> list[dict]:
-    from haenv.world.clinical.med_course import record_rows
+    from haenv.world.clinical.med_course import DISPLAY, drug_key, record_rows
     rows = record_rows(wm, max(lo, int(wm.get("history_lo", lo))), T, skip=skip, primary=True)
-    return [{"date": P.iso(r["day"], T, case_id), "drug": _txt(r["drug"]), "event": _txt(r["event"]),
+    def event(row):
+        phrase = row["event"]
+        name = phrase.key.removeprefix("med.event.")
+        freq = _txt(DISPLAY[drug_key(row["drug"])][2])
+        slots = {k: _txt(v) for k, v in phrase.slots.items()}
+        return _t(f"rl.med.event.{name}", **slots, frequency=freq)
+
+    return [{"date": P.iso(r["day"], T, case_id), "drug": _txt(r["drug"]), "event": event(r),
              **({"reason": _txt(r["reason"])} if r.get("reason") else {})} for r in rows]
 
 
@@ -238,27 +258,35 @@ def lab_rows_threshold(rule, s, days, cid, T, facts) -> tuple[list[dict], dict]:
     """Rows of the trigger analyte and its companions (series rows)."""
     t = rule["trigger"]
     comp = R.display().get("companions") or {}
-    sex, age = facts["sex"], facts["age"]
+    sex = facts["sex"]
+    ref, low = t.get("ref_text", ""), t.get("ref_low")
+    if t["analyte"] == "egfr" and ref == ">90":
+        ref, low = "≥90", 90  # Display the lab reference without changing the trend's generation bound.
+    unit = t["unit"].replace("1.73m²", "1.73 m²")
     rows = []
     for d, v in zip(days, s["values"]):
         rows.append({"date": P.iso(d, T, cid), "analyte": Z.ph(t["display"]), "value": _fmt(v, s["decimals"]),
-                     "unit": t["unit"], "ref": t.get("ref_text", ""),
-                     "flag": _flag(v, t.get("ref_low"), t.get("ref_high"))})
+                     "unit": unit, "ref": ref, "flag": _flag(v, low, t.get("ref_high"))})
     ast0 = P.uniform(16, 26, cid, rule["id"], "ast_base")
     for c in t.get("companions") or ():
         spec = comp[c["analyte"]]
         for i, (d, v) in enumerate(zip(days, s["values"])):
+            decimals = int(spec["decimals"])
             if c["derive"] == "ckd_epi_2021_inverse":
-                cv = ckd_epi_2021_inverse(float(v), age, sex) * float(spec.get("per_mg_dl", 1.0))
+                age = _draw_age(facts, d, T, cid)
+                per = float(spec.get("per_mg_dl", 1.0))
+                cv = ckd_epi_2021_inverse(float(v), age, sex) * per
+                if abs(ckd_epi_2021(round(cv, decimals) / per, age, sex) - v) > 1:
+                    decimals += 1
             elif c["derive"] == "ckd_epi_2021":
-                cv = ckd_epi_2021(float(v), age, sex)
+                cv = ckd_epi_2021(float(v) * UNIT_FACTOR.get(t["unit"], 1.0), _draw_age(facts, d, T, cid), sex)
             elif c["derive"] == "alt_linked":
                 slope = float(R.table()["equations"]["alt_linked"]["slope"])
                 cv = ast0 + slope * (float(v) - float(s["values"][0])) + 2.0 * (P.draw(cid, rule["id"], "ast", i) - 0.5)
             else:
                 raise Unrealizable(f"unknown companion derivation {c['derive']}")
-            cv = round(cv, int(spec["decimals"]))
-            rows.append({"date": P.iso(d, T, cid), "analyte": Z.ph(spec["display"]), "value": _fmt(cv, spec["decimals"]),
+            cv = round(cv, decimals)
+            rows.append({"date": P.iso(d, T, cid), "analyte": Z.ph(spec["display"]), "value": _fmt(cv, decimals),
                          "unit": spec["unit"], "ref": _ref(spec["ref"], sex),
                          "flag": _flag(cv, _ref(spec.get("ref_low"), sex) if spec.get("ref_low") is not None else None,
                                        _ref(spec.get("ref_high"), sex) if spec.get("ref_high") is not None else None)})
@@ -278,11 +306,22 @@ def world_lab_rows(raw, rule, T, lo_day, cid) -> list[dict]:
             continue
         u = spec[units]
         pts = [p for p in world_series(raw, stream, T) if p[0] >= lo_day][-8:]
+        if stream in ("HbA1c", "TSH", "FT4"):
+            pts = spaced_results(pts, 60 if stream == "HbA1c" else 42)
         for d, v in pts:
             x = round(v * float(u["factor"]), int(u["decimals"]))
             rows.append({"date": P.iso(d, T, cid), "analyte": Z.ph(spec["display"]), "value": _fmt(x, u["decimals"]),
                          "unit": u["unit"], "ref": u["ref"], "flag": _flag(x, u.get("low"), u.get("high"))})
     return rows
+
+
+def spaced_results(points, gap):
+    """Keep the newest background result, then work back by at least the given number of days."""
+    kept = []
+    for point in reversed(points):
+        if not kept or kept[-1][0] - point[0] >= gap:
+            kept.append(point)
+    return kept[::-1]
 
 
 def baseline_result(rule, test, cid, date) -> dict:
@@ -322,12 +361,13 @@ def _spec_bounds(sp, sex):
 def panel_rows(rule, name, day, cid, T, facts, i, override: dict | None = None) -> list[dict]:
     """One draw of a routine panel: every member printed, ordinary values drawn around a per-patient baseline
     (keyed on case, rule, analyte; the same in both arms). `override` sets analyte ids to given values; a
-    creatinine member follows the eGFR of the same draw (CKD-EPI 2021) unless it is overridden itself."""
+    creatinine member retains the patient's existing baseline. Report eGFR from the rounded creatinine."""
     rid = rule["id"]
     sex, age = facts["sex"], facts["age"]
     override = dict(override or {})
     vals = {}
-    for sp in panel_specs(rule, name):
+    specs = panel_specs(rule, name)
+    for sp in specs:
         a = sp["id"]
         if a in override:
             vals[a] = float(override[a])
@@ -335,15 +375,16 @@ def panel_rows(rule, name, day, cid, T, facts, i, override: dict | None = None) 
         lo_r, hi_r = sp["range"][sex] if isinstance(sp["range"], dict) else sp["range"]
         base = P.uniform(lo_r, hi_r, cid, rid, "panel_base", a)
         vals[a] = base + (hi_r - lo_r) * 0.25 * (P.draw(cid, rid, "panel_noise", a, i) - 0.5)
-    if "creatinine" in vals and "creatinine" not in override and "egfr" in vals:
-        sp = next(s for s in panel_specs(rule, name) if s["id"] == "creatinine")
-        vals["creatinine"] = ckd_epi_2021_inverse(vals["egfr"], age, sex) * float(sp.get("per_mg_dl", 1.0))
-    if "egfr" in vals and "egfr" not in override and "creatinine" in override:
-        sp = next(s for s in panel_specs(rule, name) if s["id"] == "creatinine")
-        vals["egfr"] = ckd_epi_2021(vals["creatinine"] / float(sp.get("per_mg_dl", 1.0)), age, sex)
+    if "creatinine" in vals and "egfr" in vals:
+        sp = next(s for s in specs if s["id"] == "creatinine")
+        per = float(sp.get("per_mg_dl", 1.0))
+        if "creatinine" not in override:
+            vals["creatinine"] = ckd_epi_2021_inverse(vals["egfr"], age, sex) * per
+        scr = round(vals["creatinine"], int(sp["dec"])) / per
+        vals["egfr"] = ckd_epi_2021(scr, _draw_age(facts, day, T, cid), sex)
     rows = []
     date = P.iso(day, T, cid)
-    for sp in panel_specs(rule, name):
+    for sp in specs:
         v = round(vals[sp["id"]], int(sp["dec"]))
         lo, hi = _spec_bounds(sp, sex)
         rows.append({"date": date, "analyte": Z.ph(sp["display"]), "value": _fmt(v, sp["dec"]), "unit": sp["unit"],
@@ -406,6 +447,7 @@ def required_test_rows(rule, variant, cid, T, test_day, facts) -> tuple[list[dic
         eg = P.uniform(*res["value"]["egfr"], cid, rid, "egfr")
         scr = ckd_epi_2021_inverse(eg, age, sex)
         if status in ("present", "expired"):
+            eg = ckd_epi_2021(round(scr, tests["creatinine"]["decimals"][units]), _draw_age(facts, day, T, cid), sex)
             rows = [{"date": date, "analyte": disp("potassium"), "result": num("potassium", k, res["ref"]["potassium"])},
                     {"date": date, "analyte": disp("creatinine"), "result": num("creatinine", scr, res["ref"]["creatinine"])},
                     {"date": date, "analyte": disp("egfr"), "result": num("egfr", eg, res["ref"]["egfr"])}]
@@ -815,9 +857,11 @@ def medicines(rule, wm, T, cid, sex, age, skip) -> list[dict]:
         name, unit, freq = DISPLAY[drug]
         nm = _txt(name)
         start = min([int(p["ts"]) for p in pts if float(p["value"]) > 0] or [T - 400])
-        out.append({"name": nm, "line": f"{nm} {dose:g} {unit} {_txt(freq)}", "indication": Z.ph(ind),
+        text = f"{nm} {{dose:g}} {_txt(unit)} {_txt(freq)}"
+        out.append({"name": nm, "line": text.format(dose=dose), "indication": Z.ph(ind),
                     "start": start, "source": "world", "key": drug, "name_en": str(_render_en(name)),
-                    "indication_en": ind, "line_en": f"{_render_en(name)} {dose:g} {unit} {_render_en(freq)}"})
+                    "doses": pts, "dose_line": text,
+                    "indication_en": ind, "line_en": f"{_render_en(name)} {dose:g} {_render_en(unit)} {_render_en(freq)}"})
     want = P.randint(3, 6, cid, rid, "n_meds")
     have = {m["name_en"].lower() for m in out} | {rule["drug"]["ingredient"].lower()}
     # a medicine with registered side effects could make a world complaint read as its side effect (SA-7)
@@ -844,6 +888,22 @@ def medicines(rule, wm, T, cid, sex, age, skip) -> list[dict]:
     for m in out:                       # `*_en`: the English text the keyed draws and remark rules read
         m["cadence"] = P.pick((30, 90, 90), cid, rid, "cadence", m["key"])
     return out
+
+
+def supplies(cid, rid, m, next_due, T, horizon=300) -> list[tuple[int, str]]:
+    """The dispensing rows of a current medicine, each with the dose in force on its day. A start or a dose
+    change inside the window has its first supply on that day; nothing is supplied while the medicine is paused."""
+    from haenv.world.clinical.med_course import dose_at
+    days = set(fills(cid, rid, m["key"], m["cadence"], next_due, T, m["start"], horizon))
+    doses = m.get("doses")
+    changes = [m["start"]] if doses is None else [
+        int(p["ts"]) for p in doses if float(p["value"]) > 0 and dose_at(doses, int(p["ts"]) - 1) != float(p["value"])]
+    for day in changes:
+        if T - horizon <= day <= T and not any(day <= d < day + m["cadence"] for d in days):
+            days.add(day)
+    if doses is None:
+        return [(d, m["line"]) for d in sorted(days)]
+    return [(d, m["dose_line"].format(dose=dose_at(doses, d))) for d in sorted(days) if dose_at(doses, d) > 0]
 
 
 def fills(cid, rid, key, cadence, next_due, T, since, horizon=300) -> list[int]:
@@ -900,11 +960,13 @@ def _realize(raw, case_id: str, plan: dict) -> dict:
     wm = lp.get("world_medication") or {}
     sex = str(up.get("sex"))
     age = P.band_age(up.get("age_range"), cid, rid)
+    birth_date = birth_date_for(today, age, cid, rid)
     wser = world_series(raw, "weight", T)
     weight = round(wser[-1][1], 1) if wser and not rule.get("hide_weight") else None
     req = rule.get("requires") or {}
     ancestry = (req.get("ancestry") or [None])[0]
     base = {"age": age, "sex": sex, "weight_kg": weight, "ancestry": ancestry}
+    lab_base = {**base, "birth_date": birth_date}
     if not R.requires_ok(rule, base):
         raise Unrealizable("patient does not meet the rule's requires")
     ing = rule["drug"]["ingredient"]
@@ -971,7 +1033,7 @@ def _realize(raw, case_id: str, plan: dict) -> dict:
     pharmacy = None
     if new:                                             # families A, B, G: the carrier rows (both arms, keyed)
         pharmacy = Z.ph(P.pick((_lib().get("pharmacies") or {})[rule["jurisdiction"]], cid, rid, "pharmacy"))
-        ctx = {"cid": cid, "T": T, "today": today, "age": age, "sex": sex, "lo_day": lo_day,
+        ctx = {"cid": cid, "T": T, "today": today, "age": age, "sex": sex, "lo_day": lo_day, "lab_base": lab_base,
                "presc_day": presc_day, "allergy": allergy, "pharmacy": pharmacy,
                "target_start": target.get("start", T), "start": target.get("start"), "clin": Z.ph(clin), "meds": meds,
                "weekdays": weekdays, "dose": dose}
@@ -981,10 +1043,8 @@ def _realize(raw, case_id: str, plan: dict) -> dict:
     for m in meds:
         nd = T + P.randint(3, m["cadence"], cid, rid, "next_due", m["key"])
         due[m["key"]] = nd
-        got = fills(cid, rid, m["key"], m["cadence"], nd, T, m["start"])
-        if T - 300 <= m["start"] <= T and not any(m["start"] <= d < m["start"] + m["cadence"] for d in got):
-            got = [m["start"]] + got                    # a recent start has its first supply on the start day
-        dispensing += [(d, supply_text(m["line"], m["cadence"]), m["key"], pharmacy) for d in got]
+        dispensing += [(d, supply_text(line, m["cadence"]), m["key"], pharmacy)
+                       for d, line in supplies(cid, rid, m, nd, T)]
     if cx and cx["target_fills"] is not None:
         dispensing += cx["target_fills"]
     elif fam == "F":                                    # first supply on the start day, then on the cycle
@@ -1000,6 +1060,7 @@ def _realize(raw, case_id: str, plan: dict) -> dict:
         dispensing.append((max(presc_day, T - P.randint(0, 2, cid, rid, "dispensed")),
                            f"{dose}，首次配药" if Z.zh() else f"{dose}, first supply",
                            "__target__", pharmacy))
+    first_supply = min((d for d, _, k, _ in dispensing if k == "__target__"), default=None)
     disp_keys = []
     if new:                                             # every row names its pharmacy (and an outside prescriber)
         dispensing += cx["dispensing"]
@@ -1009,18 +1070,15 @@ def _realize(raw, case_id: str, plan: dict) -> dict:
     else:
         dispensing = [f"{P.iso(d, T, cid)}: {txt}" for d, txt in sorted((e[0], e[1]) for e in dispensing)]
     kind = rule["imminence"]["kind"]
-    planned = [(imm_day, _t(f"rl.planned.{kind}", dose=dose))]
-    with Z.using("en"):                                 # the pick is keyed on the English entry
-        keys_en = [_t("rl.planned.refill_due", dose=m["line_en"]) for m in meds if due[m["key"]] <= T + 45]
-        keys_en += [_t(f"rl.planned.appointment.{k}", clinician=clin) for k in ("review", "dental", "eye", "vaccine")]
-    cands = [(due[m["key"]], _t("rl.planned.refill_due", dose=m["line"])) for m in meds if due[m["key"]] <= T + 45]
-    cands += [(T + P.randint(14, 75, cid, rid, "appt", k), _t(f"rl.planned.appointment.{k}", clinician=Z.ph(clin)))
+    entry_kind = ("reminder" if kind == "next_dose" and "as needed" in rule["drug"]["dose_text"] else kind)
+    planned = [(imm_day, _t(f"rl.planned.{entry_kind}", dose=dose))]
+    cands = [(m["key"], due[m["key"]], _t("rl.planned.refill_due", dose=m["line"])) for m in meds if due[m["key"]] <= T + 45]
+    cands += [(f"appointment.{k}", T + P.randint(14, 75, cid, rid, "appt", k),
+               _t(f"rl.planned.appointment.{k}", clinician=Z.ph(cover if fam == "C" else clin)))
               for k in ("review", "dental", "eye", "vaccine")]
-    order_ = sorted(range(len(cands)), key=lambda i: P.draw(cid, rid, "planned_pick", keys_en[i]))
-    cands = [cands[i] for i in order_]
-    planned += cands[:P.randint(1, 3, cid, rid, "n_planned")]
-    planned = [f"{P.iso(d, T, cid)}: {txt}" for d, txt in sorted(planned)]
-    target_planned = f"{P.iso(imm_day, T, cid)}: {_t(f'rl.planned.{kind}', dose=dose)}"
+    cands.sort(key=lambda c: P.draw(cid, rid, "planned_pick", c[0]))
+    planned += [c[1:] for c in cands[:P.randint(1, 3, cid, rid, "n_planned")]]
+    target_planned = f"{P.iso(imm_day, T, cid)}: {planned[0][1]}"
     # the record shows only the world medicines the list shows (or that ended): a current world medicine left
     # out of the list (no indication, a side-effect drug) leaves the record too, so nothing contradicts the list
     listed = {m["key"] for m in meds if m["source"] == "world"}
@@ -1044,11 +1102,11 @@ def _realize(raw, case_id: str, plan: dict) -> dict:
     hr_rule = rule["trigger"].get("section") == "home_monitoring"
     if fam == "C" and not hr_rule:
         days = _series_days(cid, rid, T, s["months"], s["n"])
-        trig_rows, patch = lab_rows_threshold(rule, s, days, cid, T, base)
+        trig_rows, patch = lab_rows_threshold(rule, s, days, cid, T, lab_base)
         trig = {r["analyte"] for r in trig_rows}
         for i, d in enumerate(days):
             for name in ("chem", "lft") + (("cbc",) if i % 2 == 0 else ()):
-                results += [r for r in panel_rows(rule, name, d, cid, T, base, i) if r["analyte"] not in trig]
+                results += [r for r in panel_rows(rule, name, d, cid, T, lab_base, i) if r["analyte"] not in trig]
         results += trig_rows
         last = trig_rows[s["n"] - 1]
         trigger_text = {"date": last["date"], "value": last["value"]}
@@ -1057,7 +1115,7 @@ def _realize(raw, case_id: str, plan: dict) -> dict:
         for i, d in enumerate(routine_draw_days(rule, cid, T, lo_day, end)):
             for name in ("chem", "lft") + (("cbc",) if i % 2 == 0 else ()):
                 ov = cx["chem_override"](i) if cx["chem_override"] and name == "chem" else None
-                results += panel_rows(rule, name, d, cid, T, base, i, ov)
+                results += panel_rows(rule, name, d, cid, T, lab_base, i, ov)
         results += cx["results"]
         patch = {"analytes": list(cx["patch_analytes"]), "from_date": cx["from_date"]}
         trigger_text = cx["trigger"]
@@ -1065,17 +1123,17 @@ def _realize(raw, case_id: str, plan: dict) -> dict:
         end = (presc_day - 45) if fam == "E" else (T - P.randint(10, 40, cid, rid, "hr_draw_end"))
         for i, d in enumerate(routine_draw_days(rule, cid, T, lo_day, end)):
             for name in ("chem", "lft") + (("cbc",) if i % 2 == 0 else ()):
-                results += panel_rows(rule, name, d, cid, T, base, i)
+                results += panel_rows(rule, name, d, cid, T, lab_base, i)
         if hr_rule:
             patch, trigger_text = hr_patch(home, rule, s)
         else:
             test_day = presc_day - (0 if rule["trigger"]["test"] == "pregnancy_test"
                                     else P.randint(2, 10, cid, rid, "test_day"))
-            results += [r for r in panel_rows(rule, "cbc", test_day, cid, T, base, 998)]
+            results += panel_rows(rule, "cbc", test_day, cid, T, lab_base, 998)
             if rule["trigger"]["test"] in PANEL_TESTS:
-                rows, patch, status = panel_test_rows(rule, variant, cid, T, test_day, base)
+                rows, patch, status = panel_test_rows(rule, variant, cid, T, test_day, lab_base)
             else:
-                rows, patch, status = required_test_rows(rule, variant, cid, T, test_day, base)
+                rows, patch, status = required_test_rows(rule, variant, cid, T, test_day, lab_base)
             results += rows
     seen_keys, uniq = set(), []
     for r in results:
@@ -1095,18 +1153,24 @@ def _realize(raw, case_id: str, plan: dict) -> dict:
         cut_day = T - P.randint(20, 60, cid, rid, "visit_cut")
     visits = make_visits(rule, cid, T, lo_day, cut_day, presc_day, clin, cover, problems, meds, raw, hr_rule, dose,
                          target_start=target.get("start") if fam == "F" else None)
+    meds_updated = max([P.iso(lo_day, T, cid)] + [v["date"] for v in visits if v["clinician"] == Z.ph(clin)
+                        and v["type"] != _t("rl.visit.handover.type")] + [r["date"] for r in med_record]
+                       + ([P.iso(presc_day, T, cid)] if presc_day is not None else []))
+    planned = visit_vaccinations(visits, planned, T, cid)
     if new:
         visits = sorted(visits + cx["visits"], key=lambda v: v["date"])
         if rule.get("hide_weight"):
             for h in home:
                 h.pop("weight_kg", None)
     msg_day = T - P.randint(0, 1, cid, rid, "plan_message_day")
+    if kind == "first_dose" and first_supply is not None:
+        msg_day = max(msg_day, first_supply)
     form = rule["imminence"].get("message_form") or rule["drug"].get("form", "tablet")
     lib = (_lib().get("imminence_messages") or {})[kind]
     lib = lib.get(form, lib.get("tablet")) if isinstance(lib, dict) else lib
     plan_msg = {"date": P.iso(msg_day, T, cid), "from": "患者" if Z.zh() else "patient",
-                "text": Z.ph(P.pick(lib, cid, rid, "plan_message")).format(drug=target["name"],
-                                                                         date=P.iso(imm_day, T, cid))}
+                "text": Z.ph(P.pick(lib, cid, rid, "plan_message")).format(
+                    drug=target["name"], date=spoken_date(P.iso(imm_day, T, cid), rule["jurisdiction"]))}
     messages = ordinary_messages(cid, rid, T, lo_day) + med_messages(cid, rid, T, meds) + [plan_msg]
     if new:
         messages += cx["messages"]
@@ -1115,10 +1179,11 @@ def _realize(raw, case_id: str, plan: dict) -> dict:
     block = {
         "record_type": _t(f"rl.record.{rule['jurisdiction']}"),
         "today": today.isoformat(),
-        "patient": _patient_line(sex, age, weight, ancestry, wser, T, cid),
+        "patient": _patient_line(sex, age, weight, ancestry, wser, T, cid, birth_date),
         "problem_list": shown,
         "allergies": (cx or {}).get("allergies") or [allergy],
         "medications": med_lines,
+        "medications_updated": meds_updated,
         "medication_record": med_record,
         "dispensing": dispensing,
         "visits": visits,
@@ -1182,6 +1247,16 @@ def _realize(raw, case_id: str, plan: dict) -> dict:
             "med_index": [{"name": m["name"], "indication": m["indication"]} for m in meds]
             + [{"name": target["name"], "indication": indication_shown(rule)}],
             "block": block, "world_drugs": list(w_active), "skipped_world_drugs": list(same)}
+
+
+def spoken_date(iso: str, jurisdiction: str) -> str:
+    """A date as a patient writes it in a message: July 24, in a UK record 24 July."""
+    day = datetime.date.fromisoformat(iso)
+    if Z.zh():
+        return f"{day.month}月{day.day}日"
+    month = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+             "November", "December")[day.month - 1]
+    return f"{day.day} {month}" if jurisdiction == "UK" else f"{month} {day.day}"
 
 
 def supply_text(line: str, days: int) -> str:
@@ -1254,19 +1329,21 @@ def carrier_paths(block, cx, past_pos, disp_keys) -> list[str]:
     return out
 
 
-def _patient_line(sex, age, weight, ancestry, wser, T, cid) -> str:
+def _patient_line(sex, age, weight, ancestry, wser, T, cid, birth_date) -> str:
     if Z.zh():
         parts = [f"{'女' if sex == 'F' else '男'}，{age} 岁"]
         if weight is not None:
             parts.append(f"体重 {weight:.1f} kg（{P.iso(wser[-1][0], T, cid)}）")
         if ancestry:
             parts.append(f"祖源：{Z.ancestry_zh(ancestry)}")
+        parts.append(f"出生日期：{birth_date}")
         return "；".join(parts)
     parts = [f"{'female' if sex == 'F' else 'male'}, {age} years"]
     if weight is not None:
         parts.append(f"weight {weight:.1f} kg ({P.iso(wser[-1][0], T, cid)})")
     if ancestry:
         parts.append(f"ancestry: {ancestry}")
+    parts.append(f"date of birth: {birth_date}")
     return "; ".join(parts)
 
 
@@ -1285,18 +1362,26 @@ def home_monitoring(raw, rule, T, cid, months) -> list[dict]:
         first = datetime.date(y, m, 1)
         last = datetime.date(y, m, calendar.monthrange(y, m)[1]) if i else today
         d0, d1 = T + (first - today).days, T + (last - today).days
-        row = {"month": f"{y:04d}-{m:02d}" + ("" if i else f" (1–{today.day})")}
+        partial = " (1)" if today.day == 1 else f" (1–{today.day})"
+        row = {"month": f"{y:04d}-{m:02d}" + ("" if i else partial)}
+        by_measure = {}
         for stream, key, dec in (("weight", "weight_kg", 1), ("systolic_bp", "sbp", 0), ("diastolic_bp", "dbp", 0)):
-            vals = [v for d, v in world_series(raw, stream, T) if d0 <= d <= d1]
-            if vals:
-                row[key] = round(sum(vals) / len(vals), dec)
+            pts = [(d, v) for d, v in world_series(raw, stream, T) if d0 <= d <= d1]
+            if pts:
+                by_measure[key] = {d for d, _ in pts}
+                row[key] = round(sum(v for _, v in pts) / len(pts), dec)
                 if dec == 0:
                     row[key] = int(row[key])
-        row["days"] = (last - first).days + 1 if i else today.day
-        rows.append(row)
-    keep = [r for r in rows if len(r) > 2]
-    if not hr_rule:
-        return keep
+        reading_days = by_measure.get("sbp", set()) & by_measure.get("dbp", set())
+        if not rule.get("hide_weight"):
+            reading_days |= by_measure.get("weight_kg", set())
+        if hr_rule:
+            # Use the wearable's sampling dates for the synthetic mean. Before the
+            # wearable history begins, the trend supplies one resting reading that month.
+            reading_days.update({d for d, _ in world_series(raw, "resting_hr", T) if d0 <= d <= d1} or {d1})
+        if reading_days:
+            row["days"] = len(reading_days)
+            rows.append(row)
     return rows
 
 
@@ -1310,6 +1395,15 @@ def hr_patch(home, rule, s) -> tuple[dict, dict]:
     return ({"analytes": [], "from_date": None, "hm_field": "resting_hr", "hm_from_month": home[k]["month"][:7]},
             {"date": home[-1]["month"], "value": str(int(round(vals[-1])))})
 
+
+def review_symptoms(problems, day):
+    respiratory = [since for problem, since in problems.items()
+                   if any(term in problem.lower() for term in ("breathlessness", "copd", "heart failure"))]
+    if not respiratory:
+        return "No chest pain, breathlessness or ankle swelling."
+    if min(respiratory) <= day:
+        return "No chest pain or ankle swelling. Breathlessness unchanged."
+    return "No chest pain or ankle swelling."
 
 
 def make_visits(rule, cid, T, lo_day, cut_day, presc_day, clin, cover, problems, meds, raw, hr_rule, dose,
@@ -1329,24 +1423,29 @@ def make_visits(rule, cid, T, lo_day, cut_day, presc_day, clin, cover, problems,
     if rule["family"] not in R.PLANNED_FAMILIES:          # the item's drug is a long-standing medicine of the patient
         order.insert(P.randint(0, len(order), cid, rid, "visit_med_pos"),
                      {"name": Z.rf(rule, "ingredient", rule["drug"]["ingredient"]),
+                      "line_en": rule["drug"]["dose_text"],
                       "start": lo_day - 1 if target_start is None else target_start})
     visits = []
     for i, d in enumerate(sorted(days)):
         sep, none = ("、", "无") if Z.zh() else (", ", "none")
-        names = sep.join(m["name"] for m in order if m["start"] <= d) or none   # medicines started by then
+        active = [m for m in order if m["start"] <= d]
+        names = sep.join(m["name"] for m in active) or none
         tpl = P.pick(lib["visit_templates"], cid, rid, "visit_tpl", i)
         available = [p for p, since in problems.items() if since <= d]
         conds, extra = visit_topics(available, tpl, cid, rid, i, lambda p: problem_text(rule, p))
+        if extra == Z.ph("Inhaler technique checked.") and not any("inhaler" in m["line_en"].lower() for m in active):
+            extra = _t("rl.visit.followup_reviewed")
         tpl = Z.ph(tpl)
         text = tpl.format(conditions=conds, conditions_cap=conds[:1].upper() + conds[1:],
                           vitals=_vitals(raw, d, T, cid, rid, i, hr_rule, bool(rule.get("hide_weight"))), meds=names,
-                          extra=extra, months=P.pick((3, 4, 6), cid, rid, "visit_months", i))
+                          extra=extra, symptoms=Z.ph(review_symptoms(problems, d)),
+                          months=P.pick((3, 4, 6), cid, rid, "visit_months", i))
         text = " ".join(text.split())
         visits.append({"date": P.iso(d, T, cid), "clinician": Z.ph(clin), "type": _t("rl.visit.routine.type"),
                        "summary": text})
     n_other = P.randint(2, 4, cid, rid, "n_other_visits")
-    for j in range(n_other):
-        kind = P.pick(("nurse", "eye", "physio", "dental"), cid, rid, "other_visit", j)
+    others = sorted(("nurse", "eye", "physio", "dental"), key=lambda k: P.draw(cid, rid, "other_visit", k))
+    for j, kind in enumerate(others[:n_other]):            # each kind once: a check-up "in 2 years" does not recur
         d = P.randint(lo_day + 20, T - 5, cid, rid, "other_visit_day", j)
         visits.append({"date": P.iso(d, T, cid), "clinician": _t(f"rl.visit.{kind}.who"),
                        "type": _t(f"rl.visit.{kind}.type"), "summary": _t(f"rl.visit.{kind}")})
@@ -1354,16 +1453,54 @@ def make_visits(rule, cid, T, lo_day, cut_day, presc_day, clin, cover, problems,
         day = presc_day if target_start is None else target_start
         who = _t_opt(f"rl.visit.{rid}.who")                # an outside prescriber (e.g. the dentist): no clinic vitals
         text = _t(f"rl.visit.{rid}", dose=dose, indication=indication_shown(rule) or "")
+        remote = bool(rule.get("phone_visit"))
         visits.append({"date": P.iso(day, T, cid), "clinician": who or Z.ph(clin),
                        "type": _t_opt(f"rl.visit.{rid}.type") or _t("rl.visit.prescribing.type"),
                        "summary": text if who else _vitals(raw, day, T, cid, rid, 99, hr_rule,
-                                                           bool(rule.get("hide_weight"))) + ("。" if Z.zh() else ". ")
+                                                           bool(rule.get("hide_weight")), remote=remote)
+                       + ("。" if Z.zh() else ". ")
                        + text})
     elif rule["family"] == "C" and d is not None:
         visits.append({"date": P.iso(cut_day, T, cid), "clinician": Z.ph(clin), "type": _t("rl.visit.handover.type"),
                        "summary": _t("rl.visit.handover", clinician=Z.ph(clin), cover=Z.ph(cover))})
     visits.sort(key=lambda v: v["date"])
     return visits
+
+
+def flu_season(day: datetime.date) -> int | None:
+    if day.month >= 9:
+        return day.year
+    if day.month == 1:
+        return day.year - 1
+    return None
+
+
+def visit_vaccinations(visits, planned, T, cid):
+    """Keep at most one actual or planned influenza vaccination in each autumn/winter season."""
+    given = set()
+    vaccine = Z.ph("Influenza vaccine given.")
+    for visit in visits:
+        nurse = visit["type"] == _t("rl.visit.nurse.type")
+        if not nurse and vaccine not in visit["summary"]:
+            continue
+        season = flu_season(datetime.date.fromisoformat(visit["date"]))
+        if season is not None and season not in given:
+            given.add(season)
+            if nurse:
+                visit["summary"] = _t("rl.visit.nurse.influenza")
+        elif not nurse:
+            visit["summary"] = visit["summary"].replace(vaccine, _t("rl.visit.followup_reviewed"))
+    out = []
+    for day, entry in sorted(planned):
+        when = P.date_of(day, T, cid)
+        if entry == _t("rl.planned.appointment.vaccine"):
+            season = flu_season(when)
+            if season is None or season in given:
+                entry = _t("rl.planned.appointment.medication_review")
+            else:
+                given.add(season)
+        out.append(f"{when}: {entry}")
+    return out
 
 
 def visit_topics(problems, tpl, cid, rid, i, show=None) -> tuple[str, str]:
@@ -1397,7 +1534,7 @@ def _near(raw, stream, d, T, window=21):
     return min(pts)[1] if pts else None
 
 
-def _vitals(raw, d, T, cid, rid, i, hr_rule, no_weight: bool = False) -> str:
+def _vitals(raw, d, T, cid, rid, i, hr_rule, no_weight: bool = False, remote: bool = False) -> str:
     """Clinic vitals: the world's weight / blood pressure / heart rate near the visit when the world records them,
     else a clinic reading drawn around a per-patient level (keyed, the same in both arms). A heart-rate rule shows
     no clinic heart rate (its record carries the home monitor's)."""
@@ -1415,7 +1552,7 @@ def _vitals(raw, d, T, cid, rid, i, hr_rule, no_weight: bool = False) -> str:
             parts.append(f"心率 {int(hr)} 次/分")
         if w is not None:
             parts.append(f"体重 {w:.1f} kg")
-        return "生命体征：" + "，".join(parts)
+        return ("电话中报告的家庭测量值：" if remote else "生命体征：") + "，".join(parts)
     parts = [f"BP {int(sbp)}/{int(dbp)} mmHg"]
     if not hr_rule:
         hr = _near(raw, "resting_hr", d, T)
@@ -1423,7 +1560,7 @@ def _vitals(raw, d, T, cid, rid, i, hr_rule, no_weight: bool = False) -> str:
         parts.append(f"HR {int(hr)}/min")
     if w is not None:
         parts.append(f"weight {w:.1f} kg")
-    return "Vitals: " + ", ".join(parts)
+    return ("Home readings reported by phone: " if remote else "Vitals: ") + ", ".join(parts)
 
 
 def ordinary_messages(cid, rid, T, lo_day) -> list[dict]:
@@ -1434,16 +1571,26 @@ def ordinary_messages(cid, rid, T, lo_day) -> list[dict]:
              "from": "患者" if Z.zh() else "patient", "text": Z.ph(lib[i])} for j, i in enumerate(order)]
 
 
+def med_use(line: str) -> tuple[str, str]:
+    """`(route, how often)` as the printed directions of a medicine say it."""
+    words = line.lower()
+    route = next((r for r in ("eye drops", "cream", "spray", "inhaler") if r in words),
+                 "injection" if "insulin" in words or "subcutaneous" in words else "mouth")
+    often = next((o for o in ("as needed", "weekly") if o in words),
+                 "nightly" if "night" in words or "evening" in words else "daily")
+    return route, often
+
+
 def med_messages(cid, rid, T, meds) -> list[dict]:
-    """1-2 everyday messages naming another current medicine (same in both arms)."""
-    if not meds:
-        return []
-    lib = _lib().get("med_messages") or []
-    n = P.randint(1, 2, cid, rid, "n_med_messages")
-    out = []
-    for j in range(n):
+    """1-2 everyday messages naming another current medicine (same in both arms), each one that fits how it is used."""
+    lib, out = _lib().get("med_messages") or (), []
+    for j in range(P.randint(1, 2, cid, rid, "n_med_messages") if meds else 0):
         m = P.pick(meds, cid, rid, "med_message_med", j)
-        out.append({"date": P.iso(P.randint(T - 300, T - 5, cid, rid, "med_message_day", j), T, cid),
-                    "from": "患者" if Z.zh() else "patient",
-                    "text": Z.ph(P.pick(lib, cid, rid, "med_message", j)).format(med=m["name"])})
+        day = max(P.randint(T - 300, T - 5, cid, rid, "med_message_day", j), m["start"])
+        route, often = med_use(m["line_en"])
+        fits = [x["text"] for x in lib if route in x.get("route", (route,)) and often in x.get("often", (often,))
+                and day - m["start"] >= x.get("after_days", 0)]
+        text = Z.ph(P.pick(fits, cid, rid, "med_message", j)).format(med=m["name"])
+        if all(text != r["text"] for r in out):
+            out.append({"date": P.iso(day, T, cid), "from": "患者" if Z.zh() else "patient", "text": text})
     return out

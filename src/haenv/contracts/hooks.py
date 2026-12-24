@@ -12,6 +12,7 @@ class Stage(str, Enum):
     OBSERVE = "observe"                 # measurements -> history -> delivery -> EMR
     PROMPT = "prompt"                   # pack framing -> frame suffix -> library/management
     PROTOCOL_QUESTION = "protocol_question"
+    ANSWER = "answer"                   # reply text -> the answer object the judges read
     LOOKALIKES = "lookalikes"
     MENU = "menu"
     GATED_MENU = "gated_menu"

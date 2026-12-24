@@ -162,6 +162,34 @@ def _day_range(cid, tag, span):
     return lo + int(h01(tag, cid) * (hi - lo + 1))
 
 
+def verification_draw(an, cid, plan, draw=0):
+    """A standardized retest: the level on its day, measured anew. `draw` counts repeats of the measurement."""
+    from haenv.world.labworld import analyte, cv_total, z
+    from haenv.world.labworld.observe import make_record
+    a, day = analyte(an), plan["verification_for_day"]
+    e = cv_total(an) * z("p4-standardized-verification", cid, an, day, *([draw] if draw else []))
+    rec = make_record(plan["day"], plan["time"], plan["truth"], e, plan["perturbations"], int(a["ndigits"]), tuple(a["range"]))
+    rec["verification_for_day"] = day
+    return rec
+
+
+def settle_verification(item, cid, show):
+    """Measure the two retests until they bear out the planned source; the first draw stands whenever it does.
+
+    A pair that contradicts the reports it verifies would leave the question without an answer.
+    `show(item)` gives the visible block. Returns that block and the constraints still violated.
+    """
+    from haenv.p4.diversity_reader import visible_significance
+    plans = item["verification_records"]
+    for draw in range(int(table()["design"]["verification"]["max_draws"])):
+        item["verification_records"] = [verification_draw(item["analyte"], cid, p, draw) for p in plans]
+        block = show(item)
+        violations = visible_significance(item, block)
+        if not violations:
+            break
+    return block, violations
+
+
 def verification_consistent(item):
     """P4-only measurement/time checks; shared protocol gold stays unchanged."""
     if "verification_records" not in item:
@@ -223,7 +251,7 @@ def realize(raw, cid, plan, ctx):
     from haenv.p4.realize import ckd_record
     from haenv.p4.realize import _clock
     from haenv.p4.realize import _drug, background_truth
-    from haenv.p4.diversity_reader import read_class, visible_significance
+    from haenv.p4.diversity_reader import read_class
     cfg, an = table(), plan["analyte"]
     a = analyte(an)
     cls, sign, fac = plan["class"], int(plan["sign"]), plan.get("cause")
@@ -380,13 +408,9 @@ def realize(raw, cid, plan, ctx):
         verification_bias = 0.0
         if an == "tsh":
             verification_bias = sampled_method_bias(an, cid, "p4-verification-platform")
-        check = make_record(day, check_time, truth,
-                            standard * z("p4-standardized-verification", cid, an, original["day"]),
-                            ([{"factor": "verification_platform", "kind": "method", "acts": True,
-                               "bias_log": verification_bias, "additive": None}] if an == "tsh" else []),
-                            int(a["ndigits"]), tuple(a["range"]))
-        check["verification_for_day"] = original["day"]
-        checks.append(check)
+        checks.append({"day": day, "time": check_time, "truth": truth, "verification_for_day": original["day"],
+                       "perturbations": ([{"factor": "verification_platform", "kind": "method", "acts": True,
+                                           "bias_log": verification_bias, "additive": None}] if an == "tsh" else [])})
     item["verification_records"] = checks
     if ingested is not None:
         ongoing = h01("p4-ingested-ongoing", cid) < contract()["exposure_calendar"]["ongoing_share"]
@@ -394,8 +418,7 @@ def realize(raw, cid, plan, ctx):
         item["ingested_exposure"] = {"factor": ingested, "end_day": None if ongoing else T + 1,
                                       "clean_followup": True}
     item["next_step"] = next_step(item)[0]
-    block = render(item, raw, cid)
-    violations = visible_significance(item, block)
+    block, violations = settle_verification(item, cid, lambda x: render(x, raw, cid))
     if violations:
         raise Unrealizable("; ".join(violations))
     if gold_block_consistent(item) or verification_consistent(item) or read_class(block)[0] != cls:

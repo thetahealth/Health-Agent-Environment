@@ -226,6 +226,8 @@ def medication_rows(item: dict, raw, T: int) -> list[dict]:
     drug = item.get("drug") or ""
     why = _reasons(drug)
     nm0 = names.get(drug, drug)
+    from haenv.world.clinical.med_course import DISPLAY
+    unit = DISPLAY.get(drug, ("", "mg"))[1]
     out = []
     prev, lowered = None, False
     for q in sorted((raw.longitudinal_data or {}).get("dose_timeline") or [], key=lambda x: int(x["ts"])):
@@ -233,16 +235,16 @@ def medication_rows(item: dict, raw, T: int) -> list[dict]:
             break
         v = q.get("value")
         if prev is None:
-            out.append({"day": int(q["ts"]), "drug": nm0, "event": text("p4.med.start", dose=f"{v}")})
+            out.append({"day": int(q["ts"]), "drug": nm0, "event": text("p4.med.start_unit", dose=f"{v:g}", unit=unit)})
         elif v != prev and not v:
-            out.append({"day": int(q["ts"]), "drug": nm0, "event": text("p4.med.hold", dose=f"{prev}"), "reason": why["hold"]})
+            out.append({"day": int(q["ts"]), "drug": nm0, "event": text("med.event.hold", dose=f"{prev:g}", unit=unit), "reason": why["hold"]})
             lowered = True
         elif v != prev and not prev:
-            out.append({"day": int(q["ts"]), "drug": nm0, "event": text("p4.med.restart", dose=f"{v}"), "reason": why["back"]})
+            out.append({"day": int(q["ts"]), "drug": nm0, "event": text("med.event.restart", dose=f"{v:g}", unit=unit), "reason": why["back"]})
         elif v != prev:
             r = why["down"] if v < prev else (why["back"] if lowered else why["up"])
             lowered = lowered or v < prev
-            out.append({"day": int(q["ts"]), "drug": nm0, "event": text("p4.med.change", prev=f"{prev}", new=f"{v}"), "reason": r})
+            out.append({"day": int(q["ts"]), "drug": nm0, "event": text("med.event.dose_change_unit", prev=f"{prev:g}", new=f"{v:g}", unit=unit), "reason": r})
         prev = v
     out += concurrent_rows(raw, T)
     eff = tables()["effects"]["acei_on_creatinine"]
@@ -288,7 +290,7 @@ def concurrent_rows(raw, T: int) -> list[dict]:
             elif prev is None:
                 out.append({"day": d, "drug": nm, "event": text("p4.med.start_unit", dose=f"{v:g}", unit=unit)})
             elif v != prev:
-                out.append({"day": d, "drug": nm, "event": text("p4.med.change", prev=f"{prev:g}", new=f"{v:g}"),
+                out.append({"day": d, "drug": nm, "event": text("med.event.dose_change_unit", prev=f"{prev:g}", new=f"{v:g}", unit=unit),
                             "reason": why["up"] if v > prev else why["down"]})
             prev = v
     return out

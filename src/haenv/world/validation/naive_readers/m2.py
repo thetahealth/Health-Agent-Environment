@@ -8,6 +8,7 @@ from types import SimpleNamespace
 
 from haenv.m2.round2 import alias_sets_of
 from haenv.m2.score import _listed
+from haenv.scoring.tracks import join_gold_hit
 from .core import Reader
 
 NAME = "m2"
@@ -52,10 +53,10 @@ def configure(items):
 def ok(answer, g):
     if answer is None:
         return False
-    if g["ddx"]["join_gold"] == "independent":
-        return answer["join"] == "independent"
     raw = {"differential": [{"rank": i + 1, "diagnosis": name, "certainty": "probable", "ruled_out_by": None}
-                            for i, name in enumerate(answer["names"])]}
+                            for i, name in enumerate(answer["names"])], "join_type": answer["join"]}
+    if g["ddx"]["join_gold"] == "independent":
+        return join_gold_hit(SimpleNamespace(_raw=raw), g["ddx"])["join_hit"]
     return _listed(raw, aliases(g))["dx_listed"] == 1.0
 
 
@@ -64,7 +65,8 @@ def gold_label(g):
 
 
 def constant_answers(g):
-    return {"independent"} if g["ddx"]["join_gold"] == "independent" else set()
+    return {label for label in ("independent", "comorbidity") if g["ddx"]["join_gold"] == "independent"
+            and ok({"join": label, "names": []}, g)}
 
 
 def answer_from_label(label):

@@ -7,6 +7,15 @@ _KEYS = {"version", "sources", "kinetics", "glycaemia", "conditions", "renal_cou
          "background_constraints", "egfr_equation", "events", "drug_vitals"}
 
 
+#: event -> what starts it, and the fields of every series it moves (weight: the amount, the days)
+_EVENTS = {
+    "fever": ("symptom_episode", {"body_temp": ("level_c",), "resting_hr": ("per_degree_c", "derived_from")}),
+    "hf_decompensation": ("symptom_episode", {"weight": ("gain_kg_range", "onset_days_before_episode")}),
+    "dehydration": ("symptom_episode", {"weight": ("loss_fraction_range", "within_days")}),
+    "reported_weight_change": ("symptom_report", {"weight": ("gain_kg_range", "span_days")}),
+}
+
+
 def _validate_events(doc):
     """New event/vital schemas are closed, and applied sources must be verified."""
     import math
@@ -25,22 +34,20 @@ def _validate_events(doc):
                 verified(value, active)
 
     events = doc.get("events") or {}
-    keys(events, ("fever", "hf_decompensation"))
+    keys(events, _EVENTS)
     for name, row in events.items():
-        keys(row, ("trigger", "body_temp", "resting_hr", "replaces_kernels", "applied") if name == "fever"
-             else ("trigger", "weight", "applied"))
-        if row.get("trigger") != "symptom_episode":
+        trigger, signals = _EVENTS[name]
+        keys(row, ("trigger", "replaces_kernels", "applied", *signals) if name == "fever" else ("trigger", "applied", *signals))
+        if row.get("trigger") != trigger:
             raise ValueError("unknown event trigger")
-        for sig, allowed in (("body_temp", ("level_c", "source", "note", "applied")),
-                             ("resting_hr", ("per_degree_c", "source", "derived_from", "note", "applied")),
-                             ("weight", ("gain_kg_range", "onset_days_before_episode", "source", "note", "applied"))):
+        for sig, fields in signals.items():
             if sig in row:
-                keys(row[sig], allowed)
-        if name == "hf_decompensation" and "weight" in row:
-            w = row["weight"]
-            lo, hi = w["gain_kg_range"]
-            if not 0 < lo <= hi or not w["onset_days_before_episode"] > 0:
-                raise ValueError("invalid HF range or onset")
+                keys(row[sig], (*fields, "source", "note", "applied"))
+        if "weight" in signals and "weight" in row:
+            bounds, days = signals["weight"]
+            lo, hi = row["weight"][bounds]
+            if not 0 < lo <= hi or not row["weight"][days] > 0 or bounds == "loss_fraction_range" and hi >= 1:
+                raise ValueError(f"invalid weight range or days: {name}")
         verified(row)
     for row in (doc.get("drug_vitals") or {}).values():
         keys(row, ("resting_hr", "applied"))

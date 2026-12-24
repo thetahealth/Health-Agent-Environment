@@ -16,7 +16,7 @@ import threading as _threading
 import time
 from pathlib import Path
 from haenv_kernel.schema import SolverOutput
-from haenv_kernel.solver import Solver, BaselineSolver, RobustSolver, _extract_json
+from haenv_kernel.solver import Solver, BaselineSolver, RobustSolver
 import haenv.runtime.call_log as _llm
 from haenv.runtime.state import log
 import haenv.interaction.qside as _qside   # `render_for` is a plugin hook point: read it live
@@ -43,6 +43,7 @@ from haenv.runtime.transport import verify_wire
 from haenv.runtime.budget import BudgetExceeded
 from haenv.runtime.call_log import _EXHAUSTED_MARKERS, _is_exhausted
 from haenv.interaction.solve_guard import json_unextractable
+from haenv.interaction.solve_guard import read_answer
 
 
 def _dq_hashable(dq):
@@ -182,7 +183,7 @@ class CLISolver(Solver):
                                       capture_output=True, text=True, timeout=self.timeout,
                                       env=self.env, cwd=_cli_cwd())
                 raw_text = proc.stdout
-                data = _extract_json(raw_text)
+                data = read_answer(raw_text, payload)
                 break
             except Exception as e:
                 log.warning("[solver %s] attempt %d failed: %s", self.name, attempt, e)
@@ -221,7 +222,7 @@ BACKENDS: dict[str, dict] = {
 
 #: Fields a config entry may set on a backend; anything else is rejected.
 _BACKEND_FIELDS = ("url", "key_env", "key_env_pool", "kind", "no_proxy_host",
-                   "max_tokens_field", "quota_url")
+                   "max_tokens_field", "quota_url", "api", "model_names", "echo_reasoning")
 
 
 def register_backends(cfg: dict | None) -> None:
@@ -333,8 +334,11 @@ class OpenAICompatSolver(Solver):
                  max_tokens: int = 6000, url: str = "", backend: str = "openrouter",
                  max_tokens_field: str = "max_tokens", stream: bool = False,
                  reasoning_effort: str | None = None, response_format: dict | None = None,
-                 provider: dict | None = None, sampling: dict | None = None):
+                 provider: dict | None = None, sampling: dict | None = None,
+                 extra_body: dict | None = None):
         self.name, self.model, self.timeout, self.retries = name, model, timeout, retries
+        # Declared request fields of this provider (`config.models.<m>.extra_body`).
+        self.extra_body = dict(extra_body) if extra_body else None
         # Declared sampling (`config.models.<m>.sampling`, see `transport.check_sampling`).
         self.sampling = dict(sampling) if sampling else None
         # OpenRouter upstream routing (`provider` request field), e.g. {"only": ["Moonshot AI"],
@@ -363,22 +367,13 @@ class OpenAICompatSolver(Solver):
         accounting = getattr(self, "_accounting", None)
         resp = (accounting.request(self, prompt, self._post_wire) if accounting is not None
                 else self._post_wire(prompt))
-        # The receipt already holds this response: a pin the router did not honor fails the
-        # attempt here, recorded, never taken as an answer.
+        # The receipt already holds this response and its cost: a pin the router did not honor, or a
+        # reply without an answer, fails the attempt here, recorded.
         check_served(self, resp)
         if self.stream and accounting is not None:
             self._last_reasoning_chars = resp.get("_reasoning_chars", 0)
             self._last_reasoning_text = resp.get("_reasoning_text")
-            choice = (resp.get("choices") or [{}])[0]
-            answer = (choice.get("message") or {}).get("content") or ""
-            self._validate_stream(answer, self._last_reasoning_chars, resp.get("usage"),
-                                  choice.get("finish_reason"))
-        # Cost-bearing error responses must be persisted and settled before the
-        # answer retry loop sees them. No error-body token/cost is fabricated.
-        if isinstance(resp, dict) and resp.get("error") and not resp.get("choices"):
-            error = resp["error"]
-            message = error.get("message") if isinstance(error, dict) else error
-            raise RuntimeError(f"error body with HTTP 200: {str(message)[:160]}")
+        self._validate(resp)
         return resp
 
     def _post_wire(self, prompt: str, *, api_key: str | None = None) -> dict:
@@ -413,6 +408,7 @@ class OpenAICompatSolver(Solver):
         if self.stream:
             payload_d["stream"] = True
             payload_d["stream_options"] = {"include_usage": True}
+        payload_d.update(self.extra_body or {})
         _llm.note_payload(self.name, payload_d)
         return json.dumps(payload_d).encode()
 
@@ -421,12 +417,17 @@ class OpenAICompatSolver(Solver):
         `api_key` pins the key for this attempt (see `_post_wire`)."""
         import urllib.request
         import urllib.error
+        from haenv.runtime import wire_forms
         verify_wire(self, body, prompt)
+        sent = wire_forms.request_body(self, body, prompt)
         while True:
             key = api_key or (self.pool.current() if self.pool else self.api_key)
             req = urllib.request.Request(
-                self.URL, data=body,
+                self.URL, data=sent,
                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+            if sent is not body:                          # the transport knows the checked bytes only
+                from haenv.runtime.transport import proxy_for_solver
+                req._haenv_proxy = proxy_for_solver(self)
             # Transport progress, attached to any failure for the accounting receipt.
             wire = {"http_status": None, "response_started": False, "bytes_received": 0,
                     "generation_id": None}
@@ -448,7 +449,7 @@ class OpenAICompatSolver(Solver):
                     else:
                         _raw = r.read()
                         wire["bytes_received"] = len(_raw)
-                        _resp = json.loads(_raw)
+                        _resp = wire_forms.chat_response(self, json.loads(_raw))
                     if accounted and self.backend == "relay" and isinstance(_resp, dict):
                         _resp["_gateway_request_id"] = r.headers.get("X-Oneapi-Request-Id")
                 # Recorded inline rather than via `llm.observe_post`, whose monkey-patched `_post` would be
@@ -492,8 +493,8 @@ class OpenAICompatSolver(Solver):
         Streaming keeps the connection active under the relay's 300 s idle timeout without
         changing the payload or `max_tokens`.
         """
-        from haenv.runtime.completion import note_generation
-        txt, think_n, usage, fin = [], 0, None, None
+        from haenv.runtime.completion import note_generation, provider_error
+        txt, think_n, usage, fin, error = [], 0, None, None, None
         generation_id = None                             # provider id; exact cost lookup if usage is lost
         served, served_model = None, None                # OpenRouter names the upstream on each chunk
         think_txt: list[str] = []                        # raw reasoning text, never added to txt
@@ -520,6 +521,7 @@ class OpenAICompatSolver(Solver):
                 served_model = ch["model"]
             if ch.get("usage"):
                 usage = ch["usage"]                       # final frame (include_usage)
+            error = provider_error(ch) or error
             c0 = (ch.get("choices") or [{}])[0]
             if c0.get("finish_reason"):
                 fin = c0["finish_reason"]
@@ -535,31 +537,30 @@ class OpenAICompatSolver(Solver):
         # `responses.jsonl`, which the judges read.
         self._last_reasoning_chars = think_n
         self._last_reasoning_text = "".join(think_txt) or None
-        answer = "".join(txt)
-        if not defer_validation:
-            self._validate_stream(answer, think_n, usage, fin)
-        result = {"choices": [{"message": {"content": answer}, "finish_reason": fin}],
-                  "usage": usage, "_reasoning_chars": think_n,
+        result = {"choices": [{"message": {"content": "".join(txt)}, "finish_reason": fin}],
+                  "usage": usage, "_reasoning_chars": think_n, **({"error": error} if error else {}),
                   **({"provider": served} if served is not None else {}),
                   **({"model": served_model} if served_model is not None else {}),
                   **({"id": generation_id} if generation_id is not None else {})}
         if defer_validation:
             result["_reasoning_text"] = self._last_reasoning_text
             result["_generation_id"] = generation_id
+        else:
+            self._validate(result)
         return result
 
     @staticmethod
-    def _validate_stream(answer, think_n, usage, fin):
-        # A truncated stream ends without an exception; no terminating frame means no answer.
-        if fin is None:
-            raise ValueError(
-                f"流式响应未收到终止帧(finish_reason 缺失):作答 {len(answer)} 字符、"
-                f"推理 {think_n} 字符、usage={'有' if usage else '无'} —— 判为流被截断")
-        if not answer.strip() and think_n > 0:
-            # `tools/evaluation/attribute_failures.py` matches this text; change both together.
-            raise ValueError(
-                f"流式响应只有推理没有作答(推理 {think_n} 字符、作答 0 字符)——"
-                f"推理不进作答,所以这一次视为没答上")
+    def _validate(reply: dict) -> None:
+        """Raise when the reply holds no answer: the endpoint's error, a broken stream (it ends without an exception)
+        or, in a stream, reasoning alone."""
+        from haenv.runtime.completion import reply_failure
+        if (failure := reply_failure(reply)) is not None:
+            raise failure
+        if thought := reply.get("_reasoning_chars"):
+            message = reply["choices"][0]["message"]
+            if not message["content"].strip() and not message.get("tool_calls"):
+                # `retry_classifier` reads this text; change both together.
+                raise ValueError(f"the stream held {thought} reasoning characters and no answer")
 
     def solve(self, payload):
         prompt, pid = _qside.render_for(self, payload)
@@ -579,7 +580,7 @@ class OpenAICompatSolver(Solver):
                 if fin == "length" and not text.strip():
                     raise ValueError("响应被 max_tokens 截断且无内容")
                 raw_text = text
-                data = _extract_json(text)
+                data = read_answer(text, payload, cut=fin == "length")
                 latency = round(time.time() - _t0, 2)
                 break
             except BudgetExceeded:
@@ -716,7 +717,7 @@ class GoogleSolver(Solver):
                 if fin == "MAX_TOKENS" and not text.strip():
                     raise ValueError("响应被 maxOutputTokens 截断且无内容")
                 raw_text = text
-                data = _extract_json(text)
+                data = read_answer(text, payload, cut=fin == "MAX_TOKENS")
                 break
             except BudgetExceeded:
                 raise
@@ -794,7 +795,7 @@ def solver_for_spec(name: str, spec: dict, env: dict, timeout: int, retries: int
                     "(set config.backends.%s.url, e.g. in config.local.yaml); skipped",
                     name, backend, backend)
         return None
-    from haenv.runtime.transport import check_pin, check_sampling
+    from haenv.runtime.transport import check_extra_body, check_pin, check_sampling
     check_pin(name, backend, spec.get("provider"))
     sampling = check_sampling(name, backend, spec.get("sampling"))
     mt = int(spec.get("max_tokens", 6000))
@@ -824,7 +825,11 @@ def solver_for_spec(name: str, spec: dict, env: dict, timeout: int, retries: int
         max_tokens_field=bdef.get("max_tokens_field", "max_tokens"),
         # `stream` is the computed value (see `llm.note_budget`); config can only turn it on.
         stream=bool(_bv["stream"]), reasoning_effort=spec.get("reasoning_effort"),
-        provider=spec.get("provider"), sampling=sampling)
+        provider=spec.get("provider"), sampling=sampling,
+        extra_body=check_extra_body(name, spec.get("extra_body")))
+    from haenv.runtime import wire_forms
+    wire_forms.configure(s, bdef)
+    s.echo_reasoning = bdef.get("echo_reasoning") is not False
     # Declared upstream (who serves the weights): part of the answer view, so two routes
     # that declare the same upstream answer as one solver (`transport.upstream_of`).
     if spec.get("upstream"):
@@ -1026,6 +1031,7 @@ def build_solvers(job, cfg) -> list[tuple[str, object]]:
 
 def load_env_file(path: str | None) -> dict[str, str]:
     """Read `config.env_file` (`export KEY=...` lines) into a dict for dispatched subprocesses.
+    `env:NAME,NAME` reads the named variables of this process instead of a file.
 
     Values are never logged; a missing file returns `{}`. `$VAR` is expanded against variables
     assigned earlier in the same file (shell order); no other shell syntax is supported.
@@ -1035,6 +1041,8 @@ def load_env_file(path: str | None) -> dict[str, str]:
     path = os.path.expandvars(str(path))
     if not path.strip() or "$" in path:
         return {}
+    if path.startswith("env:"):                   # `env:NAME,NAME`: keys the caller already has in its environment
+        return {n: os.environ[n] for n in path[4:].split(",") if os.environ.get(n)}
     p = Path(path).expanduser()
     if not p.is_file():
         log.warning("[eval] env_file not found: %s (skipped; the backend's own "

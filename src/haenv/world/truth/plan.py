@@ -40,6 +40,17 @@ def _rounded(node):
     return node
 
 
+def _clue_findings(raw):
+    """Findings behind the clues the record shows (`explain_away.yaml:clue_finding`)."""
+    from haenv.contracts.external_gold import SLOT
+    from haenv.i18n.identity import source
+    shown = (((((getattr(raw, "latent_premise", None) or {}).get("meta") or {}).get(SLOT) or {}).get("m2") or {})
+             .get("explain_away") or {})
+    clues = [row.get("clue") for row in shown.get("lines") or ()] + list(shown.get("clues") or ())
+    table = load_registry("explain_away.yaml")["clue_finding"]
+    return {table[text] for text in (str(source(c["text"])) for c in clues if c) if text in table}
+
+
 def prepare_penetrance(raw, declared=None):
     """Declare expression metadata before the event verifier snapshots adjudication."""
     ddx = (getattr(raw, "adjudication", None) or {}).get("ddx") or {}
@@ -57,13 +68,13 @@ def prepare_penetrance(raw, declared=None):
         unexpressed = sorted(ddx["unexpressed"])
         expressed = eligible - set(unexpressed)
     else:
-        expressed = set()
-        keys = {"glycaemia" if fid in ("FBG", "HbA1c") else fid for fid in eligible}
-        draws = {key: rng.unit(str(raw.case_id), "truth-penetrance", key) for key in sorted(keys)}
+        expressed = _clue_findings(raw) & eligible
         for fid in sorted(eligible):
-            key = "glycaemia" if fid in ("FBG", "HbA1c") else fid
-            p = declared[fid].get("penetrance")
-            if draws[key] < (1.0 if p is None else p):
+            # C-peptide is secreted with insulin: where both are declared, both show or neither does.
+            lead = "Insulin" if fid == "C_peptide" and "Insulin" in eligible else fid
+            key = "glycaemia" if fid in ("FBG", "HbA1c") else lead
+            p = declared[lead].get("penetrance")
+            if rng.unit(str(raw.case_id), "truth-penetrance", key) < (1.0 if p is None else p):
                 expressed.add(fid)
         unexpressed = sorted(eligible - expressed)
     raw.adjudication["ddx"]["unexpressed"] = unexpressed

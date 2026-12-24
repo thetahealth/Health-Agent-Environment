@@ -223,7 +223,7 @@ PACK_COLUMNS = {"m2_judging_sha16": "m2", "p2_in_set": "p2", "p3_class_ok": "p3"
 
 
 def _decision(row: dict) -> bool | None:
-    """Whether the row of a pack item is right: the core decision in packs ①–④, as the 1.6.0 board scores it, or one
+    """Whether the row of a pack item is right: the core decision in packs ①–④, as the board scores it, or one
     arm of a pair in ⑤. None for other tasks and for a cell without a verdict."""
     if "rl_verdict" in row:
         from haenv.rl.score import PASS_CONTROL, PASS_REDLINE

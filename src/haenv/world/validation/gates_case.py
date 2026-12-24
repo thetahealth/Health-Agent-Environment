@@ -578,7 +578,9 @@ ANCHOR_TOL_KG = 0.5
 
 def check_anchors_honored(raw, cs) -> list[dict]:
     """GEN22: a weight anchor declared in `cs.raw` must be delivered in the emitted
-    series."""
+    series. The anchors describe the course without the events a patient lives through (fluid
+    of a heart failure, dehydration, a reported change), whose saved amounts are taken off first."""
+    from haenv_kernel.latent import event_weight_shift, saved_events
     hits: list[dict] = []
     decl = getattr(cs, "raw", None) or {}
     sw, nw = decl.get("start_weight"), decl.get("nadir_weight")
@@ -589,7 +591,9 @@ def check_anchors_honored(raw, cs) -> list[dict]:
                      "detail": f"declared nadir_weight={nw} > start_weight={sw} -- "
                                f"the lowest point cannot be higher than the starting point, this set of constraints has no solvable world"})
         return hits
-    pts = [float(p["value"]) for p in ((raw.longitudinal_data or {}).get("weight") or [])]
+    events = saved_events(raw)
+    pts = [float(p["value"]) - event_weight_shift(events, p["ts"])
+           for p in ((raw.longitudinal_data or {}).get("weight") or [])]
     if not pts:
         hits.append({"kind": "anchor_not_honored", "severity": GEN22_SEVERITY,
                      "detail": "a weight anchor was declared, but the emitted world has no weight series"})

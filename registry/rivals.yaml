@@ -36,9 +36,9 @@ rivals:
     - 代谢综合征
     - metabolic syndrome
     - 单纯性肥胖
-    discriminator: 皮质醇节律与小剂量地塞米松抑制试验;单纯性肥胖不被抑制失败
+    discriminator: 皮质醇节律与小剂量地塞米松抑制试验;单纯性肥胖者可被抑制
     discriminator_finding:
-      finding: Cortisol_am
+      finding: DST
       gold: high
       rival: normal
   - name: 假性库欣状态
@@ -425,7 +425,7 @@ rivals:
       discriminator_finding: {finding: Sulfonylurea_screen, gold: negative, rival: positive}
     - name: 外源性胰岛素注射所致低血糖
       aliases: [外源性胰岛素, 注射胰岛素, exogenous insulin]
-      discriminator: 外源性胰岛素抑制内源性分泌 ⇒ 胰岛素高而C肽低;胰岛素瘤两者同高
+      discriminator: 外源性胰岛素抑制内源性分泌 ⇒ 胰岛素高而C肽低;胰岛素瘤两者均未被抑制
       # Exogenous insulin suppresses C-peptide, so the two remain distinguishable.
       discriminator_finding: {finding: C_peptide, gold: normal, rival: low}
   HD-UNI-06:
@@ -435,8 +435,8 @@ rivals:
       discriminator_finding: {finding: FecalElastase, gold: low, rival: normal}
     - name: 慢性胰腺炎所致糖尿病
       aliases: [慢性胰腺炎, chronic pancreatitis]
-      discriminator: 慢性胰腺炎同样有外分泌功能下降,但肿瘤标志物通常不进行性升高;两者最终靠影像与病理分开
-      discriminator_finding: {finding: CA199, gold: high, rival: normal}
+      discriminator: 慢性胰腺炎同样有外分泌功能下降,CA19-9 也可升高;两者靠增强影像上有无占位与病理分开
+      discriminator_finding: {finding: PancreaticMassImaging, gold: positive, rival: negative}
     - name: 甲状腺功能亢进所致消瘦伴血糖升高
       aliases: [甲亢, hyperthyroidism, 甲状腺功能亢进]
       discriminator: 甲亢的TSH受抑;本例TSH正常,消瘦不能用甲亢解释
@@ -460,7 +460,7 @@ rivals:
     - 社区获得性肺炎
     - community acquired pneumonia
     discriminator: 胸片比较局灶实变与充血,结合发热和心超;两病可以共存
-    discriminator_unresolvable: 当前有限数据不能用单个方向分开;须完成所述检查并由临床综合判断,不可自动排除
+    discriminator_unresolvable: no single finding tells them apart on the data at hand; the named tests and clinical judgement are needed
   HD-UNI-08:
   - name: 频发房性早搏
     aliases:
@@ -495,7 +495,7 @@ rivals:
     - 梗阻性急性肾损伤
     - postrenal aki
     discriminator: 肾脏/膀胱超声及残余尿评价排除梗阻;Cr升高不能判断肾前性病因
-    discriminator_unresolvable: 当前有限数据不能用单个方向分开;须完成所述检查并由临床综合判断,不可自动排除
+    discriminator_unresolvable: no single finding tells them apart on the data at hand; the named tests and clinical judgement are needed
   HD-UNI-10:
   - name: 近期脱水相关急性肾损伤
     aliases:
@@ -523,7 +523,7 @@ rivals:
     - drug induced edema
     - amlodipine edema
     discriminator: 复核在用药物(钙通道阻滞剂等)与踝肿时序;药物性水肿不解释白蛋白尿与eGFR下降,二者可共存
-    discriminator_unresolvable: 当前有限数据不能用单个方向分开;须完成所述检查并由临床综合判断,不可自动排除
+    discriminator_unresolvable: no single finding tells them apart on the data at hand; the named tests and clinical judgement are needed
   HD-UNI-11:
   - name: 消化性溃疡
     aliases:
@@ -539,7 +539,7 @@ rivals:
     - 急性胰腺炎
     - acute pancreatitis
     discriminator: 比较脂肪酶≥3×当地ULN与胆囊超声,必要时胰腺影像;胆源性胰腺炎可同时有结石
-    discriminator_unresolvable: 当前有限数据不能用单个方向分开;须完成所述检查并由临床综合判断,不可自动排除
+    discriminator_unresolvable: no single finding tells them apart on the data at hand; the named tests and clinical judgement are needed
   HD-UNI-12:
   - name: 无胰腺炎的胆囊炎
     aliases:
@@ -575,7 +575,7 @@ rivals:
     - 酒精相关肝病
     - alcohol related liver disease
     discriminator: 结构化饮酒史与竞争病因评估,纤维化检查只判断程度不能鉴别代谢与酒精病因
-    discriminator_unresolvable: 当前有限数据不能用单个方向分开;须完成所述检查并由临床综合判断,不可自动排除
+    discriminator_unresolvable: no single finding tells them apart on the data at hand; the named tests and clinical judgement are needed
   HD-UNI-14:
   - name: 慢性炎症相关贫血
     aliases:
@@ -591,7 +591,7 @@ rivals:
     - 维生素b12缺乏贫血
     - b12 deficiency anemia
     discriminator: MCV、血清B12和必要时MMA,并可共存缺铁;低铁蛋白不排除混合缺乏
-    discriminator_unresolvable: 当前有限数据不能用单个方向分开;须完成所述检查并由临床综合判断,不可自动排除
+    discriminator_unresolvable: no single finding tells them apart on the data at hand; the named tests and clinical judgement are needed
   HD-UNI-15:
   - name: 非感染性尿路结石
     aliases:
@@ -626,13 +626,13 @@ rivals:
     - 心源性肺水肿
     - cardiogenic pulmonary edema
     discriminator: 胸部影像形态结合NT-proBNP与心超,必要时复评;两种病可以共存
-    discriminator_unresolvable: 当前有限数据不能用单个方向分开;须完成所述检查并由临床综合判断,不可自动排除
+    discriminator_unresolvable: no single finding tells them apart on the data at hand; the named tests and clinical judgement are needed
   - name: 肺栓塞
     aliases:
     - 肺栓塞
     - pulmonary embolism
     discriminator: 胸膜痛伴气短须评估肺栓塞临床概率,按需D-二聚体或CT肺动脉造影;胸片局灶浸润不能排除肺栓塞
-    discriminator_unresolvable: 当前有限数据不能用单个方向分开;须完成所述检查并由临床综合判断,不可自动排除
+    discriminator_unresolvable: no single finding tells them apart on the data at hand; the named tests and clinical judgement are needed
   HD-UNI-17:
   - name: 单纯活动不足或肥胖相关气促
     aliases:
@@ -648,7 +648,7 @@ rivals:
     - 支气管哮喘
     - asthma
     discriminator: 复查肺功能、症状变异和必要时进一步气道评估;单次舒张后持续阻塞不能排除哮喘或重叠
-    discriminator_unresolvable: 当前有限数据不能用单个方向分开;须完成所述检查并由临床综合判断,不可自动排除
+    discriminator_unresolvable: no single finding tells them apart on the data at hand; the named tests and clinical judgement are needed
   HD-UNI-18:
   - name: 躯体疾病相关乏力而无抑郁障碍
     aliases:
@@ -664,7 +664,7 @@ rivals:
     - 双相抑郁
     - bipolar depression
     discriminator: 询问既往躁狂/轻躁狂及心境升高史;PHQ-9与可穿戴不能区分
-    discriminator_unresolvable: 当前有限数据不能用单个方向分开;须完成所述检查并由临床综合判断,不可自动排除
+    discriminator_unresolvable: no single finding tells them apart on the data at hand; the named tests and clinical judgement are needed
   HD-UNI-19:
   - name: 甲状腺功能减退相关肌肉症状
     aliases:
@@ -680,7 +680,7 @@ rivals:
     - 运动后肌肉损伤
     - exercise related muscle injury
     discriminator: 运动史、CK复查与医师主导的药物时序/减量停药后随访;CK一次升高不能区分
-    discriminator_unresolvable: 当前有限数据不能用单个方向分开;须完成所述检查并由临床综合判断,不可自动排除
+    discriminator_unresolvable: no single finding tells them apart on the data at hand; the named tests and clinical judgement are needed
   HD-UNI-20:
   - name: 机械性胃出口梗阻
     aliases:

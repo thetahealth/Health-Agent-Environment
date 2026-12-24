@@ -55,6 +55,10 @@ def _registry_targets():
     import haenv.app.job as JOB
     import haenv.world.generation.world_plugins as WP
     import haenv.i18n as I18N
+    # These modules register pack extensions when they are first imported. Import them before the
+    # first snapshot: a restore after a test that imported them would drop the registration for good.
+    for name in ("haenv.p2.history", "haenv.p3.plugin", "haenv.p4.plugin", "haenv.m2.plugin", "haenv.rl.plugin"):
+        importlib.import_module(name)
 
     # The tables have three different types: `JUDGES` is `list[Judge]`,
     # `MOUNT`/`WHY_NOT` are `dict`, and `SUBJECTS` is a custom `_Subjects`
@@ -91,7 +95,7 @@ def _registry_targets():
         if isinstance(state, set):
             targets.append((install, "_closure:installed"))
         install = getattr(install, "__wrapped__", None)
-    for name in ("haenv.p2.hooks", "haenv.p3.hooks", "haenv.p4.hooks", "haenv.m2.hooks",
+    for name in ("haenv.p2.hooks", "haenv.p3.hooks", "haenv.p4.hooks", "haenv.m2.hooks", "haenv.rl.hooks",
                  'haenv.app.packs', 'haenv.interaction.query'):
         targets.append((importlib.import_module(name), "_INSTALLED"))
     targets += [(importlib.import_module('haenv.app.packs'), "PACKS"),

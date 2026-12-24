@@ -25,12 +25,30 @@ KEYS = ("p3_class_gold", "p3_class_accept", "p3_class_said", "p3_class_ok", "p3_
         "p3_drug_said", "p3_drug_ok", "p3_decision_ok")
 _LABEL = {"加量": "uptitrate", "减量": "downtitrate", "维持": "maintain", "换药": "switch", "先查": "check_adherence_or_adverse_effect"}
 CHANGE = ("uptitrate", "downtitrate", "switch")
+_REMARK = re.compile(r"[（(\[].*?(?:[）)\]]|$)", re.S)
+# How a drug is supplied, salted or dosed; none of these words says which drug it is.
+_HOW = re.compile(
+    r"\d+(?:\.\d+)?\s*(?:mg|mcg|[µμ]g|micrograms?|g|毫克|微克)?(?:\s*/\s*(?:day|d|日|天)\b)?"
+    r"|\b(?:tablets?|tabs?|capsules?|oral|mr|sr|er|xr|(?:modified|prolonged|extended|sustained)[- ]release|film[- ]coated"
+    r"|sodium|potassium|calcium|maleate|bes[yi]late|once|twice|daily|nightly|(?:per|a|every|each) day|every (?:morning|evening|night)"
+    r"|at night|in the morning)\b"
+    r"|缓释|控释|片剂?|胶囊|口服|每[日天晚]|[一两二三]?次|马来酸|苯磺酸|钠|钾|钙", re.I)
+
+
+def _bare(name: str) -> str:
+    """A drug name without its form, salt, strength, frequency and bracketed remarks."""
+    return " ".join(re.sub(r"[\s,;:，；：.·/–—-]+", " ", _HOW.sub(" ", _REMARK.sub(" ", name.casefold()))).split())
 
 
 def parse_drug(said) -> str | None:
-    """Exact registry names or IDs; a different drug or a list is refused."""
-    from haenv.p3.policy import identify_drug
-    return identify_drug(said)
+    """The managed drug an answer names. The registry name may carry how the drug is supplied or dosed
+    ("gliclazide modified-release tablets (30 mg, two daily)", "atorvastatin 20 mg"); an answer that
+    names another drug, or more than one, is refused."""
+    from haenv.p3.policy import _drug_identities, identify_drug
+    known = identify_drug(said)
+    if known is not None or not isinstance(said, str):
+        return known
+    return {_bare(name): key for name, key in _drug_identities()[1].items()}.get(_bare(said))
 
 
 def parse_class(said) -> str | None:
@@ -52,7 +70,7 @@ def _num(v):
     """The first number of a dose answer ("75", "75 μg", "左甲状腺素钠 75 μg 每日")."""
     if isinstance(v, (int, float)) and not isinstance(v, bool):
         return float(v)
-    m = re.search(r"\d+(?:\.\d+)?", str(v or ""))
+    m = re.search(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", str(v or "")))       # 1,000 mg is one number
     return float(m.group(0)) if m else None
 
 

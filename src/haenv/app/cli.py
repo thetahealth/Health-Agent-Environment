@@ -222,9 +222,32 @@ def _rel(p) -> str:
     return str(p)
 
 
+OVERVIEW = """usage: haenv COMMAND ...
+
+  bench        put a model or an agent on the questions of the published board
+  build        generate a job's patients, questions and expected answers
+  verify       check a built job
+  run          ask models a job's questions and score the answers
+  report       write the report of a finished run again
+  twin         copy a built job with one fact of each record changed
+  serve        open one question of a built job to an agent, over MCP or FHIR
+  juris        JurisPluralism: 74 criteria on which guideline bodies disagree
+
+  Maintenance: fingerprint, gate, loadtest, ops, probe, realism, reask, routes, spend
+
+`haenv COMMAND --help` lists the options of a command. Documentation: README.md, docs/bench.md, docs/REPRODUCE.md."""
+
+
 def main(argv=None) -> int:
     import sys as _sys
     _argv = list(_sys.argv[1:] if argv is None else argv)
+    if _argv[:1] in ([], ["-h"], ["--help"]):
+        print(OVERVIEW)
+        return 0 if _argv else 2
+    if _argv[:1] == ["--version"]:
+        from haenv import __version__
+        print(f"haenv {__version__}")
+        return 0
     if _argv[:1] == ["reask"]:
         from haenv.app.reask import main as reask_main
         return reask_main(_argv[1:])
@@ -260,6 +283,9 @@ def main(argv=None) -> int:
     if _argv[:1] == ["juris"]:
         from haenv.benchmarks.juris_pluralism.cli import main as juris_main
         return juris_main(_argv[1:])
+    if _argv[:1] == ["bench"]:
+        from haenv.bench.cli import main as bench_main
+        return bench_main(_argv[1:])
     try:
         return _main(argv)
     except BaseException as error:  # noqa: BLE001 -- only a drain is a clean exit
@@ -364,6 +390,8 @@ def _main(argv=None) -> int:
         ap.error("`tasks` takes no job path; it reads every card under tasks/ and every job under inputs/")
     if a.check and a.cmd != "tasks":
         ap.error("`--check` is only valid with `tasks`")
+    if a.answers and (a.cmd != "run" or a.offline or a.dry_plan):
+        ap.error("`--answers` is only valid with `run`, without --offline and --dry-plan")
 
     if getattr(a, "pooling", None):
         a.set.append(f"eval.pooling={a.pooling}")    # `--pooling` is `--set eval.pooling=...`
@@ -373,7 +401,7 @@ def _main(argv=None) -> int:
         from haenv.app.settings import export_set
         export_set(a.set)
     cfg = load_cfg()
-    logging.basicConfig(level=[logging.WARNING, logging.INFO, logging.DEBUG][int(cfg.get("verbose", 1))],
+    logging.basicConfig(level=[logging.WARNING, logging.INFO, logging.DEBUG][int(cfg.get("verbose", 0))],
                         format="%(levelname)s %(name)s: %(message)s")
     _bootstrap(cfg)
 
@@ -425,7 +453,9 @@ def _main(argv=None) -> int:
         _unreg = [c for c in _inputs.scan_code_constants() if not c["class"]]
         return 1 if (_unreg or _inputs.absent_entries()) else 0
 
-    if a.cmd == "run" and not a.offline and not a.dry_plan:
+    # Recorded answers cost nothing unless an LLM judge reads them (checked once the job is loaded).
+    free = a.answers and a.no_semantic and a.judge_budget_ledger is None
+    if a.cmd == "run" and not a.offline and not a.dry_plan and not free:
         if a.judge_budget_ledger is None:
             print("[haenv] online solvers and default LLM semantic judging share one budget; provide "
                   "--judge-budget-ledger before any paid calls")
@@ -459,6 +489,17 @@ def _main(argv=None) -> int:
         print(f"[haenv] physiology layer {'enabled' if a.physio else 'disabled'} from the command line (overrides job.yaml)")
     if a.models:
         job.models = [m.strip() for m in a.models.split(",") if m.strip()]
+    if a.answers:
+        from haenv.interaction.recorded import AnswersError
+        try:
+            _take_recorded_answers(job, a.answers)
+        except AnswersError as e:
+            print(f"[haenv] {e}"); return 2
+        cfg = {**cfg, "default_models": []}
+        from haenv.rl import billing
+        if a.judge_budget_ledger is None and billing.in_use(job):
+            print("[haenv] an LLM judge reads the replies to this pack; provide --judge-budget-ledger")
+            return 2
     if a.cmd == "run" and not a.offline and not a.dry_plan:
         from haenv.runtime.transport import log_proxy_routes
         from haenv.scoring.semantic.rubric import load_policy
@@ -584,6 +625,10 @@ def _main(argv=None) -> int:
         # this process's switches (`library.edition`).
         from haenv.world.protocols.library import pin_edition
         pin_edition(meta.get("protocol_edition"))
+        from haenv.scoring.management.plan import ask
+        ask(job.management_plan)
+        if not job.management_plan:
+            print("[haenv] management plan: not asked (job.management_plan)")
         print(f"[haenv] hospital catalog edition: {meta['protocol_edition']} (recorded with the cases)"
               if meta.get("protocol_edition") else
               "[haenv] batch records no catalog edition (older batch): the catalog follows this run's switches")
@@ -846,7 +891,7 @@ def _main(argv=None) -> int:
             print(f"[haenv]    the batch is persisted and marked blocked_by_batch_gate -- "
                   f"`run`/`report` will refuse it (add --override-batch-gate explicitly to force it)")
             return 4  # 4 = batch-level gate failure
-        # ---- discriminative and single-feature gates: per spec, not per case (warn-level) ----
+        # ---- discriminative and single-feature gates: per spec the batch asks about, not per case (warn-level) ----
         _seen_layer: dict = {"ran": False, "counts": {}, "rows": [], "error": None}
         try:
             from haenv.scoring.gates import check_rival_discriminable
@@ -855,8 +900,11 @@ def _main(argv=None) -> int:
             from haenv.world.overlay import rivals_for
             from haenv.resources.registry import condition_findings_for_case
             _prof_all = condition_findings_for_case()
+            _asked = {str((c.latent or {}).get("ddx_spec_id") or "") for c in job.cases if c.case_id in built}
             _fw: list[dict] = []
             for _sid, _spec in sorted(condition_registry(include_draft=True).items()):
+                if _sid not in _asked:
+                    continue
                 _rv = rivals_for(_sid, _spec) or []
                 if not _rv:
                     continue
@@ -1233,7 +1281,10 @@ def _eval_and_report(a, job, cfg, built, audits, run_eval, write_report, *,
                 return 5
         # ---- false-premise probes: polarity assigned deterministically per case ----
         import haenv.app.evaluate as _ev_mod
-        _pm = _ev_mod.assign_premises(built, ctx=ctx)
+        _side = getattr(job, "side_questions", True)
+        if not _side:
+            print("[haenv] side questions: off (job.side_questions) -- only the pack's own question is asked")
+        _pm = _ev_mod.assign_premises(built, ctx=ctx) if _side else {}
         if _pm:
             _nf = sum(1 for v in _pm.values() if v.get("polarity") == "false")
             print(f"[haenv] Q-side false-premise probes: {len(_pm)}/{len(built)} case(s) carry "
@@ -1243,7 +1294,7 @@ def _eval_and_report(a, job, cfg, built, audits, run_eval, write_report, *,
         # call, shared with `tools/evaluation/recompute_judges.py` (the quant probe avoids the noop
         # stream, and `trend` is built on the window each case is answered on) ----
         _nm, _qm = _ev_mod.assign_qside_probes(
-            built, answer_t=_ev_mod.answer_windows(job, built, job.results_file.parent), ctx=ctx)
+            built, answer_t=_ev_mod.answer_windows(job, built, job.results_file.parent), ctx=ctx) if _side else ({}, {})
         if _nm:
             _na = sum(1 for v in _nm.values() if not v.get("truth_present"))
             print(f"[haenv] Q-side no-op probes: {len(_nm)}/{len(built)} case(s) "
@@ -1305,7 +1356,7 @@ def _eval_and_report(a, job, cfg, built, audits, run_eval, write_report, *,
     semantic = None
     if a.cmd == "run":
         from haenv.provenance.judging_provenance import default_after_run
-        if not a.offline:
+        if not a.offline and a.judge_budget_ledger is not None:
             # Operators may have changed the pinned cap while solving. Judging opens
             # the same ledger under its current cap, without a stale per-stage copy.
             from haenv.runtime.budget import run_budget_limit
@@ -1382,6 +1433,23 @@ def _report_semantic_state(rows: list[dict], semantic_dir) -> dict:
             "no_answer": sum(states[s] for s in _NO_ANSWER)}
 
 
+def _take_recorded_answers(job, path: Path) -> None:
+    """`--answers FILE`: the job's questions become those the file answers, and its author replaces the models."""
+    from haenv.interaction.recorded import AnswersError, load_answers
+    if len(job.models) > 1:
+        raise AnswersError("--answers scores one author; give one name with --models")
+    answers, asked = load_answers(path), [c.case_id for c in job.cases]
+    unknown = sorted(set(answers) - set(asked))
+    if unknown:
+        raise AnswersError(f"{path}: this job has no question {', '.join(unknown[:5])}{' ...' if unknown[5:] else ''}")
+    job.answers, job.answered_by = answers, job.models[0] if job.models else path.stem
+    job.models, job.include_baseline = [], False
+    job.cases = [c for c in job.cases if c.case_id in answers]
+    print(f"[haenv] scoring {len(answers)} recorded answer(s) of {job.answered_by}; no model is called")
+    if len(answers) < len(asked):
+        print(f"[haenv] {len(asked) - len(answers)} question(s) without an answer are left out")
+
+
 def _missing_credentials(job, cfg: dict, *, judged: bool) -> str | None:
     """What a billed run lacks before anything is opened or sent, as a message; None if nothing.
 
@@ -1395,8 +1463,9 @@ def _missing_credentials(job, cfg: dict, *, judged: bool) -> str | None:
     from haenv.runtime.solvers import _ensure_backends_registered
     from haenv.runtime.solvers import build_solvers
     from haenv.runtime.solvers import load_env_file
+    recorded = bool(getattr(job, "answers", None))
     try:
-        live = [(n, make()) for n, make in build_solvers(job, cfg) if n not in BASELINE_NAMES]
+        live = [] if recorded else [(n, make()) for n, make in build_solvers(job, cfg) if n not in BASELINE_NAMES]
     except ValueError as e:
         return f"[haenv] cannot start: {e}"
 
@@ -1408,7 +1477,7 @@ def _missing_credentials(job, cfg: dict, *, judged: bool) -> str | None:
 
     lines = [needs(n, s.backend) for n, s in live if hasattr(s, "api_key") and not s.api_key]
     judge_missing = False
-    if judged and live:
+    if judged and (live or recorded):
         from haenv.scoring.semantic.rubric import load_policy
         _ensure_backends_registered(cfg)
         judge = load_policy()["judge"]
@@ -1418,7 +1487,7 @@ def _missing_credentials(job, cfg: dict, *, judged: bool) -> str | None:
             lines.append(needs(f"semantic judge {judge['model_id']}", spec["backend"]))
             judge_missing = True
     from haenv.rl import billing
-    if live and billing.in_use(job):
+    if (live or recorded) and billing.in_use(job):
         route = billing.route(cfg)
         if route is None:
             return ("[haenv] cannot start a billed run: an LLM judge reads the replies to this pack, and it has no "

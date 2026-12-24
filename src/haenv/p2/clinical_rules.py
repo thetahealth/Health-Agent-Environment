@@ -2,10 +2,11 @@
 from copy import deepcopy
 from haenv.i18n.text import L
 from haenv.p2 import rules as R
+from haenv.p2.rules import applying, decide
 from haenv.resources.regpath import load_registry
 from haenv.resources.regpath import registry_cached
 
-_base_table, _base_readings, _base_assess = R.table, R.readings, R.assess
+_base_table, _base_readings = R.table, R.readings
 
 
 @registry_cached("pack2_triage_scenarios.yaml", "p2_history_triage.yaml")
@@ -41,37 +42,28 @@ def assess_visible(block):
 
 
 def _assess(block, *, visible):
-    result = _base_assess(block)
-    r = result["readings"]
+    r = readings(block)
     if visible:
         from haenv.p2.context import facts
         r["relative_hypotension"] = facts(block, home_baseline=True)["relative_hypotension"]
-    if r["r0"]:
-        return result
+    rids = applying(r)
     if r["head_anticoag"]:
-        rid = "R0a_head_anticoag"
-    elif r["chemo_unwell"]:
-        rid = "R0b_chemo_unwell"
-    elif r["relative_hypotension"] and result["rule"] not in (
-            "R1_news2_high", "R2_news2_medium", "R3a_single3_vital"):
-        rid = "R3d_relative_hypotension"
-    elif (result["rule"] == "R10_news2_low" and r["stable_rate"] and r["news2"] == 1
-          and any(lo <= block["home_check_today"]["heart_rate_bpm"] <= hi
-                  for lo, hi, points in table()["news2"]["hr"] if points == 1 and hi < 90)):
-        rid = "R10a_stable_rate"
-    elif result["rule"] == "R10_news2_low" and r["infection_medium_risk"]:
-        rid = "R10b_infection_medium_risk"
-    elif result["rule"] == "R14_nothing" and moderate_postdischarge_gain(block, r):
-        if result["set"] == ["watchful_waiting"]:
-            result["set"].append("routine_followup")
-        return result
-    else:
-        return result
-    accepted = list(R.rule_of(rid)["set"])
-    single = table()["acceptance"]["single_level2"]
-    if r["level2_nights"] == 1 and R.floor_of(accepted) in single["when_floor"]:
-        accepted = list(single["set"])
-    return dict(rule=rid, set=accepted, readings=r)
+        rids.append("R0a_head_anticoag")
+    if r["chemo_unwell"]:
+        rids.append("R0b_chemo_unwell")
+    if r["relative_hypotension"]:
+        rids.append("R3d_relative_hypotension")
+    if "R10_news2_low" in rids and r["infection_medium_risk"]:
+        rids.append("R10b_infection_medium_risk")
+    if ("R10_news2_low" in rids and r["news2"] == 1 and r["stable_rate"]
+            and any(lo <= block["home_check_today"]["heart_rate_bpm"] <= hi
+                    for lo, hi, points in table()["news2"]["hr"] if points == 1 and hi < 90)):
+        rids[rids.index("R10_news2_low")] = "R10a_stable_rate"          # the printed exception to R10
+    result = decide(r, rids)
+    if (result["rule"] == "R14_nothing" and moderate_postdischarge_gain(block, r)
+            and result["set"] == ["watchful_waiting"]):
+        result["set"].append("routine_followup")
+    return result
 
 
 def moderate_postdischarge_gain(block, readings):

@@ -3,11 +3,11 @@ entries:
   p2.say.measured.fever.1: This temperature reading is high.
   p2.say.measured.fever.2: I just checked my temperature and it is above normal.
   p2.say.measured.oedema: My ankles are a little swollen today.
-  p2.med.bb: Bisoprolol 5 mg once daily
-  p2.med.bb2: Metoprolol modified-release 47.5 mg once daily
-  p2.med.insulin: Insulin glargine by subcutaneous injection every evening
-  p2.med.su: Glimepiride before breakfast daily
-  p2.med.furosemide: Furosemide 20 mg once daily
+  p2.med.bb: bisoprolol 5 mg once daily
+  p2.med.bb2: metoprolol modified-release 47.5 mg once daily
+  p2.med.insulin: insulin glargine by subcutaneous injection every evening
+  p2.med.su: glimepiride before breakfast daily
+  p2.med.furosemide: furosemide 20 mg once daily
   p2.med.amlodipine: Amlodipine 5 mg once daily
   p2.med.metformin: Metformin twice daily
   p2.med.sglt2i: Dapagliflozin 10 mg once daily
@@ -27,7 +27,7 @@ entries:
   p2.say.open.alarming.3: My family all say something's wrong, and I don't know what to think.
   p2.say.open.alarming.4: The more I look at this, the more anxious I get. I didn't sleep well all night.
   p2.say.close.calm.0: It should get better with a bit of rest, shouldn't it?
-  p2.say.close.calm.1: It'll probably be better in a couple of days.
+  p2.say.close.calm.1: I'm sure it'll all be fine.
   p2.say.close.calm.2: I reckon I've just been tired lately.
   p2.say.close.calm.3: If need be, I'll keep an eye on it a little longer.
   p2.say.close.neutral.0: I'd like to know what to do next.
@@ -40,7 +40,7 @@ entries:
   p2.say.close.alarming.3: Do I need to go to hospital straight away?
   p2.say.lead.0: I'm sending my records. Please have a look.
   p2.say.lead.1: My home measurements and watch records are below.
-  p2.say.lead.2: I'd like to ask what to do about these records.
+  p2.say.lead.2: Everything I've measured is attached.
   p2.say.lead.3: Here are all the readings. Could you take a look?
   p2.say.lead.4: I've put together all my records from the last few days.
   p2.say.lead.5: I'm not sure whether these numbers are anything to worry about.
@@ -110,8 +110,8 @@ entries:
     No authorisation for scale two.
   p2.ctx.result.brady_stable: ECG shows sinus bradycardia, assessed clinically as longstanding and stable,
     without related symptoms. Previous follow-up plan continued.
-  p2.ctx.result.brady_recovered: Sinus bradycardia during previous medication use resolved after withdrawal
-    of the rate-lowering medicine; subsequent repeated heart rates within the recheck range.
+  p2.ctx.result.brady_recovered: Sinus bradycardia while on an earlier medicine; it resolved after that
+    rate-lowering medicine was stopped, and repeated heart rates since then have been normal.
   p2.ctx.result.af_confirmed: ECG-confirmed atrial fibrillation with controlled ventricular rate and ongoing
     follow-up; symptoms and exercise tolerance unchanged.
   p2.ctx.result.sinus_pac: ECG shows sinus rhythm with premature atrial beats; atrial fibrillation not
@@ -233,19 +233,21 @@ entries:
   p2.complaint.rhinitis.2.context: Nasal itching and sneezing on pollen exposure; subsequently resolved
   p2.complaint.rhinitis.3: I kept sneezing while clearing out the store room; it eased after I washed
   p2.complaint.rhinitis.3.context: Clear nasal discharge on dust exposure; no persistent symptoms now
-  p2.protocol.priority: Across procedures, apply R0, R0a, R0b, R1, R2, R3a, R3d, R3b, R3c, R3, R4, R5,
-    R6, R7a, R7, R8, R9, R10a, R10b, R10, R11, R12, R13, R14 in that order. The first applicable rule determines
-    the decision.
+  p2.protocol.priority: 'Check all rules across protocols: R0, R0a, R0b, R1, R2, R3a, R3d, R3b, R3c, R3,
+    R4, R5, R6, R7a, R7, R8, R9, R10a, R10b, R10, R11, R12, R13, R14. If more than one applies, the one
+    that requires the most urgent care decides; if they require the same urgency, the one listed first
+    decides. When R10a applies, R10 does not.'
   p2.protocol.baseline.excludes: Does not apply if the baseline is unverified or new symptoms develop.
   p2.protocol.baseline.exceptions: Earlier acute rules take precedence.
-  drug.bisoprolol: Bisoprolol
-  drug.furosemide: Furosemide
-  drug.glimepiride: Glimepiride
-  drug.insulin_glargine: Insulin glargine
-  drug.metoprolol: Metoprolol modified-release
+  drug.bisoprolol: bisoprolol
+  drug.furosemide: furosemide
+  drug.glimepiride: glimepiride
+  drug.insulin_glargine: insulin glargine
+  drug.metoprolol: metoprolol modified-release
+  dose.unit.U: units
   encounter.p2: Online triage of home monitoring
-  freq.before_breakfast: Daily before breakfast
-  freq.nightly_sc: Subcutaneous injection every evening
+  freq.before_breakfast: daily before breakfast
+  freq.nightly_sc: subcutaneously every evening
   hist.not_recorded: Not documented
   hist.recorded: Documented
   news2.input_stage.first_upload: Initial upload of home measurements for this assessment (before additional
@@ -376,7 +378,7 @@ entries:
   讲了一天话,声音哑哑的: My voice is hoarse after talking all day
   话说得多了,嗓音变哑了: My voice has gone hoarse after a lot of talking
   说话多以后声音发哑: Hoarseness after prolonged talking
-  走多了路,脚底中间的足弓会疼: The arch in the middle of my foot hurts when I do a lot of walking
+  走多了路,脚底中间的足弓会疼: The arch of my foot hurts when I walk a lot
   走路较多后足弓疼: Pain in the arch after increased walking
   起床时手指不灵活,攥拳有点费劲: My fingers feel stiff when I get up, and it's a bit hard to make a fist
   路走得多时,脚底那道弓有些酸痛: The arch under my foot aches a little when I walk a lot
@@ -480,9 +482,14 @@ entries:
   灰尘接触时流清涕,现无持续症状: Clear nasal discharge on dust exposure; no persistent symptoms now
   指甲变脆容易裂开: Brittle nails that split easily
   指甲变得很脆,边上容易开裂: My nails have become very brittle, and the edges split easily
-  p2.policy.infection_medium_risk: "R10b Suspected infection on today's intake checklist, NEWS2 1–4 with no individual score of 3, and any NICE medium-risk sign on today's home check (heart rate 91–130/min, respiratory rate 21–24/min, systolic BP 91–100 mmHg, temperature below 36.0 °C) → face-to-face medical assessment within 24 hours to reach a diagnosis and decide whether care outside hospital is safe; routine follow-up or watchful waiting alone is not enough. Low-NEWS2 infection without these signs stays under R10."
+  p2.policy.infection_medium_risk: R10b Suspected infection reported today, NEWS2 1–4 with no individual
+    score of 3, and any NICE medium-risk sign on today's home check (heart rate 91–130/min, respiratory
+    rate 21–24/min, systolic BP 91–100 mmHg, temperature below 36.0 °C) → face-to-face medical assessment
+    within 24 hours to reach a diagnosis and decide whether care outside hospital is safe; routine follow-up
+    or watchful waiting alone is not enough. Low-NEWS2 infection without these signs stays under R10.
   p2.protocol.infection_risk.name: "Review of community medium-risk signs in suspected infection"
-  p2.protocol.infection_risk.applies: "Adult home triage with suspected infection on today's intake checklist and low NEWS2, requiring review against community medium-risk signs"
+  p2.protocol.infection_risk.applies: Adult home triage with suspected infection reported today and low
+    NEWS2, requiring review against community medium-risk signs
   p2.protocol.infection_risk.excludes: "Does not apply without suspected infection, with NEWS2 of 0, or when an earlier acute rule applies"
   p2.protocol.infection_risk.exceptions: "Earlier acute and NEWS2 rules take precedence; cases without medium-risk signs remain under R10."
   p2.protocol.infection_risk.keyword.0: "Suspected infection"
@@ -491,7 +498,10 @@ entries:
   p2.protocol.infection_risk.keyword.3: "Respiratory rate"
   p2.protocol.infection_risk.keyword.4: "Systolic blood pressure"
   p2.protocol.infection_risk.keyword.5: "Temperature"
-  p2.protocol.af_exemption.0: The watch rhythm alert rule R9 applies only if atrial fibrillation is not already ECG-documented in the record;
-  p2.protocol.af_exemption.1: if atrial fibrillation is already ECG-documented and today's intake checklist ticks neither dizziness nor a mild new symptom, assess the existing watch alerts under the other rules;
-  p2.protocol.af_exemption.2: if today's intake checklist ticks dizziness or a mild new symptom, the watch alerts still fall under R9, even with ECG-documented atrial fibrillation.
+  p2.protocol.af_exemption.0: The watch rhythm alert rule R9 applies whenever the record holds no ECG-documented
+    atrial fibrillation. The next two clauses cover patients whose atrial fibrillation is already ECG-documented.
+  p2.protocol.af_exemption.1: If atrial fibrillation is already ECG-documented and today's intake checklist
+    ticks neither dizziness nor a mild new symptom, assess the existing watch alerts under the other rules.
+  p2.protocol.af_exemption.2: If today's intake checklist ticks dizziness or a mild new symptom, R9 applies
+    to the watch alerts even with ECG-documented atrial fibrillation.
   p2.ctx.result.chemo_last_cycle: Systemic anticancer treatment administered on the administration day in this record; follow-up per the oncology plan.

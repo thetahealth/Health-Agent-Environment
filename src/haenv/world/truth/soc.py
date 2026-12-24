@@ -144,10 +144,11 @@ def _dose(drug, case_id, age, constraints):
             return None
         return row["standard"] if crcl > row["standard_crcl_gt"] else row["renal"]
     if drug == "warfarin":
-        # Synthetic individual maintenance value within the label's typical range;
-        # uniform sampling is a design convention, not an empirical dose distribution.
+        # Synthetic individual maintenance value within the label's typical range, to the half
+        # milligram tablets can make up; uniform sampling is a design convention, not an
+        # empirical dose distribution.
         lo, hi = row["typical_maintenance_range"]
-        return round(lo + (hi-lo) * unit(case_id, "truth-soc", drug, "individual-dose"), 2)
+        return round(2 * (lo + (hi-lo) * unit(case_id, "truth-soc", drug, "individual-dose"))) / 2
     ladder = dose_ladder(drug)
     return ladder[int(unit(case_id, "truth-soc", drug, "dose") * len(ladder))] if ladder else None
 

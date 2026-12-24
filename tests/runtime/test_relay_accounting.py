@@ -198,7 +198,7 @@ def test_budgeted_stream_keeps_cost_even_when_no_answer(tmp_path, monkeypatch):
         def __iter__(self):
             yield b'data: {"choices":[{"delta":{"reasoning":"reason"},"finish_reason":"length"}],"usage":{"completion_tokens":6}}'
     monkeypatch.setattr("urllib.request.urlopen", lambda *a,**k:Stream())
-    with pytest.raises(ValueError, match="only reasoning|只有推理"):
+    with pytest.raises(ValueError, match="reasoning characters and no answer"):
         solver._post("q")
     assert ledger.snapshot()["settled_usd"] == "0.221082"
 

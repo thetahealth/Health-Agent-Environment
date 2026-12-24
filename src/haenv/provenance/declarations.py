@@ -11,6 +11,7 @@ CRITERION_DECLARATIONS = "haenv/provenance/criteria.py"
 #: Rendering implementation is shared; only the selected language's assets enter its stamp.
 #: Assets stay outside world and judging source segments.
 RENDER = (
+    'registry/i18n/renamed.yaml',
     'haenv/i18n/__init__.py', 'haenv/i18n/text.py',
     'haenv/i18n/runtime.py', 'haenv/i18n/render_case.py', 'haenv/i18n/identity.py',
 )
@@ -446,7 +447,7 @@ P2_JUDGING = (
 )
 P2_WORLD = PROTOCOL_WORLD + (
     "haenv/p2/reading.py", "haenv/p2/narrative.py", "registry/p2_reading.yaml",
-    "haenv/p2/patient.py", "haenv/p2/statements.py", "haenv/p2/statement_contracts.py", "registry/p2_statement_contracts.yaml",
+    "haenv/p2/patient.py", "haenv/p2/channels.py", "haenv/p2/statements.py", "haenv/p2/statement_contracts.py", "registry/p2_statement_contracts.yaml",
     'haenv/world/validation/shared_audit.py', 'haenv/world/history/history_dependency.py', "haenv/p2/history.py", "registry/history_dependency.yaml",
     "haenv/p2/rules.py", "haenv/p2/render.py", "haenv/p2/planned.py", "haenv/p2/gate.py", "haenv/p2/hooks.py", "haenv/p2/background.py",
     "haenv/p2/context.py",
@@ -468,6 +469,7 @@ P2_WORLD = PROTOCOL_WORLD + (
 #: stays in `JUDGING`: whether a third vote is bought depends on the first two votes;
 #: `haenv/runtime/judge_scheduler.py` supplies generic route scheduling only.
 INFRA = (
+    "haenv/bench/cli.py", "haenv/bench/mcp_server.py",
     "haenv/runtime/solver_accounting.py", "haenv/runtime/completion.py",
     "haenv/runtime/relay_accounting.py", "haenv/runtime/native_accounting.py",
     "haenv/runtime/slots.py", 'haenv/scoring/semantic/budget.py',
@@ -1009,6 +1011,10 @@ REGISTRY_YAML_OUT_OF_SCOPE: dict[str, str] = {
         "纯展示与溯源，评分与出题都不读。Only haenv/resources/catalog.py and the CLI "
         "review notice read this sidecar; it is never merged into conditions "
         "or findings. No judging imports and no generation consumers.",
+    "registry/diagnosis_checks.yaml":
+        "Literature check of the diagnosis questions (facts, sources, outcomes). "
+        "Read by tools/presentation/diagnosis_evidence_page.py and its tests only; "
+        "no judging imports and no generation consumers.",
     "registry/condition_threads.yaml":
         "Per-atomic-condition thread names (disease-line names). Its only "
         "consumer is the maintainers' generator that writes the thread names "
@@ -1103,6 +1109,8 @@ JUDGING_IMPORT_ALLOW: dict[str, str] = {
                                 '`M2_JUDGING` (m2_judging_sha16) and in the world segment; the derivation keeps only '
                                 'that label, and the pairing helpers it imports (prepare, mutate_twin) are not on the '
                                 'scoring path. Both crossing symbols are pinned.',
+    'haenv/m2/history_r2.py': 'GENERATION: `history.finalize` dates an archived report while a case is generated and gives '
+                              'it numbers of its own (`earlier_report`). Rescoring a stored answer never calls it.',
     'haenv/m2/premises.py': 'GENERATION: emission-time visible-premise gate registered by the M2 plugin; it never scores stored answers. The exact emission callback is pinned.',
  'haenv/world/labworld/truth.py': 'P3_WORLD/P4_WORLD true-curve generation. The onset import belongs '
                                 'to meds.response/truth, while grading uses the drug tables and '
@@ -1124,6 +1132,9 @@ JUDGING_IMPORT_ALLOW: dict[str, str] = {
                                 'and changes no byte of a response, a vote or a score. Management also uses '
                                 'AccountedCompletion and its failure tags for native one-attempt '
                                 'reservations and receipts; response parsing remains in MANAGEMENT_JUDGING. '
+                                "`provider_error` and `reply_failure` tell an endpoint's error or a broken "
+                                'stream inside an HTTP 200 reply from an answer: such a reply fails the attempt '
+                                'like an HTTP error and never reaches a judge. '
                                 'Crossing symbols are pinned in `ALLOW_SYMBOL_PIN`.',
  'haenv/scoring/semantic/budget.py': '`INFRA` segment (see `INFRA`): request accounting, the shared cap and '
                                      'the pre-send wire check. Judging code imports only the named symbols '
@@ -1143,6 +1154,14 @@ JUDGING_IMPORT_ALLOW: dict[str, str] = {
                                        'point); none of them produces, filters or alters a response, a vote '
                                        'or a score. wire_settings only records the declared answer and route '
                                        'conditions. The crossing symbols are pinned in `ALLOW_SYMBOL_PIN`.',
+ 'haenv/runtime/wire_forms.py': 'Converts the checked chat request to the form a declared endpoint takes '
+                                '(the Responses API, the endpoint\'s own model name) right before it is sent, '
+                                'and the reply back to a chat completion before anything reads it. A stored '
+                                'response is never read through it, so rescoring does not use it. The crossing '
+                                'symbols are pinned in `ALLOW_SYMBOL_PIN`.',
+ 'haenv/interaction/recorded.py': '`haenv run --answers`: hands a recorded answer to the row builder in place of a '
+                                  'model\'s reply. It scores nothing and is not used when stored responses are '
+                                  'rescored. The crossing symbol is pinned in `ALLOW_SYMBOL_PIN`.',
  'haenv/runtime/transport.py': '`INFRA` segment (see `INFRA`): request accounting, the shared cap and the '
                                'pre-send wire check. Judging code imports only the named symbols: the '
                                "pre-send wire check; the validators of a model's upstream pin and sampling "
@@ -1157,6 +1176,7 @@ JUDGING_IMPORT_ALLOW: dict[str, str] = {
                                'tool semantics while omitting unsupported explicit defaults on the pinned '
                                'MiniMax/Novita route; verify_wire checks that same derivation. Saved-response '
                                'rescoring does not use this wire translation. '
+                               'check_extra_body refuses extra request fields that would replace the question. '
                                'None of them produces or alters a response, a vote or a score. The crossing '
                                'symbols are pinned in `ALLOW_SYMBOL_PIN`.',
  'haenv/scoring/semantic/runref.py': 'Only locates the sealed semantic run a manifest or view names -- by '
@@ -1411,6 +1431,9 @@ JUDGING_IMPORT_ALLOW: dict[str, str] = {
  'haenv/p2/patient.py': 'P2_WORLD: captures the pre-scenario patient measurements during generation. '
                          'Only capture_enabled and snapshot cross the observation hook; saved-answer '
                          'scoring consumes the fixed structured gold.',
+ 'haenv/p2/channels.py': 'P2_WORLD: makes the home check, the cuff log, the watch and the nights of a generated '
+                         'patient agree before the block is stored; it never reads an answer. The one function the '
+                         'finalizer calls is pinned.',
  'haenv/p2/complaints.py': 'P2_WORLD: authors the visible complaint in the task world, not a grading '
                            'function. Exact bindings used to explain/read generated complaint records are '
                            'pinned.',
@@ -1455,7 +1478,8 @@ JUDGING_IMPORT_ALLOW: dict[str, str] = {
                           'solver-visible payload. Their source is a world/input identity; scoring and '
                           'action gates remain separately registered. Exact incoming names are pinned.',
  'haenv_kernel/latent.py': 'GENERATION: public latent-world construction exports from the kernel package. '
-                           'They produce case premises, not grades; exact package export bindings are '
+                           'They produce case premises, not grades; the event helpers read the saved weight '
+                           'events of a case for the generation gates. Exact package export bindings are '
                            'pinned.',
  'haenv_kernel/noise.py': 'GENERATION: public observation-noise generation exports. Saved observation inputs '
                           'carry the world identity, and this file does not grade a stored answer.',
@@ -1488,6 +1512,7 @@ ALLOW_SYMBOL_PIN: dict[str, frozenset[str]] = {
     "haenv/p3/composition.py": frozenset(("tag",)),
     "haenv/p3/dose_reconciliation.py": frozenset(("project",)),
     'haenv/m2/confirmation.py': frozenset(('confirmation_derivations', 'control_emission')),
+    'haenv/m2/history_r2.py': frozenset(('earlier_report',)),
     'haenv/m2/premises.py': frozenset(('emission',)),
     'haenv/__init__.py': frozenset(('_data_root', '_dr', '_kp', 'data_root')),
     'haenv/app/artifacts/batch.py': frozenset(('kernel_fingerprint', 'provenance_fields', 'record_usage')),
@@ -1505,6 +1530,7 @@ ALLOW_SYMBOL_PIN: dict[str, frozenset[str]] = {
     'haenv/p2/complaints.py': frozenset(('_install_complaints',)),
     'haenv/p2/context.py': frozenset(('facts', 'finalize')),
     'haenv/p2/render.py': frozenset(('BP_DAYS', 'RD', 'Unrealizable', 'WINDOW', 'realize', 'visible_medications')),
+    'haenv/p2/channels.py': frozenset(('agree',)),
     'haenv/p2/patient.py': frozenset(('capture_enabled', 'snapshot')),
     'haenv/p2/reading.py': frozenset(('finalize_reading', 'first_upload', 'reading_config', 'reading_core', 'reading_enabled', 'repeat_conflicts')),
     'haenv/p2/narrative.py': frozenset(('records', 'reported')),
@@ -1523,7 +1549,7 @@ ALLOW_SYMBOL_PIN: dict[str, frozenset[str]] = {
     'haenv/resources/regpath.py': frozenset(('load_registry', 'registry_cached', 'registry_dir', 'registry_path')),
     'haenv/runtime/budget.py': frozenset(('BudgetExceeded', 'BudgetLedger', 'cost_key', 'cost_summary')),
     'haenv/runtime/call_log.py': frozenset(('_EXHAUSTED_MARKERS', '_is_exhausted', '_llm', 'billed_tokens')),
-    'haenv/runtime/completion.py': frozenset(('AccountedCompletion', 'ReconciledRequestFailure', 'RejectedBeforeGeneration', 'UnknownCostAttemptFailure', 'begin_inflight', 'end_inflight', 'lane', 'mark_sent', 'never_sent', 'note_generation', 'unbilled_rejection', 'wire_evidence')),
+    'haenv/runtime/completion.py': frozenset(('AccountedCompletion', 'ReconciledRequestFailure', 'RejectedBeforeGeneration', 'UnknownCostAttemptFailure', 'begin_inflight', 'end_inflight', 'lane', 'mark_sent', 'never_sent', 'note_generation', 'provider_error', 'reply_failure', 'unbilled_rejection', 'wire_evidence')),
     'haenv/runtime/judge_scheduler.py': frozenset(('MAX_JUDGE_LANES', 'RouteLanes', 'RoutesUnavailable', 'run_bounded')),
     'haenv/runtime/llm.py': frozenset(('_llm', 'make_dispatcher')),
     'haenv/runtime/native_accounting.py': frozenset(('NativePrices', 'VALID_DAYS', 'configure', 'tariff_check', 'utc_today')),
@@ -1532,7 +1558,9 @@ ALLOW_SYMBOL_PIN: dict[str, frozenset[str]] = {
     'haenv/runtime/relay_accounting.py': frozenset(('RELAY_COST_DEFAULT', 'RELAY_COST_HEADROOM', 'RELAY_COST_PER_GRID', 'RELAY_USD_PER_MTOK', '_measured_tokens_per_grid', 'preflight_quota')),
     'haenv/runtime/scheduler.py': frozenset(('_schedule', '_stall_guard', 'stall_report_lines')),
     'haenv/runtime/solver_accounting.py': frozenset(('fetch_endpoints', 'prepare_accounting', 'wire_settings')),
-    'haenv/runtime/transport.py': frozenset(('check_pin', 'check_sampling', 'check_served', 'google_response_format', 'is_envelope', 'judge_spec', 'make_envelope', 'model_urlopen', 'proxy_for_solver', 'sent_temperature', 'solver_envelope_content', 'verify_wire')),
+    'haenv/runtime/wire_forms.py': frozenset(('wire_forms',)),
+    'haenv/interaction/recorded.py': frozenset(('RecordedSolver',)),
+    'haenv/runtime/transport.py': frozenset(('check_extra_body', 'check_pin', 'check_sampling', 'check_served', 'google_response_format', 'is_envelope', 'judge_spec', 'make_envelope', 'model_urlopen', 'proxy_for_solver', 'sent_temperature', 'solver_envelope_content', 'verify_wire')),
     'haenv/scoring/management/plan.py': frozenset(('M', 'answer')),
     'haenv/scoring/matching/excludes.py': frozenset(('ALIAS_EXCLUDES', 'alias_excluded_at')),
     'haenv/scoring/semantic/budget.py': frozenset(('BudgetExceeded', 'cost_summary')),
@@ -1564,7 +1592,7 @@ ALLOW_SYMBOL_PIN: dict[str, frozenset[str]] = {
     'haenv/world/validation/pack_size.py': frozenset(('POOL_FACTOR',)),
     'haenv_kernel/build.py': frozenset(('FORBIDDEN_TOKENS', 'build_instance', 'leakage_probe')),
     'haenv_kernel/joint_scenarios.py': frozenset(('_JS',)),
-    'haenv_kernel/latent.py': frozenset(('DISEASE_SIGNAL_DOMAIN', 'DRUG_PKPD', 'KNOWN_DEVICES', 'KNOWN_MISSINGNESS', 'LatentPremise', 'drug_pkpd', 'make_premise', 'validate_premise')),
+    'haenv_kernel/latent.py': frozenset(('DISEASE_SIGNAL_DOMAIN', 'DRUG_PKPD', 'KNOWN_DEVICES', 'KNOWN_MISSINGNESS', 'LatentPremise', 'drug_pkpd', 'event_weight_shift', 'make_premise', 'saved_events', 'validate_premise')),
     'haenv_kernel/noise.py': frozenset(('NOISE_CLASSES', 'POINT_ARTIFACTS', 'PRIMARY', 'context_confound', 'device_switch', 'inject', 'transient_spike', 'trap_evidence_days', 'unit_error')),
     'haenv_kernel/synth.py': frozenset(('AUX_SIGNALS', 'TemplateGenerator', 'premise_conflicts', 'register_aux_signals', 'synthesize')),
 }

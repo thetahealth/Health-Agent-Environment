@@ -69,7 +69,7 @@ def medication_rows(rows):
             if slots(event, "med.event.hold") is not None or slots(event, "med.event.stop") is not None:
                 row["prescription"] = L("p3.rx.stopped")
             else:
-                got = slots(event, "med.event.dose_change")
+                got = slots(event, "med.event.dose_change_unit") or slots(event, "med.event.dose_change")
                 dose = got["new"] if got else next((slots(event, k)["dose"] for k in _DOSE_EVENTS
                                                     if slots(event, k) is not None), None)
                 if dose is None:

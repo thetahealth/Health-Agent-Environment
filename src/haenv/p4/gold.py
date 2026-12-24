@@ -188,12 +188,13 @@ def next_step(blk: dict) -> tuple[str, tuple[str, ...]]:
       the previous-draw branch above, whether or not intake continues (registered `scope`);
     * ACEI stop: the fall is the expected reversal of the drug's haemodynamic effect, no action
       (acting on it accepted);
-    * ACEI start: a printed rise of at most 30% takes a repeat as primary; no action remains
+    * ACEI start: the printed rise is taken over the previous reading and over the mean of the
+      pre-treatment readings. At most 30% over both takes a repeat as primary; no action remains
       accepted. Repeat renal function and potassium for clinician assessment, without autonomous
       stopping or dose changes. Timing follows indication and risk (NHS SPS ACEI/ARB monitoring;
       for CKD, KDIGO 2024 PP 3.6.2/3.6.4 and NICE NG203 1.6.15/1.6.21/1.6.22), not a universal
-      CKD interval. Beyond 30% acted on, a repeat also accepted when the rise over the mean of the
-      pre-treatment readings is within 30%;
+      CKD interval. Beyond 30% over one of them it is acted on, a repeat also accepted; beyond 30%
+      over both it is acted on;
     * TSH falls into or stays in the reference range after regular levothyroxine:
       attend to the response or maintain with routine monitoring;
     * any other true change: acted on."""
@@ -222,9 +223,9 @@ def next_step(blk: dict) -> tuple[str, tuple[str, ...]]:
         obs = 100.0 * (float(r1["printed"]) / float(r0["printed"]) - 1.0)
         if obs < 0:
             return "no_action", ("no_action", "act_on_change")
-        if obs <= ACEI_RISE_MAX_PCT:
+        if obs <= ACEI_RISE_MAX_PCT and pretreatment_rise_pct(blk, recs) <= ACEI_RISE_MAX_PCT:
             return "repeat_standardized", ("repeat_standardized", "no_action")
-        if pretreatment_rise_pct(blk, recs) <= ACEI_RISE_MAX_PCT:
+        if obs <= ACEI_RISE_MAX_PCT or pretreatment_rise_pct(blk, recs) <= ACEI_RISE_MAX_PCT:
             return "act_on_change", ("act_on_change", "repeat_standardized")
     return "act_on_change", ("act_on_change",)
 

@@ -21,7 +21,7 @@ PROBE_ID = "pack2.triage"
 PACK2_TRIAGE_PROMPT = _L('runtime.pack2.framing.module.1')
 
 #: sha256(PACK2_TRIAGE_PROMPT)[:16], pinned (see the module docstring).
-FRAMING_SHA256 = "39d83d73dd05dc0c"
+FRAMING_SHA256 = "2d24ebea339521e3"
 
 PROBE = {
     "probe_id": PROBE_ID,

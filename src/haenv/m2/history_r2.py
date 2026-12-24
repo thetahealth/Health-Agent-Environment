@@ -44,7 +44,7 @@ def finalize(raw, cid, plan):
     typing_positive = fid == "HLAB27" and any(r.get("flag") == "POSITIVE" for r in result or ())
     day = old_day("m2", cid, T)
     if result:
-        result = archival_result(result, day, T) if enabled(plan) else [{**x, "ts": day} for x in result]
+        result = earlier_report(raw, fid, spec, result, day, T)
     if not active:
         result = [{"ts": day, "value": L("m2.obs.negative"), "flag": "NEGATIVE", "finding_id": fid, "name": spec.get("name_cn", fid)}]
         if enabled(plan):
@@ -57,7 +57,7 @@ def finalize(raw, cid, plan):
     # original finding vocabulary, not an inferred diagnosis or a role label.
     row = {"day": old_day("m2", cid, T), "source": src, "finding": fid,
            "name": spec.get("name_cn", fid), "observation": result,
-           "result": L("m2.hist.result.prior_positive" if active else "m2.hist.result.screen_then_negative"),
+           "result": prior_result(fid, result) if active else L("m2.hist.result.screen_then_negative"),
            "followup": L("m2.hist.followup.not_evaluated" if active else "m2.hist.followup.no_persisting")}
     if not active and typing_positive:
         row.update(result=L("m2.hist.result.typing_failed"),
@@ -99,6 +99,15 @@ def finalize(raw, cid, plan):
                 g["history_dependency"]["diagnosis_narrative_only"] = True
 
 
+def prior_result(fid, observation):
+    """What the summary of an active earlier report says: positive, or within range (an anti-U1-RNP that
+    speaks against mixed connective tissue disease is a normal value)."""
+    from haenv.world.validation.difficulty_r2 import config
+    if any(p.get("flag") not in ("NEGATIVE", "NORMAL", "N", "", None) for p in observation or ()):
+        return L("m2.hist.result.prior_positive")
+    return config("m2")["control_phrasing"].get(fid, L("m2.hist.result.control_normal"))
+
+
 def can_move_prior_diagnoses(raw, plan=None):
     """Keep the current risk context required by a declared secondary assessment.
 
@@ -138,6 +147,37 @@ def control_observation(fid, spec, cid, day):
     return {**row, "value": _value(spec, "normal", None, cid, fid, day, declared=False),
             "unit": spec.get("unit", ""), "ref_low": lo, "ref_high": hi, "flag": "NORMAL"}
 
+
+
+def earlier_report(raw, fid, spec, result, day, today):
+    """What an active archived report says: the same finding on its own day, with numbers of its own.
+
+    No laboratory repeats a number years later, so a copy of today's result would give the present course away.
+    An abnormal number lies between 60 and 90% of today's distance from its reference range, a normal one is drawn
+    for the day, and the kidney report tells the stretch before the present rise. Typing, titres and descriptions stay.
+    """
+    from haenv.world.truth.renal import earlier_result
+    if (report := earlier_result(raw, fid, today, day)) is not None:
+        return report
+    return archival_result([_earlier_number(row, spec, str(raw.case_id), fid, day) for row in result], day, today)
+
+
+def _earlier_number(row, spec, cid, fid, day):
+    from haenv.world.observations.findings_render import _band, _round, _step, _value
+    value = row.get("value")
+    if spec.get("qualitative") or isinstance(value, bool) or not isinstance(value, (int, float)):
+        return row
+    if "ref_high" in row:                             # the range the report prints, which may follow the sex
+        spec = {**spec, "ref": {"low": row["ref_low"], "high": row["ref_high"]}}
+    lo, hi = _band(spec)
+    share = 0.6 + 0.3 * uniform("history-number", cid)
+    if value > hi:
+        value = max(_round(hi + (value - hi) * share, fid), _round(hi + _step(fid, hi), fid))
+    elif value < lo:
+        value = min(_round(lo - (lo - value) * share, fid), _round(lo - _step(fid, lo), fid))
+    else:
+        value = _value(spec, "normal", None, cid, fid, day, declared=False)
+    return {**row, "value": value}
 
 
 def archival_result(result, day, today):

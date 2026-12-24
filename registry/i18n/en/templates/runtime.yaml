@@ -132,17 +132,15 @@ runtime.interaction.query.solver.protocol_text.1: '
   If exceeded, the latest portion is returned with instructions for paging backwards.
 
   · Dates are days of the course: today is day T; negative days precede day 0 of this record.'
-runtime.interaction.query.solver._validate_stream.2: The streamed response contains reasoning but no answer
-  (reasoning {s0} characters, answer 0 characters)
-runtime.protocol.review_interval: 'This clinic''s reassessment interval: full effect is expected about
-  {days} days after increasing (or starting) this drug. Readings still above target within {early_days}
-  days of increasing (or starting) treatment reflect an effect that has not yet fully developed; they
+runtime.protocol.review_interval: 'This clinic''s reassessment interval: the control indicator shows the
+  full effect about {days} days after this drug is started or increased. Readings still above target within
+  {early_days} days of starting or increasing it reflect an effect that has not yet fully developed; they
   do not establish failure of the dose increase.'
 runtime.p2.triage_prompt: 'You are triaging for a health assistant. A patient has sent recent wearable
   and home measurements and a message through an online health assistant, asking whether to seek hospital
   care.
 
-  `prediction_context.triage_p2` contains all triage information for this patient today (`today_day`):
+  `prediction_context.triage_p2` uses these fields for today''s triage (`today_day`):
 
   `message`: the patient''s own words; `intake_checklist`: the completed symptom screen; `urgent_symptoms`
   lists positive symptoms only.

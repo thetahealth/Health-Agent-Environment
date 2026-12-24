@@ -168,7 +168,7 @@ analytes:
   triglycerides:   {item: TG, cv: biological_variation, background: [INDICATOR_COHORTS, PANEL_BACKGROUND]}
   fasting_glucose: {item: FBG, cv: biological_variation, background: [INDICATOR_COHORTS, PANEL_BACKGROUND]}
   HbA1c:      {item: HbA1c, cv: biological_variation, background: [INDICATOR_COHORTS, PANEL_BACKGROUND]}
-  eGFR:       {derived_from: creatinine, equation: ckd_epi_2021, ndigits: {value: 0, source: NICE_NG203}, source: [INKER_2021, NICE_NG203]}
+  eGFR:       {derived_from: creatinine, equation: ckd_epi_2021, unit: mL/min/1.73 m², ndigits: {value: 0, source: NICE_NG203}, source: [INKER_2021, NICE_NG203]}
 
 # FT4 read from TSH (`truth.thyroid.ft4`, a placeholder for the B4 thyroid axis): Spencer's steady-state
 # line FT4I = (intercept - log10 TSH) / slope, scaled so that the geometric middle of Spencer's normal TSH

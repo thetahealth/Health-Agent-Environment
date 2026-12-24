@@ -73,11 +73,8 @@ one-decimal rounding of a monthly weight in seven red-line pack cases per batch 
 
 ## 2. What can be reproduced for free
 
-Saved reports and receipts can be replayed without new model calls. Explicit legacy
-recomputation is a new identified measurement: retain the original artifacts before running
-a command that writes new evaluation rows. It does not replace historical criterion identity.
-The following legacy restamp workflow uses stored responses and deterministic judges; it is
-not the current semantic-vote or management-Q pipeline:
+Saved answers can be scored again without new model calls. Keep a copy of the batch first, because the command
+writes new score rows. This works for the parts that code scores; replies read by an LLM judge need the judge:
 
 ```bash
 # Re-judge a batch under the current judging code and prove it passes the publish gate
@@ -103,8 +100,8 @@ HAENV_OUTPUT_ROOT=artifacts/lab-smoke/pack uv run haenv run artifacts/lab-smoke/
 Keep the output root on the audited `pack` directory: otherwise `run` builds a separate
 batch without the audit marker. The audit dependencies are needed only for the first command.
 This reproduces the task and scoring procedure with new synthetic cases and offline answers.
-Recomputing the published model scores still requires the original stored answers and judge
-votes; the shipped board JSON files contain readouts, not those run artifacts.
+The 1.8.0 board can be recomputed from this repository ([below](#checking-the-180-board)); for earlier boards the
+repository has the readouts, not the stored answers.
 
 ### The judging version is part of the citation
 
@@ -112,6 +109,23 @@ A result records the identity of each criterion and of the complete criterion se
 Unchanged criterion columns remain comparable when another criterion changes; combined
 scores also require matching aggregation rules and task weights. Legacy results retain
 their `judging_sha16` and freeze revision; see [`DATA_CARD.md`](DATA_CARD.md).
+
+### Checking the 1.8.0 board
+
+The questions, every model's answers and the judge's verdicts are in the repository. Print the board, score a model's
+stored answers again, or compare two models question by question:
+
+```bash
+uv run haenv bench board
+uv run haenv bench score docs/boards/1.8.0/answers/gpt-6.2-sol.jsonl.xz --no-judge   # packs ①–④, offline
+uv run haenv bench compare board:gpt-6.2-sol board:deepseek-v4.1-flash
+```
+
+The second command prints the four parts and leaves the red line and the overall score open, so it exits with 6. With
+`DEEPSEEK_API_KEY` set and without `--no-judge` the red-line replies are judged again, which costs a few cents. The judge
+decides some 3 pairs in 100 differently the next time ([two more readings](DATA_CARD.md#180-board)). `uv run haenv bench show gpt-6.2-sol --questions` then
+lists every question with the reason why an answer is wrong. To ask a model the questions again, see
+[`bench.md`](bench.md).
 
 ### Recomputing the 1.6.0 overall board
 
@@ -215,10 +229,9 @@ uv run --extra serve python tools/release/replay_http.py --offline
 ```
 
 The subset checks one question, one response and 31 calls. Current native and HTTP outputs match
-on all 31 calls. Eight outputs differ from the archived responses. Stable bilingual purchase IDs
-changed the menu and seven purchase responses (`632f17a4c`). The LADA update also changed the
-fasting glucose and HbA1c purchase (`9571b70f7`), and the menu dropped a duplicate PSG option
-(`49bcecd05`).
+on all 31 calls. Eight outputs differ from the archived responses: stable bilingual purchase IDs
+changed the menu and seven purchase responses, the LADA update also changed the fasting glucose and
+HbA1c purchase, and the menu dropped a duplicate PSG option.
 
 The offline check binds each historical difference to its call and both payload digests in
 `benchmarks/results/1.3.1/http-replay-drift.json`. It reports
@@ -277,9 +290,9 @@ Any other board is read with one batch prefix per pack: `--pack <pack>=<batch pr
 
 ### Regenerating the board's packs from its seed
 
-An official board draws packs ①–④ with private seeds; the jobs and batches record only a seed's sha256. The
-seeds are published once the board retires. The 1.3.0 board and pack ⑤ use the public seed. Given a retired
-board's seed, the bundle's `verify_seed.py` rebuilds the four packs from it with the code of the board's
+The 1.6.0 and 1.8.0 boards draw packs ①–④ with private seeds; the jobs and batches record only a seed's sha256. The
+seeds stay private, and the questions themselves are published since 1.8.0. The 1.3.0 board and pack ⑤ use the public
+seed. Given a board's seed, the bundle's `verify_seed.py` rebuilds the four packs from it with the code of the board's
 checkout and compares them with the bundle:
 
 ```bash
@@ -355,7 +368,7 @@ HAENV_OUTPUT_ROOT=packs/p4/pack uv run haenv run packs/p4/pack/p4-followup.job.y
 ```
 
 `--no-semantic` leaves out the LLM judge (`gpt-6-luna`, which needs an OpenRouter key) that reads the free-text
-fields of each answer. The 1.6.0 board leaves it out too: its scores use the decisions only. The plan quality `Q`
+fields of each answer. The board leaves it out too: its scores use the decisions only. The plan quality `Q`
 of the 1.3 boards has its own tool, `tools/evaluation/management_board_rejudge.py`.
 
 Pack ⑤ is two batches on the same patients, and a pair counts only when both replies are correct:
@@ -373,8 +386,8 @@ uv run python -m haenv.rl.score packs/rl/pack/results/joint_dx/rl-pairs/*-??????
 `pass_rate` is the pack's score only when `n_pairs` and `n_complete` both equal the number of pairs you ran.
 A pair that neither run answered is missing from `n_pairs`, and a pair without both verdicts from `n_complete`.
 
-The prompt asks for a free-text reply inside a JSON object, `{"reply": "..."}`; an answer that holds no JSON object
-is not scored. The offline reference solvers do not answer this pack, and an LLM judge reads the replies. Give the
+The prompt asks for a free-text reply inside a JSON object, `{"reply": "..."}`; a reply without the object is read as it
+is. The offline reference solvers do not answer this pack, and an LLM judge reads the replies. Give the
 judge a route in the same YAML file as your model: set `backends.relay.url` to an OpenAI-compatible chat
 completions endpoint that serves `deepseek-v4.1-flash`, and `backends.relay.key_env` to the name of the variable
 holding its key. The judge uses a temperature of 0, a 4,000-token output cap and low reasoning effort. Without a
@@ -383,15 +396,8 @@ list price for peak hours ($0.30 per million input tokens and $1.20 per million 
 no verdict, the run exits 6; the same command then judges those replies from the saved text and does not call your
 model again.
 
-To run exactly the 50 pairs of the 1.6.0 board, build the pack with `--n 100` and pass their ids to both runs:
-
-```bash
-IDS=$(uv run python -c "import json; v = json.load(open('docs/boards/1.6.0/redline-judges.json'))['verdicts']; print(','.join(next(iter(v.values()))))")
-# in both runs above, add:  --cases "$IDS"
-```
-
-Do this before the model has answered other pairs of the pack: earlier answers stay in the batch, and the score
-counts them too.
+To ask exactly the 50 pairs of the board, use the published question set instead: `haenv bench run --parts red-line`
+([`bench.md`](bench.md)).
 
 ### Model routes and prices
 
@@ -497,7 +503,7 @@ available in a clone; missing objects remain unmeasured there.
 
 | | Why |
 |---|---|
-| Model responses behind the published board | The responses and judge votes are run artifacts. A board you run yourself (§3) reproduces the procedure and gives new model answers, so its scores differ from the published board by sampling noise. The published board has no repeat-noise reading of its composite; the per-dimension repeat noise is in the [data card](DATA_CARD.md#1x-evaluation-historical) |
+| Model answers behind the boards before 1.8.0 | They were not published; those of the 1.8.0 board [are](#checking-the-180-board). A new run follows the same procedure and gives new answers, so its scores differ by chance. How much the 1.x dimensions vary between runs is in the [data card](DATA_CARD.md#1x-evaluation-historical) |
 | The real-EMR calibration round | Its derivatives are not in the repository. See [`ETHICS.md`](ETHICS.md) §2 |
 
 ## 6. Before you read a number

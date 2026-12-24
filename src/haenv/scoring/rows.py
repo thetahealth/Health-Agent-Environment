@@ -273,7 +273,7 @@ def _row_gated(cid, sname, raw, T, solver, *, ctx: RunContext) -> dict:
     solver.run_ctx = ctx                      # the solver renders and answers within this run
     _sp0, _vp0 = build_instance(raw, int(T))
     solver.prompt_mode = "ddx" if (_vp0.adjudication or {}).get("ddx") else "default"
-    from haenv.interaction.gated import run_gated
+    from haenv.interaction.gated import MAX_ROUNDS, run_gated
     # `run_gated` has no `precheck` hook, so the iron laws run here, before solving.
     try:
         _q_g, _wq_warn_g = iron_law_precheck(raw, _sp0, _vp0, solver)()
@@ -283,7 +283,7 @@ def _row_gated(cid, sname, raw, T, solver, *, ctx: RunContext) -> dict:
                 "iron_law": str(e), "overall": "ABORT(iron_law)"}
     _tl = _TraceLog(case=cid, solver=sname, geometry="gated") if ctx.resp_path else None
     solver = _replay_solver_for(solver, cid, sname, "gated", ctx=ctx)
-    out, tr = run_gated(raw, int(T), solver, trace=_tl)
+    out, tr = run_gated(raw, int(T), solver, trace=_tl, max_rounds=getattr(solver, "order_rounds", MAX_ROUNDS))
     if _tl is not None:
         _save_trace(ctx.resp_path.with_name("trace.jsonl"), _tl)
     # Leakage first: it must not fall through to `ABORT(no_response)` below.

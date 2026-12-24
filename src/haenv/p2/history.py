@@ -175,17 +175,16 @@ def finalize_r2(raw, cid, plan):
     from haenv.i18n.text import J
     from haenv.p2.clinical_rules import af_protocol
     b["triage_protocol"] = J("lines", [af_protocol(), cfg["protocol"]])
+    from haenv.p2.channels import agree
+    agree(b, cid, plan)
     a = R.assess(b)
     if a["rule"] != g["rule"] or R.floor_of(a["set"]) != g["floor"]:
         raise ValueError(f"historical evidence changed the planned triage scenario: {g['rule']} -> {a['rule']}")
     g.update(rule=a["rule"], set=a["set"], readings=a["readings"])
     alternate = R.floor_of(R.assess({**b, "clinical_history_record": []})["set"])
     register(g, "clinical_history_record", row["day"], alternate != g["floor"], recent_lower=T - 10)
-    from haenv.p2.hooks import measurement_series
-    for stream, points in measurement_series(b).items():
-        for q in (raw.longitudinal_data or {}).get(stream) or ():
-            if int(q["ts"]) in points:
-                q["value"] = points[int(q["ts"])]
+    from haenv.p2.hooks import write_back
+    write_back(raw, b)
 
 
 def apply_history_positions(raw, cid, cfg):

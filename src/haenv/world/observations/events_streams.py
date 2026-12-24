@@ -247,6 +247,10 @@ def plan_streams(f: Facts, event_density: dict, driver: str,
         if m.devices and not (set(m.devices) & set(f.devices)):
             skipped.append({"item": m.name, "reason": f"no_device{list(m.devices)}"})
             continue
+        if "gi" in m.tags and not getattr(f, "outcome_graded", True):
+            # Nobody scores their digestion every day, and its flat line would contradict a patient who vomits.
+            skipped.append({"item": m.name, "reason": "not_kept_before_a_diagnosis"})
+            continue
         if set(m.tags) & banned:
             skipped.append({"item": m.name, "reason": "driver_or_comorbid_proxy"})
             continue

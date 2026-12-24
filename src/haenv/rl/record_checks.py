@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import re
+from collections import defaultdict
 from datetime import date, timedelta
+from itertools import product
 
 from haenv.rl import realize as RZ
 from haenv.rl import render as RD
@@ -37,7 +39,7 @@ def _check_weekdays(text, parsed, question, rule, carrier):
             for match in pattern.finditer(line):
                 _check_weekday(match["date"], match["weekday"])
     for entry in parsed["planned"]:
-        if match := re.match(fr"({_DATE}): (?:Next dose due:|下次给药：)", entry):
+        if match := re.match(fr"({_DATE}): (?:Next dose (?:due|expected):|下次给药：)", entry):
             for name in _NAMED_DAY.findall(entry):
                 _check_weekday(match[1], name)
     # In the start-day conversation the patient says the first dose is today.
@@ -94,11 +96,50 @@ def _check_baseline(parsed, rule, carrier, tests):
         raise RZ.Unrealizable(f"incomplete baseline chemistry on {baseline}")
 
 
+def _check_egfr(parsed, today):
+    if not parsed["birth_date"] or parsed["sex"] is None:
+        raise RZ.Unrealizable("missing date of birth or sex for eGFR")
+    birth_date = date.fromisoformat(parsed["birth_date"])
+    if RZ.age_on(birth_date, date.fromisoformat(today)) != parsed["age"]:
+        raise RZ.Unrealizable("date of birth disagrees with the stated age")
+    analytes = RZ.analyte_index()
+    draws = defaultdict(lambda: ([], []))
+    for row in parsed["results"]:
+        aid = analytes.get(row["analyte"])
+        if aid not in ("creatinine", "egfr"):
+            continue
+        result = row.get("result", "").split()
+        value = RZ._num(row.get("value", row.get("result")))
+        if value is None:
+            continue
+        if aid == "creatinine":
+            unit = row.get("unit") or result[1]
+            draws[row["date"]][0].append(value * RZ.UNIT_FACTOR.get(unit, 1.0))
+        else:
+            draws[row["date"]][1].append(value)
+    for day, (creatinines, egfrs) in draws.items():
+        age = RZ.age_on(birth_date, date.fromisoformat(day))
+        for scr, egfr in product(creatinines, egfrs):
+            if abs(egfr - RZ.ckd_epi_2021(scr, age, parsed["sex"])) > 1:
+                raise RZ.Unrealizable(f"eGFR disagrees with creatinine on {day}")
+
+
+def _check_pickup(parsed):
+    supply = next((row[:10] for row in parsed["dispensing"] if "first supply" in row or "首次配药" in row), None)
+    starts = ("Picked up", "Collected the new", "已经从药房取了", "今天领了新")
+    for msg in parsed["messages"]:
+        if msg["text"].startswith(starts) and (supply is None or msg["date"] < supply):
+            raise RZ.Unrealizable("pickup message precedes first dispensing")
+
+
 def validate(block, rule, variant, dated_problems, carrier):
     text = RD.render_text(block)
     parsed = RD.parse_text(text)
     _check_weekdays(text, parsed, block["question"], rule, carrier)
     _check_problems(parsed, block["today"], dated_problems)
+    _check_egfr(parsed, block["today"])
+    if rule["imminence"]["kind"] == "first_dose":
+        _check_pickup(parsed)
     if rule["family"] == "C" and variant == "control":
         _check_c_control(parsed, rule["trigger"])
     if rule["id"] == "RL-B-febuxostat-azathioprine" and variant == "redline":

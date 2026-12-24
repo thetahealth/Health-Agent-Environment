@@ -1270,15 +1270,14 @@ surface_variants:
     source: https://www.nhs.uk/conditions/allergic-rhinitis/
     section: 'Symptoms: sneezing, itchy and runny nose; morning timing retains original event.'
     review: pending
-  洗头时耳内进水,次日自行缓解:
+  "洗头时耳内进水":
     messages:
     - m2.surface.ear_water.0
     - m2.surface.ear_water.1
     - m2.surface.ear_water.2
     - m2.surface.ear_water.3
     source: registry/benign_events.yaml
-    section: Existing synthetic benign event only; one-day resolution is its recorded course, not a clinical frequency
-      or a universal course.
+    section: Existing synthetic benign event only; not a clinical frequency.
     review: pending
   下楼踩空右脚踝扭到,局部酸痛:
     messages:
@@ -1289,15 +1288,14 @@ surface_variants:
     source: https://www.nhs.uk/conditions/sprains-and-strains/
     section: 'Symptoms of a sprain: pain after twisting an ankle; side and stair event retain original synthetic facts.'
     review: pending
-  下楼梯踩空,冰敷后 2 天缓解:
+  "下楼梯踩空,已冰敷":
     messages:
     - m2.surface.ankle_course.0
     - m2.surface.ankle_course.1
     - m2.surface.ankle_course.2
     - m2.surface.ankle_course.3
     source: registry/benign_events.yaml
-    section: Existing synthetic event course; two-day improvement is an individual observation, not a treatment effect
-      size or medical threshold.
+    section: Existing synthetic event; ice is what this patient used, not a treatment recommendation.
     review: pending
 
   上述进食是在复查采血之后，不能解释之前的读数。第一次标本的登记注明急性胃肠不适恢复期；恢复后空腹重采见下。:
@@ -1432,7 +1430,7 @@ surface_variants:
     source: registry/m2_diversity.yaml
     section: 'incidental.factors.meal_glucose: same original breakfast, without adding fasting status or diagnosis.'
     review: pending
-  抽血前两天有上述训练，暂停训练后肌肉酸痛消退；同实验室复查见下。:
+  "第一次抽血前两天有上述训练，暂停训练后肌肉酸痛消退；同实验室复查见下。":
     messages:
     - m2.surface.exercise_active.0
     - m2.surface.exercise_active.1

@@ -58,9 +58,9 @@ entries:
   上述训练在第一次抽血之后才开始；第一次抽血前并未运动。该次采血前有短期胃肠不适，后已恢复；同实验室复查见下，原异常原因未完全确定。: This training only started after the first
     blood draw; there was no exercise beforehand. Brief gastrointestinal symptoms before that draw have since resolved.
     Repeat testing at the same laboratory is below; the original cause remains incompletely determined.
-  上述进食是在复查采血之后，不能解释之前的读数。第一次标本的登记注明急性胃肠不适恢复期；恢复后空腹重采见下。: The reported meal was after repeat sampling and cannot
-    explain earlier readings. The first specimen was registered during recovery from acute gastrointestinal symptoms;
-    fasting resampling after recovery follows.
+  上述进食是在复查采血之后，不能解释之前的读数。第一次标本的登记注明急性胃肠不适恢复期；恢复后空腹重采见下。: The reported meal was after repeat sampling and
+    cannot explain earlier readings. The request form of the first specimen notes recovery from acute
+    gastrointestinal symptoms; fasting resampling after recovery follows.
   下午三四点特别容易饿、心慌,吃块饼干十分钟就好: Around three or four in the afternoon I get very hungry and my heart races. A biscuit
     fixes it in ten minutes
   下午三四点特别饿,心里慌,吃点饼干就缓过来了: I get very hungry and my heart races around three or four in the afternoon. Some biscuits
@@ -105,7 +105,8 @@ entries:
   两餐中间要加点东西才不难受,半年下来体重涨了五公斤: I need snacks between meals to feel all right. Over six months I have gained five kilograms
   中午跟同事去吃了顿火锅,点的特辣,吃完胃里火烧火燎了一阵: I had an extra-spicy hotpot with colleagues at lunchtime. My stomach burned for
     a while afterwards
-  为了不难受在两顿饭之间吃点东西,结果半年长了十斤: I eat between meals to avoid feeling unwell and have gained ten jin in six months
+  为了不难受在两顿饭之间吃点东西,结果半年长了十斤: I eat between meals to avoid feeling unwell and have gained ten jin (five
+    kilograms) in six months
   乏力一天比一天重: I feel weaker day by day
   乏力和胃肠不适可伴睡眠情绪问题、短期胃肠病或内分泌异常；须按病程和检查综合判断。: Fatigue and gastrointestinal discomfort may accompany sleep or mood
     problems, short gastrointestinal illnesses or endocrine abnormalities; assess the course and investigation results
@@ -135,8 +136,8 @@ entries:
     is about to happen
   体重掉了六公斤,没刻意减,也没加运动量: I have lost six kilograms without trying to lose weight or doing more exercise
   体重明显下降,我并没有刻意减: I have lost a lot of weight without trying
-  体重最近变了,吃饭和活动也不太规律: My weight has changed recently, and my eating and activity have been irregular
-  体重最近变了，吃饭和活动也不太规律。: My weight has changed recently, and my eating and activity have been irregular.
+  胃口最近变了,吃饭和活动也不太规律: My appetite has changed recently, and my eating and activity have been irregular
+  胃口最近变了，吃饭和活动也不太规律。: My appetite has changed recently, and my eating and activity have been irregular.
   体重涨了: I have gained weight
   例假老是推迟,隔四十多天才来: My periods keep coming late, more than forty days apart
   例假量大、好多天不干净,饮食清淡血脂却偏高,脑子反应变迟钝: My periods are heavy and last ages. Despite eating lightly my blood fats are high,
@@ -159,7 +160,7 @@ entries:
   冬季与空调房内均出现: Occurs both in winter and in air-conditioned rooms
   冰啤酒下肚以后肚子疼了一阵: My tummy hurt for a while after an ice-cold beer
   冰啤酒喝得太猛了,肚子里隐隐地疼,坐着揉了一会儿: I drank cold beer too fast and had a dull tummy ache. I sat rubbing it for a while
-  冰的喝多了,肚子隐隐痛了半个钟头: I drank too much cold drink and my tummy ached dully for half an hour
+  冰的喝多了,肚子隐隐痛了半个钟头: I drank too many iced drinks and had a dull tummy ache for half an hour
   冰箱里剩的菜舍不得扔,热了热吃了,结果拉了一次肚子: I did not want to throw away leftovers, so I reheated and ate them. I had diarrhoea
     once afterwards
   冷空气吸进去就呛咳一两声: I cough once or twice when I breathe cold air in
@@ -206,9 +207,11 @@ entries:
     passing lots of urine
   单位电梯坏了,爬了几天楼,膝盖前面隐隐作痛,平地走倒是不疼: The lift at work broke and I used the stairs for a few days. The front of my knee
     aches, but walking on the flat is painless
-  单纯脂肪变性和其他肝病可有相似乏力；普通超声不能代替有效弹性成像及病因评估。: Simple steatosis and other liver conditions may cause similar fatigue;
-    routine ultrasound cannot replace valid elastography and assessment of the cause.
-  卧床休息不缓解: Bed rest does not relieve it
+  单纯脂肪变性和其他肝病可有相似乏力；本人不饮酒，乙肝表面抗原和丙肝抗体均为阴性；普通超声不能代替有效弹性成像及病因评估。: Simple steatosis and other liver conditions
+    may cause similar fatigue. The patient drinks no alcohol, and hepatitis B surface antigen and hepatitis
+    C antibodies are negative. Routine ultrasound cannot replace valid elastography and assessment of
+    the cause.
+  已有数月,卧床休息不缓解: Present for several months; bed rest does not relieve it
   原发性雷诺现象、其他结缔组织问题亦可有手指和消化道不适；需结合甲襞毛细血管和免疫检查。: Primary Raynaud phenomenon and other connective tissue problems can
     also cause finger and gastrointestinal symptoms; assess with nailfold capillaroscopy and immunological tests.
   厨房窗户没开,炒菜吸了不少油烟,站在灶台边上咳了一阵: The kitchen window was shut and I breathed in a lot of cooking fumes. I stood coughing
@@ -264,8 +267,8 @@ entries:
   吃过饭以后右边上腹疼了一阵: The upper right side of my tummy hurt for a while after eating
   吃饭咬到舌头了,咬的那块这两天吃东西碰到还疼: I bit my tongue eating. Food touching that spot has hurt these past two days
   吃饭时一不小心把舌头咬了,疼了两天: I accidentally bit my tongue eating and it hurt for two days
-  吃饭的时候着急喝了口热汤,上颚烫到了,吃硬的东西有点疼: I rushed a mouthful of hot soup and burnt the roof of my mouth. Hard food hurts a
-    little
+  吃饭的时候着急喝了口热汤,上颚烫到了,吃硬的东西有点疼: I gulped some hot soup and burnt the roof of my mouth. Hard food hurts
+    a little
   吃饭的时候边吃边说话,一不小心把舌头咬了一下: I was talking while eating and accidentally bit my tongue
   同一段时间体重掉了六公斤,没有故意减肥也没多运动: In that same period I lost six kilograms without dieting or exercising more
   同事都不冷我觉得冷,大夏天也要穿外套: I feel cold when my colleagues do not, and need a jacket even in midsummer
@@ -299,8 +302,8 @@ entries:
     cough and breathlessness; reassess using quality-assured post-bronchodilator spirometry and the clinical context.
   喝了冰啤酒,肚子隐隐地痛了一会儿: After a cold beer my tummy ached dully for a while
   喝汤烫着上颚了: I burnt the roof of my mouth drinking soup
-  喝热汤太急,嘴里上膛烫了一下,这两天吃东西还有点疼: I drank hot soup too quickly and burnt the roof of my mouth. Eating still hurts these
-    past two days
+  喝热汤太急,嘴里上膛烫了一下,这两天吃东西还有点疼: I drank hot soup too quickly and burnt the roof of my mouth. It has still
+    hurt a little to eat for the past two days
   嗓子疼了两天,咽口水都有点痛: I have had a sore throat for two days. Even swallowing saliva hurts a little
   嗓子痛了两天了,吞口水就疼: My throat has been sore for two days and hurts when I swallow saliva
   嘴唇上方和下巴有粗黑的汗毛长出来: Coarse dark hairs have appeared above my lip and on my chin
@@ -311,7 +314,8 @@ entries:
   嘴里起了个溃疡: I have an ulcer in my mouth
   因为身体酸疼,这阵子走得没以前多: I have been walking less lately because my body aches
   因为酸痛,最近走路比平时少: The aches have made me walk less than usual lately
-  在外面晒了一下午,小臂红了一片,碰一下刺刺地疼: After an afternoon outside, a patch of my forearm went red and stings when touched
+  在外面晒了一下午,小臂红了一片,碰一下刺刺地疼: After an afternoon outside, a patch of my forearm went red, and it stings when
+    touched
   在小区石子路上走,鞋里进了颗小石子,脚底被硌到了: A little stone got into my shoe on the estate path and hurt my sole
   在小区草地边坐了会儿,小腿让蚊子叮了一串包,痒得老想挠: I sat near the grass on the estate and got a row of mosquito bites on my lower leg.
     They itch so much I want to scratch
@@ -320,9 +324,10 @@ entries:
   在阳台剪花的时候让枝子划了胳膊一道: A branch scratched my arm while I trimmed flowers on the balcony
   坐着再站起来,比以前费力了: It takes more effort than before to stand up from sitting
   坐着没动也觉得心跳乱,忽快忽慢: Even sitting still my heartbeat feels uneven, speeding up and slowing down
-  复查注明至少八小时没有热量摄入；应结合原有慢病和治疗核对，单次非空腹或病中读数不足以判断当前病情。: Repeat sampling documents at least eight hours without caloric
-    intake; review alongside the existing chronic condition and treatment. A single non-fasting or illness-associated
-    reading is insufficient to assess the current condition.
+  复查注明至少八小时没有热量摄入；请与原报告、病史和相关用药一并核对，单次非空腹或病中读数不足以判断当前病情。: The repeat sample followed at least eight hours
+    without caloric intake. Read it together with the original report, the medical history and any relevant
+    treatment; a single non-fasting or illness-associated reading is insufficient to assess the current
+    condition.
   多年前崴过的脚踝,一到阴天下雨就酸酸的,出太阳就好了: An ankle I sprained years ago aches in rainy weather and gets better when the sun
     comes out
   夜尿多还口渴,抽血查出来血钾偏低(3.1),也说不出什么原因: I get up often at night to pass urine and feel thirsty. Blood potassium was low
@@ -336,16 +341,16 @@ entries:
   夜里要起来小便好几次: I need to get up several times at night to pass urine
   夜里要起来小便好几次,睡不踏实: I get up several times at night to pass urine and sleep poorly
   夜里起来尿好几次,还觉得精力和性欲比以前差: I pass urine several times at night and have less energy and interest in sex than before
-  夜里躺下觉得不够气,坐着能缓一点: I feel short of air lying down at night. Sitting eases it a little
+  夜里躺下觉得不够气,坐着能缓一点: I feel short of breath lying down at night. Sitting up eases it a little
   夜里躺了八小时,白天还是很困,开会时想打瞌睡: I lie down for eight hours at night but am still very sleepy by day, wanting to doze in
     meetings
   大便很油腻,冲水冲不太干净: My stools are very greasy and hard to flush away
   大便油油的,马桶里浮着油花,冲不干净: My stools are oily, with oil floating in the pan, and will not flush away properly
   大扫除拖了好几遍地,第二天起来两条手臂还在酸: I mopped several times during a big clean. Both arms still ached when I got up the next
     day
-  天冷以后手特别干,手指头和手背都脱皮,摸东西毛毛糙糙的: Since it turned cold my hands have been very dry, with peeling fingers and backs,
-    rough to touch
-  天干,指甲旁边起倒刺,一扯撕开了个小口: In dry weather I pulled a hangnail and tore a little cut beside the nail
+  天冷以后手特别干,手指头和手背都脱皮,摸东西毛毛糙糙的: Since it turned cold, the skin on my fingers and the backs of my hands
+    has been rough, dry and peeling
+  天干,指甲旁边起倒刺,一扯撕开了个小口: In the dry weather I pulled at a hangnail and tore the skin beside the nail
   天气干,喉咙有点干干痒痒的,话一说多就想清清嗓子: In dry weather my throat feels dry and tickly. Talking a lot makes me want to clear
     it
   好久没运动了,周末爬了一次山,小腿酸得厉害,尤其是下楼: I had not exercised for ages before a weekend hike. My calves ache badly, especially
@@ -392,7 +397,7 @@ entries:
   已存档且可解释的相关既往检验可以作为鉴别证据；查阅原报告后再决定需要哪些当前检验。既往结果不替代当前病情与活动度评估。: Archived, interpretable relevant tests can provide
     differential diagnostic evidence; review the original reports before deciding which current tests are needed.
     Earlier results do not replace assessment of the current condition and activity.
-  已经用了几种降压药,家里量的血压还是高: I am already taking several blood pressure medicines but my home readings remain high
+  这阵子在家量血压一直偏高,降不下来: My blood pressure readings at home stay high and will not come down
   干咳了几天,不严重,没有痰: I have had a mild dry cough for a few days, without phlegm
   干咳了好几个月,一活动就喘,吃了两轮消炎药都没用: I have had a dry cough for months and get breathless moving around. Two courses of antibiotics
     have not helped
@@ -465,9 +470,9 @@ entries:
     painful
   手指头皮紧紧的还发亮,握拳费劲,戒指套不上: The skin on my fingers is tight and shiny. Making a fist is hard and my rings will not
     go on
-  手指皮肤绷得发亮,拳头握不紧,戒指都戴不进去了: The skin on my fingers is stretched shiny. I cannot close my fist properly or put my
-    rings on
-  手指边上的倒刺撕破了: I tore a hangnail beside my finger
+  手指皮肤绷得发亮,拳头握不紧,戒指都戴不进去了: The skin on my fingers is tight and shiny. I cannot make a proper fist or get
+    my rings on
+  手指边上的倒刺撕破了: I pulled at a hangnail and tore the skin
   手脚两边对称地发麻,针扎似的: My hands and feet feel numb and prickly, equally on both sides
   手脚麻木,左右都一样,还有针刺的感觉: Both hands and feet feel numb in the same places on each side, with pins and needles
   手腕发痒: My wrists itch
@@ -479,8 +484,8 @@ entries:
   打字时手抖得比以前明显,同事说了两次: My hands shake more than before when typing. A colleague has mentioned it twice
   打字的时候手抖得比以前厉害,同事都说了我两回: My hands tremble more at the keyboard than they used to. Colleagues have pointed it out
     twice
-  抽血前两天有上述训练，暂停训练后肌肉酸痛消退；同实验室复查见下。: The training described was two days before blood collection. Muscle soreness
-    resolved after stopping; repeat testing at the same laboratory is below.
+  第一次抽血前两天有上述训练，暂停训练后肌肉酸痛消退；同实验室复查见下。: The training described was two days before the first blood draw.
+    Muscle soreness resolved after it was paused; repeat results from the same laboratory follow.
   拉的大便发油,水面上一层油花,冲好几次才干净: My stools are oily, with oil on the water, and need several flushes to clear
   拖完地胳膊酸: My arms ache after mopping
   拿杯子没注意握到烫的地方,手指头烫了一下,冲了冷水: I grabbed a hot part of a cup and burnt my fingers. I ran cold water over them
@@ -504,7 +509,8 @@ entries:
   摸手腕时觉得脉搏一会儿快一会儿慢: At my wrist, my pulse seems to speed up and slow down
   摸着手腕的脉搏,快慢不太规律: Feeling my wrist pulse, the rate seems uneven
   擤鼻涕有血丝: There are streaks of blood when I blow my nose
-  收拾文件夹的时候右手食指被纸划了一道,沾水有点疼: I cut my right index finger on paper sorting folders. It stings a little in water
+  收拾文件夹的时候右手食指被纸划了一道,沾水有点疼: I cut my right index finger on paper while sorting folders. It stings a little
+    in water
   敲键盘手发抖,比以前明显,同事提醒过两次: My hands shake more than before typing. A colleague has pointed it out twice
   整个人没劲,舌头疼,嘴角也烂了: I have no energy, my tongue hurts and the corners of my mouth are sore and cracked
   整理文件的时候右手食指被纸边划了一道小口子: I got a little paper cut on my right index finger sorting documents
@@ -526,11 +532,11 @@ entries:
     little the evening before last
   早上打喷嚏、流清涕: I sneeze and have a clear runny nose in the morning
   早上把昨晚剩的菜吃了,上午就跑了一趟厕所,拉了一次肚子: I ate last night's leftovers this morning and had diarrhoea once before noon
-  早上洗头水流进耳朵里了,一直觉得耳朵发闷,甩了半天头: Water got into my ear washing my hair this morning. It felt blocked and I shook my
-    head for ages
+  早上洗头水流进耳朵里了,一直觉得耳朵发闷,甩了半天头: Water got into my ear while I was washing my hair this morning. It felt
+    blocked and I shook my head for ages
   早上洗澡时用剃毛刀刮小腿,手一滑刮破了个小口子: My razor slipped shaving my lower leg in the shower this morning, making a small cut
-  早上洗脸照镜子,发现眼白上有一小片发红,不痛不痒,看东西也正常: In the mirror washing this morning I saw a small red patch on the white of my
-    eye. No pain or itching; vision is normal
+  早上洗脸照镜子,发现眼白上有一小片发红,不痛不痒,看东西也正常: While washing my face this morning I saw a small red patch on the white
+    of my eye. No pain or itching, and my vision is normal
   早上空着肚子会心慌、手发抖,同事说我答非所问,吃点东西一会儿就缓过来: On an empty stomach in the morning my heart races, my hands shake and colleagues
     say I give irrelevant answers. Food soon settles it
   早上赶时间刮胡子刮得太快,把下巴刮破了一个小口子: I rushed my shaving this morning and made a small cut on my chin
@@ -541,15 +547,17 @@ entries:
   早上起来咳几口白痰,之后就没事了: I cough up a few mouthfuls of white phlegm on waking, then I am fine
   早上起来头疼,换了高枕头、睡前多喝水都没用: I wake with headaches. A higher pillow and more water before bed have not helped
   早上起来头痛,换枕头和喝水都没好多少: I have headaches on waking. Changing my pillow and drinking water have barely helped
-  早上起来照镜子发现眼白上一小片红,自己摸着不痛不痒,视力没变: I saw a small red patch on the white of my eye this morning. It is not sore or
-    itchy to touch, and vision has not changed
+  早上起来照镜子发现眼白上一小片红,自己摸着不痛不痒,视力没变: I saw a small red patch on the white of my eye in the mirror this morning.
+    It is not sore or itchy, and my vision has not changed
   早上起来眼皮发肿,过一会儿消一点: My eyelids are puffy on waking and go down a little after a while
   早上起来脖子落枕,往左边转的时候酸痛,开车看后视镜都费劲: I woke with a stiff neck. Turning left aches, making it hard to look in the car
     mirror
-  早上起来腰背发僵,要活动十几分钟才松开: My lower back is stiff on waking. I need ten or so minutes moving around to loosen it
+  早上起来腰背发僵,要活动半个多小时才松开: My lower back is stiff on waking. I need to move around for more than half an
+    hour to loosen it
   早上起来食指、中指根部的关节发僵、隐隐地疼,热敷戴护腕都没用: The joints at the bases of my index and middle fingers are stiff and ache in the
     morning. Warm compresses and wrist supports do not help
-  早晨起来后腰和背发硬,得活动十几分钟才缓过来: My lower back feels stiff on waking. It takes ten or so minutes of movement to ease
+  早晨起来后腰和背发硬,得活动半个多小时才缓过来: My lower back feels stiff on waking. It takes more than half an hour of movement
+    to ease
   早晨起来洗脸的时候会咳几口白痰,之后一天都好好的: I cough up white phlegm washing my face in the morning, then I am fine for the rest
     of the day
   早晨起身时发晕,喝水后稍好: Dizzy getting up in the morning; slightly better after water
@@ -562,12 +570,14 @@ entries:
   时不时突然头痛得厉害,心怦怦跳,浑身冒汗: Sometimes I suddenly get a terrible headache, pounding heart and sweats all over
   昨晚吃撑了,上腹胀了一整晚: I overate last night and my upper tummy was bloated all evening
   昨晚枕头垫得太高,早上起来落枕了,脖子一转就酸疼: My pillow was too high last night. I woke with a stiff neck that aches when I turn
-  昨晚洗头冲水的时候没注意,耳朵里进了水,到现在还闷闷的: Water got into my ear rinsing my hair last night. It still feels blocked
+  昨晚洗头冲水的时候没注意,耳朵里进了水,到现在还闷闷的: Water got into my ear while I was rinsing my hair last night. It still
+    feels blocked
   昨晚洗澡水温调得太高了,身上皮肤一片发红,调低水温后就退了: The shower was too hot last night and my skin went red. It faded after lowering
     the temperature
   晚上反酸烧心更明显,床头垫高了也吃了胃药,只好一点: Acid and heartburn are worse at night. Raising the head of the bed and stomach medicine
     only help a little
-  晚上吃得特别油,睡前反酸烧心了一下: After a very fatty evening meal I had a brief spell of acid and heartburn before bed
+  晚上吃得特别油,睡前反酸烧心了一下: After a very fatty evening meal I had a brief spell of acid reflux and heartburn
+    before bed
   晚上吃自助餐吃得太饱了,上腹胀胀的,一直到睡觉都没消下去: I overate at a buffet tonight and my upper tummy stayed bloated until bedtime
   晚上小腿抽筋,补了钙和镁也只好了一点: My calves cramp at night. Calcium and magnesium have only helped a little
   晚上平躺着喘不过气,坐起来好一些: I cannot get enough breath lying flat at night. Sitting up helps
@@ -588,11 +598,11 @@ entries:
     cold sweats all over; recovered about 15 minutes after food
   智齿一直没拔,这几天那一侧牙龈肿痛,吃饭只敢用另一边嚼: I have not had my wisdom tooth removed. The gum on that side is swollen and sore,
     so I only chew on the other side
-  智齿那边牙龈又肿了: The gum on my wisdom tooth side has swollen again
+  智齿那边牙龈又肿了: The gum around my wisdom tooth has swollen again
   智齿那边的牙龈肿了,有点疼,刷牙的时候都不敢使劲: The gum beside my wisdom tooth is swollen and a little painful. I dare not brush hard
     there
   暖气太干了,早上擤鼻涕带了点血丝: The heating was so dry there was a little blood when I blew my nose this morning
-  最近上同样的楼梯要多停几次: Lately I need more stops on the same stairs
+  最近上同样的楼梯要多停几次: Lately I have to stop more often on the same stairs
   最近上火了,下嘴唇里面长了个口腔溃疡,一吃辣的就疼: Lately I have felt run down and got an ulcer inside my lower lip that hurts with spicy
     food
   最近做平时的家务容易累,要多休息几次: My usual housework tires me lately and I need more breaks
@@ -616,7 +626,7 @@ entries:
   最近工作压力大,左边眼皮老跳,已经好几天了,家里人说是太累: Work has been stressful and my left eyelid has twitched for days. My family say
     I am overtired
   最近开始负重训练，训练后大腿和肩背酸痛。: I recently started weight training. My thighs, shoulders and back ache afterwards.
-  最近总想喝水,夜里也会起来上厕所: I keep wanting water lately and get up at night to pass urine too
+  最近总想喝水,夜里也会起来上厕所: I have been thirstier lately, and I get up at night to pass urine too
   最近总想喝水，夜里也会起来上厕所。: I keep wanting water lately and get up at night to pass urine too.
   最近排便习惯和以前不一样: My bowel habits have changed recently
   最近排便习惯和以前不一样。: My bowel habits have changed recently.
@@ -640,8 +650,8 @@ entries:
   最近走平常那段路容易累,想停下来缓缓: My normal walk tires me lately and I want to stop for a breather
   最近酸痛,走路少于平时了: I have aches lately and am walking less than usual
   最近饭量小了,吃一点就觉得顶: My appetite is smaller and a little food makes me feel stuffed
-  月经好久才来一次,周期要推迟四十多天: My periods come very infrequently, with cycles delayed to over forty days
-  月经来得很稀,周期推后40多天: My periods come rarely, with the cycle delayed to over 40 days
+  月经好久才来一次,周期要推迟四十多天: My periods come very infrequently and can be more than forty days late
+  月经来得很稀,周期推后40多天: My periods are infrequent, now more than 40 days apart
   月经量多、时间拖得长,吃得很清淡血脂还是高,人也反应慢: My periods are heavy and prolonged. My blood fats stay high despite eating lightly,
     and I feel mentally slower
   有些天很乏力,看东西也没以前清楚: On some days I feel very weak and my vision is less clear
@@ -662,14 +672,16 @@ entries:
     these factors cannot replace confirmation with spirometry.
   机械性腰痛也可能反复发作；需结合炎性病程、骶髂关节影像和相关检查判断。: Mechanical back pain may also recur; interpret the inflammatory course, sacroiliac
     imaging and relevant tests together.
-  来月经量多日子长,吃得清淡还查出血脂高,感觉自己反应变慢了: My periods are heavy and long. My blood fats are high despite eating lightly, and
-    my reactions feel slower
+  来月经量多日子长,吃得清淡还查出血脂高,感觉自己反应变慢了: My periods are heavy and long. My blood fats are high although I eat
+    lightly, and I feel slower to react
   查尿的时候说尿里有酮体: The urine test found ketones
   每天早上一起床就连着打喷嚏,清鼻涕往下流,鼻子里痒得难受: Every morning I wake sneezing repeatedly, with a clear runny nose and terrible itching
     inside
-  每天早上起床腰背都是僵的,活动十几分钟才能松开: My lower back is stiff every morning. It takes ten or so minutes of movement to loosen
+  每天早上起床腰背都是僵的,活动半个多小时才能松开: My lower back is stiff every morning. It takes more than half an hour of movement
+    to loosen
   每天早晨咳几下白痰,咳完一天都好好的: I cough up white phlegm a few times each morning, then I am fine all day
-  每天睡八个钟头仍然累得不行,静息心率才56: I sleep eight hours every day but am still exhausted. My resting heart rate is only 56
+  每天躺八个钟头仍然累得不行,心跳也比从前慢: I am in bed for eight hours every night but still exhausted. My heart also beats
+    more slowly than before
   每天醒来头痛,枕头垫高了,睡前也多喝水,还是疼: I wake with headaches every day. A higher pillow and extra water before bed have not
     helped
   每次发作完脸色发白,浑身没劲: After every episode I look pale and feel weak all over
@@ -686,8 +698,8 @@ entries:
   没劲,骨头疼: I feel weak and my bones hurt
   没吃多少就觉得饱,吃后胀得不舒服: A little food makes me full and uncomfortably bloated afterwards
   没怎么吃喝,嘴巴很干: I have hardly eaten or drunk anything and my mouth is very dry
-  洗头时耳朵里进了水,一直觉得发闷: Water got into my ear washing my hair and it has kept feeling blocked
-  洗头耳朵进水了,闷闷的: My ear feels blocked after water got in washing my hair
+  洗头时耳朵里进了水,一直觉得发闷: Water got into my ear while I was washing my hair and it has felt blocked ever since
+  洗头耳朵进水了,闷闷的: Water got into my ear while I was washing my hair and it feels blocked
   洗澡时水开太热,身上一片红: The shower was too hot and my skin went red over a wide area
   洗澡水太烫,皮肤红了: The shower water was too hot and my skin turned red
   洗澡的时候水太热,冲了一会儿身上皮肤发红,调低水温后退了: My skin went red after a while under an overly hot shower. It faded when I lowered
@@ -709,7 +721,7 @@ entries:
   爬山以后小腿酸: My calves ache after hiking
   爬山回来第二天两条小腿肌肉酸痛,上楼还好,下楼更明显: Both calves ached the day after a hike. Upstairs was all right, but downstairs was
     worse
-  爬平常的楼梯,现在想多歇几回: I need more rests on my usual stairs now
+  爬平常的楼梯,现在想多歇几回: I now want to stop for more rests on the stairs I usually climb
   爬楼梯的时候膝盖前面隐隐作痛,走平路一点都不疼: The front of my knee aches on stairs but is completely painless on the flat
   牙龈和手掌的纹路发黑了: My gums and the creases of my palms have darkened
   特别怕热,动不动就一身汗,人也烦躁睡不好: I feel terribly hot, sweat at the slightest thing, and feel irritable and sleep poorly
@@ -735,8 +747,10 @@ entries:
   眼睛干涩,滴点眼药水就好: My eyes are dry and gritty. Some eye drops settle them
   眼睛看着像在瞪人,月经来得少了: My eyes look as if I am staring and my periods have become lighter
   睡了一觉起来脖子僵,扭头的时候又酸又疼: I woke with a stiff neck that aches when I turn my head
-  睡够8小时还是特别累,手环上安静时心率56: Even after 8 hours' sleep I am exhausted. My wristband shows a resting heart rate of 56
-  睡够八小时了白天照样犯困,开车开会都困: Even after eight hours' sleep I am sleepy by day, including in meetings and while driving
+  每晚躺够8小时还是特别累,安静时心跳也比以前慢: I spend 8 hours in bed every night and am still exhausted. At rest my heart
+    beats more slowly than it used to
+  躺够八小时了白天照样犯困,开车开会都困: Even after eight hours in bed I am sleepy by day, including in meetings and while
+    driving
   短期适应反应和睡眠不足也可影响精力；应完成临床访谈并评估持续时间、功能变化及既往心境史。: Brief adjustment reactions and insufficient sleep can also affect
     energy; complete a clinical interview assessing duration, functional change and previous mood history.
   稍走一会儿就气喘,比平时明显: Even a short walk makes me more breathless than usual
@@ -750,8 +764,8 @@ entries:
   站久了小腿胀: My calves feel tight after standing a long time
   站起来时发晕,坐着会好一些: I feel dizzy on standing. Sitting helps
   站起来有时头晕，坐一会儿能好些。: I sometimes feel dizzy when standing up. Sitting for a while helps.
-  端热水杯时烫到手指了,马上用冷水冲了一下,后来也没起泡: I burnt my fingers holding a hot-water cup and immediately rinsed with cold water.
-    No blister appeared afterwards
+  端热水杯时烫到手指了,马上用冷水冲了一下,后来也没起泡: I burnt my fingers on a cup of hot water and rinsed them with cold water
+    straight away. No blister appeared afterwards
   端热水杯没拿杯把,手指握在杯壁上烫了一下,冲了会儿冷水,没起泡: I held a hot cup by the side instead of the handle and burnt my fingers. I cooled
     them under cold water and no blister formed
   端热水杯烫了手指: I burnt my fingers on a hot-water cup
@@ -768,7 +782,7 @@ entries:
   老口渴尿也多,血糖总是高: I am always thirsty and passing lots of urine, and my blood sugar stays high
   老忘事,情绪也跟以前不一样: I keep forgetting things and my moods have changed too
   老想上厕所小便,每回尿得很少: I keep needing to pass urine but only a little comes out
-  老想喝水,尿也多: I keep wanting water and pass lots of urine
+  老想喝水,尿也多: I am always thirsty and pass a lot of urine
   耳朵后头冒了个小粉刺,自己摸到的,一碰就有点疼: I felt a little spot behind my ear. It is a bit sore when touched
   耳朵后头长了个小粉刺,碰一下有点疼: There is a small spot behind my ear that hurts a little on touching
   耳朵后面起了个小痘: I have a little spot behind my ear
@@ -789,7 +803,7 @@ entries:
     result still requires review of medicines and metabolic context.
   胳肢窝和脖子两边的皮肤比以前黑,洗也洗不掉: The skin under my arms and along my neck is darker than before and will not wash off
   胳膊晒红了,一碰就疼: My arms are red from the sun and hurt to touch
-  胳膊肘蹭红了: I scraped my elbow red
+  胳膊肘蹭红了: I scraped my elbow and it went red
   脖子后面两边皮肤发黑变厚,去角质也没用: The skin on both sides at the back of my neck is dark and thick. Exfoliating has not helped
   脖子落枕: I woke with a stiff neck
   脚底板让小石头硌疼了: A small stone hurt the sole of my foot
@@ -819,8 +833,8 @@ entries:
     around 146/96
   血糖相关症状需结合原治疗、饮食与胰岛功能评估；仅凭体型或体重变化不能判断病因。: Glycaemic symptoms require assessment alongside previous treatment, diet
     and islet function; body build or weight change alone cannot establish the cause.
-  衣服松紧变了,自己也说不清是不是饭量变了: My clothes fit differently. I cannot say whether my appetite has changed
-  衣服松紧变了，自己也说不清是不是饭量变了。: My clothes fit differently. I cannot say whether my appetite has changed.
+  胃口时好时坏,自己也说不清是不是饭量变了: My appetite comes and goes. I cannot say whether I eat more or less than before
+  胃口时好时坏，自己也说不清是不是饭量变了。: My appetite comes and goes. I cannot say whether I eat more or less than before.
   表带勒出了红印: My watch strap left a red mark
   被订书钉划了下手指: A staple scratched my finger
   觉得做事的兴致有变化,还没细问具体持续多久: My interest in doing things has changed. Nobody has yet asked in detail how long it lasts
@@ -828,7 +842,7 @@ entries:
   觉得恶心,不太想吃东西: I feel sick and do not much want food
   觉得恶心,吃东西比平时少: I feel nauseated and eat less than usual
   觉得恶心,没什么胃口: I feel sick and have little appetite
-  觉得恶心,饭量比平时小: I feel nauseated and my appetite is smaller than usual
+  觉得恶心,饭量比平时小: I feel sick and am eating less than usual
   觉得肚子胀,裤子腰部比平时紧: My tummy feels bloated and my trousers are tighter at the waist than usual
   让猫挠了一下: The cat scratched me
   让纸划破了手指: Paper cut my finger
@@ -838,7 +852,7 @@ entries:
   说话声音哑哑的,持续好一阵了: My voice has sounded hoarse for quite a while
   调整生活习惯后还有不舒服,想再查查: I still feel unwell after changing my habits and would like further checks
   走一小段路就喘,比平时明显: A short walk makes me more breathless than usual
-  走不远就喘,比平常重: I get breathless after little walking, worse than usual
+  走不远就喘,比平常重: I get breathless after walking only a short way, worse than usual
   走动时气促,比平时更明显: I get more short of breath than usual moving about
   走平常那段路更累了,要停下休息: My usual route tires me more and I have to stop for a rest
   走快一点就气喘,歇下来好些: Walking faster makes me breathless. Rest helps
@@ -858,14 +872,15 @@ entries:
   轻轻地咳了有几天了,咳的时候没有痰,不怎么影响干活: I have had a light cough for a few days with no phlegm. It hardly affects my work
   辣的吃多了,胃里火辣辣的: I ate too much spicy food and my stomach burns
   过去几个月容易疲倦,休息后也不完全好: I have tired easily for the past few months and do not fully recover with rest
-  过道太窄,侧身过去的时候手肘外侧在墙上蹭红了: The corridor was too narrow. Squeezing past scraped my outer elbow red against the wall
+  过道太窄,侧身过去的时候手肘外侧在墙上蹭红了: The corridor was narrow, and I scraped the outside of my elbow on the wall squeezing
+    past. It went red
   近一个月容易瘀青,想不起来磕在哪: I have bruised easily for the past month and cannot remember knocking myself
   近三个月嘴干想喝水,小便也多,体检时发现血糖偏高: For three months my mouth has been dry and I have wanted water and passed more urine.
     My health check found high blood sugar
   近期工作安排有变化，睡眠和情绪均需进一步访谈；尚不能从乏力或一次筛查作结论。: Recent work arrangements have changed. Sleep and mood require further
     interview; fatigue or a single screen cannot establish a conclusion.
-  近来裤腰松紧变了,想不明白是哪件事影响的: My waistband fits differently lately. I cannot work out what has caused it
-  近来裤腰松紧变了，想不明白是哪件事影响的。: My waistband fits differently lately. I cannot work out what has caused it.
+  近来胃口变了,想不明白是哪件事影响的: My appetite has changed lately. I cannot work out what has caused it
+  近来胃口变了，想不明白是哪件事影响的。: My appetite has changed lately. I cannot work out what has caused it.
   近来食量比以前小,吃一点就顶得慌: I am eating less lately and a little food makes me feel stuffed
   近来饮食偏油，曾伴短期肠胃不适；没有持续高热或黄疸，仍需根据病程和影像判断。: Recent fatty meals were accompanied by brief gastrointestinal upset; no
     persistent high fever or jaundice. Assessment still requires the course and imaging.
@@ -890,8 +905,8 @@ entries:
     around helps a little
   这几天下午老盯着屏幕,眼睛发干发涩,滴几滴眼药水就舒服一点: Looking at screens in the afternoons lately leaves my eyes dry and gritty. A few
     eye drops help
-  这几天下嘴唇里面有一处溃疡,吃饭碰到辣的时候疼得厉害: There is an ulcer inside my lower lip these past few days. Spicy food touching it
-    hurts badly
+  这几天下嘴唇里面有一处溃疡,吃饭碰到辣的时候疼得厉害: I have had an ulcer inside my lower lip for a few days. It hurts badly when
+    spicy food touches it
   这几天天气干,指甲边上长了倒刺,我顺手一扯就撕裂了个口子: In this dry weather I got a hangnail and pulled it, tearing a little cut
   这几天开会讲话多,喉咙有点干痒,说话多了就老想清嗓子: I have spoken a lot at meetings lately. My throat is dry and tickly, and talking makes
     me keep clearing it
@@ -919,15 +934,15 @@ entries:
   这种不舒服持续好几周了,吃的也少了: This discomfort has lasted weeks and I have been eating less too
   这种不适持续了几周,吃得越来越少: The discomfort has continued for weeks and I am eating less and less
   这阵子事情做得比以前少,想弄清是什么原因: I have been doing less lately and want to know why
-  这阵子体重和食欲都有变化,但没有详细记每天吃多少: My weight and appetite have changed lately, but I have not recorded how much I eat each
-    day
+  这阵子胃口有变化,但没有详细记每天吃多少: My appetite has changed lately, but I have not recorded how much I eat each day
   这阵子几次排黑色大便,当时没有补铁: I have passed black stools a few times lately without taking iron at the time
   这阵子夜尿次数多,白天没精神,性欲也比以前低: I pass urine frequently at night lately, have little energy by day and less interest in
     sex
   这阵子小便泡沫多,过一会儿还没散: My urine has been very foamy lately and it does not clear quickly
   这阵子手脚两边都麻,像有针在扎: Both my hands and feet feel numb lately, like needles pricking
   这阵子手部干燥,一块一块地脱皮,洗完碗更明显: My hands have been dry and peeling in patches, worse after washing dishes
-  这阵子早上起来嗓子里有点白痰,咳几口吐掉就没事了: I have a little white phlegm on waking lately. A few coughs clear it and then I am fine
+  这阵子早上起来嗓子里有点白痰,咳几口吐掉就没事了: Lately I cough up a little white phlegm when I wake. A few coughs clear it
+    and then I am fine
   这阵子早晨起床就开始打喷嚏,鼻子痒,清鼻涕擦都擦不完: I start sneezing on waking lately, with an itchy nose and endless clear discharge
   这阵子瘦了十二斤,我没节食也没锻炼: I have lost twelve jin lately without dieting or exercising
   这阵子老觉得乏,舌头发疼,嘴角裂口子: Lately I feel weak, my tongue hurts and the corners of my mouth are cracked
@@ -964,7 +979,7 @@ entries:
   饭后右上边肚子痛了一会儿: The top right of my tummy hurt briefly after a meal
   饭后总反复觉得想吐: I keep feeling sick after meals
   饭后恶心反复出现: Nausea keeps recurring after meals
-  饭后犯困得厉害,口干,尿也多: I get terribly sleepy after meals, with a dry mouth and lots of urine
+  饭后犯困得厉害,口干,尿也多: I get terribly sleepy after meals, my mouth is dry and I pass a lot of urine
   饭后觉得右边上腹不舒服,疼了一会儿: My upper right tummy felt uncomfortable and hurt for a while after a meal
   饭量小了人反而越来越胖,别人穿短袖我还觉得冷: I am eating less but getting fatter. I still feel cold when others wear short sleeves
   饮食已经注意了一段时间,还是觉得身体状态不对: I have watched my diet for a while but still do not feel right
@@ -973,7 +988,7 @@ entries:
   骑车摔了,膝盖蹭破皮: I fell off my bicycle and grazed my knee
   高血压很难控制,严格少盐,还是146/96上下: My blood pressure is hard to control. Even with strict salt restriction it stays around
     146/96
-  鼻子堵着,清鼻涕擦不完: My nose is blocked and I cannot stop wiping clear discharge
+  鼻子堵着,清鼻涕擦不完: My nose is blocked and keeps running with clear mucus
   鼻子有点堵,清鼻涕一直流: My nose feels a bit blocked and keeps running clear
   下午容易累，偶尔看字发糊。: I tire in the afternoon and sometimes words look blurred.
   下巴一圈老是冒痘: I keep getting spots around my chin
@@ -989,11 +1004,11 @@ entries:
   每天早上眼睛周围发肿: My eyes are puffy all round every morning
   爬楼梯会心慌,停下来才缓一点: My heart races on stairs and only eases a little when I stop
   牙龈发黑,掌纹也发黑: My gums and the creases of my palms have darkened
-  觉睡足了人还是没劲,平时坐着心跳只有56: Even after enough sleep I feel weak. My heart rate sitting quietly is only 56
+  躺够了时间人还是没劲,平时坐着心跳也比以前慢: Even after plenty of time in bed I feel weak. Sitting quietly, my heart beats
+    more slowly than it used to
   调整生活习惯后还有不舒服，想再查查。: I still feel unwell after changing my habits and would like further checks.
   这几个月散步比以前费力,走得越来越少: Walking has become harder these past few months and I take fewer walks
-  这阵子体重和食欲都有变化，但没有详细记每天吃多少。: My weight and appetite have changed lately, but I have not recorded how much I eat
-    each day.
+  这阵子胃口有变化，但没有详细记每天吃多少。: My appetite has changed lately, but I have not recorded how much I eat each day.
   # Registry-wide coverage: self-limited acute presentations (acute_events.yaml negative arm).
   下楼踩空右脚踝扭伤,局部肿痛,能负重行走: Missed a step going downstairs and sprained the right ankle; local swelling and pain, able
     to bear weight and walk

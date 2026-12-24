@@ -20,7 +20,7 @@ from haenv.contracts.external_gold import _BUILTIN_FRAMING_NAMES
 DDX_PROMPT = _L('runtime.framing.DDX_PROMPT')
 
 #: Candidate certainty in `differential[].certainty` (the question above requires it).
-DIFFERENTIAL_CERTAINTY: tuple[str, ...] = ("definite", "probable", "possible", "rule_out")
+DIFFERENTIAL_CERTAINTY: tuple[str, ...] = ("definite", "probable", "possible", "rule_out", "ruled_out")
 
 #: Answer-contract identifier of DDX_PROMPT and every framing derived from it. Recorded per case
 #: in the Q-side ledger (`cases.jsonl` -> `question.injected_manifest.answer_contract`, read back
@@ -34,7 +34,7 @@ DDX_ANSWER_CONTRACT: dict = {
     # `join_evidence`: >=2 evidence ids supporting `join_type`
     "join_evidence": "required",
     # the question states that only the first DIFFERENTIAL_SCORED_TOP candidates not ruled out
-    # are scored (the judge's cap is gold threads + 3, never below this)
+    # are considered (the judge's cap is gold threads + 3, never below this)
     "differential_scored_top": 4,
 }
 

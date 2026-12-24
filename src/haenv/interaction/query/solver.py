@@ -31,6 +31,7 @@ import json
 import logging
 import time
 
+from haenv.contracts.pack import WEIGHT_FORECAST_CONTEXT
 from haenv.interaction.query.adapter import adapter_for
 from haenv.interaction.query.loop import Turn
 from haenv.interaction.query.loop import run_query
@@ -61,11 +62,11 @@ class QueryView:
         self.case_id = getattr(payload, "case_id", None)
         self.user_profile = getattr(payload, "user_profile", None) or {}
         if adapter is not None:
-            self.user_profile = adapter.profile_header(self.user_profile)
+            self.user_profile = adapter.profile_header(store.profile)
         self.prediction_context = getattr(payload, "prediction_context", None) or {}
         self.longitudinal_data, self.evidence_ledger = {}, []
         ctx = {k: v for k, v in self.prediction_context.items()
-               if adapter is None or (k != adapter.block and k not in adapter.sections)}
+               if adapter is None or not (k == adapter.block or k in adapter.sections or k in WEIGHT_FORECAST_CONTEXT)}
         if adapter is not None and adapter.block:
             ctx[adapter.block] = {**adapter.header(store.block),
                                   _rt('runtime.interaction.query.solver.__init__.1'): [s for s in store.sections if s in store.block]}
@@ -100,6 +101,11 @@ def render_question(solver, view) -> tuple[str, str]:
     return qside.render_for(_RenderAs(solver), view)
 
 
+def render_query(solver, payload, store: RecordStore, query: dict, extra: str = "") -> tuple[str, str]:
+    question, pid = render_question(solver, QueryView(payload, store.adapter, store))
+    return question + protocol_text(query, extra), pid
+
+
 def _sum_usage(usages: list) -> dict | None:
     """Usage summed over the turns of a cell (the shape of one OpenAI-compatible usage)."""
     got = [u for u in usages if isinstance(u, dict)]
@@ -129,6 +135,11 @@ class QueryMixin:
     #: run limits (`config.query`); set by `as_query_solver`, part of the answer view
     query: dict = {}
 
+    @property
+    def order_rounds(self) -> int:
+        """`run_gated` rounds that let every tool round place orders; the budget limits what they buy."""
+        return int(self.query["max_rounds"]) + 1
+
     def solve(self, payload):
         if getattr(self, "gated_context", None):
             from haenv.interaction.query.gated import solve_gated_round
@@ -151,8 +162,7 @@ class QueryMixin:
         T = int(payload.prediction_context["prediction_time_T"])
         self.on_case(adapter, payload)
         store = RecordStore(payload, T, adapter, max_points=q["max_points"])
-        question, pid = render_question(self, QueryView(payload, adapter, store))
-        question += protocol_text(q)
+        question, pid = render_query(self, payload, store, q)
         guard = getattr(self, "query_guard", None) or ResultGuard(T)
         self._failed_turns = []
         t0 = time.time()
@@ -183,7 +193,9 @@ class QueryMixin:
 
 # ---------------------------------------------------------------- production chat
 
-def _openai_turn(resp: dict) -> Turn:
+def _openai_turn(resp: dict, *, echo_reasoning: bool = True) -> Turn:
+    """One turn. `native` is what goes back with the tool results: the calls, and the reasoning the provider wants
+    returned with them (`reasoning_details`, `reasoning_content`, or the output items of the Responses API)."""
     choice = (resp.get("choices") or [{}])[0]
     msg = choice.get("message") or {}
     raw_calls = msg.get("tool_calls") or []
@@ -209,6 +221,10 @@ def _openai_turn(resp: dict) -> Turn:
         native["tool_calls"] = native_calls
     if msg.get("reasoning_details"):
         native["reasoning_details"] = msg["reasoning_details"]
+    if native_calls and echo_reasoning and isinstance(msg.get("reasoning_content"), str) and msg["reasoning_content"]:
+        native["reasoning_content"] = msg["reasoning_content"]
+    if native_calls and resp.get("responses_output"):
+        native["responses_output"] = resp["responses_output"]
     return Turn(content=msg.get("content") or "", tool_calls=calls, native=native or None,
                 usage=resp.get("usage"), finish=choice.get("finish_reason"))
 
@@ -254,17 +270,18 @@ class _HTTPChat:
     def chat(self, system, messages, specs, tool_choice) -> Turn:
         from haenv.runtime.transport import make_envelope
         from haenv.runtime.budget import BudgetExceeded
+        from haenv.runtime.completion import reply_failure
         from haenv.interaction.solve_guard import json_unextractable
         prompt = make_envelope(system, messages, [s.neutral() for s in specs], tool_choice)
         last = Turn()
         for attempt in range(1, int(self.retries) + 2):
-            t0 = time.time()
+            t0, turn = time.time(), Turn()
             try:
                 resp = self._post(prompt)
-                if isinstance(resp, dict) and resp.get("error") and not (resp.get("choices") or resp.get("candidates")):
-                    raise RuntimeError(f"error body: {str(resp['error'])[:160]}")
-                turn = (_google_turn if self.backend == "google" else _openai_turn)(resp)
-                last = turn
+                if (failure := reply_failure(resp)) is not None:
+                    raise failure
+                turn = last = (_google_turn(resp) if self.backend == "google" else
+                               _openai_turn(resp, echo_reasoning=getattr(self, "echo_reasoning", True)))
                 if not turn.tool_calls and (not turn.content.strip() or json_unextractable(turn.content)):
                     raise ValueError(f"turn has no tool call and no answer JSON (finish={turn.finish})")
                 return turn
@@ -276,14 +293,15 @@ class _HTTPChat:
                 self._failed_turns = getattr(self, "_failed_turns", []) + [{
                     "turn": sum(1 for m in messages if m.get("role") == "assistant") + 1, "attempt": attempt,
                     "error": f"{type(e).__name__}: {str(e)[:200]}", "elapsed_s": round(time.time() - t0, 2),
-                    "finish_reason": last.finish, "raw": last.content}]
+                    "finish_reason": turn.finish, "raw": turn.content}]
                 time.sleep(min(3 * attempt, 10))
         return last
 
     # ---- streaming: tool-call deltas are kept (the single-prompt reader keeps content only) ----
     def _read_sse(self, r, *, defer_validation: bool = False, wire: dict | None = None) -> dict:
-        from haenv.runtime.completion import note_generation
-        txt, think_n, usage, fin, gid, served, served_model = [], 0, None, None, None, None, None
+        from haenv.runtime.completion import note_generation, provider_error
+        txt, think_n, usage, fin, error, gid, served, served_model = [], 0, None, None, None, None, None, None
+        reasoning = []                                                # `reasoning_content`, sent back with tool calls
         calls: dict[int, dict] = {}
         wire = wire if wire is not None else {}
         for line in r:
@@ -304,6 +322,7 @@ class _HTTPChat:
             served = served or (ch.get("provider") if isinstance(ch.get("provider"), str) else None)
             served_model = served_model or (ch.get("model") if isinstance(ch.get("model"), str) else None)
             usage = ch.get("usage") or usage
+            error = provider_error(ch) or error
             c0 = (ch.get("choices") or [{}])[0]
             fin = c0.get("finish_reason") or fin
             delta = c0.get("delta") or {}
@@ -312,6 +331,8 @@ class _HTTPChat:
             for f in self._SSE_THINK_FIELDS:
                 if isinstance(delta.get(f), str):
                     think_n += len(delta[f])
+            if isinstance(delta.get("reasoning_content"), str):
+                reasoning.append(delta["reasoning_content"])
             for tc in delta.get("tool_calls") or ():
                 slot = calls.setdefault(int(tc.get("index", len(calls))), {"id": None, "name": "", "arguments": ""})
                 slot["id"] = tc.get("id") or slot["id"]
@@ -327,21 +348,17 @@ class _HTTPChat:
                                       "function": {"name": c["name"], "arguments": c["arguments"]},
                                       **({'extra_content': c['extra_content']} if 'extra_content' in c else {})}
                                      for _i, c in sorted(calls.items())]
-        if not defer_validation:
-            self._validate_stream(message["content"], think_n, usage, fin)
+            if any(reasoning):
+                message["reasoning_content"] = "".join(reasoning)
         result = {"choices": [{"message": message, "finish_reason": fin}], "usage": usage,
-                  "_reasoning_chars": think_n, **({"provider": served} if served else {}),
+                  "_reasoning_chars": think_n, **({"error": error} if error else {}),
+                  **({"provider": served} if served else {}),
                   **({"model": served_model} if served_model else {}), **({"id": gid} if gid else {})}
         if defer_validation:
             result["_reasoning_text"], result["_generation_id"] = None, gid
+        else:
+            self._validate(result)
         return result
-
-    @staticmethod
-    def _validate_stream(answer, think_n, usage, fin):
-        if fin is None:
-            raise ValueError(_rt('runtime.interaction.query.solver._validate_stream.1'))
-        if fin not in ("tool_calls", "function_call") and not answer.strip() and think_n > 0:
-            raise ValueError(_rt('runtime.interaction.query.solver._validate_stream.2', s0=think_n))
 
 
 _CLASSES: dict[type, type] = {}

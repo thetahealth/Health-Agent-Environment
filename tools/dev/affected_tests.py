@@ -15,6 +15,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 # Each test directory has one owner; the most specific source prefix wins.
 COMPONENTS = {
     "app": ("src/haenv/app", "src/haenv/cli.py", "src/haenv/job.py"),
+    "bench": ("src/haenv/bench", "benchmarks/sets", "tools/release/build_board.py", "tools/release/build_board_set.py"),
     "calibration": ("tools/calibration",),
     "contracts": ("src/haenv/contracts",),
     "evaluation": ("tools/evaluation",),
@@ -22,6 +23,7 @@ COMPONENTS = {
     "i18n_en": ("registry/i18n/en",),
     "interaction": ("src/haenv/interaction",),
     "interaction/query": ("src/haenv/interaction/query",),
+    "invariants": ("src/haenv/benchmarks",),
     "judges": ("src/haenv/judges",),
     "kernel": ("src/haenv_kernel", "src/verifier_core"),
     "m2": ("src/haenv/m2", "tools/generation/m2", "tools/generation/m2_gen_job.py"),

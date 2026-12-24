@@ -10,7 +10,7 @@ def test_new_conditions_have_declared_review_and_stable_ids():
     raw = R._load_yaml("conditions_unified.yaml")["conditions"]
     ids = R.load_case_ids()
     for sid in NEW:
-        assert raw[sid]["clinical_review"] == "pending"
+        assert raw[sid]["clinical_review"] == "literature"
         assert sid in ids
     assert len({ids[sid] for sid in NEW}) == len(NEW)
 def test_new_symptoms_can_be_rendered_without_diagnosis_names():

@@ -1,7 +1,9 @@
 # NOTICE — third-party material
 
-This file records everything in this repository that came from someone else, what its
-licence is, and how it is used. It complements — it does not replace — [`LICENSE`](LICENSE)
+This file lists the third-party code, data and vocabularies in this repository or behind it, with
+their licence and use. Short passages quoted from guidelines, product labels and studies are not
+listed here: they stand next to their source in `registry/` and `docs/` and belong to their
+publishers. The file complements — it does not replace — [`LICENSE`](LICENSE)
 (code, MIT) and [`LICENSE-DATA`](LICENSE-DATA) (data, CC BY 4.0).
 
 > Scope note: those two files say *what grant applies to which path*. This file says
@@ -39,14 +41,29 @@ availability rate and two transition probabilities — listed with their provena
 [`src/haenv/world/observations/wearable.py`](src/haenv/world/observations/wearable.py) and in [`docs/DATA_CARD.md`](docs/DATA_CARD.md).
 CC BY 4.0 is the same grant this repository's own data carries ([`LICENSE-DATA`](LICENSE-DATA)).
 
+### NHANES
+
+The laboratory values of people without a condition, their everyday spread and their correlations are aggregates of
+public-use files of the **National Health and Nutrition Examination Survey** (Centers for Disease Control and Prevention,
+National Center for Health Statistics, [cdc.gov/nchs/nhanes](https://www.cdc.gov/nchs/nhanes/)). No NHANES record is
+redistributed here. The registry entries name the survey cycles they were computed from.
+
+### Hospital records
+
+Some distributions are set from aggregate statistics of de-identified hospital records, which are not part of this
+repository. [`docs/ETHICS.md`](docs/ETHICS.md) lists what was measured.
+
 ---
 
 ## 3. Runtime and build dependencies
 
 | | licence |
 |---|---|
-| [PyYAML](https://pyyaml.org/) — the only runtime dependency | MIT |
-| `actions/checkout`, `actions/setup-python` — CI only | MIT |
+| [PyYAML](https://pyyaml.org/), [pydantic](https://docs.pydantic.dev/), [jsonschema](https://python-jsonschema.readthedocs.io/) — every installation | MIT |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) — `haenv[serve]` | MIT |
+| [fhir.resources](https://github.com/nazrulworld/fhir.resources) — `haenv[serve]` | BSD |
+| [NumPy](https://numpy.org/) — `haenv[analysis]` | BSD-3-Clause |
+| [scikit-learn](https://scikit-learn.org/), [joblib](https://joblib.readthedocs.io/) — the audit of a pack you build | BSD-3-Clause |
 
 No GPL, AGPL, non-commercial or unlicensed dependency is present. Re-check with
 `pip-licenses` or `uv tree` after any dependency change.

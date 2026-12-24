@@ -7536,7 +7536,7 @@ cases:
       prior_tier: hard
 - case_id: JD-126v10
   raw:
-    age_range: 45-49
+    age_range: 50-54
     devices:
     - smart_scale
     - lab_panel

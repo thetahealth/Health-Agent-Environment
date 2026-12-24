@@ -6,7 +6,8 @@ unchanged; a resource adds its type, an id, where it came from (`meta.source`: a
 of the pack's record or the evidence ledger) and its time:
 
 * a stream point -> `Observation` (`code`, `valueQuantity`; a laboratory draw has `effectiveDay`
-  and its draw time, a device reading `effectivePeriod` over its day);
+  and its draw time, a device reading `effectivePeriod` over its day). What all points of a stream
+  share, the unit included, is stated once on its Bundle;
 * a laboratory row of the pack's record -> `Observation` (category `laboratory`, `effectiveDay`);
 * a medication row -> `MedicationStatement` (a prescription at a visit -> `MedicationRequest`);
 * a visit -> `Encounter` (`period`);
@@ -26,6 +27,8 @@ SYNTHETIC data, evaluation only, not medical advice.
 """
 from __future__ import annotations
 
+from haenv.resources.regpath import load_registry, registry_cached
+
 #: keys a resource adds to the record's row
 ADDED = ("resourceType", "id", "meta", "code", "category", "effectiveDay", "effectivePeriod", "valueQuantity",
          "period")
@@ -34,6 +37,10 @@ BY_KIND = {"labs": "Observation", "meds": "MedicationStatement", "notes": "Commu
            "record": "Basic", "profile": "Basic"}
 VITALS = ("weight", "systolic_bp", "diastolic_bp", "resting_hr", "heart_rate", "spo2", "body_temp", "skin_temp",
           "respiratory_rate", "hrv")
+
+
+#: Registered unit codes that a record prints differently: a share or score prints its range, an index has no unit.
+PRINTED_UNIT = {"C": "°C", "delta_C": "Δ°C", "fraction": "0-1", "index": None}
 
 
 def _kind0(kind) -> str:
@@ -50,11 +57,37 @@ def stream_label(name):
     return registry_phrase(name)
 
 
-def stream_head(name: str, *, lab: bool) -> dict:
+@registry_cached("indicators.yaml", "routine_panels.yaml", "findings.yaml")
+def _units() -> dict:
+    """Stream -> registered unit: the indicator's, else the panel analyte's own or that of the finding it reports."""
+    findings = load_registry("findings.yaml")["findings"]
+    panel = {name: row.get("unit") or (findings.get(row.get("item")) or {}).get("unit")
+             for name, row in load_registry("routine_panels.yaml")["analytes"].items()}
+    return {**panel, **{name: row["unit"] for name, row in load_registry("indicators.yaml")["indicators"].items()}}
+
+
+def stream_unit(name: str) -> str | None:
+    """The unit printed with the readings of a stream; None for a number without one."""
+    if name == "medication_adherence":         # the share of doses taken
+        return "0-1"
+    if name == "dose_timeline":                # doses of the main medicine, whatever its unit
+        from haenv.i18n.text import text_of
+        return text_of("runtime.interaction.query.fhir.dose_unit")
+    unit = _units().get(name)
+    return PRINTED_UNIT.get(unit, unit)
+
+
+def stream_head(name: str, *, lab: bool, report: bool = False) -> dict:
     """What every Observation of one stream shares, stated once on its Bundle (a stream of daily
-    device summaries: each entry's `effectiveDay` is its `effectivePeriod`, that whole day)."""
-    return {"entryResourceType": "Observation", "meta": {"source": stream_id(name)}, "code": {"text": stream_label(name)},
-            "category": "laboratory" if lab else ("vital-signs" if name in VITALS else "activity"),
+    device summaries: each entry's `effectiveDay` is its `effectivePeriod`, that whole day). The
+    `report` of an ordered test (a panel, an image, an interview) carries no such category, and each
+    of its results prints its own unit."""
+    head = {"entryResourceType": "Observation", "meta": {"source": stream_id(name)}, "code": {"text": stream_label(name)}}
+    if report:
+        return head
+    unit = stream_unit(name)
+    return {**head, "category": "laboratory" if lab else ("vital-signs" if name in VITALS else "activity"),
+            **({"unit": unit} if unit else {}),
             **({} if lab else {"effectivePeriod": "the entry's whole day (daily device summary)"})}
 
 
@@ -64,7 +97,9 @@ def point(name: str, p: dict, *, lab: bool, full: bool = False) -> dict:
     r = ({"resourceType": "Observation", "meta": {"source": stream_id(name)}, "code": {"text": stream_label(name)},
           "category": "laboratory" if lab else "activity"} if full else {})
     from haenv.i18n.runtime import runtime_text
-    r.update({"effectiveDay": int(p["ts"]), "valueQuantity": {"value": runtime_text(p.get("value"))}})
+    unit = stream_unit(name) if full and "unit" not in p else None
+    r.update({"effectiveDay": int(p["ts"]),
+              "valueQuantity": {"value": runtime_text(p.get("value")), **({"unit": unit} if unit else {})}})
     r.update(runtime_text({k: v for k, v in p.items() if k not in ("ts", "value")}))
     return r
 
@@ -78,7 +113,7 @@ def resource(section: str, kind, row: dict, idx: int, *, rtype: str | None = Non
     if rt == "Observation":
         r["category"] = "laboratory" if k0 == "labs" else "activity"
         if code:
-            r["code"] = {"text": code}
+            r["code"] = {"text": row.get("name") or row.get("indicator") or code if code == section else code}
     if day is not None:
         if rt == "Encounter":
             r["period"] = {"startDay": day, "endDay": day}

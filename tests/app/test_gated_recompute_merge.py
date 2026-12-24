@@ -94,7 +94,7 @@ def _live_row(monkeypatch):
         return types.SimpleNamespace(tracks={"A": 1.0}, hard_gate_failures=[], overall="SCORED")
 
     patch_bound(monkeypatch, "build_instance", lambda raw, T: (_SP(), _VP()))
-    monkeypatch.setattr(_g, "run_gated", lambda raw, T, solver, trace=None: (_Out(), _Trace()))
+    monkeypatch.setattr(_g, "run_gated", lambda raw, T, solver, trace=None, **_kw: (_Out(), _Trace()))
     monkeypatch.setattr(EV.verifier_mod, "grade", _grade)
     monkeypatch.setattr(_tk, "tool_track", lambda tr, vp, key_signals=None: {})
     monkeypatch.setattr(_tk, "key_signals_for", lambda vp: [])

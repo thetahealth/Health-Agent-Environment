@@ -359,9 +359,9 @@ def attempt_kind(err: str) -> str:
     """Short kind of one failed answer attempt's error text."""
     if err.startswith("UnknownCostAttemptFailure:"):
         return "费用未知/" + attempt_kind(err.split(":", 1)[1].strip())
-    if "只有推理没有作答" in err:
+    if "只有推理没有作答" in err or "reasoning characters and no answer" in err:
         return "只有推理没有作答"
-    if "未收到终止帧" in err:
+    if "未收到终止帧" in err or err.startswith("StreamCut"):
         return "流被截断(无终止帧)"
     if err.startswith("JSONDecodeError"):
         return "JSONDecodeError"

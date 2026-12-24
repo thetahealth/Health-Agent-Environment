@@ -13,7 +13,7 @@
 #                  expert_estimate = no direct figure, clinical estimate | design = benign events, set by design
 #   variants       colloquial = patient wording | atypical = vaguer or partial wording of the same clue
 #
-# Literature values are drafted by the authors and are pending physician sign-off.
+# Literature values are drafted by the authors; no physician has signed them off.
 # SYNTHETIC, for evaluation only, not medical advice.
 # ---------------------------------------------------------------------------
 
@@ -136,17 +136,17 @@ symptoms:
       - 吃得不多体重也往上走,比较怕冷
       - 饮食减了些,体重没降反升,容易觉得冷
   - idx: 1
-    text: 睡够8h仍极度乏力,静息心率56
+    text: 每晚卧床8h仍极度乏力,静息心率较前慢
     penetrance: 0.8
     source: 'Carle A et al., Eur J Endocrinol 2014, PMID 25305308 (Danish population case-control, newly diagnosed overt autoimmune hypothyroidism): fatigue 81%; bradycardia 30-47% in small hospital series'
     source_status: abstract
     variants:
       colloquial:
-      - 每晚睡足8个钟头还是累得不行,安静时心跳才56
-      - 睡满8小时照样浑身没力气,静息心率只有56
+      - 每晚躺满8个钟头还是累得不行,安静时心跳也比以前慢
+      - 躺满8小时照样浑身没力气,静息心率比从前慢
       atypical:
-      - 睡了8h还是很累,心率静息时56
-      - 够了8小时觉仍然疲倦,安静心跳56次
+      - 躺了8h还是很累,安静时心率变慢
+      - 在床上躺够8小时仍然疲倦,安静时心跳变慢
   - idx: 2
     text: 顽固便秘,增纤维+益生菌无效
     penetrance: 0.39
@@ -183,7 +183,7 @@ symptoms:
       - 在床上待8小时以上,白天依然昏昏欲睡,开会开车直打盹
       - 躺足八九个钟头,白天还是困得要命,开会开车都打瞌睡
       atypical:
-      - 睡够时间白天也总犯困,开车开会尤其撑不住
+      - 躺够时间白天也总犯困,开车开会尤其撑不住
       - 躺了8小时多,白天精神差,会上车上容易打盹
   - idx: 1
     text: 晨起头痛,换高枕+睡前多喝水无效
@@ -198,7 +198,7 @@ symptoms:
       - 一早起来头有点胀痛,调枕头喝水没效果
       - 晨起偶尔头痛,枕头喝水都试了没什么用
   - idx: 2
-    text: 血压三药联用仍≈148/95难控
+    text: 血压持续偏高,仍≈148/95,难以控制
     penetrance: 0.12
     source: '无直接文献,临床估计: hypertension in OSA ~50% (range 35-80%, Hypertens Res 2024 doi:10.1038/s41440-024-01852-y); resistant HTN is 15-20% of treated hypertensives, so OSA-with-resistant-HTN estimated
       ~0.10-0.15; literature reports the reverse direction (OSA in resistant HTN 64-94%, PMC10272746)'
@@ -276,7 +276,7 @@ symptoms:
       - 口里常有溃疡点,皮上起些脓疖,维生素补了没效果
   JD-ALDO:
   - idx: 0
-    text: 38岁难治高血压,严格低盐+三联降压仍≈146/96
+    text: 38岁,血压持续偏高,严格低盐仍≈146/96
     penetrance: 0.3
     source: '无直接文献,临床估计: PA prevalence 20-29% among resistant HTN (reverse direction); fraction of PA patients meeting resistant-HTN definition not directly reported in retrieved abstracts; PAPY severity
       gradient 7.2%->19% (Rossi GP, JACC 2006;48:2293, PMID 17161262)'

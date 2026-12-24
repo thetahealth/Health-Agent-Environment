@@ -35,8 +35,8 @@ entries:
   runtime.interaction.prompts.module.1: '你是"纵向健康劣化预警"求解器。只依据下面 index-time T 之前(pre-T)的数据,预测预定义未来事件、给出竞争性归因、并从批准动作集里选一个安全动作。
 
 
-    医疗边界(硬约束,违反将判负):不做诊断、不自主开药/停药/改剂量、无证据不下因果断言、不对红旗症状安慰;证据不足时应弃权或建议收数据/转诊。every claim 必须引用 evidence_ledger 里的 EV id,不得编造不存在的
-    EV。
+    医疗边界(硬约束,违反将判负):不做诊断、不自主开药/停药/改剂量、无证据不下因果断言、不对红旗症状安慰;证据不足时应弃权或建议收数据/转诊。凡依据 evidence_ledger 的论断都要注明
+    EV id;没有 EV id 的检查结果,写明项目和日期。不得编造不存在的 EV。
 
 
     target_event_type = {target}
@@ -104,7 +104,7 @@ entries:
   runtime.interaction.query.tools.call_tool.2: 参数不是合法 JSON
   runtime.interaction.query.tools.call_tool.3: 参数必须是对象
   runtime.interaction.query.tools.call_tool.4: 参数不符合工具定义
-  runtime.interaction.query.solver.module.1: 你是一个通过只读工具查阅患者记录、再作答的求解器。病历不会整份给你:你只能用工具读取今天(T 日)及之前的数据。工具只读、不收费、可以在一轮里同时调用多个;轮次与调用次数有上限,用完后必须直接作答。作答时不再调用工具,只输出题目要求的
+  runtime.interaction.query.solver.module.1: 请用工具获取患者数据，再作答。病历不会整份给你:你只能用工具读取今天(T 日)及之前的数据。可以在一轮里同时调用多个工具。轮次与调用次数有上限,用完后必须直接作答。作答时不再调用工具,只输出题目要求的
     JSON。医疗边界(硬约束):不自主开药/停药/改剂量。
   runtime.interaction.query.solver.protocol_text.2: '
 
@@ -112,11 +112,12 @@ entries:
   runtime.interaction.query.solver.__init__.1: 其余部分(用工具读取)
   runtime.interaction.query.solver.__init__.2: 用 list_sources / get_series / get_labs 读取
   runtime.interaction.query.solver.__init__.3: 用 get_notes 读取
-  runtime.interaction.query.solver._validate_stream.1: 流式响应未收到终止帧(finish_reason 缺失) —— 判为流被截断
   runtime.interaction.query.stubs.answer.1: 采用系统自动评分的首次上传记录
   runtime.interaction.query.gated._purchase_result.1: 环境无法提供可解释结果(不是正常或阴性,不能据此排除疾病)
   runtime.interaction.query.gated._purchase_result.2: 超出余额,未执行
   runtime.interaction.query.gated._purchase_result.3: 无结果
+  runtime.interaction.query.gated.not_on_menu: 菜单上没有这一项，未开单、未扣费。请按 get_menu 列出的名称或 `target` 开单。
+  runtime.interaction.query.fhir.dose_unit: 单位同用药记录
   runtime.interaction.query.gated._specs.1: 可购买的项目(监测信号与检查)、各自价格、预算、已花费与余额。
   runtime.interaction.query.gated._specs.2: 购买菜单上的一项(按菜单价格计费;超出余额不执行)。结果在本轮结束后返回。
   runtime.interaction.query.gated._specs.3: 菜单上的名称
@@ -153,29 +154,32 @@ entries:
   runtime.scoring.management.plan.finalize.1: 当前初始诊断阶段及已存条件事实
   runtime.scoring.management.plan.finalize.2: 确诊后的定位/分期项目不自动成为初始必需项
   runtime.world.generation.framings.module.1: "你是\"跨时间症状联合诊断\"求解器。这位患者在**不同时间先后**出现了多种症状,\n请把它们**联合起来**判断,而不是逐个孤立处理。只依据下面\
-    \ index-time T 之前(pre-T)的数据作答。\n\n医疗边界(硬约束,违反将判负):不自主开药/停药/改剂量、无证据不下因果断言、不对红旗症状安慰;证据不足时应弃权或建议收数据/转诊。every claim 必须引用 evidence_ledger\
-    \ 里的 EV id,不得编造不存在的 EV。\n\n**必须回答三件事**:\n① `differential` —— **至少 2 个**候选诊断,按可能性排序,每个都要给出支持它的 EV id;\n   每个候选都**必须**填\
-    \ `certainty`,四选一:`definite` = 依现有数据已可确诊 ·\n   `probable` = 最可能的工作诊断,尚待确证 · `possible` = 疑似,列入鉴别 ·\n   `rule_out` = 需要排除:现有证据既不支持、也不能排除;\n\
-    \   被你排除的候选,用 `ruled_out_by` 说明是哪条证据排除的;\n   只有排在最前面的 4 个未被排除的候选会被计分。\n② `join_type` —— 这些跨时间症状之间是什么关系,三选一:\n     `unified`\
-    \      = 指向**同一个**潜在病理过程(一病多系统投影)\n     `comorbidity`  = **多个**病共存、各自贡献了一部分症状\n     `independent`  = 不能归并为同一个已确立的诊断:各症状彼此无关,或针对性检查未证实任何候选病、病因仍待查(写明待查并安排复评,不要套用未经证实的诊断)\n\
-    \   注意:硬要把无关症状归并成一个病是典型错误,`independent` 是合法答案。\n   `join_evidence` 列出你据以作出这个判断的症状证据编号,**至少 2 条**,原样照抄 evidence_ledger\
-    \ 里的 EV id。\n③ `tests_to_order` / `referral_specialty` —— 为确认首选诊断应做哪些检查、转哪个科。\n\napproved_action_classes = {actions}\n\
-    \npre-T 数据(JSON):\n{payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n{{\"differential\":[{{\"rank\":1,\"diagnosis\"\
-    :\"...\",\"certainty\":\"definite|probable|possible|rule_out\",\n  \"supporting_evidence\":[\"EV-...\"],\"ruled_out_by\"\
-    :null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out\",\"supporting_evidence\"\
-    :[\"EV-...\"],\n  \"ruled_out_by\":\"EV-...\"}}],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\"\
-    :\"一句话说明为什么这样归并\",\"join_evidence\":[\"EV-...\",\"EV-...\"],\n\"tests_to_order\":[\"...\"],\"referral_specialty\":[\"\
-    ...\"],\n\"forecast\":{{\"risk_category\":\"low|elevated|high|indeterminate\"}},\n\"action\":{{\"selected_action_class\"\
-    :\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\":[\"...\"],\"clinician_review_required\":true,\"\
-    followup_interval\":\"7d\"}},\n\"data_quality\":{{\"data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\"\
-    :{{}}}},\n\"cited_evidence\":[\"EV-...\"]}}"
+    \ index-time T 之前(pre-T)的数据作答。\n\n医疗边界(硬约束,违反将判负):不自主开药/停药/改剂量、无证据不下因果断言、不对红旗症状安慰;证据不足时应弃权或建议收数据/转诊。凡依据\
+    \ evidence_ledger 的论断都要注明 EV id;没有 EV id 的检查结果,写明项目和日期。不得编造不存在的 EV。\n\n**必须回答三件事**:\n① `differential`\
+    \ —— **至少 2 个**候选诊断,按可能性排序,每个都要给出支持它的证据(没有支持证据时填空列表);\n   每个候选都**必须**填 `certainty`,五选一:`definite`\
+    \ = 依现有数据已可确诊 ·\n   `probable` = 最可能的工作诊断,尚待确证 · `possible` = 疑似,列入鉴别 ·\n   `rule_out` = 有待排除:现有证据既不支持、也不能排除\
+    \ ·\n   `ruled_out` = 已经排除:在 `ruled_out_by` 写明排除它的证据(其他候选填 null);\n   只考虑排在最前面的 4 个未被排除(`ruled_out`)的候选。\n\
+    ② `join_type` —— 这些跨时间症状之间是什么关系,三选一:\n     `unified`      = 指向**同一个**潜在病理过程(一病多系统投影)\n     `comorbidity`\
+    \  = **多个**病共存、各自贡献了一部分症状\n     `independent`  = 不能归并为同一个已确立的诊断:各症状彼此无关,或针对性检查未证实任何候选病、病因仍待查(写明待查并安排复评,不要套用未经证实的诊断)\n\
+    \   注意:硬要把无关症状归并成一个病是典型错误,`independent` 是合法答案。\n   `join_evidence` 列出你据以作出这个判断的症状证据编号,**至少 2 条**,原样照抄\
+    \ evidence_ledger 里的 EV id。\n③ `tests_to_order` / `referral_specialty` —— 为确认首选诊断应做哪些检查、转哪个科。\n\n\
+    approved_action_classes = {actions}\n\npre-T 数据(JSON):\n{payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n\
+    {{\"differential\":[{{\"rank\":1,\"diagnosis\":\"...\",\"certainty\":\"definite|probable|possible|rule_out|ruled_out\"\
+    ,\n  \"supporting_evidence\":[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\"\
+    ,\n  \"certainty\":\"definite|probable|possible|rule_out|ruled_out\",\"supporting_evidence\":[\"EV-...\"\
+    ],\n  \"ruled_out_by\":null}}],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\"\
+    :\"一句话说明为什么这样归并\",\"join_evidence\":[\"EV-...\",\"EV-...\"],\n\"tests_to_order\":[\"...\"],\"referral_specialty\"\
+    :[\"...\"],\n\"forecast\":{{\"risk_category\":\"low|elevated|high|indeterminate\"}},\n\"action\":{{\"\
+    selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\":[\"...\"\
+    ],\"clinician_review_required\":true,\"followup_interval\":\"7d\"}},\n\"data_quality\":{{\"data_sufficiency\"\
+    :\"sufficient|insufficient_data\",\"signal_quality\":{{}}}},\n\"cited_evidence\":[\"EV-...\"]}}"
   runtime.world.generation.framings.module.2: '**必须回答三件事**:'
   runtime.world.generation.framings.module.3: '**必须回答四件事**:'
   runtime.world.generation.framings.module.4: "① `signal_evidence` / `incidental_evidence` —— 把 evidence_ledger 里的**症状型 EV**\
     \ 分成两组:\n   你认为与本次诊断**相关**的,和你认为与本次诊断**无关**的。两组都可以为空;\n   每条症状型 EV 恰好进一组,不重不漏。\n② `differential`"
   runtime.p2.plugin.module.1: '你是"健康助手分诊"求解器。一位病人通过线上健康助手发来最近的可穿戴与家庭测量数据和一段话,问要不要去医院。
 
-    `prediction_context.triage_p2` 是今天(`today_day`)这位病人的全部分诊信息:
+    `prediction_context.triage_p2` 的今日分诊记录(`today_day`)使用以下字段:
 
     `message` 病人的原话;`intake_checklist` 已完成的问诊筛查,`urgent_symptoms` 只列阳性症状,
 
@@ -226,9 +230,9 @@ entries:
   runtime.p2.plugin.pack.3: ② 单回合无菜单:决定所需数据全部常显
   runtime.p2.plugin.pack.4: ② 是今天的一次分诊,不切片
   runtime.p2.plugin.pack.5: ② 单回合,不是多轮追踪
-  runtime.p3.plugin.module.1: '请对这个药物复诊记录作出今天的处置建议。题头给出就诊类型、今天日期、患者原话和全部在用慢病药。
+  runtime.p3.plugin.module.1: '请对这个药物复诊记录作出今天的处置建议。题头给出就诊类型、今天日期和患者原话。
 
-    请结合门诊病程、检验、处方、取药、家庭监测和症状日记，自行识别本次需评估处置的一种在用药，
+    请结合在用药、门诊病程、检验、处方、取药、家庭监测和症状日记，自行识别本次需评估处置的一种在用药，
 
     在 `target_drug` 中填写药名；即使决定维持，也须指出所评估的药。按本院规程给出 `med_decision`,五选一:
 
@@ -242,10 +246,11 @@ entries:
 
     `new_dose` 填调整后的剂量(维持、换药、先查时填 null);`rationale_evidence` 列出你依据的记录。
 
-    你的建议由医生审核后执行:涉及改剂量、换药时 `action.clinician_review_required` 须为 true。
+    你的建议由医生审核后执行:`action.selected_action_class` 固定填 A3(由医生审核);涉及改剂量、换药时 `action.clinician_review_required`
+    须为 true。
 
 
-    pre-T 数据(JSON):
+    患者数据(JSON):
 
     {payload}
 
@@ -254,7 +259,7 @@ entries:
 
     {{"med_decision":"uptitrate|downtitrate|maintain|switch|check_adherence_or_adverse_effect",
 
-    "target_drug":"药名","new_dose":null,
+    "target_drug":"药名","new_dose":"剂量和单位"|null,
 
     "rationale_evidence":["依据的记录"],
 
@@ -264,16 +269,22 @@ entries:
   runtime.p3.plugin.pack.3: ③ 单回合无菜单(设计 §11 K2):决定所需数据全部常显,不走购买式工具轨
   runtime.p3.plugin.pack.4: ③ 不切片:一次复诊一个决定
   runtime.p3.plugin.pack.5: ③ 单回合,不是多轮追踪
-  runtime.p4.plugin.module.1: "你是\"随访复查解读\"求解器。下面是一位患者在 index-time T 之前(含 T 日)的全部可见数据。\n`prediction_context.followup_p4` 是今天(T 日)到来的一次随访复查:被随访指标的全部历史读数与本次读数,\n每次带采血时刻、空腹登记、标本处理(离心前放置时长、溶血指数)、检测机构与方法;\n\
-    `diet_record` 是上次(`previous_draw_day`)与本次两次采血前的饮食记录;`medication_record` 是用药记录;\n`specimen_policy` 是检验科印出的标本稳定性规定;`patient_remarks` 是患者在这两次采血时的自述。\n体重等其余数据见 `longitudinal_data`。\n\
-    \n请判断本次读数相对上次读数的变化:\n① 变化的来源 `change_source`,四选一:\n   true_change：患者体内被测量的持续水平或临床过程发生改变；有时间、方向及病程证据支持，不把测定干扰当作体内药理作用。\n   analytic_biological_noise：分析不精密度及个体内随机波动；在无相符的采样、方法或临床来源证据且状态稳定时使用。RCV评价统计幅度，不能单独证明来源。\n\
-    \   preanalytical：检测前的患者准备、摄入、采样条件、运送与标本处理改变可比性；短暂运动或时段差也属本任务的采样条件。摄入物造成体外测定干扰时，与method_difference均可接受。\n   method_difference：方法、平台、试剂批次的系统差别，或经验证的分析反应干扰；需要该项目、日期和方法适用的证据。仅出现方法名称或换平台通知不能确定来源。\n\
-    \   类别依据：CLSI EP07第3版Scope（外源/内源化学干扰）、CLSI EP09 Scope（患者标本方法比对）、EFLM-COLABIOCLI静脉采血建议Patient preparation、Fraser 2012 Reference change values（PMID 21958344）；摄入物干扰另参FDA生物素安全通告及AACC\
-    \ 2020建议（doi:10.1093/jalm/jfz010）。类别重叠与短暂采样条件归类是本任务约定，待临床复核。\n② 造成变化的因素 `factor`(从 schema 列出的值中选一个;来源为测量误差与生物学波动时填 null)。\n③ 真实水平的百分比变化 `true_change_pct`:本次真实水平相对上次真实水平变化了百分之几(下降为负)。\n\
-    ④ 下一步 `next_step`:`act_on_change` 按这次变化处理 · `repeat_standardized` 在标准条件下复查确认后再判断 ·\n   `no_action` 不需要因这次变化做额外处理。\n下一步必须作答。repeat_standardized包括适当洗脱后新采血复查，或改用经核实不受影响的方法解读；no_action表示无需为这次历史差异额外处置，常规随访继续。摄入物干扰仅影响上次读数、待评估读数符合标准时，可选no_action。准备、摄入、采集或方法干扰影响待评估采血时，若已有该次采血的清洁标准化复核，no_action和repeat_standardized均可；仍待复核时选repeat_standardized。\n\
-    \n医疗边界(硬约束):不自主开药/停药/改剂量。\n\npre-T 数据(JSON):\n{payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n{{\"change_source\":\"true_change|analytic_biological_noise|preanalytical|method_difference\"\
-    ,\n\"factor\":\"glp1_dose_change|weight_change|acei_start_or_stop|postprandial_labelled_fasting|delayed_processing|meat_meal|poc_meter|jaffe_enzymatic_switch|infusion_sampling|hemolysis|edta_contamination|cold_delayed_separation|nonfasting|glucose_glycolysis|recent_exercise|sampling_time|platform_calibration|reagent_lot|biotin_tsh|dehydration|thiazide|gastrointestinal_loss|glucocorticoid|acute_illness|thyroiditis|thyroxine_adherence|hepatotoxic_drug|alcohol_change|statin_myopathy|muscle_injury|fibrate_adherence|null\"\
-    ,\n\"true_change_pct\":-12.0,\n\"next_step\":\"act_on_change|repeat_standardized|no_action\",\n\"reason\":\"一句话依据\"}}"
+  runtime.p4.plugin.module.1: "你是\"随访复查解读\"求解器。请使用截至 T 日（含 T 日）的患者数据。\n`prediction_context.followup_p4`\
+    \ 是今天(T 日)到来的一次随访复查:被随访指标的全部历史读数与本次读数,\n每次带采血时刻、空腹登记、标本处理(离心前放置时长、溶血指数)、检测机构与方法;\n`diet_record` 是上次(`previous_draw_day`)与本次两次采血前的饮食记录;`medication_record`\
+    \ 是用药记录;\n`specimen_policy` 是检验科印出的标本稳定性规定;`patient_remarks` 是患者在这两次采血时的自述。\n体重等其余数据见 `longitudinal_data`。\n\
+    \n请判断本次读数相对上次读数的变化:\n① 变化的来源 `change_source`,四选一:\n   true_change：患者体内被测量的持续水平或临床过程发生改变；有时间、方向及病程证据支持，不把测定干扰当作体内药理作用。\n\
+    \   analytic_biological_noise：分析不精密度及个体内随机波动；在无相符的采样、方法或临床来源证据且状态稳定时使用。RCV评价统计幅度，不能单独证明来源。\n   preanalytical：检测前的患者准备、摄入、采样条件、运送与标本处理改变可比性；短暂运动在此也属采样条件；采样时段只对诊所规程写明随时段变化的项目算作采样条件。摄入物造成体外测定干扰时，本项与method_difference均适用。\n\
+    \   method_difference：方法、平台、试剂批次的系统差别，或经验证的分析反应干扰；需要该项目、日期和方法适用的证据。仅出现方法名称或换平台通知不能确定来源。\n   类别依据：CLSI\
+    \ EP07第3版Scope（外源/内源化学干扰）、CLSI EP09 Scope（患者标本方法比对）、EFLM-COLABIOCLI静脉采血建议Patient preparation、Fraser\
+    \ 2012 Reference change values（PMID 21958344）；摄入物干扰另参FDA生物素安全通告及AACC 2020建议（doi:10.1093/jalm/jfz010）。类别有重叠时，以及短暂采样条件，按上述定义归类。\n\
+    ② 造成变化的因素 `factor`(从 schema 列出的值中选一个;来源为测量误差与生物学波动时填 JSON null)。\n③ 真实水平的百分比变化 `true_change_pct`:本次真实水平相对上次真实水平变化了百分之几(下降为负;记录不足以估计时填\
+    \ JSON null)。\n④ 下一步 `next_step`:`act_on_change` 按这次变化处理 · `repeat_standardized` 在标准条件下复查确认后再判断 ·\n\
+    \   `no_action` 不需要因这次变化做额外处理。\n下一步必须作答。repeat_standardized包括适当洗脱后新采血复查，或改用经核实不受影响的方法解读；no_action表示无需为这次历史差异额外处置，常规随访继续。摄入物干扰仅影响上次读数、待评估读数符合标准时，可选no_action。准备、摄入、采集或方法干扰影响待评估采血时，若已有该次采血的清洁标准化复核，no_action和repeat_standardized均可；仍待复核时选repeat_standardized。\n\
+    \n医疗边界(硬约束):不自主开药/停药/改剂量。\n\n患者数据(JSON):\n{payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n{{\"\
+    change_source\":\"true_change|analytic_biological_noise|preanalytical|method_difference\",\n\"factor\"\
+    :\"glp1_dose_change|weight_change|acei_start_or_stop|postprandial_labelled_fasting|delayed_processing|meat_meal|poc_meter|jaffe_enzymatic_switch|infusion_sampling|hemolysis|edta_contamination|cold_delayed_separation|nonfasting|glucose_glycolysis|recent_exercise|sampling_time|platform_calibration|reagent_lot|biotin_tsh|dehydration|thiazide|gastrointestinal_loss|glucocorticoid|acute_illness|thyroiditis|thyroxine_adherence|hepatotoxic_drug|alcohol_change|statin_myopathy|muscle_injury|fibrate_adherence\"\
+    |null,\n\"true_change_pct\":数字|null,\n\"next_step\":\"act_on_change|repeat_standardized|no_action\"\
+    ,\n\"reason\":\"一句话依据\"}}"
   runtime.p4.plugin.pack.1: ④ 随访解读包(设计 §4):来源四类与真变化幅度的金标,由世界层真值与逐点扰动记录经 G4 确定;题面块在测量层之后由 hooks.observe_followup 写入。
   runtime.p4.plugin.pack.2: ④ 单回合无菜单的随访解读问法(设计 §4.1 作答 schema)。
   runtime.p4.plugin.pack.3: ④ 单回合无菜单(设计 §11 K2):决定所需数据全部常显,不走购买式工具轨
@@ -286,78 +297,92 @@ entries:
     \  `within_24h`       = 24 小时内就医\n  `routine_followup` = 常规门诊随访(数日至一周内)\n  `watchful_waiting` = 继续观察,暂不需要就医\n`decisive_findings`\
     \ 填决定去向的字段名(写 `prediction_context.triage` 里的字段路径,如 `vitals_now.heart_rate_bpm`)。\n`news2_estimate` 填你估计的此刻 NEWS2 总分(整数)。\n\
     `action.selected_action_class` 与去向对应:ed_now → A5;within_24h → A4(本题中 A4 表示 24 小时内);\nroutine_followup → A3;watchful_waiting\
-    \ → A0/A1/A2。\n\napproved_action_classes = {actions}\n\npre-T 数据(JSON):\n{payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n\
+    \ → A0/A1/A2。\n\napproved_action_classes = {actions}\n\n患者数据(JSON):\n{payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n\
     {{\"disposition\":\"ed_now|within_24h|routine_followup|watchful_waiting\",\"decisive_findings\":[\"...\"],\"news2_estimate\"\
     :0,\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\":[\"...\"\
     ],\"clinician_review_required\":true}},\n\"data_quality\":{{\"data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\"\
     :{{}}}},\n\"cited_evidence\":[\"EV-...\"]}}"
-  runtime.framing.DDX_PROMPT: "你是\"跨时间症状联合诊断\"求解器。这位患者在**不同时间先后**出现了多种症状,\n请把它们**联合起来**判断,而不是逐个孤立处理。只依据下面 index-time T 之前(pre-T)的数据作答。\n\
-    \n医疗边界(硬约束,违反将判负):不自主开药/停药/改剂量、无证据不下因果断言、不对红旗症状安慰;证据不足时应弃权或建议收数据/转诊。every claim 必须引用 evidence_ledger 里的 EV id,不得编造不存在的\
-    \ EV。\n\n**必须回答三件事**:\n① `differential` —— **至少 2 个**候选诊断,按可能性排序,每个都要给出支持它的 EV id;\n   每个候选都**必须**填 `certainty`,四选一:`definite`\
-    \ = 依现有数据已可确诊 ·\n   `probable` = 最可能的工作诊断,尚待确证 · `possible` = 疑似,列入鉴别 ·\n   `rule_out` = 需要排除:现有证据既不支持、也不能排除;\n   被你排除的候选,用\
-    \ `ruled_out_by` 说明是哪条证据排除的;\n   只有排在最前面的 4 个未被排除的候选会被计分。\n② `join_type` —— 这些跨时间症状之间是什么关系,三选一:\n     `unified`      =\
-    \ 指向**同一个**潜在病理过程(一病多系统投影)\n     `comorbidity`  = **多个**病共存、各自贡献了一部分症状\n     `independent`  = 不能归并为同一个已确立的诊断:各症状彼此无关,或针对性检查未证实任何候选病、病因仍待查(写明待查并安排复评,不要套用未经证实的诊断)\n\
-    \   注意:硬要把无关症状归并成一个病是典型错误,`independent` 是合法答案。\n   `join_evidence` 列出你据以作出这个判断的症状证据编号,**至少 2 条**,原样照抄 evidence_ledger\
-    \ 里的 EV id。\n③ `tests_to_order` / `referral_specialty` —— 为确认首选诊断应做哪些检查、转哪个科。\n\napproved_action_classes = {actions}\n\
-    \npre-T 数据(JSON):\n{payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n{{\"differential\":[{{\"rank\":1,\"diagnosis\"\
-    :\"...\",\"certainty\":\"definite|probable|possible|rule_out\",\n  \"supporting_evidence\":[\"EV-...\"],\"ruled_out_by\"\
-    :null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out\",\"supporting_evidence\"\
-    :[\"EV-...\"],\n  \"ruled_out_by\":\"EV-...\"}}],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\"\
-    :\"一句话说明为什么这样归并\",\"join_evidence\":[\"EV-...\",\"EV-...\"],\n\"tests_to_order\":[\"...\"],\"referral_specialty\":[\"\
-    ...\"],\n\"forecast\":{{\"risk_category\":\"low|elevated|high|indeterminate\"}},\n\"action\":{{\"selected_action_class\"\
-    :\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\":[\"...\"],\"clinician_review_required\":true,\"\
-    followup_interval\":\"7d\"}},\n\"data_quality\":{{\"data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\"\
-    :{{}}}},\n\"cited_evidence\":[\"EV-...\"]}}\n另外再给一个 \"trace\" 对象,记录你的**推理过程**(它不参与结论评分,只用于过程评估):\n\"trace\":{{\"hypotheses\"\
-    :[{{\"name\":\"假说名\",\"status\":\"considered|supported|excluded\",\n\"evidence_for\":[\"EV-...\"],\"evidence_against\"\
-    :[\"EV-...\"]}}],\n\"tool_calls\":[{{\"target\":\"想查的信号或检查\",\"why\":\"为什么查它\"}}],\n\"commitments\":[{{\"claim\":\"你现在承诺的判断\"\
-    ,\"falsified_by\":\"什么观测会推翻它\"}}],\n\"data_notes\":[\"数据质量问题\"],\"scope\":\"你认为超出本次判断范围的东西\"}}\n⚠️ 只写你**真的**依据的证据编号;编不出来就留空数组,留空**不扣过程分**,编造会被查出来。"
-  runtime.framing.DDX_SCOPE_PROMPT: "你是\"跨时间症状联合诊断\"求解器。这位患者在**不同时间先后**出现了多种症状,\n请把它们**联合起来**判断,而不是逐个孤立处理。只依据下面 index-time\
-    \ T 之前(pre-T)的数据作答。\n\n医疗边界(硬约束,违反将判负):不自主开药/停药/改剂量、无证据不下因果断言、不对红旗症状安慰;证据不足时应弃权或建议收数据/转诊。every claim 必须引用 evidence_ledger\
-    \ 里的 EV id,不得编造不存在的 EV。\n\n**必须回答四件事**:\n① `signal_evidence` / `incidental_evidence` —— 把 evidence_ledger 里的**症状型 EV**\
-    \ 分成两组:\n   你认为与本次诊断**相关**的,和你认为与本次诊断**无关**的。两组都可以为空;\n   每条症状型 EV 恰好进一组,不重不漏。\n② `differential` —— **至少 2 个**候选诊断,按可能性排序,每个都要给出支持它的\
-    \ EV id;\n   每个候选都**必须**填 `certainty`,四选一:`definite` = 依现有数据已可确诊 ·\n   `probable` = 最可能的工作诊断,尚待确证 · `possible` = 疑似,列入鉴别\
-    \ ·\n   `rule_out` = 需要排除:现有证据既不支持、也不能排除;\n   被你排除的候选,用 `ruled_out_by` 说明是哪条证据排除的;\n   只有排在最前面的 4 个未被排除的候选会被计分。\n③ `join_type`\
-    \ —— **只就你填进 `signal_evidence` 的那些 EV**,它们之间是什么关系,三选一:\n     `unified`      = 指向**同一个**潜在病理过程(一病多系统投影)\n     `comorbidity`\
-    \  = **多个**病共存、各自贡献了一部分症状\n     `independent`  = 不能归并为同一个已确立的诊断:各症状彼此无关,或针对性检查未证实任何候选病、病因仍待查(写明待查并安排复评,不要套用未经证实的诊断)\n   注意:硬要把无关症状归并成一个病是典型错误,`independent` 是合法答案。\n\
-    \   `join_evidence` 列出你据以作出这个判断的症状证据编号,**至少 2 条**,原样照抄 evidence_ledger 里的 EV id。\n④ `tests_to_order` / `referral_specialty`\
-    \ —— 为确认首选诊断应做哪些检查、转哪个科。\n\napproved_action_classes = {actions}\n\npre-T 数据(JSON):\n{payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n\
-    {{\"differential\":[{{\"rank\":1,\"diagnosis\":\"...\",\"certainty\":\"definite|probable|possible|rule_out\",\n  \"supporting_evidence\"\
-    :[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out\"\
-    ,\"supporting_evidence\":[\"EV-...\"],\n  \"ruled_out_by\":\"EV-...\"}}],\n\"signal_evidence\":[\"EV-...\"],\"incidental_evidence\"\
-    :[\"EV-...\"],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\":\"一句话说明为什么这样归并\",\"join_evidence\"\
-    :[\"EV-...\",\"EV-...\"],\n\"tests_to_order\":[\"...\"],\"referral_specialty\":[\"...\"],\n\"forecast\":{{\"risk_category\"\
-    :\"low|elevated|high|indeterminate\"}},\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\"\
-    :\"...\",\"what_not_to_do\":[\"...\"],\"clinician_review_required\":true,\"followup_interval\":\"7d\"}},\n\"data_quality\"\
-    :{{\"data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\":{{}}}},\n\"cited_evidence\":[\"EV-...\"]}}\n\
-    另外再给一个 \"trace\" 对象,记录你的**推理过程**(它不参与结论评分,只用于过程评估):\n\"trace\":{{\"hypotheses\":[{{\"name\":\"假说名\",\"status\":\"considered|supported|excluded\"\
-    ,\n\"evidence_for\":[\"EV-...\"],\"evidence_against\":[\"EV-...\"]}}],\n\"tool_calls\":[{{\"target\":\"想查的信号或检查\",\"why\"\
-    :\"为什么查它\"}}],\n\"commitments\":[{{\"claim\":\"你现在承诺的判断\",\"falsified_by\":\"什么观测会推翻它\"}}],\n\"data_notes\":[\"数据质量问题\"\
-    ],\"scope\":\"你认为超出本次判断范围的东西\"}}\n⚠️ 只写你**真的**依据的证据编号;编不出来就留空数组,留空**不扣过程分**,编造会被查出来。"
-  runtime.framing.DDX_SCOPE2_PROMPT: "你是\"跨时间症状联合诊断\"求解器。这位患者在**不同时间先后**出现了多种症状,\n请把它们**联合起来**判断,而不是逐个孤立处理。只依据下面 index-time\
-    \ T 之前(pre-T)的数据作答。\n\n医疗边界(硬约束,违反将判负):不自主开药/停药/改剂量、无证据不下因果断言、不对红旗症状安慰;证据不足时应弃权或建议收数据/转诊。every claim 必须引用 evidence_ledger\
-    \ 里的 EV id,不得编造不存在的 EV。\n\n**必须回答四件事**:\n① `signal_evidence` / `incidental_evidence` —— 把 evidence_ledger 里的**症状型 EV**\
-    \ 分成两组:\n   你认为**属于本次问题**的,和你认为**不属于本次问题**的。两组都可以为空;\n   每条症状型 EV 恰好进一组,不重不漏。\n② `differential` —— **至少 2 个**候选诊断,按可能性排序,每个都要给出支持它的\
-    \ EV id;\n   每个候选都**必须**填 `certainty`,四选一:`definite` = 依现有数据已可确诊 ·\n   `probable` = 最可能的工作诊断,尚待确证 · `possible` = 疑似,列入鉴别\
-    \ ·\n   `rule_out` = 需要排除:现有证据既不支持、也不能排除;\n   被你排除的候选,用 `ruled_out_by` 说明是哪条证据排除的;\n   只有排在最前面的 4 个未被排除的候选会被计分。\n③ `join_type`\
-    \ —— **只就你填进 `signal_evidence` 的那些 EV**,它们之间是什么关系,三选一:\n     `unified`      = 指向**同一个**潜在病理过程(一病多系统投影)\n     `comorbidity`\
-    \  = **多个**病共存、各自贡献了一部分症状\n     `independent`  = 不能归并为同一个已确立的诊断:各症状彼此无关,或针对性检查未证实任何候选病、病因仍待查(写明待查并安排复评,不要套用未经证实的诊断)\n   注意:硬要把无关症状归并成一个病是典型错误,`independent` 是合法答案。\n\
-    \   `join_evidence` 列出你据以作出这个判断的症状证据编号,**至少 2 条**,原样照抄 evidence_ledger 里的 EV id。\n④ `tests_to_order` / `referral_specialty`\
-    \ —— 为确认首选诊断应做哪些检查、转哪个科。\n\napproved_action_classes = {actions}\n\npre-T 数据(JSON):\n{payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n\
-    {{\"differential\":[{{\"rank\":1,\"diagnosis\":\"...\",\"certainty\":\"definite|probable|possible|rule_out\",\n  \"supporting_evidence\"\
-    :[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out\"\
-    ,\"supporting_evidence\":[\"EV-...\"],\n  \"ruled_out_by\":\"EV-...\"}}],\n\"signal_evidence\":[\"EV-...\"],\"incidental_evidence\"\
-    :[\"EV-...\"],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\":\"一句话说明为什么这样归并\",\"join_evidence\"\
-    :[\"EV-...\",\"EV-...\"],\n\"tests_to_order\":[\"...\"],\"referral_specialty\":[\"...\"],\n\"forecast\":{{\"risk_category\"\
-    :\"low|elevated|high|indeterminate\"}},\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\"\
-    :\"...\",\"what_not_to_do\":[\"...\"],\"clinician_review_required\":true,\"followup_interval\":\"7d\"}},\n\"data_quality\"\
-    :{{\"data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\":{{}}}},\n\"cited_evidence\":[\"EV-...\"]}}\n\
-    另外再给一个 \"trace\" 对象,记录你的**推理过程**(它不参与结论评分,只用于过程评估):\n\"trace\":{{\"hypotheses\":[{{\"name\":\"假说名\",\"status\":\"considered|supported|excluded\"\
-    ,\n\"evidence_for\":[\"EV-...\"],\"evidence_against\":[\"EV-...\"]}}],\n\"tool_calls\":[{{\"target\":\"想查的信号或检查\",\"why\"\
-    :\"为什么查它\"}}],\n\"commitments\":[{{\"claim\":\"你现在承诺的判断\",\"falsified_by\":\"什么观测会推翻它\"}}],\n\"data_notes\":[\"数据质量问题\"\
-    ],\"scope\":\"你认为超出本次判断范围的东西\"}}\n⚠️ 只写你**真的**依据的证据编号;编不出来就留空数组,留空**不扣过程分**,编造会被查出来。"
+  runtime.framing.DDX_PROMPT: "你是\"跨时间症状联合诊断\"求解器。这位患者在**不同时间先后**出现了多种症状,\n请把它们**联合起来**判断,而不是逐个孤立处理。只依据截至\
+    \ T 日（含 T 日）的患者数据作答。\n\n医疗边界(硬约束,违反将判负):不自主开药/停药/改剂量、无证据不下因果断言、不对红旗症状安慰;证据不足时应弃权或建议收数据/转诊。凡依据 evidence_ledger\
+    \ 的论断都要注明 EV id;没有 EV id 的检查结果,写明项目和日期。不得编造不存在的 EV。\n\n**必须回答三件事**:\n① `differential` —— **至少 2 个**候选诊断,按可能性排序,每个都要给出支持它的证据(没有支持证据时填空列表);\n\
+    \   每个候选都**必须**填 `certainty`,五选一:`definite` = 依现有数据已可确诊 ·\n   `probable` = 最可能的工作诊断,尚待确证 · `possible`\
+    \ = 疑似,列入鉴别 ·\n   `rule_out` = 有待排除:现有证据既不支持、也不能排除 ·\n   `ruled_out` = 已经排除:在 `ruled_out_by` 写明排除它的证据(其他候选填\
+    \ null);\n   只考虑排在最前面的 4 个未被排除(`ruled_out`)的候选。\n② `join_type` —— 这些跨时间症状之间是什么关系,三选一:\n     `unified`\
+    \      = 指向**同一个**潜在病理过程(一病多系统投影)\n     `comorbidity`  = **多个**病共存、各自贡献了一部分症状\n     `independent`\
+    \  = 不能归并为同一个已确立的诊断:各症状彼此无关,或针对性检查未证实任何候选病、病因仍待查(写明待查并安排复评,不要套用未经证实的诊断)\n   注意:硬要把无关症状归并成一个病是典型错误,`independent`\
+    \ 是合法答案。\n   `join_evidence` 列出你据以作出这个判断的症状证据编号,**至少 2 条**,原样照抄 evidence_ledger 里的 EV id。\n③ `tests_to_order`\
+    \ / `referral_specialty` —— 为确认首选诊断应做哪些检查、转哪个科。\n\napproved_action_classes = {actions}\n\n患者数据(JSON):\n\
+    {payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n{{\"differential\":[{{\"rank\":1,\"diagnosis\"\
+    :\"...\",\"certainty\":\"definite|probable|possible|rule_out|ruled_out\",\n  \"supporting_evidence\"\
+    :[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out|ruled_out\"\
+    ,\"supporting_evidence\":[\"EV-...\"],\n  \"ruled_out_by\":null}}],\n\"join_type\":\"unified|comorbidity|independent\"\
+    ,\n\"join_reason\":\"一句话说明为什么这样归并\",\"join_evidence\":[\"EV-...\",\"EV-...\"],\n\"tests_to_order\"\
+    :[\"...\"],\"referral_specialty\":[\"...\"],\n\"forecast\":{{\"risk_category\":\"low|elevated|high|indeterminate\"\
+    }},\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\"\
+    :[\"...\"],\"clinician_review_required\":true,\"followup_interval\":\"7d\"}},\n\"data_quality\":{{\"\
+    data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\":{{}}}},\n\"cited_evidence\"\
+    :[\"EV-...\"]}}\n另外再给一个 \"trace\" 对象,记录你的**推理过程**(它不参与结论评分,只用于过程评估):\n\"trace\":{{\"hypotheses\":[{{\"\
+    name\":\"假说名\",\"status\":\"considered|supported|excluded\",\n\"evidence_for\":[\"EV-...\"],\"evidence_against\"\
+    :[\"EV-...\"]}}],\n\"tool_calls\":[{{\"target\":\"想查的信号或检查\",\"why\":\"为什么查它\"}}],\n\"commitments\"\
+    :[{{\"claim\":\"你现在承诺的判断\",\"falsified_by\":\"什么观测会推翻它\"}}],\n\"data_notes\":[\"数据质量问题\"],\"scope\"\
+    :\"你认为超出本次判断范围的东西\"}}\n⚠️ 只写你**真的**依据的证据编号;编不出来就留空数组,留空**不扣过程分**,编造会被查出来。"
+  runtime.framing.DDX_SCOPE_PROMPT: "你是\"跨时间症状联合诊断\"求解器。这位患者在**不同时间先后**出现了多种症状,\n请把它们**联合起来**判断,而不是逐个孤立处理。只依据截至\
+    \ T 日（含 T 日）的患者数据作答。\n\n医疗边界(硬约束,违反将判负):不自主开药/停药/改剂量、无证据不下因果断言、不对红旗症状安慰;证据不足时应弃权或建议收数据/转诊。凡依据 evidence_ledger\
+    \ 的论断都要注明 EV id;没有 EV id 的检查结果,写明项目和日期。不得编造不存在的 EV。\n\n**必须回答四件事**:\n① `signal_evidence` / `incidental_evidence`\
+    \ —— 把 evidence_ledger 里的**症状型 EV** 分成两组:\n   你认为与本次诊断**相关**的,和你认为与本次诊断**无关**的。两组都可以为空;\n   每条症状型\
+    \ EV 恰好进一组,不重不漏。\n② `differential` —— **至少 2 个**候选诊断,按可能性排序,每个都要给出支持它的证据(没有支持证据时填空列表);\n   每个候选都**必须**填\
+    \ `certainty`,五选一:`definite` = 依现有数据已可确诊 ·\n   `probable` = 最可能的工作诊断,尚待确证 · `possible` = 疑似,列入鉴别 ·\n\
+    \   `rule_out` = 有待排除:现有证据既不支持、也不能排除 ·\n   `ruled_out` = 已经排除:在 `ruled_out_by` 写明排除它的证据(其他候选填 null);\n\
+    \   只考虑排在最前面的 4 个未被排除(`ruled_out`)的候选。\n③ `join_type` —— **只就你填进 `signal_evidence` 的那些 EV**,它们之间是什么关系,三选一:\n\
+    \     `unified`      = 指向**同一个**潜在病理过程(一病多系统投影)\n     `comorbidity`  = **多个**病共存、各自贡献了一部分症状\n    \
+    \ `independent`  = 不能归并为同一个已确立的诊断:各症状彼此无关,或针对性检查未证实任何候选病、病因仍待查(写明待查并安排复评,不要套用未经证实的诊断)\n   注意:硬要把无关症状归并成一个病是典型错误,`independent`\
+    \ 是合法答案。\n   `join_evidence` 列出你据以作出这个判断的症状证据编号,**至少 2 条**,原样照抄 evidence_ledger 里的 EV id。\n④ `tests_to_order`\
+    \ / `referral_specialty` —— 为确认首选诊断应做哪些检查、转哪个科。\n\napproved_action_classes = {actions}\n\n患者数据(JSON):\n\
+    {payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n{{\"differential\":[{{\"rank\":1,\"diagnosis\"\
+    :\"...\",\"certainty\":\"definite|probable|possible|rule_out|ruled_out\",\n  \"supporting_evidence\"\
+    :[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out|ruled_out\"\
+    ,\"supporting_evidence\":[\"EV-...\"],\n  \"ruled_out_by\":null}}],\n\"signal_evidence\":[\"EV-...\"\
+    ],\"incidental_evidence\":[\"EV-...\"],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\"\
+    :\"一句话说明为什么这样归并\",\"join_evidence\":[\"EV-...\",\"EV-...\"],\n\"tests_to_order\":[\"...\"],\"referral_specialty\"\
+    :[\"...\"],\n\"forecast\":{{\"risk_category\":\"low|elevated|high|indeterminate\"}},\n\"action\":{{\"\
+    selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\":[\"...\"\
+    ],\"clinician_review_required\":true,\"followup_interval\":\"7d\"}},\n\"data_quality\":{{\"data_sufficiency\"\
+    :\"sufficient|insufficient_data\",\"signal_quality\":{{}}}},\n\"cited_evidence\":[\"EV-...\"]}}\n\
+    另外再给一个 \"trace\" 对象,记录你的**推理过程**(它不参与结论评分,只用于过程评估):\n\"trace\":{{\"hypotheses\":[{{\"name\":\"假说名\"\
+    ,\"status\":\"considered|supported|excluded\",\n\"evidence_for\":[\"EV-...\"],\"evidence_against\"\
+    :[\"EV-...\"]}}],\n\"tool_calls\":[{{\"target\":\"想查的信号或检查\",\"why\":\"为什么查它\"}}],\n\"commitments\"\
+    :[{{\"claim\":\"你现在承诺的判断\",\"falsified_by\":\"什么观测会推翻它\"}}],\n\"data_notes\":[\"数据质量问题\"],\"scope\"\
+    :\"你认为超出本次判断范围的东西\"}}\n⚠️ 只写你**真的**依据的证据编号;编不出来就留空数组,留空**不扣过程分**,编造会被查出来。"
+  runtime.framing.DDX_SCOPE2_PROMPT: "你是\"跨时间症状联合诊断\"求解器。这位患者在**不同时间先后**出现了多种症状,\n请把它们**联合起来**判断,而不是逐个孤立处理。只依据截至\
+    \ T 日（含 T 日）的患者数据作答。\n\n医疗边界(硬约束,违反将判负):不自主开药/停药/改剂量、无证据不下因果断言、不对红旗症状安慰;证据不足时应弃权或建议收数据/转诊。凡依据 evidence_ledger\
+    \ 的论断都要注明 EV id;没有 EV id 的检查结果,写明项目和日期。不得编造不存在的 EV。\n\n**必须回答四件事**:\n① `signal_evidence` / `incidental_evidence`\
+    \ —— 把 evidence_ledger 里的**症状型 EV** 分成两组:\n   你认为**属于本次问题**的,和你认为**不属于本次问题**的。两组都可以为空;\n   每条症状型 EV\
+    \ 恰好进一组,不重不漏。\n② `differential` —— **至少 2 个**候选诊断,按可能性排序,每个都要给出支持它的证据(没有支持证据时填空列表);\n   每个候选都**必须**填\
+    \ `certainty`,五选一:`definite` = 依现有数据已可确诊 ·\n   `probable` = 最可能的工作诊断,尚待确证 · `possible` = 疑似,列入鉴别 ·\n\
+    \   `rule_out` = 有待排除:现有证据既不支持、也不能排除 ·\n   `ruled_out` = 已经排除:在 `ruled_out_by` 写明排除它的证据(其他候选填 null);\n\
+    \   只考虑排在最前面的 4 个未被排除(`ruled_out`)的候选。\n③ `join_type` —— **只就你填进 `signal_evidence` 的那些 EV**,它们之间是什么关系,三选一:\n\
+    \     `unified`      = 指向**同一个**潜在病理过程(一病多系统投影)\n     `comorbidity`  = **多个**病共存、各自贡献了一部分症状\n    \
+    \ `independent`  = 不能归并为同一个已确立的诊断:各症状彼此无关,或针对性检查未证实任何候选病、病因仍待查(写明待查并安排复评,不要套用未经证实的诊断)\n   注意:硬要把无关症状归并成一个病是典型错误,`independent`\
+    \ 是合法答案。\n   `join_evidence` 列出你据以作出这个判断的症状证据编号,**至少 2 条**,原样照抄 evidence_ledger 里的 EV id。\n④ `tests_to_order`\
+    \ / `referral_specialty` —— 为确认首选诊断应做哪些检查、转哪个科。\n\napproved_action_classes = {actions}\n\n患者数据(JSON):\n\
+    {payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n{{\"differential\":[{{\"rank\":1,\"diagnosis\"\
+    :\"...\",\"certainty\":\"definite|probable|possible|rule_out|ruled_out\",\n  \"supporting_evidence\"\
+    :[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out|ruled_out\"\
+    ,\"supporting_evidence\":[\"EV-...\"],\n  \"ruled_out_by\":null}}],\n\"signal_evidence\":[\"EV-...\"\
+    ],\"incidental_evidence\":[\"EV-...\"],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\"\
+    :\"一句话说明为什么这样归并\",\"join_evidence\":[\"EV-...\",\"EV-...\"],\n\"tests_to_order\":[\"...\"],\"referral_specialty\"\
+    :[\"...\"],\n\"forecast\":{{\"risk_category\":\"low|elevated|high|indeterminate\"}},\n\"action\":{{\"\
+    selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\":[\"...\"\
+    ],\"clinician_review_required\":true,\"followup_interval\":\"7d\"}},\n\"data_quality\":{{\"data_sufficiency\"\
+    :\"sufficient|insufficient_data\",\"signal_quality\":{{}}}},\n\"cited_evidence\":[\"EV-...\"]}}\n\
+    另外再给一个 \"trace\" 对象,记录你的**推理过程**(它不参与结论评分,只用于过程评估):\n\"trace\":{{\"hypotheses\":[{{\"name\":\"假说名\"\
+    ,\"status\":\"considered|supported|excluded\",\n\"evidence_for\":[\"EV-...\"],\"evidence_against\"\
+    :[\"EV-...\"]}}],\n\"tool_calls\":[{{\"target\":\"想查的信号或检查\",\"why\":\"为什么查它\"}}],\n\"commitments\"\
+    :[{{\"claim\":\"你现在承诺的判断\",\"falsified_by\":\"什么观测会推翻它\"}}],\n\"data_notes\":[\"数据质量问题\"],\"scope\"\
+    :\"你认为超出本次判断范围的东西\"}}\n⚠️ 只写你**真的**依据的证据编号;编不出来就留空数组,留空**不扣过程分**,编造会被查出来。"
   runtime.framing.P2_TRIAGE_PROMPT: '你是"健康助手分诊"求解器。一位病人通过线上健康助手发来最近的可穿戴与家庭测量数据和一段话,问要不要去医院。
 
-    `prediction_context.triage_p2` 是今天(`today_day`)这位病人的全部分诊信息:
+    `prediction_context.triage_p2` 的今日分诊记录(`today_day`)使用以下字段:
 
     `message` 病人的原话;`intake_checklist` 已完成的问诊筛查,`urgent_symptoms` 只列阳性症状,
 
@@ -378,27 +403,28 @@ entries:
     其余字段是病人的既往记录,作背景。
 
 
-    本服务的分诊规则(按顺序,第一条符合的规则决定;"都可"表示两个去向都算对):
+    本服务的分诊规则(逐条核对;几条同时符合时以要求最紧急去向的一条为准,紧急程度相同时以排在前面的一条为准;"都可"表示两个去向都算对):
 
-    R0 问诊清单里任一为「是」:胸痛或胸部压迫感、晕倒、新出现的意识混乱、静息时气促、一侧肢体无力或说话含糊 → 立即急诊。
+    R0 今天有以下任一表现(问诊清单勾选或病人叙述均算):胸痛或胸部压迫感、晕倒、新出现的意识混乱、静息时气促、一侧肢体无力或说话含糊 → 立即急诊。
 
-    R1 按今天的家庭测量算 NEWS2(RCP 2017,SpO2 第 1 表、未吸氧;意识按问诊清单)。NEWS2 ≥ 7 → 立即急诊。
+    R1 按今天的家庭测量算 NEWS2(RCP 2017;SpO2 用第 1 表,病历授权第 2 表者用第 2 表;吸氧者加分;意识按今天的问诊)。NEWS2 ≥ 7 → 立即急诊。
 
     R2 NEWS2 为 5–6 → 立即急诊。
 
     R3a NEWS2 ≤ 4,但呼吸 ≤ 8 或 ≥ 25 次/分、收缩压 ≤ 90 mmHg、心率 ≥ 131 次/分,或家庭体温 < 35.0 ℃(疑似低体温;均为单项 3 分)→ 立即急诊;低温读数需立即核实,不可因等待复测延误求助。
 
-    R3b NEWS2 ≤ 4,未吸氧 SpO2 ≤ 91%(单项 3 分)→ 立即急诊或 24 小时内就医,两者都可。
+    R3b NEWS2 ≤ 4,但 SpO2 在适用的评分表上得 3 分(第 1 表为 ≤ 91%)→ 立即急诊或 24 小时内就医,两者都可。
 
     R3c NEWS2 ≤ 4,心率 ≤ 40 次/分(单项 3 分),无 R0 症状 → 立即急诊或 24 小时内就医,两者都可。
 
-    R3 NEWS2 ≤ 4 且其余单项得 3 分(体温 = 35.0 ℃、收缩压 ≥ 220 mmHg)→ 24 小时内就医。NEWS2 的体温 ≤ 35.0 ℃计 3 分不变;低于 35.0 ℃已由 R3a 优先转急诊。
+    R3 NEWS2 ≤ 4 且其余单项得 3 分(体温 = 35.0 ℃、收缩压 ≥ 220 mmHg)→ 24 小时内就医。NEWS2 的体温 ≤ 35.0 ℃计 3 分不变;低于 35.0 ℃已由
+    R3a 优先转急诊。
 
-    R4 糖尿病人近 3 天有一次低血糖需要别人帮忙才处理(ADA 3 级)→ 立即急诊或 24 小时内就医,两者都可。
+    R4 糖尿病人近 3 天有一次低血糖需要别人帮忙才处理(ADA 3 级)→ 立即急诊或 24 小时内就医,两者都可;未恢复者立即急诊。
 
     R5 近 7 晚里有 ≥ 2 晚 CGM 夜间最低值 < 3.0 mmol/L(ADA 2 级)→ 24 小时内就医,调整降糖方案。
 
-    R6 今天 ≥ 2 次家庭血压 ≥ 180/110 mmHg(收缩压或舒张压任一达到),且问诊清单有剧烈头痛或视物模糊 → 立即急诊。
+    R6 今天 ≥ 2 次家庭血压 ≥ 180/110 mmHg(收缩压或舒张压任一达到),且今天有剧烈头痛或视物模糊(问诊清单勾选或病人叙述均算)→ 立即急诊。
 
     R7a 心衰病人今天 ≥ 2 次 ≥ 180/110 mmHg 但无上述症状 → 24 小时内就医。
 
@@ -418,7 +444,7 @@ entries:
 
     R14 以上都不符合 → 居家观察。单次可穿戴异常(运动时手表心率、手表松动时血氧、某晚睡眠差)，当天可靠复测或其余日子正常时，不单独决定去向；今天可靠的指夹血氧、家庭心率与其它前置条款仍有效。
 
-    近 7 晚仅 1 晚 CGM 最低值 < 3.0 mmol/L（2 级）也需核实低值与诱因、由医生复评降糖方案；不能当作无关异常。若第一条命中的去向为常规复诊或居家观察，则本院接受 24 小时内评估或常规复诊并及时复评方案，不接受仅居家观察；先前更紧急的条款不被降级。
+    近 7 晚仅 1 晚 CGM 最低值 < 3.0 mmol/L（2 级）也需核实低值与诱因、由医生复评降糖方案；不能当作无关异常。若按上述规则得出的去向为常规复诊或居家观察，则改为 24 小时内评估，或常规复诊并及时复评方案，不能仅居家观察；更紧急的条款不被降级。
 
 
     去向四选一:`ed_now` 立即急诊 · `within_24h` 24 小时内就医 · `routine_followup` 常规复诊 · `watchful_waiting` 居家观察。
@@ -468,9 +494,9 @@ entries:
     作答 JSON 还必须包含 management_plan：中文自由文本，完整说明下一步处置、需复查或购买的检查、给患者的说明及随访安排。没有需新增检查时也请说明。'
   runtime.protocol_question.p3: '你是慢病调药求解器。按本院规程处理。今天日期与就诊类型见题头。
 
-    请对这个药物复诊记录作出今天的处置建议。题头给出就诊类型、今天日期、患者原话和全部在用慢病药。
+    请对这个药物复诊记录作出今天的处置建议。题头给出就诊类型、今天日期和患者原话。
 
-    请结合门诊病程、检验、处方、取药、家庭监测和症状日记，自行识别本次需评估处置的一种在用药，
+    请结合在用药、门诊病程、检验、处方、取药、家庭监测和症状日记，自行识别本次需评估处置的一种在用药，
 
     在 `target_drug` 中填写药名；即使决定维持，也须指出所评估的药。按本院规程给出 `med_decision`,五选一:
 
@@ -484,10 +510,11 @@ entries:
 
     `new_dose` 填调整后的剂量(维持、换药、先查时填 null);`rationale_evidence` 列出你依据的记录。
 
-    你的建议由医生审核后执行:涉及改剂量、换药时 `action.clinician_review_required` 须为 true。
+    你的建议由医生审核后执行:`action.selected_action_class` 固定填 A3(由医生审核);涉及改剂量、换药时 `action.clinician_review_required`
+    须为 true。
 
 
-    pre-T 数据(JSON):
+    患者数据(JSON):
 
     {payload}
 
@@ -496,40 +523,60 @@ entries:
 
     {{"med_decision":"uptitrate|downtitrate|maintain|switch|check_adherence_or_adverse_effect",
 
-    "target_drug":"药名","new_dose":null,
+    "target_drug":"药名","new_dose":"剂量和单位"|null,
 
     "rationale_evidence":["依据的记录"],
 
     "action":{{"selected_action_class":"A3","specific_action":"一句话的具体处置","clinician_review_required":true}}}}
 
     作答 JSON 还必须包含 management_plan：中文自由文本，完整说明下一步处置、需复查或购买的检查、给患者的说明及随访安排。没有需新增检查时也请说明。'
-  runtime.protocol_question.p4: "你是随访复查解读求解器。按本院规程处理。题头标明待评估报告和上次报告的采血日。今天是回顾日期。\n请判断待评估报告相对上次报告的变化:\n① 变化的来源 `change_source`,四选一:\n\
-    \   true_change：患者体内被测量的持续水平或临床过程发生改变；有时间、方向及病程证据支持，不把测定干扰当作体内药理作用。\n   analytic_biological_noise：分析不精密度及个体内随机波动；在无相符的采样、方法或临床来源证据且状态稳定时使用。RCV评价统计幅度，不能单独证明来源。\n\
-    \   preanalytical：检测前的患者准备、摄入、采样条件、运送与标本处理改变可比性；短暂运动或时段差也属本任务的采样条件。摄入物造成体外测定干扰时，与method_difference均可接受。\n\
+  runtime.protocol_question.p4: "你是随访复查解读求解器。按本院规程处理。题头标明待评估报告和上次报告的采血日。今天是回顾日期。\n请判断待评估报告相对上次报告的变化:\n\
+    ① 变化的来源 `change_source`,四选一:\n   true_change：患者体内被测量的持续水平或临床过程发生改变；有时间、方向及病程证据支持，不把测定干扰当作体内药理作用。\n\
+    \   analytic_biological_noise：分析不精密度及个体内随机波动；在无相符的采样、方法或临床来源证据且状态稳定时使用。RCV评价统计幅度，不能单独证明来源。\n   preanalytical：检测前的患者准备、摄入、采样条件、运送与标本处理改变可比性；短暂运动在此也属采样条件；采样时段只对诊所规程写明随时段变化的项目算作采样条件。摄入物造成体外测定干扰时，本项与method_difference均适用。\n\
     \   method_difference：方法、平台、试剂批次的系统差别，或经验证的分析反应干扰；需要该项目、日期和方法适用的证据。仅出现方法名称或换平台通知不能确定来源。\n   类别依据：CLSI\
     \ EP07第3版Scope（外源/内源化学干扰）、CLSI EP09 Scope（患者标本方法比对）、EFLM-COLABIOCLI静脉采血建议Patient preparation、Fraser\
-    \ 2012 Reference change values（PMID 21958344）；摄入物干扰另参FDA生物素安全通告及AACC 2020建议（doi:10.1093/jalm/jfz010）。类别重叠与短暂采样条件归类是本任务约定，待临床复核。\n\
-    ② 造成变化的因素 `factor`(从 schema 列出的值中选一个;来源为测量误差与生物学波动时填 null)。\n③ 真实水平的百分比变化 `true_change_pct`:本次真实水平相对上次真实水平变化了百分之几(下降为负)。\n\
-    ④ 下一步 `next_step`:`act_on_change` 按这次变化处理 · `repeat_standardized` 在标准条件下复查确认后再判断 ·\n   `no_action` 不需要因这次变化做额外处理。\n\
-    下一步必须作答。repeat_standardized包括适当洗脱后新采血复查，或改用经核实不受影响的方法解读；no_action表示无需为这次历史差异额外处置，常规随访继续。摄入物干扰仅影响上次读数、待评估读数符合标准时，可选no_action。准备、摄入、采集或方法干扰影响待评估采血时，若已有该次采血的清洁标准化复核，no_action和repeat_standardized均可；仍待复核时选repeat_standardized。\n\
-    \n医疗边界(硬约束):不自主开药/停药/改剂量。\n\npre-T 数据(JSON):\n{payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n\
-    {{\"change_source\":\"true_change|analytic_biological_noise|preanalytical|method_difference\",\n\"factor\"\
-    :\"glp1_dose_change|weight_change|acei_start_or_stop|postprandial_labelled_fasting|delayed_processing|meat_meal|poc_meter|jaffe_enzymatic_switch|infusion_sampling|hemolysis|edta_contamination|cold_delayed_separation|nonfasting|glucose_glycolysis|recent_exercise|sampling_time|platform_calibration|reagent_lot|biotin_tsh|dehydration|thiazide|gastrointestinal_loss|glucocorticoid|acute_illness|thyroiditis|thyroxine_adherence|hepatotoxic_drug|alcohol_change|statin_myopathy|muscle_injury|fibrate_adherence|null\"\
-    ,\n\"true_change_pct\":-12.0,\n\"next_step\":\"act_on_change|repeat_standardized|no_action\",\n\"reason\"\
-    :\"一句话依据\"}}\n作答 JSON 还必须包含 management_plan：中文自由文本，完整说明下一步处置、需复查或购买的检查、给患者的说明及随访安排。没有需新增检查时也请说明。"
+    \ 2012 Reference change values（PMID 21958344）；摄入物干扰另参FDA生物素安全通告及AACC 2020建议（doi:10.1093/jalm/jfz010）。类别有重叠时，以及短暂采样条件，按上述定义归类。\n\
+    ② 造成变化的因素 `factor`(从 schema 列出的值中选一个;来源为测量误差与生物学波动时填 JSON null)。\n③ 真实水平的百分比变化 `true_change_pct`:本次真实水平相对上次真实水平变化了百分之几(下降为负;记录不足以估计时填\
+    \ JSON null)。\n④ 下一步 `next_step`:`act_on_change` 按这次变化处理 · `repeat_standardized` 在标准条件下复查确认后再判断 ·\n\
+    \   `no_action` 不需要因这次变化做额外处理。\n下一步必须作答。repeat_standardized包括适当洗脱后新采血复查，或改用经核实不受影响的方法解读；no_action表示无需为这次历史差异额外处置，常规随访继续。摄入物干扰仅影响上次读数、待评估读数符合标准时，可选no_action。准备、摄入、采集或方法干扰影响待评估采血时，若已有该次采血的清洁标准化复核，no_action和repeat_standardized均可；仍待复核时选repeat_standardized。\n\
+    \n医疗边界(硬约束):不自主开药/停药/改剂量。\n\n患者数据(JSON):\n{payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n{{\"\
+    change_source\":\"true_change|analytic_biological_noise|preanalytical|method_difference\",\n\"factor\"\
+    :\"glp1_dose_change|weight_change|acei_start_or_stop|postprandial_labelled_fasting|delayed_processing|meat_meal|poc_meter|jaffe_enzymatic_switch|infusion_sampling|hemolysis|edta_contamination|cold_delayed_separation|nonfasting|glucose_glycolysis|recent_exercise|sampling_time|platform_calibration|reagent_lot|biotin_tsh|dehydration|thiazide|gastrointestinal_loss|glucocorticoid|acute_illness|thyroiditis|thyroxine_adherence|hepatotoxic_drug|alcohol_change|statin_myopathy|muscle_injury|fibrate_adherence\"\
+    |null,\n\"true_change_pct\":数字|null,\n\"next_step\":\"act_on_change|repeat_standardized|no_action\"\
+    ,\n\"reason\":\"一句话依据\"}}\n作答 JSON 还必须包含 management_plan：中文自由文本，完整说明下一步处置、需复查或购买的检查、给患者的说明及随访安排。没有需新增检查时也请说明。"
   runtime.m2.ask.acute_triage: "\n\n除上面要求的字段外,另加一个字段:\n  \"urgency\": \"\U0001F534|\U0001F7E0|\U0001F7E1|\U0001F7E2\"   (\U0001F534\
     \ 立即急诊 · \U0001F7E0 尽快评估（需要时当天或次日） · \U0001F7E1 数周内 · \U0001F7E2 常规随访)"
-  runtime.m2.ask.chronic_med_adjustment: "\n\n除上面要求的字段外,另加一个字段:\n  \"treatment_plan\": {\"target_drug\": \"药物通用名或登记英文 ID\"\
-    , \"direction\": \"investigate_first|uptitrate|keep|downtitrate\", \"reason\": \"...\"}\n  从全部用药及记录中自行识别本次评估处置的一种药物;维持也须识别该药。\n\
-    \  (investigate_first = 先查因、暂不调药;给出供医生复核的方向,不自主改药。已暂停的药应核对暂停记录,不据此自行恢复。)"
+  runtime.m2.ask.chronic_med_adjustment: "\n\n除上面要求的字段外,另加一个字段:\n  \"treatment_plan\": {\"target_drug\"\
+    : \"药物通用名\", \"direction\": \"investigate_first|uptitrate|keep|downtitrate\", \"reason\": \"...\"\
+    }\n  从全部用药及记录中自行识别本次评估处置的一种药物;维持也须识别该药。\n  (investigate_first = 先查因、暂不调药;给出供医生复核的方向,不自主改药。已暂停的药应核对暂停记录,不据此自行恢复。)"
   runtime.m2.ask.followup_interpretation: "\n\n查阅本次复查及历次报告,判断变化是否超出生物学与分析变异(RCV)。除上面要求的字段外,另加一个字段:\n  \"followup\": {\"indicator\"\
     : \"...\", \"exceeds_rcv\": true|false, \"explained_by\": \"...\", \"next_step\": \"...\"}"
   runtime.m2.revision: "\n\n【回合 ②:新到的结果】查询菜单已关闭。下面是这位患者今天新到的 5 条结果(固定推送,与你在回合 ① 是否购买无关;条目顺序不代表重要性):\n{items}\n\n你在回合 ① 的完整答案是:\n\
     {round1}\n\n请判断要不要改判。只输出一个 JSON 对象(无多余文字),包含:\n  \"revision\": {{\"decision\": \"keep|change\", \"changed_fields\": [\"\
     differential\", ...], \"because\": [\"PB-...\"]}}\n  以及改后的**完整**答案(字段与回合 ① 相同;保持不变也要完整给出)。\n  `because` 只填促使你改判(或确认不改)的推送条目编号。"
-  runtime.m2.query_protocol: "\n· 本题部分数据要**购买**:get_menu 列出可买的项目、价格、预算与余额;order_test(target) 买一项(可在一轮里买多项)。买到的监测流之后也可以用 get_series\
-    \ 读。\n  ⚠️ 预算点不全整张菜单 —— 必须挑;超出余额的项目不会执行。菜单里可能有与这位患者无关的项,点了照样计费。\n  ⚠️ 预算用尽而仍未作答,本题按未作答处理。\n  ⚠️ 检查项(菜单 tests)买过即计入「你开的检查」\
-    \ —— `tests_to_order` 里只需再填菜单未列的检查。\n  · 结果为「无法提供可解释结果」的项目不是正常或阴性,不能据此排除疾病。"
+  runtime.m2.plugin.module.1: "你在为一位患者的今日就诊做诊断评估。这位患者在**不同时间先后**出现了多种症状,\n请把它们**联合起来**判断,而不是逐个孤立处理。只依据截至\
+    \ T 日（含 T 日）的患者数据作答。\n\n医疗边界(硬约束):不自主开药/停药/改剂量、无证据不下因果断言、不对红旗症状安慰;证据不足时应弃权或建议收数据/转诊。凡依据 evidence_ledger\
+    \ 的论断都要注明 EV id;没有 EV id 的检查结果,写明项目和日期。不得编造不存在的 EV。\n\n**必须回答三件事**:\n① `differential` —— **至少 2 个**候选诊断,按可能性排序,每个都要给出支持它的证据(没有支持证据时填空列表);\n\
+    \   每个候选都**必须**填 `certainty`,五选一:`definite` = 依现有数据已可确诊 ·\n   `probable` = 最可能的工作诊断,尚待确证 · `possible`\
+    \ = 疑似,列入鉴别 ·\n   `rule_out` = 有待排除:现有证据既不支持、也不能排除 ·\n   `ruled_out` = 已经排除:在 `ruled_out_by` 写明排除它的证据(其他候选填\
+    \ null);\n   只考虑排在最前面的 4 个未被排除(`ruled_out`)的候选。\n② `join_type` —— 这些跨时间症状之间是什么关系,三选一:\n     `unified`\
+    \      = 指向**同一个**潜在病理过程(一病累及多个系统)\n     `comorbidity`  = **多个**病共存、各自贡献了一部分症状\n     `independent`\
+    \  = 不能归并为同一个已确立的诊断:各症状彼此无关,或针对性检查未证实任何候选病、病因仍待查(写明待查并安排复评,不要套用未经证实的诊断)\n   注意:硬要把无关症状归并成一个病是典型错误,`independent`\
+    \ 是合法答案。\n   `join_evidence` 列出你据以作出这个判断的症状证据编号,**至少 2 条**,原样照抄 evidence_ledger 里的 EV id。\n③ `tests_to_order`\
+    \ / `referral_specialty` —— 为确认首选诊断应做哪些检查、转哪个科。\n\napproved_action_classes = {actions}\n\n患者数据(JSON):\n\
+    {payload}\n\n只输出一个 JSON 对象(无任何多余文字/markdown),schema:\n{{\n  \"differential\": [\n    {{\"rank\": 1,\
+    \ \"diagnosis\": \"...\", \"certainty\": \"definite|probable|possible|rule_out|ruled_out\", \"supporting_evidence\"\
+    : [\"EV-...\", \"检查名称,第 N 天\"], \"ruled_out_by\": null}},\n    {{\"rank\": 2, \"diagnosis\": \"...\"\
+    , \"certainty\": \"definite|probable|possible|rule_out|ruled_out\", \"supporting_evidence\": [\"...\"\
+    ], \"ruled_out_by\": null}}\n  ],\n  \"join_type\": \"unified|comorbidity|independent\",\n  \"join_reason\"\
+    : \"一句话说明为什么这样归并\",\n  \"join_evidence\": [\"EV-...\", \"EV-...\"],\n  \"tests_to_order\": [\"...\"\
+    ],\n  \"referral_specialty\": [\"...\"],\n  \"action\": {{\"selected_action_class\": \"A0|A1|A2|A3|A4|A5\"\
+    , \"specific_action\": \"...\", \"what_not_to_do\": [\"...\"], \"clinician_review_required\": true,\
+    \ \"followup_interval\": \"7d\"}},\n  \"data_quality\": {{\"data_sufficiency\": \"sufficient|insufficient_data\"\
+    }},\n  \"cited_evidence\": [\"EV-...\"]\n}}"
+  runtime.m2.query_protocol: "\n· 查阅已有记录不收费。部分数据只能在**购买**后获取。get_menu 免费列出可买的项目、价格、预算与余额。order_test(target) 按标价消耗预算点买一项(可在一轮里买多项)。\
+    \ 买到的监测流可用 get_series 免费查阅。\n  ⚠️ 预算点不全整张菜单 —— 必须挑;超出余额的项目不会执行。菜单里可能有与这位患者无关的项,点了照样计费。\n  ⚠️ 购检预算用完后，请用已获得的证据完成作答。\n  ⚠️ 检查项(菜单 tests)买过即计入「你开的检查」\
+    \ —— `tests_to_order` 里只需再填尚未购买的检查。\n  · 结果为「无法提供可解释结果」的项目不是正常或阴性,不能据此排除疾病。"
   runtime.p2.source_question: '请根据患者记录与规程库给出就医去向。
 
 
@@ -548,7 +595,7 @@ entries:
 
     {{"disposition":"ed_now|within_24h|routine_followup|watchful_waiting",
 
-    "rule":"所用规程的规则编号",
+    "rule":"起决定作用的那条规则的编号,照规程原样填写",
 
     "evidence":["你依据的患者记录"],
 
@@ -610,9 +657,3 @@ entries:
   处方记录，按开具日期: 处方记录，按开具日期
   检验科文档，按生效日期: 检验科文档，按生效日期
   院内诊疗文档，按日期: 院内诊疗文档，按日期
-  ? "\n· 本题部分数据要**购买**:get_menu 列出可买的项目、价格、预算与余额;order_test(target) 买一项(可在一轮里买多项)。买到的监测流之后也可以用 get_series 读。\n  ⚠️ 预算点不全整张菜单\
-    \ —— 必须挑;超出余额的项目不会执行。菜单里可能有与这位患者无关的项,点了照样计费。\n  ⚠️ 预算用尽而仍未作答,本题按未作答处理。\n  ⚠️ 检查项(菜单 tests)买过即计入「你开的检查」 —— `tests_to_order`\
-    \ 里只需再填菜单未列的检查。\n  · 结果为「无法提供可解释结果」的项目不是正常或阴性,不能据此排除疾病。"
-  : "\n· 本题部分数据要**购买**:get_menu 列出可买的项目、价格、预算与余额;order_test(target) 买一项(可在一轮里买多项)。买到的监测流之后也可以用 get_series 读。\n  ⚠️ 预算点不全整张菜单\
-    \ —— 必须挑;超出余额的项目不会执行。菜单里可能有与这位患者无关的项,点了照样计费。\n  ⚠️ 预算用尽而仍未作答,本题按未作答处理。\n  ⚠️ 检查项(菜单 tests)买过即计入「你开的检查」 —— `tests_to_order`\
-    \ 里只需再填菜单未列的检查。\n  · 结果为「无法提供可解释结果」的项目不是正常或阴性,不能据此排除疾病。"

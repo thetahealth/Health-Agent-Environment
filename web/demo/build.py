@@ -32,9 +32,10 @@ DATA = HERE / "data.json"
 #: `node web/demo/gen_check.mjs` can load it without a browser.
 GEN = HERE / "gen.mjs"
 OUT = HERE / "index.html"
-#: The board shown in the third act (`export_board.py`, from the board readout).
+#: The board shown in the third act (`tools/presentation/make_bench_board.py --write`), and the 1.3.1 board
+#: behind the samples of the second act (`export_board.py`).
+READOUT = HERE.parent.parent / "docs/boards/1.8.0/k1.json"
 BOARD = HERE / "board.json"
-READOUT = HERE.parent.parent / "docs/boards/1.6.0/k1.json"
 #: The package version shown on the page, read as text: Python 3.10 has no TOML reader.
 PYPROJECT = HERE.parent.parent / "pyproject.toml"
 #: English display text for the case's Chinese strings (`translate_en.py`); optional.

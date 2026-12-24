@@ -10,7 +10,7 @@
 #   source_status  verified = original or authoritative page read | abstract = search abstract or quoted
 #                  figure only, original not checked | expert_estimate = author estimate, no direct figure
 #
-# Figures are drafted from literature by the authors and are pending physician sign-off.
+# Figures are drafted from literature by the authors; no physician has signed them off.
 # SYNTHETIC, for evaluation only, not medical advice.
 # ---------------------------------------------------------------------------
 

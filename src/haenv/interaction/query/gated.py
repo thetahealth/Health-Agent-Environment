@@ -54,8 +54,9 @@ def _menu(gc: dict) -> dict:
               "section": "tests" if i.get("is_test") else "signals"} for i in gc.get("menu") or ()]
     budget, spent = float(gc.get("budget") or 0), float(gc.get("spent") or 0)
     return {"budget": budget, "spent": spent, "remaining": round(budget - spent, 2),
-            "purchase_round": gc.get("round"), "max_purchase_rounds": gc.get("max_rounds"), "items": items,
-            **({"unavailable": {target_id(k): runtime_text(v) for k, v in gc["unavailable_results"].items()}} if gc.get("unavailable_results") else {})}
+            "items": items,
+            **({"unavailable": {target_id(k): _rt('runtime.interaction.query.gated._purchase_result.1')
+                                for k in gc["unavailable_results"]}} if gc.get("unavailable_results") else {})}
 
 
 def _order_addresses(menu: list[dict]) -> dict:
@@ -89,14 +90,33 @@ def _purchase_result(receipt, store: RecordStore, gc: dict) -> dict:
     return {"target": shown, "ordered": True, "found": False, "result": _rt('runtime.interaction.query.gated._purchase_result.3')}
 
 
-def _specs(store: RecordStore, gc: dict, can_order: bool) -> list[ToolSpec]:
-    specs = store.specs() + [ToolSpec("get_menu", _rt('runtime.interaction.query.gated._specs.1'),
-                                      _obj({}), lambda: _menu(gc))]
+def purchase_specs(gc: dict, can_order: bool) -> list[ToolSpec]:
+    specs = [ToolSpec("get_menu", _rt('runtime.interaction.query.gated._specs.1'), _obj({}), lambda: _menu(gc))]
     if can_order:
         specs.append(ToolSpec(PURCHASE, _rt('runtime.interaction.query.gated._specs.2'),
                               _obj({"target": {"type": "string", "description": _rt('runtime.interaction.query.gated._specs.3')}}, ("target",)),
                               lambda target: {}))
     return specs
+
+
+def order_query(addresses: dict, target: str) -> dict | None:
+    """The purchase one ordered name stands for; None for a name the menu does not list."""
+    item = addresses.get(target)
+    return {"kind": str(item["kind"]), "target": str(item["target"])} if item else None
+
+
+def not_on_menu(target: str) -> dict:
+    return {"target": target, "ordered": False, "found": False, "result": _rt('runtime.interaction.query.gated.not_on_menu')}
+
+
+def refused(target: str, gc: dict, kind: str = "test"):
+    """The receipt of an order placed when nothing is left to spend."""
+    from haenv.interaction.gated import ToolCall
+    return ToolCall(int(gc.get("round") or 1), kind, target, gc["spent"], revealed=False, grounded=None, truncated=True)
+
+
+def _specs(store: RecordStore, gc: dict, can_order: bool) -> list[ToolSpec]:
+    return store.specs() + purchase_specs(gc, can_order)
 
 
 def _output(solver, payload, st: dict, text: str, usages: list, finish):
@@ -126,10 +146,8 @@ def solve_gated_round(solver, payload):
     from haenv.m2.query import ADAPTER
     from haenv.m2.query import PROTOCOL
     from haenv.interaction.query.solver import QUERY_SYSTEM
-    from haenv.interaction.query.solver import QueryView
     from haenv.interaction.query.solver import UNANSWERED
-    from haenv.interaction.query.solver import protocol_text
-    from haenv.interaction.query.solver import render_question
+    from haenv.interaction.query.solver import render_query
     gc, q = dict(solver.gated_context), solver.query
     T = int(payload.prediction_context["prediction_time_T"])
     store = RecordStore(payload, T, ADAPTER, max_points=q["max_points"])
@@ -137,8 +155,7 @@ def solve_gated_round(solver, payload):
     st = getattr(solver, "_gq", None)
     solver.on_case(ADAPTER, payload)
     if st is None or int(gc.get("round") or 1) == 1:
-        question, pid = render_question(solver, QueryView(payload, ADAPTER, store))
-        question += protocol_text(q, PROTOCOL)
+        question, pid = render_query(solver, payload, store, q, PROTOCOL)
         v = guard.for_prompt().check(question) + guard.for_prompt().check(runtime_text(QUERY_SYSTEM))
         if v:
             raise QueryLeak(v)
@@ -162,11 +179,9 @@ def solve_gated_round(solver, payload):
     if st["answered"] is not None:
         return _output(solver, payload, st, st["answered"], [], None)
     usages, finish = [], None
-    can_order = (int(gc.get("round") or 1) < int(gc.get("max_rounds") or 1)
-                 and gc["spent"] < gc["budget"])
     while True:
         final = tr.rounds_used >= q["max_rounds"] or st["n_calls"] >= q["max_calls"]
-        specs = _specs(store, gc, can_order and not final)
+        specs = _specs(store, gc, True)
         if final:
             st["msgs"].append({"role": "user", "content": runtime_text(FORCE_FINAL)})
         turn: Turn = solver.chat(runtime_text(QUERY_SYSTEM), st["msgs"], specs, "none" if final else "auto")
@@ -200,9 +215,13 @@ def solve_gated_round(solver, payload):
             if (str(c.get("name")) == PURCHASE and PURCHASE in by_name and st["n_calls"] < q["max_calls"]
                     and isinstance(args, dict) and isinstance(args.get("target"), str) and set(args) == {"target"}):
                 st["n_calls"] += 1
-                st["pending"].append({"id": cid, "target": args["target"], "round": tr.rounds_used})
-                continue
-            if st["n_calls"] >= q["max_calls"]:
+                query = order_query(st["order_addresses"], args["target"])
+                if query and gc["spent"] < gc["budget"]:
+                    st["pending"].append({"id": cid, "target": args["target"], "round": tr.rounds_used, "query": query})
+                    continue
+                res, err = ((_purchase_result(refused(query["target"], gc), store, gc), None) if query else
+                            (not_on_menu(args["target"]), "not_on_menu"))
+            elif st["n_calls"] >= q["max_calls"]:
                 res, err = {"error": _rt('runtime.interaction.query.gated.solve_gated_round.1')}, "over_budget"
             else:
                 res, err = call_tool(by_name, c.get("name"), args)
@@ -217,12 +236,7 @@ def solve_gated_round(solver, payload):
                                       res.get("found") if isinstance(res, dict) else None, len(body), _n_rows(res)))
             st["msgs"].append({"role": "tool", "tool_call_id": cid, "name": str(c.get("name")), "content": res})
         if st["pending"]:
-            queries = []
-            for p in st["pending"]:
-                item = st["order_addresses"].get(p["target"])
-                queries.append({"kind": str(item["kind"]), "target": str(item["target"])} if item else
-                               {"kind": "test", "target": p["target"]})
-            text = json.dumps({"queries": queries, "commit": False}, ensure_ascii=False)
+            text = json.dumps({"queries": [p["query"] for p in st["pending"]], "commit": False}, ensure_ascii=False)
             solver._last_query = ({**tr.as_dict(), "pack": "m2", "T": T, "limits": dict(q)}, store)
             return _output(solver, payload, st, text, usages, finish)
     solver._last_query = ({**tr.as_dict(), "pack": "m2", "T": T, "limits": dict(q)}, store)

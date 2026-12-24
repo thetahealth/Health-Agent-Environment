@@ -59,6 +59,10 @@ class P4Adapter(QueryAdapter):
         from haenv.p4.records import clinical_view
         return {**clinical_view(block), **block}
 
+    def printed(self, row):
+        """`clean_followup` repeats the row's own `event` for the gold and is not printed."""
+        return {k: v for k, v in row.items() if k != "clean_followup"}
+
     def extra_specs(self, store):
         from haenv.p4.protocols import supplement
         supplement(store)
@@ -85,7 +89,12 @@ class P4Adapter(QueryAdapter):
         return out
 
     def lab_label(self, block: dict, section: str) -> str:
-        return text_of("p4.lab_label", analyte=block.get("analyte"), name=block.get("name")) if section == "report" else section
+        if section != "report":
+            return section
+        analyte, name = str(block.get("analyte")), render(block.get("name"), current())
+        if analyte.lower() in str(name).lower():
+            return name
+        return text_of("p4.lab_label", analyte=analyte.upper() if len(analyte) <= 3 else analyte, name=name)
 
     def guard_terms(self, vp):
         from haenv.p4.gate import EN_TOKENS

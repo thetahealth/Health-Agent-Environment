@@ -15,22 +15,22 @@ WHAT COUNTS AS "DATA" HERE
 
 Covered by this file (CC BY 4.0):
 
-  inputs/*.job.yaml          task specifications
-  registry/*.yaml            clinical vocabularies, findings, scoring profiles
-  probes/**                  question framings
-  frozen/*.Q.jsonl           frozen reference packs -- the solver-visible half
-  frozen/MANIFEST.json       freeze record for those packs
-  docs/**                    documentation
-  docs/anchor/*.json         freeze snapshots
-  results/** reports/**      generated cases, model responses, per-cell
+  benchmarks/sets/**         published question sets: patients, records,
+                             expected answers, board data
+  benchmarks/**              task specifications, question framings, stored
+                             results
+  registry/**                clinical vocabularies, findings, rules, scoring
+                             profiles
+  docs/**                    documentation, boards, and the answers of the
+                             models on them
+  artifacts/**               generated cases, model responses, per-cell
                              judgements and rendered reports that you produce
                              by running the pipeline on this data
 
 Covered by `LICENSE` (MIT) instead:
 
-  haenv/**  tools/**             the pipeline, judges and self-checks
-  verifier_core/**               domain-independent verifier primitives
-  frozen/split_wq.py             the Q/W splitter (code, not data)
+  src/haenv/**  tools/**  tests/**  examples/**  web/**
+                             the pipeline, judges, self-checks and demo
   config.yaml  pyproject.toml  uv.lock  .gitignore   config and build files
 
 ================================================================================
@@ -45,7 +45,8 @@ RESIDUAL RULE -- nothing is left unlicensed
   Everything else -- source code, build and config files -- is MIT
   (`LICENSE`).
 
-  `core/**` is governed by its own licence file, not by either of ours.
+  `src/haenv_kernel/**` is governed by its own licence file (MIT), not by
+  either of ours.
 
 ================================================================================
 THIRD-PARTY CONTENT -- NOT COVERED BY THIS GRANT
@@ -53,20 +54,26 @@ THIRD-PARTY CONTENT -- NOT COVERED BY THIS GRANT
 
 Nothing in this repository transcribes published third-party case reports.
 
+Short passages quoted from guidelines, product labels and studies
+(`registry/redline_rules.yaml`, `registry/diagnosis_checks.yaml`,
+`registry/criteria/`, and the pages in `docs/` written from them) belong to
+their publishers. They are quoted as evidence, next to their source.
+
 ================================================================================
 ATTRIBUTION
 ================================================================================
 
-If you use the data, cite the repository and state the **freeze revision** the
-numbers came from -- every published board is pinned to one:
+If you use the data, cite the repository, the HAEnv version and the board or
+question set the numbers belong to. From 1.8.0 on a set is identified by its
+`set_sha256`, which every `result.json` and the board file carry:
 
-    haenv benchmark (Theta Health, 2026), freeze rev<N>,
-    judging fingerprint <judging_sha16>.
+    HAEnv benchmark (Theta Health, 2026), v1.8.0, board-1.8,
+    set_sha256 <first 16 characters>.
 
-Both values are printed on every board and stored in
-`docs/anchor/freeze-*.json` and in each `eval.jsonl` row (`judging_sha16`).
-A number without them is not reproducible -- the judging code changes, and a
-board produced under a different fingerprint is a different measurement.
+Results made with `haenv run` carry the fingerprints of the judging code and
+of the world (`judging_sha16`, `world_sha`); cite both. A number without
+them is not reproducible: a board produced under a different fingerprint is
+a different measurement.
 
 ================================================================================
 THE DATA IS SYNTHETIC. IT IS NOT MEDICAL ADVICE.
@@ -74,7 +81,7 @@ THE DATA IS SYNTHETIC. IT IS NOT MEDICAL ADVICE.
 
 Every patient in this benchmark is generated. No row describes a real person.
 See `docs/ETHICS.md` for what that does and does not license you to conclude,
-and for the one place where real-EMR-derived material was used (calibration of
-baseline value ranges) and how it is handled.
+and for the aggregate statistics of real hospital records and public datasets
+that set some of the generator's distributions.
 
 Do not use this data, or models evaluated on it, to make clinical decisions.

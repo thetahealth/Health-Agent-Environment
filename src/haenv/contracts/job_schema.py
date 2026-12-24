@@ -73,6 +73,8 @@ LATENT_REGISTRY: dict[str, tuple[str | None, str]] = {
                          "unified|comorbidity|independent —— spec §6(c) 跨时间联合归因的正解"),
     "ddx_threads":      ("build.HaenvGenerator -> adjudication.ddx.threads",
                          "comorbidity 的病线声明(overlay.THREADS);缺它判据只能扁平字面匹配 → 假阴性"),
+    "ddx_refuted":      ("build.HaenvGenerator -> adjudication.ddx.refuted -> tracks.join_gold_hit",
+                         "names of the disease a negative targeted test did not confirm (m2.confirmation.control_ddx)"),
     "ddx_tests":        ("build.HaenvGenerator -> adjudication.ddx.tests", "应索取的检查(动作侧金标)"),
     # Insufficient-information tier: index time before the first symptom; scores
     # abstention, not diagnosis.

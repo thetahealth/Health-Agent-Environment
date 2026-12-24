@@ -1,6 +1,9 @@
 # Pack 4 follow-up records, patient speech and wording variants.
 entries:
-  p4.protocol.comparison_pair: Compare the assessed draw and the previous draw named in the question, checking the analyte, unit and specimen. Today is the review date. Standardized retests verify the named draws. When dates are not both named, use the latest completed comparable routine report before the assessed draw as the previous report. Use older reports to review the course and pretreatment baseline.
+  p4.protocol.comparison_pair: Compare the assessed draw and the previous draw named in the request, checking
+    the analyte, unit and specimen. Today is the review date. Standardized retests verify the named draws.
+    When dates are not both named, use the latest completed comparable routine report before the assessed
+    draw as the previous report. Use older reports to review the course and pretreatment baseline.
   p4.action.alcohol_increased: increased alcohol intake
   p4.action.alcohol_stopped: stopped drinking alcohol
   p4.alcohol.increased_history: Alcohol intake increased and remained higher for several weeks.
@@ -194,31 +197,29 @@ entries:
     Use when the patient is stable and there is no evidence of a matching sampling, method or clinical
     source. RCV assesses statistical magnitude; it cannot establish the source on its own.'
   p4.contract.preanalytical: 'preanalytical: changes in preparation, intake, collection conditions, transport
-    or specimen handling before testing that affect comparability. Transient exercise and time-of-day
-    differences also count as sampling conditions in this task. When an ingested substance interferes
-    with the assay outside the body, method_difference is also accepted.'
+    or specimen handling before testing that affect comparability. Transient exercise also counts as a sampling condition here, and so does the time of day for an analyte that the clinic''s protocol describes as varying over the day. For an ingested substance that interferes with
+    the assay outside the body, either this label or method_difference fits.'
   p4.contract.method_difference: 'method_difference: systematic differences between methods, platforms
     or reagent lots, or verified interference with the analytical reaction. Evidence must apply to the
     analyte, date and method. A method name or platform-change notice alone cannot establish the source.'
   p4.contract.sources: 'Category sources: CLSI EP07, edition 3, Scope (exogenous/endogenous chemical interference);
-    CLSI EP09 Scope (patient-sample method comparison); EFLM-COLABIOCLI venous blood sampling recommendations,
-    Patient preparation; Fraser 2012, Reference change values (PMID 21958344); for ingested interferents,
-    also the FDA biotin safety communication and AACC 2020 guidance (doi:10.1093/jalm/jfz010). Category
-    overlap and the classification of transient sampling conditions are task conventions pending clinical
-    review.'
+    CLSI EP09 Scope (patient-sample method comparison); EFLM-COLABIOCLI venous blood sampling recommendations, Patient
+    preparation; Fraser 2012, Reference change values (PMID 21958344); for ingested interferents, also the FDA biotin
+    safety communication and AACC 2020 guidance (doi:10.1093/jalm/jfz010). Where categories overlap, and for transient
+    sampling conditions, follow the definitions above.'
   p4.contract.next: The next step is required. repeat_standardized includes a new blood draw after appropriate
     washout, or interpretation using a verified unaffected method. no_action means no additional intervention
     for this historical difference; routine follow-up continues. If ingested interference affected only
-    the previous reading and today's reading is standard, treat it as a distortion of the previous reading;
-    no_action is acceptable. If collection, intake or method interference affected the
-    assessed draw and a clean standardized retest of that draw is documented, both no_action and
-    repeat_standardized are accepted. If verification is still needed, choose repeat_standardized.
+    the previous reading and the assessed reading is standard, treat it as a distortion of the previous
+    reading; no_action is appropriate. If collection, intake or method interference affected the assessed
+    draw and a clean standardized retest of that draw is documented, either no_action or repeat_standardized
+    is appropriate. If verification is still needed, choose repeat_standardized.
   p4.notice.commutable_comparison.2: Patient specimens were tested concurrently under both sets of assay
     conditions. The comparison values apply only to the listed dates, platforms and lots.
   p4.notice.commutable_comparison.3: Parallel patient-sample results are recorded here. Verify the applicable
     analyte and implementation date before interpreting differences between reports.
-  p4.notice.commutable_comparison.4: The comparison used commutable patient specimens. The listed differences
-    apply to the methods and reagent lots in this document and must not be extrapolated to other batches.
+  p4.notice.commutable_comparison.4: The comparison used patient specimens. The listed differences apply
+    to the methods and reagent lots in this document and must not be extrapolated to other batches.
   p4.notice.historical_batches.2: The archived document records the assay system and lot used at the time.
     Check its effective dates separately against the current report.
   p4.notice.historical_batches.3: This is a use record from an earlier batch. The fields retain its platform,

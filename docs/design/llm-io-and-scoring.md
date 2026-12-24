@@ -1,9 +1,8 @@
 # HAEnv LLM input/output and scoring convention
 
-The kernel-track pipeline below describes the legacy task interface. Current four-pack
-query/full-context views, semantic matching and management quality have their contracts in
-[the product specification](../spec/spec.md); their overall score is
-`S = G * D * (1 + Q) / 2`, not a kernel-track aggregate.
+The kernel-track pipeline below describes the legacy task interface. The views, answers and scores
+of the five packs have their contracts in [the product specification](../spec/spec.md); their
+[board score](../spec/spec.md#9-overall-score-and-reporting) is not a kernel-track aggregate.
 
 > Which fields each LLM call in the pipeline must output, and how the evaluator (the kernel's
 > `verifier.py`) folds them into a score.

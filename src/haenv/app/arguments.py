@@ -59,6 +59,10 @@ def parser_for(maintenance: set[str], twin_ops: list[str]) -> argparse.ArgumentP
     ap.add_argument("--models", metavar="A,B",
                     help="run only these models (comma-separated, overrides job.yaml/config.default_models); "
                          "combine with resume to backfill different models in separate batches")
+    ap.add_argument("--answers", type=Path, metavar="FILE",
+                    help="`run` only: score the answers in this JSON Lines file (`id`, `answer`, optional `purchases`) "
+                         "instead of asking a model; the questions without an answer are left out. `--models NAME` "
+                         "names their author in the report (default: the file's name)")
     ap.add_argument("--limit", type=int, metavar="N",
                     help="take only the first N cases (for a small-scale check before running real models)")
     ap.add_argument("--cases", metavar="ID,ID",

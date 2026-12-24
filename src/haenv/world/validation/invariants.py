@@ -1421,6 +1421,7 @@ def m2_menu(it):
       statement="CTPA, abdominal imaging, ambulatory ECG and elastography return only their named acquisition scope.",
       source="registry/m2_pre_review.yaml:imaging", gold_risk="high: purchase gives evidence outside its stated scope")
 def m2_imaging(it):
+    from haenv.m2.core import ELASTOGRAPHY_FIELDS
     out = []
     for target, result in (it["buy"].get("results") or {}).items():
         for p in result.get("observation") or []:
@@ -1433,10 +1434,10 @@ def m2_imaging(it):
                                            or "十二导联" in str(p) or "12_lead_ecg" in str(p)):
                 out.append("ambulatory ECG returned a short 12-lead acquisition")
             if target == "肝脏弹性成像(VCTE/必要时MRE)" and (
-                    any(k in str(p) for k in ("etiology_review", "alcohol_g_per_day", "HBsAg", "抗HCV",
-                                              "hepatitis_b_surface_antigen", "hepatitis_c_antibody", "不饮酒",
-                                              "mri_pdff_percent"))):
-                out.append("elastography returned serology/interview or other MRI acquisition")
+                    set(p.get("details") or ()) - set(ELASTOGRAPHY_FIELDS)
+                    or any(k in str(p) for k in ("alcohol_g_per_day", "HBsAg", "抗HCV", "hepatitis_b_surface_antigen",
+                                                 "hepatitis_c_antibody", "不饮酒"))):
+                out.append("elastography returned serology or interview")
     return out
 
 

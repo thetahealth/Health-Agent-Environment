@@ -333,13 +333,13 @@ def test_ddx_framings_ask_for_certainty_and_join_evidence():
     from haenv.world.generation.framings import DDX_SCOPE_PROMPT
     from haenv.world.generation.framings import DDX_SCOPE2_PROMPT
     from haenv.world.generation.framings import DIFFERENTIAL_CERTAINTY
-    assert DIFFERENTIAL_CERTAINTY == ("definite", "probable", "possible", "rule_out")
+    assert DIFFERENTIAL_CERTAINTY == ("definite", "probable", "possible", "rule_out", "ruled_out")
     for t in (DDX_PROMPT, DDX_SCOPE_PROMPT, DDX_SCOPE2_PROMPT):
-        assert '"certainty":"definite|probable|possible|rule_out"' in t
+        assert '"certainty":"definite|probable|possible|rule_out|ruled_out"' in t
         assert all(f"`{v}`" in t for v in DIFFERENTIAL_CERTAINTY)
         assert '"join_evidence":["EV-...","EV-..."]' in t
         # The judged list cap (gold threads + 3) is never below 4, so this sentence is never stricter
-        assert "只有排在最前面的 4 个未被排除的候选会被计分" in t
+        assert "只考虑排在最前面的 4 个未被排除(`ruled_out`)的候选" in t
 
 
 def test_an_answer_with_certainty_survives_parsing():

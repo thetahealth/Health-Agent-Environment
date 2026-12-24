@@ -142,11 +142,11 @@ def to_fhir(result, days=None, *, tool=None, request_url=None, head=None, patien
         if category:
             out['category'] = [{'coding': [{'system': 'http://terminology.hl7.org/CodeSystem/observation-category',
                                            'code': str(category)}]}]
-        value = (raw.get('valueQuantity') or {}).get('value', raw.get('value'))
+        quantity = raw.get('valueQuantity') or {}
+        value = quantity.get('value', raw.get('value'))
         if isinstance(value, (int, float)) and not isinstance(value, bool):
-            out['valueQuantity'] = {'value': value}
-            if raw.get('unit'):
-                out['valueQuantity']['unit'] = str(raw['unit'])
+            unit = quantity.get('unit') or raw.get('unit') or (head or {}).get('unit')
+            out['valueQuantity'] = {'value': value, **({'unit': str(unit)} if unit else {})}
         elif value is not None:
             out['valueString'] = str(value)
     elif rt in ('MedicationStatement', 'MedicationRequest'):

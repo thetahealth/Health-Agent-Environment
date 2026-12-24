@@ -32,12 +32,17 @@ def _deep_merge(base: dict, over: dict) -> dict:
     return base
 
 
+def _local_config() -> list[Path]:
+    return [] if os.environ.get("HAENV_CONFIG_LOCAL") == "off" else [ROOT / "config.local.yaml"]
+
+
 def load_cfg() -> dict:
     """Merge deployment and experiment layers, then validate the resolved configuration."""
     # Parsed once per process and returned as deep copies (callers mutate them).
     cfg = _cached(ROOT / "config.yaml")
-    local = ROOT / "config.local.yaml"
-    if local.is_file():
+    for local in _local_config():
+        if not local.is_file():
+            continue
         legacy = _cached(local) or {}
         for path in CONCURRENCY_PATHS:
             parent = legacy if len(path) == 1 else legacy.get(path[0], {})
@@ -64,7 +69,7 @@ def config_layers() -> list[dict]:
     """Every file merged into `load_cfg`, in order, with its SHA-256 (`--set` is recorded
     separately, see `settings.record`)."""
     import hashlib
-    paths = [ROOT / "config.yaml", ROOT / "config.local.yaml"]
+    paths = [ROOT / "config.yaml", *_local_config()]
     deploy = deployment_path()
     if deploy is not None:
         paths.append(deploy)
@@ -86,7 +91,7 @@ def value_source(*path: str) -> dict:
 
     source = {"kind": "default", "path": None}
     files = [("config.yaml", ROOT / "config.yaml"),
-             ("config.local.yaml", ROOT / "config.local.yaml"),
+             *(("config.local.yaml", path) for path in _local_config()),
              ("deployment", deployment_path())]
     named = os.environ.get(CONFIG_OVERLAY_ENV, "").strip()
     if named:

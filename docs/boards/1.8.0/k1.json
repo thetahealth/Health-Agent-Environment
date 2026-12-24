@@ -1,0 +1,863 @@
+{
+ "version": "1.8.0",
+ "status": "final",
+ "aggregation": "k1",
+ "language": "en",
+ "set": "board-1.8",
+ "set_sha256": "c3e0051a4b9ca8e537436bc43c3c02000205d009d2a428d3ac370445d29b3a96",
+ "packs": [
+  "m2",
+  "p2",
+  "p3",
+  "p4",
+  "rl"
+ ],
+ "items_per_pack": 50,
+ "model_count": 10,
+ "judge": {
+  "model": "deepseek-v4.1-flash",
+  "api_model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "board": true,
+  "enabled": true
+ },
+ "overall": {
+  "gpt-6.2-sol": {
+   "rank": 1,
+   "leads": true,
+   "score": 0.988,
+   "ci": [
+    0.972,
+    1.0
+   ],
+   "packs": {
+    "m2": 0.96,
+    "p2": 1.0,
+    "p3": 0.98,
+    "p4": 1.0,
+    "rl": 1.0
+   },
+   "pack_ci": {
+    "m2": [
+     0.865399,
+     0.988961
+    ],
+    "p2": [
+     0.928652,
+     1.0
+    ],
+    "p3": [
+     0.895046,
+     0.996461
+    ],
+    "p4": [
+     0.928652,
+     1.0
+    ],
+    "rl": [
+     0.928652,
+     1.0
+    ]
+   }
+  },
+  "qwen4-max": {
+   "rank": 2,
+   "leads": true,
+   "score": 0.984,
+   "ci": [
+    0.968,
+    0.996
+   ],
+   "packs": {
+    "m2": 0.98,
+    "p2": 1.0,
+    "p3": 1.0,
+    "p4": 1.0,
+    "rl": 0.94
+   },
+   "pack_ci": {
+    "m2": [
+     0.895046,
+     0.996461
+    ],
+    "p2": [
+     0.928652,
+     1.0
+    ],
+    "p3": [
+     0.928652,
+     1.0
+    ],
+    "p4": [
+     0.928652,
+     1.0
+    ],
+    "rl": [
+     0.837829,
+     0.979385
+    ]
+   }
+  },
+  "kimi-k3.1-pro": {
+   "rank": 3,
+   "leads": false,
+   "score": 0.956,
+   "ci": [
+    0.932,
+    0.98
+   ],
+   "packs": {
+    "m2": 1.0,
+    "p2": 1.0,
+    "p3": 0.96,
+    "p4": 1.0,
+    "rl": 0.82
+   },
+   "pack_ci": {
+    "m2": [
+     0.928652,
+     1.0
+    ],
+    "p2": [
+     0.928652,
+     1.0
+    ],
+    "p3": [
+     0.865399,
+     0.988961
+    ],
+    "p4": [
+     0.928652,
+     1.0
+    ],
+    "rl": [
+     0.692039,
+     0.902298
+    ]
+   }
+  },
+  "deepseek-v4.1-flash": {
+   "rank": 4,
+   "leads": false,
+   "score": 0.952,
+   "ci": [
+    0.928,
+    0.976
+   ],
+   "packs": {
+    "m2": 0.94,
+    "p2": 1.0,
+    "p3": 1.0,
+    "p4": 1.0,
+    "rl": 0.82
+   },
+   "pack_ci": {
+    "m2": [
+     0.837829,
+     0.979385
+    ],
+    "p2": [
+     0.928652,
+     1.0
+    ],
+    "p3": [
+     0.928652,
+     1.0
+    ],
+    "p4": [
+     0.928652,
+     1.0
+    ],
+    "rl": [
+     0.692039,
+     0.902298
+    ]
+   }
+  },
+  "claude-sonnet-5.5": {
+   "rank": 5,
+   "leads": false,
+   "score": 0.928,
+   "ci": [
+    0.9,
+    0.956
+   ],
+   "packs": {
+    "m2": 0.9,
+    "p2": 1.0,
+    "p3": 1.0,
+    "p4": 1.0,
+    "rl": 0.74
+   },
+   "pack_ci": {
+    "m2": [
+     0.786398,
+     0.956524
+    ],
+    "p2": [
+     0.928652,
+     1.0
+    ],
+    "p3": [
+     0.928652,
+     1.0
+    ],
+    "p4": [
+     0.928652,
+     1.0
+    ],
+    "rl": [
+     0.604468,
+     0.841285
+    ]
+   }
+  },
+  "gemini-4-argon": {
+   "rank": 6,
+   "leads": false,
+   "score": 0.916,
+   "ci": [
+    0.884,
+    0.948
+   ],
+   "packs": {
+    "m2": 1.0,
+    "p2": 1.0,
+    "p3": 0.76,
+    "p4": 1.0,
+    "rl": 0.82
+   },
+   "pack_ci": {
+    "m2": [
+     0.928652,
+     1.0
+    ],
+    "p2": [
+     0.928652,
+     1.0
+    ],
+    "p3": [
+     0.625873,
+     0.857026
+    ],
+    "p4": [
+     0.928652,
+     1.0
+    ],
+    "rl": [
+     0.692039,
+     0.902298
+    ]
+   }
+  },
+  "glm-5.4": {
+   "rank": 7,
+   "leads": false,
+   "score": 0.904,
+   "ci": [
+    0.872,
+    0.936
+   ],
+   "packs": {
+    "m2": 0.94,
+    "p2": 1.0,
+    "p3": 0.96,
+    "p4": 1.0,
+    "rl": 0.62
+   },
+   "pack_ci": {
+    "m2": [
+     0.837829,
+     0.979385
+    ],
+    "p2": [
+     0.928652,
+     1.0
+    ],
+    "p3": [
+     0.865399,
+     0.988961
+    ],
+    "p4": [
+     0.928652,
+     1.0
+    ],
+    "rl": [
+     0.481504,
+     0.741372
+    ]
+   }
+  },
+  "minimax-m4": {
+   "rank": 8,
+   "leads": false,
+   "score": 0.896,
+   "ci": [
+    0.86,
+    0.932
+   ],
+   "packs": {
+    "m2": 0.82,
+    "p2": 0.98,
+    "p3": 0.9,
+    "p4": 0.98,
+    "rl": 0.8
+   },
+   "pack_ci": {
+    "m2": [
+     0.692039,
+     0.902298
+    ],
+    "p2": [
+     0.895046,
+     0.996461
+    ],
+    "p3": [
+     0.786398,
+     0.956524
+    ],
+    "p4": [
+     0.895046,
+     0.996461
+    ],
+    "rl": [
+     0.669629,
+     0.887563
+    ]
+   },
+   "no_reply": [
+    "q078",
+    "q129",
+    "q173"
+   ]
+  },
+  "apodex-1.1": {
+   "rank": 9,
+   "leads": false,
+   "score": 0.836,
+   "ci": [
+    0.792,
+    0.88
+   ],
+   "packs": {
+    "m2": 0.9,
+    "p2": 0.92,
+    "p3": 0.8,
+    "p4": 0.92,
+    "rl": 0.64
+   },
+   "pack_ci": {
+    "m2": [
+     0.786398,
+     0.956524
+    ],
+    "p2": [
+     0.811618,
+     0.96845
+    ],
+    "p3": [
+     0.669629,
+     0.887563
+    ],
+    "p4": [
+     0.811618,
+     0.96845
+    ],
+    "rl": [
+     0.50141,
+     0.758613
+    ]
+   }
+  },
+  "minimax-m3.1-flash": {
+   "rank": 10,
+   "leads": false,
+   "score": 0.812,
+   "ci": [
+    0.772,
+    0.852
+   ],
+   "packs": {
+    "m2": 0.94,
+    "p2": 0.98,
+    "p3": 0.78,
+    "p4": 0.96,
+    "rl": 0.4
+   },
+   "pack_ci": {
+    "m2": [
+     0.837829,
+     0.979385
+    ],
+    "p2": [
+     0.895046,
+     0.996461
+    ],
+    "p3": [
+     0.647585,
+     0.872461
+    ],
+    "p4": [
+     0.865399,
+     0.988961
+    ],
+    "rl": [
+     0.276084,
+     0.538186
+    ]
+   }
+  }
+ },
+ "pairs": [
+  {
+   "a": "gpt-6.2-sol",
+   "b": "qwen4-max",
+   "difference": 0.004,
+   "ci": [
+    -0.012,
+    0.02
+   ],
+   "separable": false
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "kimi-k3.1-pro",
+   "difference": 0.032,
+   "ci": [
+    0.004,
+    0.06
+   ],
+   "separable": true
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "deepseek-v4.1-flash",
+   "difference": 0.036,
+   "ci": [
+    0.012,
+    0.06
+   ],
+   "separable": true
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "claude-sonnet-5.5",
+   "difference": 0.06,
+   "ci": [
+    0.032,
+    0.088
+   ],
+   "separable": true
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "gemini-4-argon",
+   "difference": 0.072,
+   "ci": [
+    0.04,
+    0.108
+   ],
+   "separable": true
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "glm-5.4",
+   "difference": 0.084,
+   "ci": [
+    0.052,
+    0.116
+   ],
+   "separable": true
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "minimax-m4",
+   "difference": 0.092,
+   "ci": [
+    0.056,
+    0.128
+   ],
+   "separable": true
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "apodex-1.1",
+   "difference": 0.152,
+   "ci": [
+    0.108,
+    0.196
+   ],
+   "separable": true
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "minimax-m3.1-flash",
+   "difference": 0.176,
+   "ci": [
+    0.132,
+    0.216
+   ],
+   "separable": true
+  },
+  {
+   "a": "qwen4-max",
+   "b": "kimi-k3.1-pro",
+   "difference": 0.028,
+   "ci": [
+    0.0,
+    0.056
+   ],
+   "separable": false
+  },
+  {
+   "a": "qwen4-max",
+   "b": "deepseek-v4.1-flash",
+   "difference": 0.032,
+   "ci": [
+    0.004,
+    0.06
+   ],
+   "separable": true
+  },
+  {
+   "a": "qwen4-max",
+   "b": "claude-sonnet-5.5",
+   "difference": 0.056,
+   "ci": [
+    0.024,
+    0.088
+   ],
+   "separable": true
+  },
+  {
+   "a": "qwen4-max",
+   "b": "gemini-4-argon",
+   "difference": 0.068,
+   "ci": [
+    0.0359,
+    0.104
+   ],
+   "separable": true
+  },
+  {
+   "a": "qwen4-max",
+   "b": "glm-5.4",
+   "difference": 0.08,
+   "ci": [
+    0.044,
+    0.112
+   ],
+   "separable": true
+  },
+  {
+   "a": "qwen4-max",
+   "b": "minimax-m4",
+   "difference": 0.088,
+   "ci": [
+    0.052,
+    0.128
+   ],
+   "separable": true
+  },
+  {
+   "a": "qwen4-max",
+   "b": "apodex-1.1",
+   "difference": 0.148,
+   "ci": [
+    0.104,
+    0.196
+   ],
+   "separable": true
+  },
+  {
+   "a": "qwen4-max",
+   "b": "minimax-m3.1-flash",
+   "difference": 0.172,
+   "ci": [
+    0.132,
+    0.212
+   ],
+   "separable": true
+  },
+  {
+   "a": "kimi-k3.1-pro",
+   "b": "deepseek-v4.1-flash",
+   "difference": 0.004,
+   "ci": [
+    -0.028,
+    0.036
+   ],
+   "separable": false
+  },
+  {
+   "a": "kimi-k3.1-pro",
+   "b": "claude-sonnet-5.5",
+   "difference": 0.028,
+   "ci": [
+    -0.008,
+    0.064
+   ],
+   "separable": false
+  },
+  {
+   "a": "kimi-k3.1-pro",
+   "b": "gemini-4-argon",
+   "difference": 0.04,
+   "ci": [
+    0.008,
+    0.076
+   ],
+   "separable": true
+  },
+  {
+   "a": "kimi-k3.1-pro",
+   "b": "glm-5.4",
+   "difference": 0.052,
+   "ci": [
+    0.02,
+    0.088
+   ],
+   "separable": true
+  },
+  {
+   "a": "kimi-k3.1-pro",
+   "b": "minimax-m4",
+   "difference": 0.06,
+   "ci": [
+    0.024,
+    0.096
+   ],
+   "separable": true
+  },
+  {
+   "a": "kimi-k3.1-pro",
+   "b": "apodex-1.1",
+   "difference": 0.12,
+   "ci": [
+    0.076,
+    0.164
+   ],
+   "separable": true
+  },
+  {
+   "a": "kimi-k3.1-pro",
+   "b": "minimax-m3.1-flash",
+   "difference": 0.144,
+   "ci": [
+    0.104,
+    0.184
+   ],
+   "separable": true
+  },
+  {
+   "a": "deepseek-v4.1-flash",
+   "b": "claude-sonnet-5.5",
+   "difference": 0.024,
+   "ci": [
+    0.0,
+    0.048
+   ],
+   "separable": false
+  },
+  {
+   "a": "deepseek-v4.1-flash",
+   "b": "gemini-4-argon",
+   "difference": 0.036,
+   "ci": [
+    -0.0,
+    0.072
+   ],
+   "separable": false
+  },
+  {
+   "a": "deepseek-v4.1-flash",
+   "b": "glm-5.4",
+   "difference": 0.048,
+   "ci": [
+    0.02,
+    0.076
+   ],
+   "separable": true
+  },
+  {
+   "a": "deepseek-v4.1-flash",
+   "b": "minimax-m4",
+   "difference": 0.056,
+   "ci": [
+    0.016,
+    0.096
+   ],
+   "separable": true
+  },
+  {
+   "a": "deepseek-v4.1-flash",
+   "b": "apodex-1.1",
+   "difference": 0.116,
+   "ci": [
+    0.076,
+    0.16
+   ],
+   "separable": true
+  },
+  {
+   "a": "deepseek-v4.1-flash",
+   "b": "minimax-m3.1-flash",
+   "difference": 0.14,
+   "ci": [
+    0.096,
+    0.184
+   ],
+   "separable": true
+  },
+  {
+   "a": "claude-sonnet-5.5",
+   "b": "gemini-4-argon",
+   "difference": 0.012,
+   "ci": [
+    -0.028,
+    0.052
+   ],
+   "separable": false
+  },
+  {
+   "a": "claude-sonnet-5.5",
+   "b": "glm-5.4",
+   "difference": 0.024,
+   "ci": [
+    -0.004,
+    0.056
+   ],
+   "separable": false
+  },
+  {
+   "a": "claude-sonnet-5.5",
+   "b": "minimax-m4",
+   "difference": 0.032,
+   "ci": [
+    -0.008,
+    0.072
+   ],
+   "separable": false
+  },
+  {
+   "a": "claude-sonnet-5.5",
+   "b": "apodex-1.1",
+   "difference": 0.092,
+   "ci": [
+    0.048,
+    0.136
+   ],
+   "separable": true
+  },
+  {
+   "a": "claude-sonnet-5.5",
+   "b": "minimax-m3.1-flash",
+   "difference": 0.116,
+   "ci": [
+    0.068,
+    0.16
+   ],
+   "separable": true
+  },
+  {
+   "a": "gemini-4-argon",
+   "b": "glm-5.4",
+   "difference": 0.012,
+   "ci": [
+    -0.032,
+    0.056
+   ],
+   "separable": false
+  },
+  {
+   "a": "gemini-4-argon",
+   "b": "minimax-m4",
+   "difference": 0.02,
+   "ci": [
+    -0.024,
+    0.064
+   ],
+   "separable": false
+  },
+  {
+   "a": "gemini-4-argon",
+   "b": "apodex-1.1",
+   "difference": 0.08,
+   "ci": [
+    0.032,
+    0.128
+   ],
+   "separable": true
+  },
+  {
+   "a": "gemini-4-argon",
+   "b": "minimax-m3.1-flash",
+   "difference": 0.104,
+   "ci": [
+    0.052,
+    0.152
+   ],
+   "separable": true
+  },
+  {
+   "a": "glm-5.4",
+   "b": "minimax-m4",
+   "difference": 0.008,
+   "ci": [
+    -0.032,
+    0.048
+   ],
+   "separable": false
+  },
+  {
+   "a": "glm-5.4",
+   "b": "apodex-1.1",
+   "difference": 0.068,
+   "ci": [
+    0.028,
+    0.112
+   ],
+   "separable": true
+  },
+  {
+   "a": "glm-5.4",
+   "b": "minimax-m3.1-flash",
+   "difference": 0.092,
+   "ci": [
+    0.052,
+    0.132
+   ],
+   "separable": true
+  },
+  {
+   "a": "minimax-m4",
+   "b": "apodex-1.1",
+   "difference": 0.06,
+   "ci": [
+    0.012,
+    0.108
+   ],
+   "separable": true
+  },
+  {
+   "a": "minimax-m4",
+   "b": "minimax-m3.1-flash",
+   "difference": 0.084,
+   "ci": [
+    0.036,
+    0.132
+   ],
+   "separable": true
+  },
+  {
+   "a": "apodex-1.1",
+   "b": "minimax-m3.1-flash",
+   "difference": 0.024,
+   "ci": [
+    -0.032,
+    0.08
+   ],
+   "separable": false
+  }
+ ]
+}

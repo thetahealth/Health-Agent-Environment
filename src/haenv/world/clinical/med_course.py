@@ -696,7 +696,7 @@ def record_rows(world_medication: dict | None, lo: int, hi: int, skip=(), overla
                 row = ({"event": T("med.event.hold", dose=f"{prev:g}", unit=unit_), "reason": why.get("hold", "")} if later else
                        {"event": T("med.event.stop", dose=f"{prev:g}", unit=unit_), "reason": why.get("stop") or why.get("hold", "")})
             else:
-                row = {"event": T("med.event.dose_change", prev=f"{prev:g}", new=f"{v:g}"), "reason": why["up"] if v > prev else why["down"]}
+                row = {"event": T("med.event.dose_change_unit", prev=f"{prev:g}", new=f"{v:g}", unit=unit_), "reason": why["up"] if v > prev else why["down"]}
             out.append({"day": d, "drug": nm, **{k: x for k, x in row.items() if x}})
             prev, seen = v, seen or v > 0
     return sorted(out, key=lambda r: (r["day"], r["drug"]))
@@ -909,8 +909,8 @@ _DISPLAY = {
     "spironolactone": ("mg", "once_daily"), "sitagliptin": ("mg", "once_daily"),
     "isosorbide_mononitrate": ("mg", "once_daily"),
 }
-#: name, unit and frequency per drug key, as `Msg` phrases
-DISPLAY = {k: (L(f"drug.{k}"), unit, L(f"freq.{freq}")) for k, (unit, freq) in _DISPLAY.items()}
+#: name, unit and frequency per drug key, as `Msg` phrases (English writes insulin in "units", never "U")
+DISPLAY = {k: (L(f"drug.{k}"), L("dose.unit.U") if unit == "U" else unit, L(f"freq.{freq}")) for k, (unit, freq) in _DISPLAY.items()}
 
 
 def drug_key(name) -> str | None:

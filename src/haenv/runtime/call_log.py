@@ -136,6 +136,8 @@ def note_call(model: str, backend: str, resp: dict | None) -> None:
         e["echo_status"] = "absent:no_response_object"
         return
     ech = response_echo(resp)
+    from haenv.runtime.completion import redact_response_keys
+    ech = redact_response_keys(ech)
     measured = {k: v for k, v in ech.items() if v != "absent"}
     e["echo_status"] = "measured" if measured else "absent:provider_returned_none"
     if measured:

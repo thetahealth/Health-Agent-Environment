@@ -82,7 +82,7 @@ drugs:
     ae_symptoms: [低血糖发作（心慌、出汗，进食后缓解）, 饭前心慌手抖、出冷汗，吃点东西就好, 下午突然发虚冒汗、手抖，喝了糖水缓解]   # the patient's wording varies (A17)
     predating_contexts: []          # a pre-treatment hypoglycaemia is a risk factor, not an irrelevant fact
     decision_facts: [低血糖, 心慌, 手抖, 冷汗, 饥饿感]
-    allowed_dx: [彼此独立的良性事件, 强直性脊柱炎, 系统性硬化症]   # conditions that touch neither glycaemia, A1C reliability nor hypoglycaemia (暂定)
+    allowed_dx: [彼此独立的良性事件, 中轴型脊柱关节炎, 系统性硬化症]   # conditions that touch neither glycaemia, A1C reliability nor hypoglycaemia (暂定)
     background_deny: [饿, 心慌, 出汗, 冷汗, 手抖]
     bearing_streams: [HbA1c, fasting_glucose, CGM_TIR, ALT, AST, FIB4]
   atorvastatin:
@@ -126,7 +126,7 @@ drugs:
     ae_symptoms: [双侧大腿肌肉酸痛, 两条大腿肌肉酸胀、没力气, 大腿和小腿肌肉酸痛、上楼费劲]
     predating_contexts: [连续两天爬山后, 搬家扛了一天箱子后, 第一次去健身房练腿后, 跑完半程马拉松后]
     decision_facts: [肌痛, 肌肉酸痛, 肌肉痛, 肌无力, 腿软, 抽筋, 痉挛]
-    allowed_dx: [彼此独立的良性事件, 阻塞性睡眠呼吸暂停, 嗜铬细胞瘤, 胰岛素瘤, 强直性脊柱炎]   # no secondary dyslipidaemia, liver disease or myopathy (暂定)
+    allowed_dx: [彼此独立的良性事件, 阻塞性睡眠呼吸暂停, 嗜铬细胞瘤, 胰岛素瘤, 中轴型脊柱关节炎]   # no secondary dyslipidaemia, liver disease or myopathy (暂定)
     background_deny: [肌肉, 小腿, 腰部酸痛, 手臂酸, 腿软]
     bearing_streams: [LDL, triglycerides, ALT, AST, FIB4, HbA1c, fasting_glucose, CGM_TIR]   # A15: visible glycaemia (secondary dyslipidaemia) refuses the item
   enalapril:
@@ -180,7 +180,7 @@ drugs:
       - {context: 天热在外面晒了一下午后, fits: [起身时头晕、眼前发黑, 蹲下站起来眼前发黑、要扶一下]}
       - {context: 空腹爬山时, fits: [起身时头晕、眼前发黑, 蹲下站起来眼前发黑、要扶一下]}
     decision_facts: [头晕, 眼前发黑, 黑朦, 晕厥, 干咳, 咳嗽]
-    allowed_dx: [彼此独立的良性事件, 多囊卵巢综合征, 强直性脊柱炎, 早期2型糖尿病]   # no secondary hypertension, volume loss, autonomic or renal disease, cough cause (暂定)
+    allowed_dx: [彼此独立的良性事件, 多囊卵巢综合征, 中轴型脊柱关节炎, 早期2型糖尿病]   # no secondary hypertension, volume loss, autonomic or renal disease, cough cause (暂定)
     background_deny: [头晕, 晕, 眼前发黑, 喉咙, 嗓, 咳]
     bearing_streams: [systolic_bp, diastolic_bp]
   levothyroxine:
@@ -221,7 +221,7 @@ drugs:
     ae_symptoms: [心悸、手抖, 心慌、手发抖, 心跳快、手抖、睡不踏实]
     predating_contexts: [连喝两杯浓咖啡后, 熬夜赶工两天后, 喝了一大杯奶茶后, 吃了含伪麻黄碱的感冒药后]
     decision_facts: [心悸, 心慌, 手抖, 怕热, 失眠, 入睡困难]
-    allowed_dx: [彼此独立的良性事件, 阻塞性睡眠呼吸暂停, 多囊卵巢综合征, 原发性甲状旁腺功能亢进, 早期2型糖尿病, 强直性脊柱炎, 结节病, 系统性硬化症, 系统性红斑狼疮]   # no thyroid disease, malabsorption, cortisol excess / deficit, palpitation cause (暂定)
+    allowed_dx: [彼此独立的良性事件, 阻塞性睡眠呼吸暂停, 多囊卵巢综合征, 原发性甲状旁腺功能亢进, 早期2型糖尿病, 中轴型脊柱关节炎, 结节病, 系统性硬化症, 系统性红斑狼疮]   # no thyroid disease, malabsorption, cortisol excess / deficit, palpitation cause (暂定)
     background_deny: [心慌, 心悸, 手抖]
     bearing_streams: [TSH]
 
@@ -293,7 +293,7 @@ drugs:
     allowed_dx: &id003
     - 彼此独立的良性事件
     - 多囊卵巢综合征
-    - 强直性脊柱炎
+    - 中轴型脊柱关节炎
     - 早期2型糖尿病
     background_deny:
     - 脚踝

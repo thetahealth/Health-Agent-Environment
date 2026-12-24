@@ -167,7 +167,7 @@ def build(n: int = PS.DEFAULT_N, seed: str = PS.PUBLIC_SEED, window_extra: int =
         "# SYNTHETIC data, evaluation only, not medical advice.",
     ]
     body = {"job_id": "p3-meds", "pack": PS.header(n, seed), "task_type": "joint_dx", "multiround": False, "include_baseline": False,
-            "models": [], "sample_cases": 5, "report": "eval-p3-meds.md", "gated": False, "probe_id": "p3.meds",
+            "models": [], "sample_cases": 5, "report": "eval-p3-meds.md", "gated": False, "side_questions": False, "probe_id": "p3.meds",
             "plugins": {"judges": ["haenv.p3"]},
             "_provenance": {"generator": 'tools/generation/p3_gen_job.py', "source_job": 'benchmarks/inputs/ddx-workup.job.yaml',
                             "source_sha16": hashlib.sha256(SRC.read_bytes()).hexdigest()[:16],

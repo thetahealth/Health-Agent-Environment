@@ -9,7 +9,7 @@ SYNTHETIC data, evaluation only, not medical advice.
 """
 from __future__ import annotations
 
-from haenv.i18n.text import L, text_of
+from haenv.i18n.text import L, is_text, text_of
 from haenv.interaction.query.adapter import KeyLookup
 from haenv.interaction.query.adapter import QueryAdapter
 from haenv.interaction.query.adapter import register
@@ -22,6 +22,10 @@ class P3Adapter(QueryAdapter):
         """Compatibility view for existing record invariants; never served by a tool."""
         from haenv.p3.emr import clinical_view
         return {**clinical_view(block), **block}
+
+    def printed(self, row):
+        """A follow-up visit has no onset of its own (its complaint's first day is in the note)."""
+        return {k: v for k, v in row.items() if k != "onset_day" or not is_text(row.get("symptom"), "p3.emr.complaint.revisit")}
 
     def header(self, block):
         if "current_medications" in block:

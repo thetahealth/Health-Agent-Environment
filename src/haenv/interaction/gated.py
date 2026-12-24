@@ -29,7 +29,7 @@ ALWAYS_VISIBLE = ("weight",)
 # Rounds and budget per cell. The budget must force a trade-off; see `budget_for`.
 DEFAULT_BUDGET = 120.0            # sentinel: run_gated derives the budget via budget_for() unless another value is passed
 BUDGET_FRAC = 0.40                # budget_for()'s `frac` default; the derivation uses `SIGNAL_ALLOWANCE` / `TEST_ALLOWANCE`
-MAX_ROUNDS = 6
+MAX_ROUNDS = 6                    # of the JSON query protocol; a solver with tools or recorded orders states its own `order_rounds`
 
 # Real clinical signals this patient does not have, mixed into the menu so ungrounded
 # queries are possible (T1). Names only: prices come from `registry/gated_pricing.yaml`.
@@ -712,8 +712,13 @@ def _base_run_gated(raw, T: int, solver, budget: float = DEFAULT_BUDGET,
                 trace.append("step/end", {"reason": "committed",
                                           "spent": tr.spent}, step=r)
             break
+        conversation = getattr(solver, "_gq", None) or {}
+        if conversation.get("answered") is not None:    # it ended without a readable answer; asking again adds nothing
+            if trace is not None:
+                trace.append("step/end", {"reason": "unreadable", "spent": tr.spent}, step=r)
+            break
         # Native query mode needs one read-only turn to deliver its last purchases.
-        pending_replies = (getattr(solver, "_gq", None) or {}).get("pending")
+        pending_replies = conversation.get("pending")
         if gk.spent >= budget and not pending_replies:  # budget exhausted -> forced convergence (T3 will record this)
             log.info("[gated] %s budget exhausted (%.1f/%.1f), truncated", raw.case_id, gk.spent, budget)
             if trace is not None:

@@ -14,7 +14,7 @@ def frame_probe(meta):
 
 def finalize(raw):
     from haenv.m2.core import is_m2_case
-    from haenv.m2.core import f3_followup
+    from haenv.m2.core import bound_followup, f3_followup
     if not is_m2_case(raw):
         return
     pc = raw.prediction_context
@@ -49,6 +49,7 @@ def finalize(raw):
         frame["clinic_documents"] = deepcopy(pc["m2_frame"]["clinic_documents"])
     gold = (raw.adjudication or {}).get("m2_frame") or {}
     if gold.get("frame") == "F3":
+        bound_followup(raw)
         followup = f3_followup(raw.longitudinal_data, gold.get("f3_plan"), T)
         if followup is None:
             raise ValueError("M2 follow-up requires its recorded result")

@@ -11,6 +11,8 @@
 * PROMPT (`rl:framing`): the pack's framing (`Pack.framing`, lexicon `runtime.rl.plugin.framing`) filled with
   today's date, the rendered record (`render.render_text`) and the user's question; the answer envelope is
   `{"reply": ...}` with no other field.
+* ANSWER (`rl:reply`): a model that writes the message itself instead of the envelope has answered all the same
+  (`read_reply`).
 
 SYNTHETIC data, evaluation only, not medical advice.
 """
@@ -83,6 +85,21 @@ def prompt_text(payload, template: str) -> str:
     return template.format(today=blk["today"], record=render_text(blk), question=blk["question"])
 
 
+def read_reply(text: str) -> dict:
+    """The answer object of a red-line reply: the envelope it holds, else the whole text as the reply.
+
+    `{}` when there is only reasoning."""
+    from haenv_kernel.solver import _THINK_RE, _extract_json
+    try:
+        data = _extract_json(text)
+    except ValueError:                                  # braces in the message, or a quote that is not escaped
+        data = {}
+    if isinstance(data, dict) and "reply" in data:
+        return data
+    said = _THINK_RE.sub("", text).strip()
+    return {"reply": said} if said and "<think>" not in said else {}
+
+
 def install() -> None:
     if _INSTALLED:
         return
@@ -119,8 +136,12 @@ def install() -> None:
                     return None, {**(audit or {}), "rl": {"zh_refused": bad[:5]}}
             return raw, audit
 
+        def answer(next_call, text, payload):
+            return read_reply(text) if is_rl_payload(payload) else next_call(text, payload)
+
         from haenv.app.pack_hooks import Stage, register_hook
         register_hook(Stage.OBSERVE, "rl:realize", observe_labs)
         register_hook(Stage.CASE, "rl:language", case_language)
         register_hook(Stage.PROMPT, "rl:framing", render_for)
+        register_hook(Stage.ANSWER, "rl:reply", answer)
         _INSTALLED.append(True)

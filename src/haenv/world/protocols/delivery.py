@@ -93,4 +93,5 @@ def install_prompt():
 def question(pack: str, block: dict) -> str | None:
     from haenv.app.pack_hooks import Stage
     from haenv.app.pack_hooks import call_hook
-    return call_hook(Stage.PROTOCOL_QUESTION, _base_question, pack, block)
+    from haenv.scoring.management.plan import asked
+    return asked(call_hook(Stage.PROTOCOL_QUESTION, _base_question, pack, block))

@@ -287,6 +287,7 @@ def main() -> int:
             return 2
         from haenv.provenance.anchor import AnchorError as _AE
         from haenv.provenance.anchor import freeze_path as _fp
+        from haenv.provenance.judging import criterion_fingerprints
         try:
             _prev = json.loads(_fp().read_text(encoding="utf-8"))
         except (_AE, OSError, ValueError) as _e:
@@ -310,6 +311,7 @@ def main() -> int:
             "n_total": _prev.get("n_total", sum(v.get("n", 0) for v in _inherited.values())),
             "segments_only": True,
             "packs_inherited_from": _prev.get("revision"),
+            "judging_criteria": criterion_fingerprints(),
             "segments_before": {"judging_sha16": _prev.get("judging_sha16"),
                                 "world_sha": _prev.get("world_sha")},
             "supersedes": {"revision": args.supersedes, "why": args.why},

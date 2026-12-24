@@ -126,7 +126,7 @@ def test_http_200_error_is_costed_before_answer_retry(tmp_path, monkeypatch):
     s, ledger = bound(tmp_path)
     monkeypatch.setattr(ev.OpenAICompatSolver, "_post_wire", lambda *a:
                         {"usage": {"cost": .001}, "error": {"message": "bad"}})
-    with pytest.raises(RuntimeError, match="error body"):
+    with pytest.raises(RuntimeError, match="^bad$"):
         s._post("q")
     assert ledger.snapshot()["settled_usd"] == "0.001"
     assert len(list((tmp_path / "receipts").glob("*.json"))) == 1

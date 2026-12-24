@@ -120,7 +120,7 @@ def is_publishable(job: str) -> bool | None:
 
 
 def review_pending_conditions() -> list[str]:
-    """Conditions whose clinical content is not yet reviewed
+    """Conditions whose facts are not yet checked against published sources
     (`clinical_review: pending` in `conditions_unified.yaml`), computed live from the field.
     """
     from haenv.resources.yamlcache import load_yaml as _cached
@@ -193,10 +193,9 @@ def literature_evidence() -> dict[str, dict[str, Any]]:
 
 
 def review_counts_in(cases) -> dict:
-    """Scoped literature facts and physician-pending adoption are separate axes.
+    """Conditions with facts checked against the literature, and conditions with facts still to check.
 
-    A condition may appear in both lists: the evidence covers only its declared
-    scope, while urgency, differential or population adoption still await a doctor.
+    A condition may appear in both lists: the evidence covers only its declared scope.
     """
     provenance = literature_evidence()
     ids = [case_spec_id(row) for row in cases]
@@ -213,12 +212,11 @@ def review_notice(cases) -> str:
     count = review_counts_in(cases)
     if not count["literature_conditions"] and not count["pending_conditions"]:
         return ""
-    return (f"literature-checked facts: {len(count['literature_conditions'])} condition(s) "
+    return (f"facts checked against the literature: {len(count['literature_conditions'])} condition(s) "
             f"· {count['literature_cases']}/{count['n_cases']} case(s); "
-            f"{len(count['pending_conditions'])} clinically unreviewed condition(s) "
-            f"(pending physician review) · {count['pending_cases']}/{count['n_cases']} case(s): "
-            f"{count['pending_conditions']}. These counts overlap when only documented facts "
-            "have literature support; literature review does not mean physician approval.")
+            f"facts still to check: {len(count['pending_conditions'])} condition(s) "
+            f"· {count['pending_cases']}/{count['n_cases']} case(s): {count['pending_conditions']}. "
+            "The counts overlap when a condition is checked in part (registry/literature_evidence.yaml).")
 
 
 def packs_by_role() -> dict[str, list[str]]:

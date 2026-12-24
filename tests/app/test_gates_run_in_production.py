@@ -63,6 +63,16 @@ def _hollow(calls: dict[str, list[dict]]) -> list[str]:
     return out
 
 
+def _case_ids() -> list[str]:
+    """The job's first cases and one whose condition has look-alikes, which the look-alike gates need."""
+    from haenv.world.overlay import condition_registry, rivals_for
+
+    registry, cases = condition_registry(include_draft=True), J.load_job(JOB).cases
+    asked = {cs.case_id: cs.latent["ddx_spec_id"] for cs in cases}
+    lookalike = next(cid for cid, spec in asked.items() if rivals_for(spec, registry[spec]))
+    return [*list(asked)[:N_CASES - 1], lookalike]
+
+
 def _run(monkeypatch, tmp_path) -> dict[str, list[dict]]:
     import inspect
     calls: dict[str, list[dict]] = {}
@@ -77,7 +87,7 @@ def _run(monkeypatch, tmp_path) -> dict[str, list[dict]]:
 
         patch_bound(monkeypatch, name, spy, source="haenv.scoring.gates")
     monkeypatch.setenv("HAENV_OUTPUT_ROOT", str(tmp_path))
-    ids = ",".join(cs.case_id for cs in J.load_job(JOB).cases[:N_CASES])
+    ids = ",".join(_case_ids())
     # Serial: the spies record in this process. A process pool runs the same `build_case`,
     # and its output equals the serial run byte for byte.
     rc = cli.main(["build", str(JOB), "--gen", "deterministic", "--fresh", "--cases", ids,

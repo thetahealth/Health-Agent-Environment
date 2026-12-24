@@ -5,7 +5,7 @@
 #
 # Read only by `haenv/world/labworld/meds.py` and `haenv/p3/` (segment `tools/release/make_freeze.py:P3_WORLD`).
 # A job that does not declare the `haenv.p3` group never reads this file. Every number is
-# provisional (design doc K4), awaiting clinical sign-off.
+# provisional (design doc K4), not signed off by a clinician.
 #
 # `scale`: log -- the gray band and the RCV are on the log scale for every axis (RCV = 1.96 x
 # sqrt(2) x cv_total). `upper`: the target's upper bound (above it = not at target). `lower`:

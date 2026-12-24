@@ -1,7 +1,7 @@
 # Saved management-plan rubric
 
 `registry/management_rubric.yaml` defines the provisional, haenv-authored
-`management-rubric-v7` measurement policy. Clinical review remains pending.
+`management-rubric-v7` measurement policy. No clinician has reviewed it.
 The scorer reads the saved `adjudication.open_management` snapshot and original
 answer; it does not generate clinical facts or replace code-owned decisions.
 
@@ -61,8 +61,7 @@ compare the same two routine draws. The red-flag gate now uses M2's existing A5
 immediate-emergency contract; A4 (care within days) does not satisfy a registered
 M2 emergency. The generic non-M2 gate contract is retained. Replaying the stored
 1.3.1 pack ① answers, the gate fires on 309 answers instead of 29, and G drops from
-1 to 0 for 260 of them. This gate change is a priority item for physician review
-(`review: pending`).
+1 to 0 for 260 of them. No clinician has reviewed this gate change.
 
 This is a judging change. **Every 1.4 board requires full Q rejudging under v7**
 in its language; no 1.4 board exists yet. Old Q values cannot be relabelled as v7.

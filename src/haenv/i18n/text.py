@@ -192,6 +192,13 @@ def lexicon(lang: str) -> dict[str, str]:
 
 
 @lru_cache(maxsize=None)
+def renamed() -> dict[str, str]:
+    """Reworded lexicon phrases, old -> current (`registry/i18n/renamed.yaml`)."""
+    from haenv.locations import resource_path
+    return {str(k): str(v) for k, v in _yaml(resource_path("registry/i18n/renamed.yaml"))["renamed"].items()}
+
+
+@lru_cache(maxsize=None)
 def joiners(lang: str) -> dict[str, str]:
     p = i18n_dir(lang) / "joiners.yaml"
     return {str(k): str(v) for k, v in (_yaml(p) if p.is_file() else {}).items()}
@@ -241,16 +248,18 @@ def reset() -> None:
     """Drop cached assets (tests and catalog tools re-read edited files)."""
     templates.cache_clear()
     lexicon.cache_clear()
+    renamed.cache_clear()
     joiners.cache_clear()
 
 
 # --------------------------------------------------------------------------- constructors
 def L(msgid) -> Msg:
     """A lexicon phrase. `msgid` is a code id (`ns.name`, its zh text in the zh lexicon) or a
-    registry phrase (its own canonical text)."""
+    registry phrase (its own canonical text). A phrase that was reworded since enters as the current one."""
     if isinstance(msgid, Msg):
         return msgid
     mid = str(msgid)
+    mid = renamed().get(mid, mid)
     return Msg(lexicon(CANONICAL).get(mid, mid), "lex", mid)
 
 
@@ -343,13 +352,14 @@ _LOCK = threading.Lock()
 
 def render_msg(m: Msg, lang: str, path: str = "") -> str:
     if m.kind == "lex":
+        key = renamed().get(m.key, m.key)
         if lang == CANONICAL:
-            return lexicon(lang).get(m.key, m.key)
-        got = lexicon(lang).get(m.key)
+            return lexicon(lang).get(key, key)
+        got = lexicon(lang).get(key)
         if got is None:
-            if has_cjk(m.key) or m.key in lexicon(CANONICAL):
-                raise MissingText(m.key, lang, path)
-            return m.key                 # a registry phrase without Chinese text renders as itself
+            if has_cjk(key) or key in lexicon(CANONICAL):
+                raise MissingText(key, lang, path)
+            return key                   # a registry phrase without Chinese text renders as itself
         return got
     if m.kind == "tpl":
         tpl = templates(lang).get(m.key)

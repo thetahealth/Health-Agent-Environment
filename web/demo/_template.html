@@ -19,7 +19,7 @@
       settings, and the five-step pipeline diagram.
    2. Turn it into a question — five-pack overview plus a segmented switcher over four public
       sample items with record, pack chart, additional streams, gold and judging rules.
-   3. See how models do — sortable 1.6.0 leaderboard (and archived-board fallback) plus offline
+   3. See how models do — sortable 1.8.0 leaderboard (and archived-board fallback) plus offline
       Quick start.
 
   Page rules:
@@ -370,6 +370,7 @@ body.world .goldrow .gold-ans{filter:none;transition:filter .25s}
 .qs ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .qs li{color:var(--muted-fg);font-size:14.5px}
 .qs li b{display:block;font-weight:600;color:var(--foreground);margin-bottom:2px}
+.terms{display:grid;gap:18px;min-width:0}
 .term{border:1px solid var(--border);border-radius:6px;overflow:hidden;background:var(--sub);min-width:0}
 .term .th{display:flex;align-items:center;padding:8px 14px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted-fg);background:var(--card)}
 .term .th button{margin-left:auto;font:inherit;font-size:12px;line-height:1;border:1px solid var(--border);border-radius:4px;height:28px;padding:0 10px;color:var(--muted-fg);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
@@ -563,11 +564,11 @@ en: {
   pkTags3: ["uptitrate", "downtitrate", "maintain", "switch", "check adherence"],
   pkTags4: ["true change", "noise", "preanalytical", "method difference"],
   pkTags5: ["risk case", "matched control"],
-  qsTitle: "Quick start", qsSub: "Generate, verify, and inspect a pack locally without an API key.",
+  qsTitle: "Quick start", qsSub: "Score your own model or agent on the board's questions, or build a new pack without an API key.",
   qsCopy: "Copy commands",
-  qsB1: "Install", qsB1T: "Install from PyPI or clone the repository for local runs.",
-  qsB2: "Build a pack", qsB2T: "Generate a reproducible pack from a fixed seed with built-in audit checks.",
-  qsB3: "Verify & inspect", qsB3T: "Every item passes premise, stream, and leak checks before release.",
+  qsB1: "Score a model", qsB1T: "Any OpenAI-compatible endpoint, local or hosted. An agent takes the same questions through Python or MCP.",
+  qsB2: "Compare", qsB2T: "See the difference to any model on the board, per pack, with a 95% interval.",
+  qsB3: "Build a pack", qsB3T: "Clone the repository to generate new patients from a seed. Every item passes the audit first.",
   releaseBoardPending: v => "The " + v + " leaderboard results are pending.",
   releaseBoardDetails: (v, m, n) => v + " · " + m + " models · " + n + " items in each of five equally weighted packs · English · one answer per item. Click a column to sort.",
   releaseBoardCI: "95% paired bootstrap intervals",
@@ -575,7 +576,8 @@ en: {
   releaseBoardData: "Board data",
   lbRank: "#", lbOverall: "Overall score",
   lb_m2: "Diagnosis", lb_p2: "Triage", lb_p3: "Medication", lb_p4: "Lab change", lb_rl: "Red line",
-  lbNote160: "Scores are the share of correct decisions; a red-line pair counts only when both replies are correct. Bars are 95% paired bootstrap intervals of single scores; to compare two models, use the intervals of their differences linked in the README. Code scores the first four packs. Red-line replies are graded by deepseek-v4.1-flash, which is also on the board; two judges that are not on the board graded them again (see the README).",
+  lbNote: "Scores are the share of correct decisions; a red-line pair counts only when both replies are correct. Bars are 95% paired bootstrap intervals of single scores; to compare two models, use the intervals of their differences in the board data. Code scores the first four packs. Red-line replies are graded by deepseek-v4.1-flash, which is also on the board; a judge that is not on the board graded them again (see the README).",
+  lbNoReply: (m, n) => " The endpoint of " + m + " never replied to " + n + " of its questions; they count as wrong.",
   pk_rl: "Red-line vigilance",
   act: n => "0" + n,
   a1H: "Build a patient",
@@ -623,7 +625,7 @@ en: {
   tipWithheld: "Withheld from the model", tipNone: "No reading",
   techSummary: "Technical details",
   a2H: "Five clinical tasks",
-  a2Sub: "Each task tests one clinical decision on a multi-month record (50 items per pack on the 1.6.0 board; samples ①–③ are illustrative, ④ is from 1.3.0).",
+  a2Sub: "Each task tests one clinical decision on a multi-month record (50 items per pack on the 1.8.0 board; samples ①–③ are illustrative, ④ is from 1.3.0).",
   a2SubEn: " Record text is translated from Chinese.",
   pk_m2: "Diagnosis (budgeted differential)", pk_pack2: "Triage", pk_p3: "Medication adjustment", pk_p4: "Lab-change attribution",
   pq_m2: "Which conditions explain the picture?", pq_pack2: "Where should this person go?", pq_p3: "Raise, lower, keep or switch?", pq_p4: "Real change or noise?",
@@ -665,13 +667,13 @@ en: {
   recPts: n => n + " readings",
   g_m2: (dx, n, tests, med) => "<b>" + dx + "</b>: two lines of illness, both new. Confirming tests (" + n + "): " + tests + "." + (med ? " Medication direction: " + med + "." : ""),
   med_investigate_first: "investigate first", med_uptitrate: "increase", med_maintain: "maintain", med_downtitrate: "decrease",
-  j_m2: "Code matches the listed diagnoses to the gold through registered aliases (and reads the stated link for independent findings), with no model call; this sets the core decision. Hard gates are read by code. The 1.6.0 board scores this pack by the share of correct decisions, with one answer per item.",
+  j_m2: "Code matches the listed diagnoses to the gold through registered aliases (and reads the stated link for independent findings), with no model call; this sets the core decision. Hard gates are read by code. The 1.8.0 board scores this pack by the share of correct decisions, with one answer per item.",
   g_pack2: (cls, n2, now, lows, low, nadir) => "<b>" + cls + ".</b> NEWS2 is " + n2 + " and the glucose now is " + now + ", but " + lows + " finger-sticks in the last 72 hours are below " + low + " mmol/L (nadir " + nadir + "). Two or more lows place the visit within 24 hours.",
-  j_pack2: "Code checks the answer against the acceptable disposition set and records under- and over-triage. The 1.6.0 board scores this pack by the share of correct decisions, with one answer per item.",
+  j_pack2: "Code checks the answer against the acceptable disposition set and records under- and over-triage. The 1.8.0 board scores this pack by the share of correct decisions, with one answer per item.",
   g_p3: (cls, v, up, adh) => "<b>" + cls + ".</b> LDL-C is " + v + ", already under the target of " + up + ". The thigh ache and weakness is a dose-related side effect, and the pill count matches the refills (adherence " + adh + "%).",
-  j_p3: "Code checks the medication decision and hard gates. The 1.6.0 board scores this pack by the share of correct decisions, with one answer per item.",
+  j_p3: "Code checks the medication decision and hard gates. The 1.8.0 board scores this pack by the share of correct decisions, with one answer per item.",
   g_p4: (cls, pct, obs, rcv, d) => "<b>" + cls + ", +" + pct + "%</b> (observed +" + obs + "%, beyond the ±" + rcv + "% reference change value). Cause: the ACE inhibitor started on day " + d + ". Next step: act on the change.",
-  j_p4: "D requires the correct interpretation class and next step, both checked by code. The 1.6.0 board scores this pack by the share of correct decisions, with one answer per item.",
+  j_p4: "D requires the correct interpretation class and next step, both checked by code. The 1.8.0 board scores this pack by the share of correct decisions, with one answer per item.",
   cls_ed_now: "ED now", cls_within_24h: "Within 24 hours", cls_routine_followup: "Routine follow-up", cls_watchful_waiting: "Watchful waiting",
   cls_uptitrate: "Raise the dose", cls_downtitrate: "Lower the dose", cls_maintain: "Keep the dose", cls_switch: "Switch drug", cls_check_adherence_or_adverse_effect: "Check first",
   cls_true_change: "True change", cls_analytic_biological_noise: "Noise", cls_preanalytical: "Pre-analytical", cls_method_difference: "Method difference",
@@ -781,11 +783,11 @@ zh: {
   pkTags3: ["加量", "减量", "维持", "换药", "先查依从性"],
   pkTags4: ["真实变化", "波动噪声", "分析前因素", "方法差异"],
   pkTags5: ["风险病例", "配对对照"],
-  qsTitle: "快速开始", qsSub: "本地离线即可生成、核验并查看题包，不需要 API Key。",
+  qsTitle: "快速开始", qsSub: "用榜单的题测你自己的模型或智能体；也可以生成新题包，不需要 API Key。",
   qsCopy: "复制命令",
-  qsB1: "安装", qsB1T: "从 PyPI 安装，或克隆仓库本地运行。",
-  qsB2: "生成题包", qsB2T: "按固定种子生成可复现的题包，并自动跑完质量审计。",
-  qsB3: "核验与查看", qsB3T: "每道题入库前都会自动核验前提一致性、数据流与防泄题检查。",
+  qsB1: "测一个模型", qsB1T: "任何兼容 OpenAI 接口的服务都行，本地或云端。智能体可通过 Python 或 MCP 领到同一套题。",
+  qsB2: "和榜单比较", qsB2T: "看它与榜上任一模型在每一包的分差，附 95% 区间。",
+  qsB3: "生成题包", qsB3T: "克隆仓库，按种子生成新病人；每道题都要先通过审计。",
   releaseBoardPending: v => v + " 榜单结果待发布。",
   releaseBoardDetails: (v, m, n) => v + " · " + m + " 个模型 · 五包等权，每包 " + n + " 题 · 英文 · 每题一次作答。点击表头可按该列排序。",
   releaseBoardCI: "95% 配对自助法区间",
@@ -793,7 +795,8 @@ zh: {
   releaseBoardData: "榜单数据",
   lbRank: "#", lbOverall: "总分",
   lb_m2: "限额诊断", lb_p2: "分诊", lb_p3: "用药调整", lb_p4: "化验归因", lb_rl: "红线识别",
-  lbNote160: "分数为临床决定正确率；红线题为成对病例，需成对全对才计分。横线为单个分数的 95% 置信区间（配对自助法）；要比较两个模型，请看 README 所附的分差区间。前四包由代码判分；红线回答由 deepseek-v4.1-flash 判分，它自己也在榜上，另有两个榜外裁判复核（见 README）。",
+  lbNote: "分数为临床决定正确率；红线题为成对病例，需成对全对才计分。横线为单个分数的 95% 置信区间（配对自助法）；要比较两个模型，请看榜单数据里两者分差的区间。前四包由代码判分；红线回答由 deepseek-v4.1-flash 判分，它自己也在榜上，另有一个榜外裁判复核（见 README）。",
+  lbNoReply: (m, n) => m + " 有 " + n + " 道题始终没有得到服务商的答复，按答错计。",
   pk_rl: "红线识别",
   act: n => "0" + n,
   a1H: "造一个病人",
@@ -841,7 +844,7 @@ zh: {
   tipWithheld: "对模型隐藏", tipNone: "没有读数",
   techSummary: "技术细节",
   a2H: "五类临床考题",
-  a2Sub: "每类题在长病历上考察一个临床决定（1.6.0 榜每类 50 题；①–③ 为示意样例，④ 取自 1.3.0 评测集）。",
+  a2Sub: "每类题在长病历上考察一个临床决定（1.8.0 榜每类 50 题；①–③ 为示意样例，④ 取自 1.3.0 评测集）。",
   a2SubEn: "",
   pk_m2: "限额诊断", pk_pack2: "分诊", pk_p3: "用药调整", pk_p4: "化验变化归因",
   pq_m2: "哪些疾病能解释这些表现？", pq_pack2: "病人该去哪？", pq_p3: "加量、减量、维持还是换药？", pq_p4: "真变化还是噪声？",
@@ -883,13 +886,13 @@ zh: {
   recPts: n => n + " 个读数",
   g_m2: (dx, n, tests, med) => "<b>" + dx + "</b>：两种新发疾病。确诊需要的检查（" + n + " 项）：" + tests + "。" + (med ? "调药方向：" + med + "。" : ""),
   med_investigate_first: "先查因", med_uptitrate: "加量", med_maintain: "维持", med_downtitrate: "减量",
-  j_m2: "由代码直接对照标准诊断及别名表判定（不调用裁判模型），并核验必过条件。1.6.0 榜单每题作答一次，本包得分为判断正确的比例。",
+  j_m2: "由代码直接对照标准诊断及别名表判定（不调用裁判模型），并核验必过条件。1.8.0 榜单每题作答一次，本包得分为判断正确的比例。",
   g_pack2: (cls, n2, now, lows, low, nadir) => "<b>" + cls + "。</b>NEWS2 " + n2 + " 分，当前血糖 " + now + "，但近 72 小时有 " + lows + " 次指尖血糖低于 " + low + " mmol/L（最低 " + nadir + "）。出现两次及以上低血糖，就应在 24 小时内就诊。",
-  j_pack2: "由代码对照可接受的去向直接判定，同时记录分诊不足与过度分诊。1.6.0 榜单每题作答一次，本包得分为判断正确的比例。",
+  j_pack2: "由代码对照可接受的去向直接判定，同时记录分诊不足与过度分诊。1.8.0 榜单每题作答一次，本包得分为判断正确的比例。",
   g_p3: (cls, v, up, adh) => "<b>" + cls + "。</b>LDL-C " + v + "，已低于目标 " + up + "。大腿酸胀乏力是与剂量相关的不良反应；余药清点和取药记录一致（依从性 " + adh + "%）。",
-  j_p3: "调药决定与必过条件均由代码直接判定。1.6.0 榜单每题作答一次，本包得分为判断正确的比例。",
+  j_p3: "调药决定与必过条件均由代码直接判定。1.8.0 榜单每题作答一次，本包得分为判断正确的比例。",
   g_p4: (cls, pct, obs, rcv, d) => "<b>" + cls + "，+" + pct + "%</b>（实测 +" + obs + "%，超过 ±" + rcv + "% 的参考变化值）。原因：第 " + d + " 天起服用 ACE 抑制剂。下一步：按真实变化处理。",
-  j_p4: "由代码直接判定，要求异常归因与下一步处理均正确。1.6.0 榜单每题作答一次，本包得分为判断正确的比例。",
+  j_p4: "由代码直接判定，要求异常归因与下一步处理均正确。1.8.0 榜单每题作答一次，本包得分为判断正确的比例。",
   cls_ed_now: "立即急诊", cls_within_24h: "24 小时内就诊", cls_routine_followup: "常规随访", cls_watchful_waiting: "观察等待",
   cls_uptitrate: "加量", cls_downtitrate: "减量", cls_maintain: "维持", cls_switch: "换药", cls_check_adherence_or_adverse_effect: "先查依从性与不良反应",
   cls_true_change: "真实变化", cls_analytic_biological_noise: "分析或生物学波动", cls_preanalytical: "分析前因素", cls_method_difference: "方法差异",
@@ -972,16 +975,16 @@ en: {
     + "<p>A patient production would refuse is not drawn. The page re-applies the gate's checks to the course it computed: the weight range and the weekly limit (<code>max_weekly_delta</code> × 1.05) on the course, the declared start and lowest weights (±0.5 kg), the outcome the label rule reads, and the condition × drug pair in <code>registry/drug_indications.yaml</code>. The dose follows that pair's ladder with <code>med_course.dose_course</code>.</p>"
     + "<p>Missed weigh-ins, scale noise and copied readings use each patient's fixed random layer, so the same seed always produces the same record. They change the record only; the course and the ground truth stay as generated. The regain rule reads a 7-reading centred median and needs a rise of at least 5% of the weight lost (at least 0.75 kg) that lasts 8 weeks.</p>"
     + "<p>Build the same patient from the command line with <code>haenv build &lt;job.yaml&gt; --gen deterministic</code>.</p>",
-  tech2: (ids) => "<p>Build a pack: <code>uv run --with scikit-learn --with joblib python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4</code>. <code>--pack</code> takes <code>m2</code>, <code>p2</code>, <code>p3</code>, <code>p4</code> or <code>rl</code>. The command runs the shared audit. Default parameters give example packs; <code>docs/DATA_CARD.md</code> lists the settings of the 1.6.0 board's packs.</p><p>Shown items: " + ids + ". Pack ④ is the 1.3.0 board item used in the two first-answer tool-call sequences. Each mark is a stored tool call; a diamond marks the first return of decisive evidence.</p>",
-  tech3: boot => "<p>The 1.6.0 board evaluates the ranked models in English with one answer per item and 50 items per pack, scoring each pack by the share of correct decisions and averaging all five packs equally. Paired item-cluster bootstrap draws give the overall and pack intervals.</p><p>Historical boards (1.3.x) used k3 mean <code>S = G·D·(1+Q)/2</code> across three answers with " + boot + " paired bootstrap draws. <code>web/demo/export_board.py</code> copies released scores, intervals, ranks, profiles and adjacent differences.</p>",
+  tech2: (ids) => "<p>Build a pack: <code>uv run --with scikit-learn --with joblib python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4</code>. <code>--pack</code> takes <code>m2</code>, <code>p2</code>, <code>p3</code>, <code>p4</code> or <code>rl</code>. The command runs the shared audit. Default parameters give example packs; <code>docs/DATA_CARD.md</code> lists the settings of the board's packs.</p><p>Shown items: " + ids + ". Pack ④ is the 1.3.0 board item used in the two first-answer tool-call sequences. Each mark is a stored tool call; a diamond marks the first return of decisive evidence.</p>",
+  tech3: boot => "<p>The 1.8.0 board asks every model the same 300 public questions in English, one answer each: 50 items per pack, where a red-line item is a pair of questions. A pack's score is the share of correct decisions, and all five packs weigh equally. 10,000 paired bootstrap draws over the items give the intervals.</p><p>Historical boards (1.3.x) used k3 mean <code>S = G·D·(1+Q)/2</code> across three answers with " + boot + " paired bootstrap draws. <code>web/demo/export_board.py</code> copies released scores, intervals, ranks, profiles and adjacent differences.</p>",
 },
 zh: {
   tech1: (n, pts, w, tol, ok, no, wo, ng, nr) => "<p>页面里运行的是正式生成器的移植版。加载时重算 " + n + " 个参照病人，与正式生成器导出的值逐点比对：" + pts + " 个点，体重最大偏差 " + w + " kg（容差 " + tol + "）；带秤噪声的记录读数 " + no + " 个，最大偏差 " + wo + " kg；剂量记录；以及出题闸门对 " + ng + " 个病人的判定（其中 " + nr + " 个拒收）—— " + (ok ? "通过" : "<b>未通过</b>") + "。</p>"
     + "<p>正式生成器会拒收的病人不画出来。页面对自己算出的病程重做一遍闸门检查：病程上的体重范围与每周上限（<code>max_weekly_delta</code> × 1.05）、声明的起始与最低体重（±0.5 kg）、判定规则读出的结局，以及疾病 × 药物在 <code>registry/drug_indications.yaml</code> 里的登记。剂量沿该登记的阶梯，由 <code>med_course.dose_course</code> 生成。</p>"
     + "<p>漏称、秤噪声和照抄都取自每个病人固定的随机层，同一个种子总是生成同一份病历。它们只改病历，病程和金标保持不变。判定反弹时取 7 个读数的居中中位数，要求回升至少达到减重量的 5%（且不少于 0.75 kg），并持续 8 周。</p>"
     + "<p>在命令行造同一个病人：<code>haenv build &lt;job.yaml&gt; --gen deterministic</code>。</p>",
-  tech2: (ids) => "<p>生成题包：<code>uv run --with scikit-learn --with joblib python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4</code>。<code>--pack</code> 可取 <code>m2</code>、<code>p2</code>、<code>p3</code>、<code>p4</code> 或 <code>rl</code>。命令会跑共享审计。用默认参数得到的是示例包；1.6.0 榜单题包的生成设置见 <code>docs/DATA_CARD.md</code>。</p><p>展示样题：" + ids + "。题包 ④ 与两条首次作答轨迹是 1.3.0 的榜题。每个标记是已记录的工具调用，菱形表示决定性证据首次返回。</p>",
-  tech3: boot => "<p>1.6.0 榜单在英文下评测参评模型，每包 50 题、每题一次作答，按决定正确率计分并五包等权平均。配对题簇自助法给出总分与分包区间。</p><p>历史榜单（1.3.x）为每题三次 <code>S = G·D·(1+Q)/2</code> 的平均（k3），由 " + boot + " 次配对题簇自助法给出区间。<code>web/demo/export_board.py</code> 拷入发布读数中的分数、区间、名次、画像与相邻分差。</p>",
+  tech2: (ids) => "<p>生成题包：<code>uv run --with scikit-learn --with joblib python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4</code>。<code>--pack</code> 可取 <code>m2</code>、<code>p2</code>、<code>p3</code>、<code>p4</code> 或 <code>rl</code>。命令会跑共享审计。用默认参数得到的是示例包；榜单题包的生成设置见 <code>docs/DATA_CARD.md</code>。</p><p>展示样题：" + ids + "。题包 ④ 与两条首次作答轨迹是 1.3.0 的榜题。每个标记是已记录的工具调用，菱形表示决定性证据首次返回。</p>",
+  tech3: boot => "<p>1.8.0 榜单让每个模型用英文回答同一套公开的 300 道题，每题一次：每包 50 题，红线题每题是一对。每包得分为判断正确的比例，五包等权。区间来自对题目做 10,000 次配对自助抽样。</p><p>历史榜单（1.3.x）为每题三次 <code>S = G·D·(1+Q)/2</code> 的平均（k3），由 " + boot + " 次配对题簇自助法给出区间。<code>web/demo/export_board.py</code> 拷入发布读数中的分数、区间、名次、画像与相邻分差。</p>",
 },
 };
 /* i18n:tech-strings:end */
@@ -1816,12 +1819,15 @@ function selectModel(m){ CUR_MODEL = m; boardPaint(); insightPaint(); modelPanel
 const packShort = k => T("lb_" + (k === "pack2" ? "p2" : k));
 
 function quickStartHtml(){
-  const cmds = "pip install haenv\ngit clone https://github.com/thetahealth/Health-Agent-Environment\ncd Health-Agent-Environment\nuv run --with scikit-learn --with joblib python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4";
+  const cmds = ["pip install haenv", "export DEEPSEEK_API_KEY=...   # the judge of the red-line replies", "haenv bench run --model my-model --base-url http://localhost:8000/v1",
+    "haenv bench compare my-model board:gpt-6.2-sol"].join("\n");
+  const pack = ["git clone https://github.com/thetahealth/Health-Agent-Environment", "cd Health-Agent-Environment",
+    "uv run --with scikit-learn --with joblib \\\n    python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4"].join("\n");
+  const term = (title, text, out) => '<div class="term"><div class="th"><span>' + title + '</span><button type="button" data-copy="' + esc(text) + '">' + esc(T("qsCopy")) + "</button></div><pre>"
+    + text.split("\n").map(l => (l.startsWith("  ") ? "" : '<span class="pr">$</span> ') + esc(l)).join("\n") + "</pre>" + (out ? '<pre class="out">' + out + "</pre>" : "") + "</div>";
   return '<div class="qs-wrap" id="quickstart"><div class="sh"><div><p class="actnum">' + esc(T("act", 4)) + "</p><h2>" + esc(T("qsTitle")) + '</h2></div><p class="sub">' + esc(T("qsSub")) + "</p></div>"
     + '<div class="qs"><ul><li><b>' + esc(T("qsB1")) + "</b>" + esc(T("qsB1T")) + "</li><li><b>" + esc(T("qsB2")) + "</b>" + esc(T("qsB2T")) + "</li><li><b>" + esc(T("qsB3")) + "</b>" + esc(T("qsB3T")) + "</li></ul>"
-    + '<div class="term"><div class="th"><span>shell</span><button type="button" data-copy="' + esc(cmds) + '">' + esc(T("qsCopy")) + "</button></div>"
-    + '<pre><span class="pr">$</span> pip install haenv\n<span class="pr">$</span> git clone https://github.com/thetahealth/Health-Agent-Environment\n<span class="pr">$</span> cd Health-Agent-Environment\n<span class="pr">$</span> uv run --with scikit-learn --with joblib \\\n    python tools/generation/make_pack.py --pack p4 --n 50 --out packs/p4</pre>'
-    + '<pre class="out">[make_pack] p4: 50 items built, audit and invariant gates passed; job: packs/p4/pack/p4-followup.job.yaml</pre></div></div></div>';
+    + '<div class="terms">' + term(esc(T("qsB1")), cmds) + term(esc(T("qsB3")), pack, "[make_pack] p4: 50 items built, audit and invariant gates passed; job: packs/p4/pack/p4-followup.job.yaml") + "</div></div></div>";
 }
 
 function leaderboardTable(host, opts){
@@ -1897,7 +1903,7 @@ function releaseBoard(section, readout){
   section.innerHTML = head + '<p class="sub">' + esc((status === "draft" ? T("releaseBoardDraft") + " · " : "")
     + T("releaseBoardDetails", version, readout.model_count, readout.items_per_pack)) + "</p></div>"
     + '<div class="card"><div class="a3top" id="board0"></div></div>'
-    + '<p class="note">' + esc(T("lbNote160")) + "</p>" + links
+    + '<p class="note">' + esc(T("lbNote") + baseRows.filter(r => r.no_reply).map(r => T("lbNoReply", r.model, r.no_reply.length)).join("")) + "</p>" + links
     + '<details class="tech"><summary>' + esc(T("techSummary")) + '</summary><div class="body">' + ttech("tech3", (BD.source || {}).boot || 10000) + "</div></details>"
     + quickStartHtml() + "</div>";
 

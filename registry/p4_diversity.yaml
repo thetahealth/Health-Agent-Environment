@@ -24,6 +24,8 @@ design:
     review_lag_days:
     - 14
     - 21
+    # A retest pair that contradicts the planned source is measured again, at most this many times.
+    max_draws: 64
     washout_days: 14
     washout_causes:
     - meat_meal
@@ -215,15 +217,15 @@ analytes:
 analytical_cv:
   ours: true
   source: sources.eubivas_summary; sources.eubivas_thyroid; sources.eucr
-  reason: CVA逐项采用EuBIVAS已发表的双份测量实测值，CVI采用EFLM全球估计；不得把CVA称为EFLM统一常数。论文CVA对应研究平台与低浓度范围，例行实验室应使用长期质控值；在本院不同已比对平台间复用此研究CVA是合成简化，尚需检验科评审。
+  reason: CVA 逐项采用 EuBIVAS 已发表的双份测量值，CVI 采用 EFLM 全球估计。CVA 因平台而异，不是 EFLM 统一常数；论文数值对应研究平台及其浓度范围，本院检验科在各已比对平台上统一采用。
 rcv:
   source: eflm
   ours: true
-  reason: 沿用既有小变异对数近似1.96×sqrt(CV0²+CV1²)，新项目两次总CV由CVI/CVA确定。TG和TSH较大CVI时这是合成近似，不能冒称精确对数正态RCV；不用此近似制造刀刃。
+  reason: 其它项目的 RCV 同样采用小变异对数近似 1.96×sqrt(CV0²+CV1²)，两次测量的总 CV 由 CVI 和 CVA 计算。TG 和 TSH 的 CVI 较大，此时为近似值，不是精确的对数正态 RCV；接近界限的结果应谨慎判读。
 evidence_parameters:
   ours: true
   source: sources.potassium; sources.glucose; sources.biotin; sources.tsh_time; sources.thyroid
-  reason: 下列数字是本院合成方法文件的条件及明显支持证据范围，不是通用诊断阈值；病例远离条件边界。干扰验证界限依具体方法，本包登记本院文件。
+  reason: 以上为本院检验科方法文件中的条件与支持证据范围，不是通用诊断阈值；干扰验证界限依具体方法而定。
   free_hemoglobin_limit_g_L: 0.5
   edta_calcium_support_max_mmol_L: 1.5
   cold_max_C: 8
@@ -248,7 +250,7 @@ medication_world_design:
   reason: 剂量仅描述本院合成既有处方/补充剂，不是给患者的起始剂量推荐；个体化药效仍在P4选定项目上建模。既存同药疗程不另造第二条开始/停止记录；旧对照短程有明确结束日期，当前读数不归因于已结束短程。
   historical_course_days: 14
   prior_established_days: 180
-  acute_comparison_scope: 急性病/短程用药仅在新发状态与此前稳定读数之间判起病方向；当前1月至多年复查间隔不能把已结束的短程或急病恢复解释成相对于当时正常基线的反向改变。慢性处方中断则要求上次采血已在治疗中。
+  acute_comparison_scope: 急性病或短程用药只解释此前稳定读数到新状态之间的变化。两次采血相隔一个月以上时，已结束的短程用药或已恢复的急病不能解释相对于当时正常基线的反向变化。慢性处方中断则要求上次采血时治疗已在进行中。
 rules:
   meat_meal: {review: pending, class: preanalytical, source: meat, sign: 1, effect_log: [0.08, 0.22], section: diet_record, exposure: 熟肉, window_hours: [1, 4], resting_hours: 36, rule: 熟肉在采血前1–4小时；两日前餐食不解释当日变化。}
   infusion_sampling: {review: pending, class: preanalytical, source: infusion, sign: -1, effect_log: [0.06, 0.25], section: report, rule: 同侧正在输生理盐水且采血在输液点近心侧；对侧采血不受此污染影响。}

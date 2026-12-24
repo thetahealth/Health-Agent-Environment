@@ -68,11 +68,35 @@ def course_points(cid, sid, T, vocab, profile, user, template):
 
 def result(raw, fid, T):
     """Render the saved renal points; no second draw or inferred renal trajectory."""
-    plan = raw.latent_premise["truth"]
-    obs = plan["observables"]
+    obs = raw.latent_premise["truth"]["observables"]
     if "Cr" not in obs or obs["Cr"]["kind"] != "course":
         return None
-    chronic = "UACR" in obs and obs["UACR"]["kind"] == "course"
+    return _report(raw, fid, T, {name: obs[name]["points"] for name in ("Cr", "UACR")
+                                 if obs.get(name, {}).get("kind") == "course"})
+
+
+def earlier_result(raw, fid, T, day):
+    """The chronic report of `day`, before the present course: albuminuria was there, neither value was rising.
+
+    Creatinine stays within its usual week-to-week variation below the first reading of the present course,
+    and the albumin ratio between the KDIGO A2 limit and its first reading. None without a chronic course.
+    """
+    obs = ((getattr(raw, "latent_premise", None) or {}).get("truth") or {}).get("observables") or {}
+    if fid != "CKDPersistence" or obs.get("UACR", {}).get("kind") != "course":
+        return None
+
+    def moved(name, value):
+        points = obs[name]["points"]
+        return [[d + day - T, _round(value(points[0][1], rng.unit(raw.case_id, "earlier-report", name, str(i))), name)]
+                for i, (d, _) in enumerate(points)]
+    return _report(raw, fid, T, {"Cr": moved("Cr", lambda first, u: first * (0.93 + 0.04 * u)),
+                                 "UACR": moved("UACR", lambda first, u: 30 + (first - 30) * (0.4 + 0.5 * u))})
+
+
+def _report(raw, fid, T, course):
+    """One renal result from a course of dated points; the report carries the day of the last one."""
+    plan = raw.latent_premise["truth"]
+    chronic, day = "UACR" in course, course["Cr"][-1][0]
     companion = "CKDPersistence" if chronic else "AKICreatinineChange"
     if fid not in ("Cr", "UACR" if chronic else companion, companion):
         return None
@@ -82,7 +106,7 @@ def result(raw, fid, T):
     cr_spec = CE._numeric_spec(vocab, "Cr", user)
     cr = [CE._point("Cr", L("m2.clinical.phrase_12"), d, v, T, user, spec=cr_spec,
                     details={"egfr": round(egfr_ckd_epi_2021(v, plan["age_years"], plan["sex"]), 1)})
-          for d, v in obs["Cr"]["points"]]
+          for d, v in course["Cr"]]
     egfr = [{"ts": p["ts"], "egfr": p["details"]["egfr"]} for p in cr]
     if fid == "Cr":
         return [cr[-1]]
@@ -90,8 +114,8 @@ def result(raw, fid, T):
         base, latest = cr[0]["value"], cr[-1]["value"]
         delta = latest - base
         positive = delta >= 26.5 or latest/base >= 1.5
-        report = CE._point(companion, L("m2.clinical.phrase_11"), T,
-            tpl("m2.result.aki", day_7=cr[0]["ts"], day_2=cr[1]["ts"], day=T,
+        report = CE._point(companion, L("m2.clinical.phrase_11"), day,
+            tpl("m2.result.aki", day_7=cr[0]["ts"], day_2=cr[1]["ts"], day=day,
                 base=base, unit=cr_spec["unit"], latest=latest, delta=delta, ratio=latest/base), T, user,
             details={"creatinine_history": cr, "delta_48h_umol_l": delta,
                      "ratio_to_7d_baseline": latest/base, "elapsed_hours_for_delta": 48,
@@ -101,23 +125,25 @@ def result(raw, fid, T):
         return [report]
     acr_spec = CE._numeric_spec(vocab, "UACR", user)
     acr = [CE._point("UACR", L("m2.clinical.phrase_13"), d, v, T, user, spec=acr_spec)
-           for d, v in obs["UACR"]["points"]]
+           for d, v in course["UACR"]]
     if fid == "UACR":
         return [acr[-1]]
     first, last = acr[0]["value"], acr[-1]["value"]
     positive = all(p["value"] >= 30 for p in acr)
     text = J("m2.report_separator", [tpl("m2.result.renal_reading", day=p["ts"], cr=p["value"],
                  unit=cr_spec["unit"], uacr=a["value"]) for p, a in zip(cr, acr)])
-    course = load_registry("clinical_expansion.yaml")["renal_course_observations"]
-    report = CE._point(companion, L("m2.clinical.phrase_0"), T,
-        tpl("m2.result.ckd_course", readings=text, review=L("m2.renal.acute_review")
-            if course["acute_factors_reviewed"] else L("m2.renal.review_missing")), T, user,
+    review = load_registry("clinical_expansion.yaml")["renal_course_observations"]
+    rising = last >= 2*first
+    report = CE._point(companion, L("m2.clinical.phrase_0"), day,
+        tpl("m2.result.ckd_course", readings=text, review=L("m2.renal.review_missing")
+            if not review["acute_factors_reviewed"] else L("m2.renal.acute_review") if rising
+            else L("m2.renal.stable_review")), T, user,
         details={"creatinine_history": cr, "uacr_history": acr,
                  "history_span_days": cr[-1]["ts"] - cr[0]["ts"],
                  "albuminuria_persistent_in_record": positive, "uacr_ratio": last/first,
-                 "repeat_evaluation_trigger": last >= 2*first,
-                 "progression_assessment": "sustained_albuminuria_increase" if positive else "not_observed",
-                 "same_method": course["same_method"], "acute_factors_reviewed": course["acute_factors_reviewed"],
+                 "repeat_evaluation_trigger": rising,
+                 "progression_assessment": "sustained_albuminuria_increase" if positive and rising else "not_observed",
+                 "same_method": review["same_method"], "acute_factors_reviewed": review["acute_factors_reviewed"],
                  "egfr": egfr, "etiology": "not_established",
                  "calendar_basis": "112_day_span_exceeds_any_three_calendar_months"},
         flag="PERSISTENT_CHANGE_IN_RECORD" if positive else "CRITERION_NOT_OBSERVED")

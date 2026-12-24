@@ -109,8 +109,8 @@ class SolveFacts:
     #: Raw text present but empty. An absent attribute (offline baselines) means
     #: not applicable and must not count as "no response".
     raw_empty: bool
-    #: Raw text non-empty but JSON could not be extracted; the kernel would
-    #: otherwise turn this into an abstention.
+    #: Raw text non-empty but no answer could be read from it (`read_answer`);
+    #: the kernel would otherwise turn this into an abstention.
     raw_unparseable: bool
     failed_attempts: list | None
     n_chars: int
@@ -185,10 +185,22 @@ def facts_of_output(out) -> SolveFacts:
     empty = txt is not None and not str(txt).strip()
     return SolveFacts(
         out=out, leak=None, raw_empty=empty,
-        raw_unparseable=(False if empty else _unextractable(txt)),
+        raw_unparseable=not empty and not getattr(out, "_raw", None) and _unextractable(txt),
         failed_attempts=(getattr(out, "_failed_attempts", None) or None),
         n_chars=len(str(txt)) if txt is not None else 0,
     )
+
+
+def read_answer(text: str, payload, *, cut: bool = False) -> dict:
+    """The answer object in a model's reply; `{}` or an exception when there is none.
+
+    A pack may read its replies itself (`Stage.ANSWER`). A reply `cut` off at the token limit counts only if its
+    JSON object arrived whole.
+    """
+    if cut:
+        return _extract_json(text)
+    from haenv.app.pack_hooks import Stage, call_hook
+    return call_hook(Stage.ANSWER, lambda reply, _payload: _extract_json(reply), text, payload)
 
 
 def _unextractable(txt) -> bool:

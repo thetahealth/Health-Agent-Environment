@@ -38,7 +38,8 @@ def finalize(raw, cid, plan):
     typing_positive = fid == "HLAB27" and any(r.get("flag") == "POSITIVE" for r in result or ())
     day = old_day("m2", cid, T)
     if result:
-        result = [{**x, "ts": day} for x in result]
+        from haenv.m2.history_r2 import earlier_report
+        result = earlier_report(raw, fid, spec, result, day, T)
     if not active:
         result = [{"ts": day, "value": L("m2.obs.negative"), "flag": "NEGATIVE", "finding_id": fid, "name": spec.get("name_cn", fid)}]
         if typing_positive:

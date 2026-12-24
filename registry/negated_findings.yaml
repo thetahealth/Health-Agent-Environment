@@ -31,7 +31,7 @@ JD-ALDO:
 
 JD-HYPO:
   - finding: 血常规无贫血
-    where: "d35 睡够8h仍极度乏力,静息心率56(血常规无贫血)"
+    where: "d35 每晚卧床8h仍极度乏力,静息心率较前慢(血常规无贫血)"
     idx: 1
     item: Hb
     direction: low

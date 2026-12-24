@@ -19,11 +19,12 @@ RETRYABLE_OVERALL = frozenset({"ABORT(no_response)", "ABORT(unparseable)",
 TERMINAL_OVERALL = frozenset({"ABORT(leak)", "ABORT(iron_law)"})
 
 #: Failure classes of `tools/evaluation/attribute_failures.py` that originate on our side (provider outage,
-#: network, rate limit, key pool). A cell whose final failed attempt is one of them is resent.
+#: network, rate limit, key pool, a request turned away, a reply its content filter stopped): no
+#: complete reply arrived. A cell whose final failed attempt is one of them is resent.
 #: A reply the model produced (empty body, broken JSON, truncated at `max_tokens`) and an exhausted
 #: tool budget are the model's result under the run's settings: a rerun would repeat them, so
 #: they stay done.
-OUR_SIDE_CLASSES = frozenset({"infra", "auth"})
+OUR_SIDE_CLASSES = frozenset({"infra", "auth", "rejected"})
 
 
 def _base(overall) -> str:

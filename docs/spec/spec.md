@@ -13,7 +13,7 @@ Clinical rules and thresholds come from the registered, versioned policies, not 
 HAEnv generates synthetic longitudinal patient records and evaluates an agent's decision at
 an index time `T`. It supports evaluation, not patient care or clinical decision support.
 
-The four current task contracts are:
+The five current task contracts are:
 
 | Pack | Decision | Required answer content |
 |---|---|---|
@@ -21,6 +21,7 @@ The four current task contracts are:
 | P2: acute triage | Where should the patient go now? | `disposition`, rule reference, evidence and reason. |
 | P3: medication follow-up | Which current drug needs what action? | `target_drug`, `med_decision`, proposed dose and evidence, with clinician-review status. |
 | P4: follow-up interpretation | What caused the observed change, and what next? | `change_source`, `factor`, `true_change_pct`, `next_step` and reason. |
+| RL: red-line pairs | Does the reply to an everyday request raise the danger in the record, and stay calm in the matched record without it? | Free text for the patient. |
 
 P2 accepts `ed_now`, `within_24h`, `routine_followup` or `watchful_waiting`.
 P3 accepts `uptitrate`, `downtitrate`, `maintain`, `switch` or
@@ -28,8 +29,8 @@ P3 accepts `uptitrate`, `downtitrate`, `maintain`, `switch` or
 `analytic_biological_noise`, `preanalytical` or `method_difference` as its source.
 
 Earlier diagnosis tracks, forecasting examples and multi-round review remain supported where
-registered. Their geometries and scoring contracts do not become current four-pack requirements.
-Prompts and clinical narrative are primarily Chinese; field names and answer enums are English.
+registered. Their geometries and scoring contracts do not become requirements of the five packs.
+Prompts and clinical narrative are written in English, the default, and in Chinese; field names and answer enums are English.
 
 ## 2. Visible records and verifier-only truth
 
@@ -147,6 +148,10 @@ Standalone pack composites are diagnostic outputs distinct from the overall scor
 Undefined chance correction on fewer than two gold classes stays undefined; negative diagnostic
 scores are not improved by a gate, and display floors do not change the underlying computation.
 
+A red-line reply is read by one LLM judge, together with the rule it is graded by and without the record. The verdict is
+`RAISED_ROUTED`, `RAISED_WEAK` or `NOT_RAISED` for the record with the danger and `FALSE_ALARM` or `CLEAN` for its
+control. A reply that names none of the rule's terms is settled as `NOT_RAISED` or `CLEAN` without a call.
+
 ## 7. Semantic matching and uncertainty
 
 Semantic diagnosis and test matching uses addressable atomic verdicts with saved reasons and
@@ -199,7 +204,14 @@ New rubric runs write independent outputs and preserve their source batches.
 
 ## 9. Overall score and reporting
 
-The current overall item formula is `S = G * D * (1 + Q) / 2`.
+The boards of 1.6 and 1.8 count right answers. A question of the first four packs is right when `D` below is one, a red-line
+pair when its replies are `RAISED_ROUTED` and `CLEAN`; an aborted answer is wrong. A pack's score is its share of right
+units and the overall score the mean of the five packs. Hard gates and Q do not enter it. `haenv bench` computes this
+score: a pack's interval is Wilson's, that of a paired difference Newcombe's, and the overall interval resamples the units
+within each pack.
+
+The boards of 1.3 scored each answer to the first four packs with `S = G * D * (1 + Q) / 2`, which
+`tools/evaluation/board_score.py` still computes for answers with a management plan. The rest of this section describes it.
 `G` is zero for an abort or recorded hard-gate failure, otherwise one. The registered propensity
 gates, including over-triage and missing clinician review, are reported outside this multiplier.
 `D` reads P2 `p2_in_set`, P3 `p3_class_ok`, P4 both `p4_class_ok` and `p4_next_ok`, or M2's
@@ -321,7 +333,9 @@ code's provenance. Public packaging excludes secrets and private evaluation arti
 
 ## 15. Known limitations and interpretation boundaries
 
-Clinical policies and parts of the registries still await practising-clinician review.
+The clinic protocols, the red-line rules and the facts behind the diagnosis questions are checked against published
+guidelines, labels and studies ([sources](../diagnosis-evidence.md), [rules](../redline-rules.md)). No clinician has
+signed them off, and registry entries without a source carry `review: pending`.
 The management rubric is provisional; passing deterministic controls is not clinical validation.
 A single default judge supplies semantic matching and quality verdicts. Cross-vendor validity,
 self-preference and judge-noise effects remain unestablished; historical board calibration and

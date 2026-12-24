@@ -2,7 +2,7 @@
 
 A pack job carries a `pack` header `{n_items, seed_sha256}`; the shipped job of the public sample
 pack also carries its `seed`. The official board's seed stays private; its batch records only the
-seed's hash; when a board is retired its seed is published for reproduction.
+seed's hash.
 
 * `apportion` turns a pack's proportion table into item counts for any N (largest remainder);
 * `split_h` halves each class count over the hidden-disease flag H, keeping the H totals equal;

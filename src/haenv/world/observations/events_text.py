@@ -92,31 +92,47 @@ def scrub_menses(text: str, keep_empty: bool = True) -> str:
     return s if keep_empty else ""
 
 
-@_wp.overlay_cached("symptom_topics.yaml", "symptom_penetrance.yaml", "benign_events.yaml")
+def _symptom_rows(field: str, more: dict | None = None) -> dict:
+    """`field` of `symptom_topics.yaml` (and of the phrases in `more`) for every registered wording of a symptom.
+
+    The synonyms (`symptom_penetrance.yaml`), the lay sentences (`symptom_lay.yaml`) and the
+    second wording of a complaint pair (`m2_confirmation.yaml`) inherit the row of their
+    symptom, so the choice of words never changes what the patient's series show.
+    """
+    from haenv.resources.regpath import load_registry as _lr
+    out = {_norm_symptom(k): v[field]
+           for k, v in ((_lr("symptom_topics.yaml") or {}).get("symptoms") or {}).items()
+           if isinstance(v, dict) and v.get(field)}
+    for k, v in (more or {}).items():
+        out.setdefault(_norm_symptom(k), v)
+    groups = []
+    for rows in ((_lr("symptom_penetrance.yaml") or {}).get("symptoms") or {}).values():
+        groups += [(r.get("text", ""), *(w for level in (r.get("variants") or {}).values() for w in level)) for r in rows]
+    groups += [tuple(pair) for profile in ((_lr("m2_confirmation.yaml") or {}).get("profiles") or {}).values()
+               for pair in profile.get("complaints") or ()]
+    groups += [(phrase, *(row.get("lay") or ()))
+               for phrase, row in ((_lr("symptom_lay.yaml") or {}).get("phrases") or {}).items()]
+    for phrase, *wordings in groups:
+        value = out.get(_norm_symptom(phrase))
+        if value is not None:
+            for wording in wordings:
+                out.setdefault(_norm_symptom(wording), value)
+    return out
+
+
+#: The registries the wordings of a symptom come from.
+_WORDINGS = ("symptom_topics.yaml", "symptom_penetrance.yaml", "m2_confirmation.yaml", "symptom_lay.yaml")
+
+
+@_wp.overlay_cached(*_WORDINGS, "benign_events.yaml")
 def _load_symptom_topics() -> dict[str, str]:
     from haenv.resources.regpath import load_registry as _lr
-    _d = _lr("symptom_topics.yaml") or {}
-    out = {_norm_symptom(k): str(v["topic"])
-           for k, v in (_d.get("symptoms") or {}).items()
-           if isinstance(v, dict) and v.get("topic")}
-    # Synonym wordings (`symptom_penetrance.yaml`, composition v2) inherit the canonical text's topic,
-    # so a reworded symptom keeps the same physiology footprint as the original.
-    _pen = _lr("symptom_penetrance.yaml") or {}
-    for _rows in (_pen.get("symptoms") or {}).values():
-        for _r in _rows:
-            _t = out.get(_norm_symptom(_r.get("text", "")))
-            if _t is None:
-                continue
-            for _lvl in (_r.get("variants") or {}).values():
-                for _v in _lvl:
-                    out.setdefault(_norm_symptom(_v), _t)
     # A benign complaint may be drawn directly into a patient's raw history by
     # any pack. It must retain the very same topic/footprint it has when drawn
     # by the event layer; the registry is the single source for both paths.
-    for row in (_lr("benign_events.yaml") or {}).get("benign_events") or ():
-        if row.get("topic"):
-            out.setdefault(_norm_symptom(row["text"]), str(row["topic"]))
-    return out
+    benign = {row["text"]: row["topic"] for row in (_lr("benign_events.yaml") or {}).get("benign_events") or ()
+              if row.get("topic")}
+    return {k: str(v) for k, v in _symptom_rows("topic", benign).items()}
 
 
 def symptom_topic(text: str) -> str | None:
@@ -129,6 +145,17 @@ def symptom_topic(text: str) -> str | None:
     """
     from haenv.i18n.identity import source
     return _load_symptom_topics().get(_norm_symptom(source(text)))
+
+
+@_wp.overlay_cached(*_WORDINGS)
+def _load_reported_weights() -> dict:
+    return _symptom_rows("weight")
+
+
+def reported_weight(text: str):
+    """The weight change a genuine symptom states: `"gain"`, the kilograms it names, or `None`."""
+    from haenv.i18n.identity import source
+    return _load_reported_weights().get(_norm_symptom(source(text)))
 
 
 def _norm_symptom(text: str) -> str:

@@ -483,7 +483,7 @@ def _symptom_stream(v, c):
         return Result()
     wearable = sorted([p for p in v.b.get("wearable_daily") or [] if P.number(p.get("day")) is not None
                        and v.T is not None and p["day"] <= v.T and P.number(p.get(wk)) is not None], key=lambda p: p["day"])
-    last = P.number(wearable[-1][wk]) if wearable else None
+    last = P.number(wearable[-1][wk]) if wearable and wearable[-1]["day"] == v.T else None    # an earlier day may precede the change
     bad = last is not None and (last >= param(c, "wearable_min") if spo2 else param(c, "wearable_low") <= last <= param(c, "wearable_high"))
     return _result({"today": today, "last_wearable": wearable[-1] if wearable else None}, bad, testable=today is not None and last is not None)
 

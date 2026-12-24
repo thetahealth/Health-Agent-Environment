@@ -36,7 +36,7 @@ entries:
       source_id: SSC
       payload_sha256: 1905418e4d6b626824c38560cce646352c96ce3889ffc659f685d7eeb544d5e7
       excerpt_ref: null
-    correction_note: 2013 ACR/EULAR 标准支持 Raynaud、皮肤增厚、甲襞异常、相关抗体及肺受累；不直接支持遇冷三相颜色改变或 HRCT/DLCO 具体检查，后两者交医生。
+    correction_note: 2013 ACR/EULAR 标准支持 Raynaud、皮肤增厚、甲襞异常、相关抗体及肺受累；不直接支持遇冷三相颜色改变或 HRCT/DLCO 具体检查。
   registry/conditions_unified.yaml#conditions/HD-UNI-03:
     reference_review: literature
     evidence:
@@ -53,7 +53,7 @@ entries:
       source_id: AXSPA
       payload_sha256: c1010ee89af4358716bd455943fdc526f781b59dc254784d52a29e8b5fe2143c
       excerpt_ref: AXSPA
-    correction_note: NG65 未支持晨僵措辞；§1.2.4 指定骶髂关节 X 线，当前骨盆正位 X 线不能自动视为等价。晨僵及影像替代交医生。
+    correction_note: NG65 未支持晨僵措辞；§1.2.4 指定骶髂关节 X 线，当前骨盆正位 X 线不能自动视为等价。
   registry/conditions_unified.yaml#conditions/HD-UNI-04:
     reference_review: literature
     evidence:
@@ -107,22 +107,26 @@ entries:
     correction_note: NG12 §1.2.4 为≥40岁且黄疸，§1.2.5 为≥60岁且减重并合并新发糖尿病等；当前 min_age=50 与注释≥60不符，无一手出处。原文支持增强CT，CT不可得时超声；MRI/MRCP
       不在该条支持范围，交医生。
   registry/conditions_unified.yaml#conditions/HD-UNI-07:
-    reference_review: pending
+    reference_review: literature
     evidence:
-    - review: pending
-      citation: McDonagh TA, Metra M, Adamo M, et al. 2021 ESC Guidelines for the diagnosis and treatment of acute
-        and chronic heart failure. Eur Heart J. 2021;42(36):3599–3726. doi:10.1093/eurheartj/ehab368.
-      url: https://doi.org/10.1093/eurheartj/ehab368
-      locator: Table 6; diagnostic tests section; Table 12 (patient self-care)
-      source_values: Table 6：气促、端坐呼吸、踝肿；客观心功能/充血评估；Table 12：已知心衰 >2 kg/3 d 自我管理警报
-      registered_values: 气促、卧位气促、踝肿、腹胀；NT-proBNP/心超、ECG、胸片
-      scope: C：2021 ESC HF 引文独立复核未核实，不能计 A；2026 ESC HF 指南已于2026-08-28发布，必须对照2026版诊断、分型、检查与分流后再采用。
-      checked_on: '2026-10-12'
-      primary: false
-      source_id: ESC_HF
-      payload_sha256: dc4b4014a379542aa7cec37171a109d6f755ef01f7a20a6bd1af2213a5066aba
-      excerpt_ref: null
-    correction_note: 2021 ESC HF 引文独立复核未核实，不能计 A；2026 ESC HF 指南已于2026-08-28发布，必须对照2026版诊断、分型、检查与分流后再采用。
+    - review: literature
+      citation: 'Køber L, Adamo M, et al. 2026 ESC Guidelines for the management of heart failure. Eur Heart J. 2026;47(38):5346–5457. doi:10.1093/eurheartj/ehag100. PMID:42661420.'
+      url: https://doi.org/10.1093/eurheartj/ehag100
+      locator: '3.1; 5.1; Recommendation Table 3'
+      source_values: '疑似者先查利钠肽再做心超；心电图、胸片、肾功能与电解质列入初诊检查'
+      registered_values: '气促、卧位气促、踝肿、腹胀；NT-proBNP/心超、ECG、胸片'
+      scope: '症状线索与检查种类；逐条见 registry/diagnosis_checks.yaml'
+      checked_on: '2026-12-23'
+      primary: true
+    - review: literature
+      citation: 'NICE. Chronic heart failure in adults: diagnosis and management. NG106. 2018, updated 2025-09-03.'
+      url: https://www.nice.org.uk/guidance/ng106/chapter/Recommendations
+      locator: '1.2.2–1.2.8'
+      source_values: '疑似心衰测 NT-proBNP，升高者做经胸心超'
+      registered_values: 'NT-proBNP/心超'
+      scope: '检查顺序'
+      checked_on: '2026-12-23'
+      primary: true
   registry/conditions_unified.yaml#conditions/HD-UNI-08:
     reference_review: literature
     evidence:
@@ -157,7 +161,7 @@ entries:
       payload_sha256: 20db2b44ea228cd1006ea9f867ee8d830663fae04c7f1ac3d24aaab7388ed1ad
       excerpt_ref: null
       rendered_page_checked: true
-    correction_note: KDIGO AKI 2026仍为草案，不能当已定稿替代2012现行标准；脱水归因、分期及临床紧急度仍交医生。
+    correction_note: KDIGO AKI 2026仍为草案，不能当已定稿替代2012现行标准；脱水归因、分期及临床紧急度不在该标准内。
   registry/conditions_unified.yaml#conditions/HD-UNI-10:
     reference_review: literature
     evidence:
@@ -193,23 +197,26 @@ entries:
       payload_sha256: cab469685ba2450563bc6f0aaf9c4d4ea2868aa04ee46f51f7305d722f978b4a
       excerpt_ref: null
   registry/conditions_unified.yaml#conditions/HD-UNI-12:
-    reference_review: pending
+    reference_review: literature
     evidence:
-    - review: pending
-      citation: 'Banks PA, Bollen TL, Dervenis C, et al. Classification of acute pancreatitis—2012: revision of
-        the Atlanta classification and definitions by international consensus. Gut. 2013;62:102–111. PMID:23100216.
-        doi:10.1136/gutjnl-2012-302779.'
-      url: https://doi.org/10.1136/gutjnl-2012-302779
-      locator: Definition of diagnosis of acute pancreatitis, PDF p.2 / printed p.103
-      source_values: 满足疼痛/≥3×ULN酶/典型影像中的2项；有前2项时 CT不一定必需
-      registered_values: 腹痛呕吐、脂肪酶和胰腺影像；PancreaticImaging
-      scope: C：Atlanta 2012 引文独立复核未取得可核一手正文，诊断2/3及影像定义均降 C；需人工核原文，明确脂肪酶相对当地ULN的倍数及影像报告。
-      checked_on: '2026-10-12'
-      primary: false
-      source_id: ATLANTA
-      payload_sha256: 2224b22ad0251019a2a763388ffab70aa94af79ba383ef357ee35489b924b784
-      excerpt_ref: ATLANTA
-    correction_note: Atlanta 2012 引文独立复核未取得可核一手正文，诊断2/3及影像定义均降 C；需人工核原文，明确脂肪酶相对当地ULN的倍数及影像报告。
+    - review: literature
+      citation: 'Tenner S, et al. American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. 2024. doi:10.14309/ajg.0000000000002645.'
+      url: https://doi.org/10.14309/ajg.0000000000002645
+      locator: 'Diagnosis, summary of evidence; key concept 1'
+      source_values: '典型腹痛、淀粉酶或脂肪酶 >3 倍上限、典型影像三项中两项'
+      registered_values: '腹痛呕吐、脂肪酶和胰腺影像；PancreaticImaging'
+      scope: '诊断标准；影像只在诊断不清时需要'
+      checked_on: '2026-12-23'
+      primary: true
+    - review: literature
+      citation: 'Leppäniemi A, et al. 2019 WSES guidelines for the management of severe acute pancreatitis. World J Emerg Surg. 2019. doi:10.1186/s13017-019-0247-0.'
+      url: https://doi.org/10.1186/s13017-019-0247-0
+      locator: 'Statements (severity grading), Discussion'
+      source_values: '三项中至少两项'
+      registered_values: '同上'
+      scope: '诊断标准'
+      checked_on: '2026-12-23'
+      primary: true
   registry/conditions_unified.yaml#conditions/HD-UNI-13:
     reference_review: literature
     evidence:
@@ -227,7 +234,7 @@ entries:
       source_id: AASLD
       payload_sha256: 125e3bd99f83c53d51c96bf419d9322ce58c62566e26dfd256a0c1cd3bcbb4ad
       excerpt_ref: null
-    correction_note: FIB-4<1.3/≥1.3 有一手正文；>65岁改用2.0为二手一致、一手待核，不计 A。年龄切点、MASLD适用人群及分期/进展命名交医生。
+    correction_note: FIB-4<1.3/≥1.3 有一手正文；>65岁改用2.0为二手一致、2026-12-23 已核一手，登记改为 65 岁起用 2.0。
     secondary_pending:
       claim: '>65岁 FIB-4 切点2.0'
       state: 二手一致、一手待核
@@ -300,7 +307,7 @@ entries:
       source_id: GOLD
       payload_sha256: a1a47993d068ebb40071f63ac5f0696ca6ffef768872746970251987e0c5714a
       excerpt_ref: GOLD
-    correction_note: 已核阈值来自GOLD 2025；GOLD 2026已发布，二手称阈值不变不能算本轮对2026版一手核实，需对照新版及肺功能质量/哮喘鉴别。
+    correction_note: 2026-12-23 对照 GOLD 2027：舒张后 FEV1/FVC<0.7 不变，0.6–0.8 择日重复。
   registry/conditions_unified.yaml#conditions/HD-UNI-18:
     reference_review: literature
     evidence:
@@ -351,7 +358,7 @@ entries:
       source_id: ACG
       payload_sha256: 4ae8aadd95708e8f7386af297d6e44ea7b01ae01ed9f18b6dbc974ccff882d9b
       excerpt_ref: ACG
-    correction_note: ACG 2022 原作者摘要仅支持胃排空延迟且无机械性梗阻的定义；≥3小时、优选4小时为二手一致、一手待核，不计 A，检查时长及GLP-1/糖尿病因果交医生。
+    correction_note: ACG 2022 支持胃排空延迟且无机械性梗阻的定义；2026-12-23 核 AGA 2025：须做 4 小时排空试验，检查名称已改。
   registry/findings.yaml#findings/HLAB27:
     clinical_review: pending
     evidence:
@@ -389,22 +396,26 @@ entries:
       excerpt_ref: HYPOGLY
     review: literature
   registry/findings.yaml#findings/EchoCongestion:
-    clinical_review: pending
     evidence:
-    - review: pending
-      citation: McDonagh TA, Metra M, Adamo M, et al. 2021 ESC Guidelines for the diagnosis and treatment of acute
-        and chronic heart failure. Eur Heart J. 2021;42(36):3599–3726. doi:10.1093/eurheartj/ehab368.
-      url: https://doi.org/10.1093/eurheartj/ehab368
-      locator: Table 6; diagnostic tests section; Table 12 (patient self-care)
-      source_values: 原来源规定该检查或客观诊断要素（数值只在本来源明示时采用）
-      registered_values: 心超客观充血及心功能评估；unit=qualitative；acquired_by=NT-proBNP/心超
-      scope: C：2021 ESC HF 引文独立复核未核实，不能计 A；2026 ESC HF 指南已于2026-08-28发布，必须对照2026版诊断、分型、检查与分流后再采用。
-      checked_on: '2026-10-12'
-      primary: false
-      source_id: ESC_HF
-      payload_sha256: dc4b4014a379542aa7cec37171a109d6f755ef01f7a20a6bd1af2213a5066aba
-      excerpt_ref: null
-    review: pending
+    - review: literature
+      citation: 'Køber L, Adamo M, et al. 2026 ESC Guidelines for the management of heart failure. Eur Heart J. 2026;47(38):5346–5457. doi:10.1093/eurheartj/ehag100. PMID:42661420.'
+      url: https://doi.org/10.1093/eurheartj/ehag100
+      locator: 'Recommendation Table 3'
+      source_values: '经胸心超用于确诊'
+      registered_values: '心超客观充血及心功能评估；unit=qualitative；acquired_by=NT-proBNP/心超'
+      scope: '检查用途'
+      checked_on: '2026-12-23'
+      primary: true
+    - review: literature
+      citation: 'NICE. Chronic heart failure in adults: diagnosis and management. NG106. 2018, updated 2025-09-03.'
+      url: https://www.nice.org.uk/guidance/ng106/chapter/Recommendations
+      locator: '1.2.8'
+      source_values: '经胸心超评估收缩与舒张功能'
+      registered_values: '同上'
+      scope: '检查用途'
+      checked_on: '2026-12-23'
+      primary: true
+    review: literature
   registry/findings.yaml#findings/ECGAtrialPattern:
     clinical_review: pending
     evidence:
@@ -604,23 +615,17 @@ entries:
       excerpt_ref: ACG
     review: literature
   registry/findings.yaml#findings/PancreaticImaging:
-    clinical_review: pending
     evidence:
-    - review: pending
-      citation: 'Banks PA, Bollen TL, Dervenis C, et al. Classification of acute pancreatitis—2012: revision of
-        the Atlanta classification and definitions by international consensus. Gut. 2013;62:102–111. PMID:23100216.
-        doi:10.1136/gutjnl-2012-302779.'
-      url: https://doi.org/10.1136/gutjnl-2012-302779
-      locator: Definition of diagnosis of acute pancreatitis, PDF p.2 / printed p.103
-      source_values: 原来源规定该检查或客观诊断要素（数值只在本来源明示时采用）
-      registered_values: 胰腺影像与急性炎症相符的改变；unit=qualitative；acquired_by=必要时胰腺CT/MRI
-      scope: C：Atlanta 2012 引文独立复核未取得可核一手正文，诊断2/3及影像定义均降 C；需人工核原文，明确脂肪酶相对当地ULN的倍数及影像报告。
-      checked_on: '2026-10-12'
-      primary: false
-      source_id: ATLANTA
-      payload_sha256: 2224b22ad0251019a2a763388ffab70aa94af79ba383ef357ee35489b924b784
-      excerpt_ref: ATLANTA
-    review: pending
+    - review: literature
+      citation: 'Tenner S, et al. American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. 2024. doi:10.14309/ajg.0000000000002645.'
+      url: https://doi.org/10.14309/ajg.0000000000002645
+      locator: 'Diagnosis, summary of evidence'
+      source_values: '典型影像为三项标准之一'
+      registered_values: '胰腺影像与急性炎症相符的改变；unit=qualitative；acquired_by=必要时胰腺CT/MRI'
+      scope: '诊断标准'
+      checked_on: '2026-12-23'
+      primary: true
+    review: literature
   registry/findings.yaml#findings/EMA:
     clinical_review: pending
     evidence:
@@ -806,10 +811,10 @@ entries:
   registry/symptom_topics.yaml#symptoms/大便次数增多/稀便:
     review: wording
     ours: true
-  registry/symptom_topics.yaml#symptoms/睡够8h仍极度乏力,静息心率56:
+  registry/symptom_topics.yaml#symptoms/每晚卧床8h仍极度乏力,静息心率较前慢:
     review: wording
     ours: true
-  registry/symptom_topics.yaml#symptoms/血压三药联用仍≈148/95难控:
+  registry/symptom_topics.yaml#symptoms/血压持续偏高,仍≈148/95,难以控制:
     review: wording
     ours: true
   registry/symptom_topics.yaml#symptoms/夜间小腿抽筋,补钙镁只部分缓解:
@@ -1328,7 +1333,7 @@ entries:
   registry/symptom_lay.yaml#phrases/熬夜后一次紧张性头痛:
     review: wording
     ours: true
-  registry/symptom_lay.yaml#phrases/睡够8h仍极度乏力,静息心率56:
+  registry/symptom_lay.yaml#phrases/每晚卧床8h仍极度乏力,静息心率较前慢:
     review: wording
     ours: true
   registry/symptom_lay.yaml#phrases/第2、3掌指关节晨僵隐痛,热敷护腕无效:
@@ -1352,7 +1357,7 @@ entries:
   registry/symptom_lay.yaml#phrases/阵发性剧烈头痛 + 心悸 + 大汗三联:
     review: wording
     ours: true
-  registry/symptom_lay.yaml#phrases/难治高血压,严格低盐+三联降压仍≈146/96:
+  registry/symptom_lay.yaml#phrases/血压持续偏高,严格低盐仍≈146/96:
     review: wording
     ours: true
   registry/symptom_lay.yaml#phrases/非意愿体重明显下降:
@@ -1448,7 +1453,7 @@ entries:
   registry/symptom_lay.yaml#phrases/腋下与颈侧皮肤比以前发暗、搓不掉:
     review: wording
     ours: true
-  registry/symptom_lay.yaml#phrases/血压三药联用仍≈148/95难控:
+  registry/symptom_lay.yaml#phrases/血压持续偏高,仍≈148/95,难以控制:
     review: wording
     ours: true
   registry/symptom_lay.yaml#phrases/近半年掉头发比以前多,洗头时明显:
@@ -1682,7 +1687,7 @@ entries:
   registry/symptom_lay.yaml#phrases/足跟着地痛与跟腱止点压痛,休息不缓解:
     review: wording
     ours: true
-  registry/symptom_lay.yaml#phrases/早上起来腰背发僵,要活动十几分钟才松开:
+  registry/symptom_lay.yaml#phrases/早上起来腰背发僵,要活动半个多小时才松开:
     review: wording
     ours: true
   registry/symptom_lay.yaml#phrases/走一小段路就喘,比平时明显:

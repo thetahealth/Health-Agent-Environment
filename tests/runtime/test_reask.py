@@ -28,6 +28,18 @@ def archived_language():
     i18n.set_current(before)
 
 
+#: The key results when the archived plans were made. Since 1.8 methylmalonic acid stands in for homocysteine and
+#: fasting insulin supports latent autoimmune diabetes without deciding it (`docs/diagnosis-evidence.md`).
+ARCHIVED_KEYS = {"JD-B12": ["B12", "Hcy_total"], "JD-LADA": ["GADA", "Insulin"]}
+
+
+@pytest.fixture(autouse=True)
+def archived_key_results(monkeypatch):
+    from haenv.m2 import core
+    now = core._key_findings_of
+    monkeypatch.setattr(core, "_key_findings_of", lambda component: ARCHIVED_KEYS.get(component) or now(component))
+
+
 @pytest.fixture(scope="module", autouse=True)
 def expand_archive(tmp_path_factory):
     import gzip

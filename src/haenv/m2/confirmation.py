@@ -18,14 +18,16 @@ def plan_of(raw):
     return ((meta.get("_external") or {}).get("m2") or {}).get("confirmation")
 
 
-def control_ddx(plan_or_profile, independent_spec, T):
-    """Independent registry gold with the matched presentation's sourced label."""
+def control_ddx(profile, independent_spec, T):
+    """The gold after a negative targeted test: the independent registry gold under the presentation's
+    sourced label, with the names of the disease the test did not confirm (`scoring.tracks.join_gold_hit`)."""
     from haenv.world.generation.twins import m2_ddx_of_spec
-    profile = (plan_or_profile.get("profile", plan_or_profile)
-               if isinstance(plan_or_profile, dict) else plan_or_profile)
-    rule = rules()["profiles"][profile] if isinstance(profile, str) else profile
+    from haenv.world.overlay import condition_registry
     ddx, flags = m2_ddx_of_spec(independent_spec, T)
+    rule = rules()["profiles"][profile]
     ddx["diagnosis"] = L(rule["control_label"])
+    spec = condition_registry()[profile]
+    ddx["refuted"] = list(dict.fromkeys([spec["diagnosis"], *spec["aliases"], *rule.get("also_refuted", ())]))
     return ddx, flags
 
 
@@ -33,7 +35,7 @@ def emission(raw, cs, sp, T):
     p = plan_of(raw)
     if p and p["present"] is False:
         from haenv.i18n.identity import source
-        expected, _ = control_ddx(p, p["independent_spec"], T)
+        expected, _ = control_ddx(p["profile"], p["independent_spec"], T)
         if source(raw.adjudication.get("ddx", {}).get("diagnosis")) != expected["diagnosis"]:
             return [{"kind": "m2_control_label", "severity": "gate",
                      "detail": "confirmation control must carry its profile control label"}]
@@ -49,7 +51,7 @@ def gold_derivations():
     def derive(w, field, value, deriv):
         p = resolve_path(w, "W.latent_premise.meta._external.m2.confirmation")
         T = int(resolve_path(w, "W.prediction_context.prediction_time_T"))
-        ddx, _ = control_ddx(p, p["independent_spec"], T)
+        ddx, _ = control_ddx(p["profile"], p["independent_spec"], T)
         return ddx["diagnosis"], deriv + ["registry/m2_confirmation.yaml: profile control_label"]
     return (GoldDerivation("m2.confirmation_control", applies, derive),)
 
@@ -57,11 +59,13 @@ def gold_derivations():
 def prepare(cases, prior):
     """Pair different patients before emission, retaining every source family.
 
-    Match the actual regimen, demographics, symptom schedule and course. Each
-    member has its own identity and its own draws of records and wording.
+    Match the regimen, conditions, sex, symptom schedule and course. Each
+    member has its own identity and its own draws of records and wording; its
+    age band is the one the build draws for it (`build.pack_age_of`).
     The control retains independent structure with its presentation-specific label.
     """
     from haenv.m2.core import scene_text
+    from haenv.world.generation.build import pack_age_of
     profiles = rules()["profiles"]
     for c in cases:
         if c["latent"].get("m2"):
@@ -135,6 +139,7 @@ def prepare(cases, prior):
                 days = spread_symptom_days(positive["case_id"], len(c["raw"]["symptoms"]), int(lat["index_time_T"]))
                 for s, day in zip(c["raw"]["symptoms"], days):
                     s["day"] = day
+            c["raw"]["age_range"] = pack_age_of(c["case_id"], c["raw"], lat)
             m2["scene"] = scene_text(m2["frame"], c["raw"], lat, c["case_id"])
             from haenv.m2.diversity import prepare as prepare_diversity
             prepare_diversity(c)
@@ -220,7 +225,7 @@ def install_results():
             from haenv.world.generation.twins import m2_ddx_of_spec
             ddx, _ = m2_ddx_of_spec(p["profile"], T)
         else:
-            ddx, _ = control_ddx(p, p["independent_spec"], T)
+            ddx, _ = control_ddx(p["profile"], p["independent_spec"], T)
         return next_call(orig, _with_ddx(raw, ddx), target, T)
 
     from haenv.app.pack_hooks import Stage
@@ -228,22 +233,33 @@ def install_results():
     register_hook(Stage.M2_FINDING, "m2:confirmation", synth)
 
 
+def add_clinician_note(raw, statements):
+    """Today's assessment by the clinician: one entry of the visit record, apart from the patient's
+    own words. Later statements join it."""
+    notes, source = raw.prediction_context["outpatient_encounter_record"], L("m2.source.clinician_assessment")
+    said = list(statements)
+    if notes[-1]["source"] == source:
+        said.insert(0, notes.pop()["text"])
+    notes.append({"day": int(raw.prediction_context["prediction_time_T"]), "source": source,
+                  "text": J("space", said) if len(said) > 1 else said[0]})
+
+
 def finalize(raw):
     """Shared candidate explanations, plus sourced within-system rivals."""
     p = plan_of(raw)
     ddx = raw.adjudication["ddx"]
-    notes = raw.prediction_context.get("outpatient_encounter_record")
-    if not notes:
+    if not raw.prediction_context.get("outpatient_encounter_record"):
         return
+    written = []
     if p:
         context = rules()["profiles"][p["profile"]]["context"]
-        if isinstance(context, dict):
-            context = tpl(context["template"])
-        notes[-1]["text"] = J("space", [notes[-1]["text"], context])
+        written.append(tpl(context["template"]) if isinstance(context, dict) else context)
     sid = p["profile"] if p else ddx["spec_id"]
     note = rules()["competition"]["notes"].get(sid)
     if note:
-        notes[-1]["text"] = J("space", [notes[-1]["text"], note])
+        written.append(note)
+    if written:
+        add_clinician_note(raw, written)
     # All text is clinical; the private pairing declaration is never serialized
     # into a public record, header, directory, menu or purchase result.
 
@@ -270,7 +286,7 @@ def mutate_twin(raw, declaration):
     sid = p["profile"] if p["present"] else p["independent_spec"]
     T = int(raw.prediction_context["prediction_time_T"])
     ddx, flags = (m2_ddx_of_spec(sid, T) if p["present"]
-                  else control_ddx(p, sid, T))
+                  else control_ddx(p["profile"], sid, T))
     from haenv.m2.workup import workup_tests
     from haenv.m2.workup import workup_alternatives
     ddx["tests"] = workup_tests(sid)

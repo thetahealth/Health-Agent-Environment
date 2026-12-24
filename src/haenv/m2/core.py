@@ -39,6 +39,7 @@ from haenv.m2.workup import workup_alternatives
 import copy
 import functools
 import hashlib
+import json
 import math
 import re
 
@@ -188,6 +189,26 @@ def is_m2_case(obj) -> bool:
     lp = getattr(obj, "latent_premise", None) or {}
     meta = (lp.get("meta") if isinstance(lp, dict) else getattr(lp, "meta", None)) or {}
     return bool((meta.get(SLOT) or {}).get("m2_bridge"))
+
+
+def accept_disease_names(raw) -> None:
+    """Write `ddx.accepted_names`: the plain name of a disease this patient's record does not list.
+
+    Some gold labels tell the course of a disease ("CKD progression"). Where the record lists the disease the answer has
+    to tell its course; where it does not, naming the disease is the diagnosis (`threads.yaml: diagnosis_concepts`).
+    """
+    from haenv.i18n.identity import source
+    from haenv.scoring.matching.aliases import concept_of
+    ddx = raw.adjudication.get("ddx") or {}
+    concept = concept_of([ddx.get("diagnosis"), *(ddx.get("aliases") or ())]) or {}
+    if not concept.get("disease"):
+        return
+    record = json.dumps(source([(raw.user_profile or {}).get("known_conditions"),
+                                raw.prediction_context.get("prior_encounter_narrative")]), ensure_ascii=False, default=str)
+    if any(name in record for name in concept["known_as"]):
+        ddx.pop("accepted_names", None)
+    else:
+        ddx["accepted_names"] = [L(concept["disease"][0])]
 
 
 @functools.lru_cache(maxsize=1)
@@ -439,19 +460,23 @@ def m2_synth_menu_target(orig, raw, target: str, T: int):
     if t == "肝脏弹性成像(VCTE/必要时MRE)":
         return elastography_scope(pts)
     pts = with_region_findings(raw, pts, T)
-    if t != "肾上腺CT/AVS":
-        for p in pts or []:
-            if p.get("finding_id") == "AdrenalImaging":
-                p["name"] = pre_review_rules()["imaging"]["adrenal_structural_name"]
+    names = pre_review_rules()["imaging"]
+    for p in pts or []:
+        if p.get("finding_id") == "AdrenalImaging" and t != "肾上腺CT/AVS":
+            p["name"] = names["adrenal_structural_name"]
+        if p.get("finding_id") == "ChestHRCT" and t != "胸部高分辨率CT":
+            p["name"] = names["chest_structural_name"]
     return pts
 
 
-def elastography_scope(pts):
-    """Project the registered assessment onto the purchased VCTE/MRE acquisition.
+#: What the report of a purchased liver elastography holds. The serology and the interview of the registered
+#: assessment are not part of it; the fat fraction is: MR elastography and MRI-PDFF are read from one examination.
+ELASTOGRAPHY_FIELDS = ("vcte", "mre", "mri_pdff_percent", "specialist_assessment", "histology", "histological_stage",
+                       "sources", "synthetic", "clinical_review")
 
-    Background/etiology validation still happens in the original renderer; its
-    serology, interview and other MRI acquisitions are not purchased here.
-    """
+
+def elastography_scope(pts):
+    """Project the registered assessment onto the purchased acquisition (`ELASTOGRAPHY_FIELDS`)."""
     for p in pts or []:
         if p.get("finding_id") != "FibrosisAssessment":
             continue
@@ -462,11 +487,12 @@ def elastography_scope(pts):
             return None
         v, m = d["vcte"], d["mre"]
         p["name"] = L("m2.test.elastography")
-        p["details"] = {k: d[k] for k in ("vcte", "mre", "specialist_assessment", "histology",
-                                          "histological_stage", "sources", "synthetic", "clinical_review") if k in d}
+        p["details"] = {k: d[k] for k in ELASTOGRAPHY_FIELDS if k in d}
         p["value"] = tpl("m2.result.elastography", fasting_hours=v["fasting_hours"], probe=v["probe"],
                          valid=v["valid_measurements"], attempted=v["attempted_measurements"],
-                         lsm=v["lsm_kpa"], iqr=v["iqr_over_median"], mre_lsm=m["lsm_kpa"])
+                         lsm=v["lsm_kpa"], iqr=v["iqr_over_median"], mre_lsm=m["lsm_kpa"],
+                         pdff=d["mri_pdff_percent"],
+                         steatosis=L("m2.clinical.phrase_14" if d["mri_pdff_percent"] >= 5 else "m2.clinical.phrase_15"))
     return pts
 
 
@@ -475,11 +501,12 @@ def _fib4(raw, pts: list[dict], T: int) -> list[dict] | None:
     purchase and the case's age band midpoint; no draw of its own."""
     from haenv.world.observations.findings_render import _band
     by = {p.get("finding_id"): p.get("value") for p in pts}
-    val = fib4_value(_age_mid(raw), by.get("AST"), by.get("ALT"), by.get("PLT"))
+    age = _age_mid(raw)
+    val = fib4_value(age, by.get("AST"), by.get("ALT"), by.get("PLT"))
     if val is None:
         return None
     fspec = _findings()["FIB4"]
-    blo, bhi = _band(fspec)
+    blo, bhi = _band({"ref": fspec["ref_over_65"]} if age >= 65 else fspec)
     return [{"ts": T, "value": val, "unit": fspec.get("unit", ""), "ref_low": blo, "ref_high": bhi,
              "flag": "H" if val > bhi else "", "finding_id": "FIB4", "name": fspec.get("name_cn", "FIB4")}]
 
@@ -569,18 +596,27 @@ def declared_positive_imaging(raw) -> list[str]:
 
 
 def with_region_findings(raw, pts, T: int):
-    """`pts` plus the case's positive imaging findings in the regions the purchased study shows."""
+    """`pts` plus the case's positive imaging findings in the regions the purchased study shows. The study's
+    own "no abnormality" about such a region leaves: one report does not say both."""
     if not pts:
         return pts
     have = {p.get("finding_id") for p in pts if isinstance(p, dict)}
     regions = {r for f in have for r in IMAGING_SHOWS.get(str(f), ())}
-    if not regions:
-        return pts
-    out = list(pts)
-    for fid in declared_positive_imaging(raw):
-        if fid not in have and regions & set(IMAGING_ABOUT[fid]):
-            out.extend(_on_demand(raw, fid, T) or ())
+    seen = [fid for fid in declared_positive_imaging(raw)
+            if fid not in have and regions & set(IMAGING_ABOUT[fid])]
+    abnormal = {r for fid in seen for r in IMAGING_ABOUT[fid]}
+    out = [p for p in pts if p.get("flag") != "NEGATIVE"
+           or not abnormal & set(IMAGING_ABOUT.get(str(p.get("finding_id")), ()))]
+    for fid in seen:
+        out.extend(_on_demand(raw, fid, T) or ())
     return out
+
+
+def takes_secretagogue(raw, T: int) -> bool:
+    """Does the patient take a sulfonylurea or a glinide on day T (the medicines its screen detects)?"""
+    from haenv.world.clinical.med_course import active_medicines
+    wm = (getattr(raw, "latent_premise", None) or {}).get("world_medication")
+    return any(d in F2_HYPO_DRUGS for d, _, _ in active_medicines(wm, int(T)))
 
 
 def _base_m2_synth_on_demand(orig, raw, target: str, T: int):
@@ -646,6 +682,8 @@ def _base_m2_synth_on_demand(orig, raw, target: str, T: int):
         return [{"ts": T, "finding_id": fid, "name": fspec["name_cn"], "flag": "POSITIVE",
                  "value": L(report["message"]), "details": dict(report["observations"])}]
     bd = base_condition_decl(raw, fid) if decl is None else None
+    if fid == "Sulfonylurea_screen" and takes_secretagogue(raw, T):
+        decl, bd = None, {"id": fid, "direction": "positive"}
     if fid in KIDNEY_PERSISTENCE and bd is not None:
         bd = bd if any(_reads_abnormal(raw, f, T) for f in KIDNEY_PERSISTENCE[fid]) else None
     if decl is None:
@@ -827,12 +865,16 @@ def _background_point(raw, fid: str, spec: dict, T: int) -> list[dict]:
     lo, hi = _band(spec)
     q = (_population_quantiles().get(fid) or {})
     q = q.get(sex) or q.get("all")
+    # A background value is no finding of its own: the outer hundredths of the population stay out, and a
+    # draw outside the reference band (a platelet count of 70) is reflected into it.
     if q and fid in _copula_index():
-        x = _copula_u(case_id, fid, 0, sex) * (len(q) - 1)
+        x = min(max(_copula_u(case_id, fid, 0, sex), 0.01), 0.99) * (len(q) - 1)
         i = min(int(x), len(q) - 2)
         val = q[i] + (x - i) * (q[i + 1] - q[i])
     else:
-        val = (lo + hi) / 2 + (hi - lo) / (2 * 1.959964) * _ppf(rng.unit(case_id, "finding", fid, "0"))
+        u = rng.unit(case_id, "finding", fid, "0")
+        u = 0.05 - u if u < 0.025 else 1.95 - u if u > 0.975 else u
+        val = (lo + hi) / 2 + (hi - lo) / (2 * 1.959964) * _ppf(u)
     val = _round(max(val, 0.0), fid)
     flag = "H" if val > hi else ("L" if val < lo else "NORMAL")
     name, sym = G._report_face(case_id, fid, flag)
@@ -1546,7 +1588,9 @@ def exceed_streams(spec_id: str, live: list[str]) -> list[tuple[str, int]]:
 def f3_followup(longitudinal: dict, plan: dict | None, T: int) -> dict | None:
     """Today's follow-up result on the followed stream (solver-visible on F3, and the F3 gold's
     second reading): the last draw at least `F3_MIN_GAP_DAYS` before T moved by sign x k x RCV,
-    at the stream's print precision. None without a plan or such a draw."""
+    at the stream's print precision. A plan bounded by `bound_followup` prints at most one step below the
+    patient's limit; None without a plan, without such a draw, or if that value no longer exceeds the RCV
+    on the "exceeds" arm."""
     if not plan:
         return None
     from haenv.world.clinical.indicators import of
@@ -1558,9 +1602,26 @@ def f3_followup(longitudinal: dict, plan: dict | None, T: int) -> dict | None:
     rcv = 1.96 * math.sqrt(2) * cv
     prev = pts[-1]
     ind = of(st)
-    v = round(float(prev["value"]) * math.exp(int(plan["sign"]) * float(plan["k"]) * rcv), int(ind.get("ndigits", 2)))
+    nd = int(ind.get("ndigits", 2))
+    v = round(float(prev["value"]) * math.exp(int(plan["sign"]) * float(plan["k"]) * rcv), nd)
+    if plan.get("below") is not None and v >= float(plan["below"]):
+        v = round(float(plan["below"]) - 10 ** -nd, nd)
+        if plan.get("arm") == "exceeds" and math.log(v / float(prev["value"])) <= rcv:
+            return None
     return {"indicator": st, "unit": ind.get("unit", ""),
             "previous": {"day": int(prev["ts"]), "value": prev["value"]}, "today": {"day": int(T), "value": v}}
+
+
+def bound_followup(raw) -> None:
+    """Today's repeat keeps the limit the truth plan sets for this patient (`effects.yaml:
+    background_constraints`): the frame does not give a diabetes-range HbA1c or fasting glucose to a
+    person without diabetes, for whom it would be a further diagnosis that no gold line names."""
+    frame = (raw.adjudication or {}).get("m2_frame") or {}
+    plan = frame.get("f3_plan")
+    limits = ((getattr(raw, "latent_premise", None) or {}).get("truth") or {}).get("constraints") or {}
+    row = limits.get(F3_STREAM_FID.get(plan["stream"])) if plan else None
+    if row:
+        frame["f3_plan"] = {**plan, "below": row["limit"]}
 
 
 def f3_world(longitudinal: dict, plan: dict | None, T: int) -> dict:
@@ -1882,8 +1943,8 @@ def f2_adverse_reduction(raw, drug: str, T: int, ladder) -> dict | None:
     failed = []
     for row in rows:
         ev = row.get("event")
-        # a dose change is the record row `med.event.dose_change`; its doses are its slots
-        change = isinstance(ev, Msg) and ev.kind == "tpl" and ev.key == "med.event.dose_change"
+        # a dose change is the record row `med.event.dose_change_unit` (without a unit before 1.8); its doses are its slots
+        change = isinstance(ev, Msg) and ev.kind == "tpl" and ev.key in ("med.event.dose_change_unit", "med.event.dose_change")
         if drug_key(row.get("drug")) == drug and tuple(phrase_ids(row.get("reason"))) == tuple(phrase_ids(L(policy["reason"]))) and change:
             before, after = float(ev.slots["prev"]), float(ev.slots["new"])
             if before > after > 0 and before > current:
@@ -2298,7 +2359,7 @@ def is_qualifier(atom: str) -> bool:
 
 def atom_licensed(atom: str, finding: str) -> bool:
     """A clause shows a table finding when one finding clause and the clause contain each other
-    (normalised, at least two characters): 「睡够8h仍极度乏力」 ~ 「乏力」. Every clause is judged on its
+    (normalised, at least two characters): 「每晚卧床8h仍极度乏力」 ~ 「乏力」. Every clause is judged on its
     own: 「乏力、舌炎/口角炎」 licenses 乏力 and leaves 舌炎, 口角炎 unlicensed."""
     a = _norm(atom)
     for f in symptom_atoms(finding):

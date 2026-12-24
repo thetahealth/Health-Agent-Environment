@@ -48,7 +48,10 @@ def parts(block: dict, *, scale: int | None = None, missing: str | None = None) 
 
 
 def receipt(block: dict, scale: int, missing: str | None = None) -> dict:
-    inputs = {field: (None if field == missing else block["home_check_today"][field]) for field in FIELDS.values()}
+    from haenv.p2 import rules as R
+    check = block["home_check_today"]
+    inputs = {field: (None if field == missing else check[field]) for field in FIELDS.values()}
+    inputs.update(on_oxygen=bool(check.get("on_oxygen")), new_confusion=bool(R.checklist_of(block).get("new_confusion")))
     scores = parts(block, scale=scale, missing=missing)
     return {"instrument": "NEWS2", "spo2_scale": scale, "total": sum(scores.values()),
             "parameter_scores": scores, "input_observations": inputs,
@@ -90,7 +93,8 @@ def trusted_assessment(block: dict, rec: dict) -> dict:
         b["clinical_history_record"] = [r for r in b.get("clinical_history_record") or ()
                                         if r.get("condition") != "hypercapnic_respiratory_failure"]
     check = b["home_check_today"]
-    for field, value in rec["input_observations"].items():
+    for field in FIELDS.values():
+        value = rec["input_observations"][field]
         check[field] = _normal(field, b) if value is None else value
     return R.assess(b)
 

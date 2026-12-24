@@ -611,7 +611,7 @@ def condition_registry(*, fresh: bool = False, include_draft: bool = False) -> d
     specs = {**_k, **haenv_unified_specs(),
              **haenv_comorbid_specs(_k), **haenv_independent_specs()}
     for p in check_red_flag_urgency(specs):
-        log.warning("[overlay] gold contradicts itself (corrected by apply_red_flag_urgency): %s", p)
+        log.debug("[overlay] raised by apply_red_flag_urgency: %s", p)
     _REGISTRY_CACHE = _phrases(strip_author_annotations(apply_age_limits(
         apply_literature_optional_tests(apply_red_flag_urgency(specs)))))
     return _REGISTRY_CACHE

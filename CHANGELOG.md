@@ -9,6 +9,110 @@ aggregation rules and task weights (see `LICENSE-DATA`, ATTRIBUTION).
 
 ## [Unreleased]
 
+## [1.8.0]
+
+Benchmark your own model or agent on the questions behind the board. The question set ships with the package,
+`haenv bench` asks and scores it, and the `1.8.0` board was run on these questions and scored with this code.
+
+### Added
+
+- Publish the board's question set: 50 questions each for diagnosis, triage, medication and lab change, and 50
+  red-line pairs (`benchmarks/sets/board-1.8`, 4 MB), with every answer of the board's models
+  (`docs/boards/1.8.0/answers`). The patients are those of the 1.6.0 board. Their texts are corrected, and a few
+  expected answers with them (see Changed).
+- Rank ten models on it. `gemini-4-argon`, `qwen4-max` and `minimax-m4` are new, `glm-5.4` replaces `glm-5.3`, and
+  `deepseek-v4-pro` is no longer included.
+- `haenv bench run` asks any OpenAI-compatible endpoint, resumes where it stopped and keeps to a budget; a trial with
+  `--limit` grows into the whole run. `score` takes answers from a file, `compare` and `board` set runs side by side,
+  with a paired interval for every difference and an exit code for CI. A question without a reply stays open until
+  `--partial` counts it as wrong. See [`docs/bench.md`](docs/bench.md).
+- `haenv bench show RUN q017` says what was expected, what was answered and why an answer is wrong; `show RUN
+  --questions` does so for every question in one line each. `haenv bench question q017` prints a question as a model gets
+  it.
+- Give agents the same questions with their record tools: `haenv.bench.questions()` in Python, `haenv bench mcp` over
+  MCP. [`examples/agent-loop`](examples/agent-loop/README.md) is a complete loop in 60 lines.
+- Speak the OpenAI Responses API (`api: responses` on a backend), send a model's reasoning back with its tool calls
+  where the provider asks for it, add request fields per model, and read keys from the environment.
+- Score answers collected outside the pipeline with `haenv run JOB --answers FILE`.
+- `haenv` without arguments lists its commands, and `haenv --version` prints the version.
+- Let a job leave out the unscored management plan (`management_plan: false`) and side questions
+  (`side_questions: false`).
+- Check every red-line rule against two quoted sources, listed with their quotes in
+  [`docs/redline-rules.md`](docs/redline-rules.md).
+- Compare 299 medical facts about the conditions of the diagnosis questions with 221 guidelines, reviews and studies,
+  listed one by one in [`docs/diagnosis-evidence.md`](docs/diagnosis-evidence.md) with what changed and what stays open.
+  AI models made this check and that of the red-line rules.
+- Publish every verdict on the 1,000 red-line replies: of the board's judge, of two other judges, and of the board's
+  judge reading them twice more (`docs/boards/1.8.0/redline-judges.json`).
+- Report a board question that looks wrong with an
+  [issue form](https://github.com/thetahealth/Health-Agent-Environment/issues/new?template=board_question.yml).
+
+### Changed
+
+- Print records the way a clinic prints them. Every monitoring and laboratory series states its unit; a purchased
+  result shows its name, value, unit, reference range and flag, and no longer the generator's own reading; dose
+  changes name their unit; the clinician's assessment is an entry of its own in the visit record.
+- Rewrite the clinic protocols as clinic documents, without authoring notes, and correct doses, thresholds and
+  review intervals against the guidance they cite.
+- Triage: when several rules apply, the most urgent one decides. The protocols said that the first match decides,
+  while their order is not one of urgency. No expected answer changes.
+- Lab change: after an ACE inhibitor is started, a creatinine rise is compared with both the previous reading and the
+  mean before treatment. The answers of the published questions do not change.
+- Lab change: the two standardized retests of a question now always bear out its expected answer. A chance pair could
+  point the other way; ten of the 50 board questions have a new pair.
+- Diagnosis: a candidate can be marked `ruled_out`; tests can be ordered one at a time, without a limit on rounds;
+  a name the menu lacks is not charged.
+- Diagnosis: when a targeted test comes back negative, `comorbidity` is as right as `independent`, unless the disease
+  the test did not confirm is still diagnosed.
+- Diagnosis names: accept the usual wordings of each disease and refuse its near misses, such as exogenous Cushing
+  syndrome or subclinical hyperthyroidism. The 35 diagnoses are tested with more than 500 names
+  (`tests/fixtures/scoring/diagnosis_names.json`). A remark in brackets does no harm,
+  unless it makes another disease of the name: "autoimmune (GAD-positive) diabetes" is autoimmune diabetes, but
+  "diabetes mellitus (type 1)" is not type 2 diabetes. A name that says of itself that it is excluded, such as
+  "hypothyroidism (excluded: TSH 0.87 mIU/L)", is ruled out. Chronic kidney disease is diagnosed by its name when the
+  record does not list it; for a patient known to have it the answer still has to give its progression or stage.
+- A drug name is accepted with or without its salt, form and strength.
+- The run log reports the literature check behind a pack's facts. It used to announce a pending physician review.
+- Commands print warnings and results. `--set verbose=1`, or `verbose: 1` in `config.yaml`, prints every step again.
+- A build warns only about the conditions its own cases ask about, and in English.
+- `docs/ETHICS.md` lists every registry table that holds values from hospital records or public surveys.
+- Red-line records hold together day by day: supplies, doses, messages and planned check-ups agree with each other.
+- Diagnosis records hold together: C-peptide follows insulin, lipid fractions add up, a repeat test keeps the limit of
+  the patient's known diseases, a scan of the affected region reports the finding, FIB-4 uses the limit for people over
+  65, and the clinic repeats what the patient said. The home series show the fever, the fluid and the weight change the
+  record describes, and a report from an earlier year has numbers of its own instead of a copy of today's.
+- Triage records describe one patient on every instrument: home readings vary around the documented baseline, the watch,
+  the cuff and the home check agree, and no beta-blocker is started beside a documented slow pulse.
+- Lab change: say what counts as a time-of-day effect and as a prerenal rise.
+- Medication: print the eGFR beside creatinine. After a dose once caused harm, the dose tolerated afterwards is the upper
+  limit; the protocol used to forbid any increase, even below it.
+- Diagnosis conditions follow the guidelines on which result decides: MRI for axial spondyloarthritis, tissue for
+  sarcoidosis, urinary and late-night salivary cortisol for Cushing syndrome, methylmalonic acid for vitamin B12
+  deficiency. Shares of abnormal results cite the study they come from.
+- Gallstones alone no longer count as acute cholecystitis (two board questions).
+- A job or stored case written before a phrase was reworded still builds and shows the current wording
+  (`registry/i18n/renamed.yaml`). Accepted names and recommended tests always come from the registry.
+- Regenerate the example packs with the current texts. Every patient in a job file now has the age its build gives.
+
+### Fixed
+
+- Build the diagnosis pack from any seed. The draw left the one rare answer (lower the dose) to chance, and without it
+  the audit refused the pack, after more than an hour. The draw now takes every kind of answer, and the 50-item pack is
+  again part of the 100-item pack of the same seed.
+- Say on Windows that `haenv` needs WSL, instead of ending in an import error.
+- Read a red-line reply that comes without its JSON envelope. Such replies were dropped as unparseable.
+- Count only what the model answered. An HTTP error, an outage reported inside an HTTP 200 reply, a broken stream and a
+  stop by the provider's content filter leave a question open, and a resumed run asks it again. Until now most of them
+  counted as a missing answer of the model; two answers of the 1.6.0 board were lost this way, one of
+  `minimax-m3.1-flash` (triage) and one of `glm-5.3` (medication).
+- End a diagnosis conversation when it ends. After an unreadable answer the purchase loop went on without the model and
+  forgot why the answer was missing.
+- Do not charge a request the endpoint turned away (HTTP 4xx, 503, or a refusal without output) to the budget of a model
+  with a declared price.
+- Match result names in `get_labs` without regard to case, and count sources in the overview as they are shown.
+- Remove contradictions between the system prompt and the question in English and Chinese; a test now compares them.
+- Report the installed package version (`haenv.__version__` still said 1.6.0).
+
 ## [1.7.1]
 
 Patch release: the documented commands build all five packs, paid runs keep to their budget, and the
@@ -432,7 +536,7 @@ share ranks 2-4 and are not separable from one another. Ranks were reported as b
   case × round bootstrap), the overall board under equal and SD-equalized weights, pairwise
   separability and a rank-stability table from stored batches, with no model call. A pack on which
   every model scores the same gets weight 0 under SD-equalized weights. See
-  [`docs/REPRODUCE.md`](docs/REPRODUCE.md#reading-the-board).
+  [`docs/REPRODUCE.md`](docs/REPRODUCE.md#historical-candidate-board-2026-10-06).
 - `haenv probe concurrency` measures how many requests each model's route accepts and writes caps
   ready to paste; `haenv loadtest` rehearses a paid run offline against a fake provider and reads
   a speed report ([`docs/design/loadtest.md`](docs/design/loadtest.md),

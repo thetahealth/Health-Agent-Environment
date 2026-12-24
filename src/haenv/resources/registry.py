@@ -82,15 +82,15 @@ def load_unified_conditions() -> dict[str, dict]:
         if not isinstance(spec, dict):
             raise RegistryError(f"{cid}: spec must be a mapping")
         # `min_age`/`max_age` are enforced by the emission gate, not the sampler, so demographics stay
-        # independent of the diagnosis. `clinical_review` is blocked / pending / done; `draft` is still read.
+        # independent of the diagnosis. `clinical_review` is blocked / pending / literature / done; `draft` is still read.
         bad = set(spec) - KERNEL_SPEC_FIELDS - {"draft", "min_age", "max_age", "clinical_review"}
         if bad:
             raise RegistryError(f"{cid}: unregistered fields {sorted(bad)}"
                                 f" (allowed: {sorted(KERNEL_SPEC_FIELDS)} + draft/min_age/max_age/clinical_review)")
         _cr = str(spec.get("clinical_review") or "pending")
-        if "clinical_review" in spec and _cr not in ("blocked", "pending", "done"):
+        if "clinical_review" in spec and _cr not in ("blocked", "pending", "literature", "done"):
             raise RegistryError(f"{cid}: clinical_review={_cr!r} is not recognized"
-                                f" (allowed: blocked / pending / done)")
+                                f" (allowed: blocked / pending / literature / done)")
         miss = sorted(KERNEL_SPEC_FIELDS - set(spec))
         if miss:                                    # same domain as the kernel spec: every field required, no defaults
             raise RegistryError(f"{cid}: missing fields {miss}; unified conditions must declare every field, "
@@ -702,7 +702,11 @@ FINDING_FIELDS = {"source", "review", "name_cn", "name_en", "aliases", "unit",
                   "ref", "panel", "note", "qualitative", "sex_specific",
                   # The lowest reading a patient population with a deficit of this item shows
                   # (`findings_render.plausible_floor`), with its evidence.
-                  "plausible_low", "plausible_source"}
+                  "plausible_low", "plausible_source",
+                  # The range of a `marked` rise [low, high], with its evidence; else `MAG_FACTOR` of the band.
+                  "marked_high", "marked_source",
+                  # The reference band above age 65, where a guideline sets another one, with its source.
+                  "ref_over_65", "ref_over_65_source"}
 DIRECTIONS = {"high", "low", "normal", "positive", "negative"}
 MAGNITUDES = {"mild", "moderate", "marked"}
 ROLES = {"screening", "supportive", "confirmatory"}

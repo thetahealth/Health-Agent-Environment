@@ -186,7 +186,7 @@ def dose_direction_flips(it) -> list[str]:
     for m in _blk(it).get("medication_record") or ():
         from haenv.p4.textmatch import slot
         from haenv.p4.features import _drug_key
-        for key in ("p4.med.change", "med.event.dose_change"):
+        for key in ("med.event.dose_change_unit", "p4.med.change", "med.event.dose_change"):
             a, b = slot(m["event"], key, "prev"), slot(m["event"], key, "new")
             if a is not None and b is not None:
                 seq[_drug_key(m["drug"]) or m["drug"]].append(1 if float(b) > float(a) else -1)

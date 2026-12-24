@@ -375,7 +375,7 @@ def run_eval(job, cfg, built: dict, resume: bool = True, *,
     accounting = None
     if (budget_ledger is None) != (budget_usd is None):
         raise ValueError("Solver budget requires both the shared ledger and its approved cap")
-    if budget_ledger is not None:
+    if budget_ledger is not None and not getattr(job, "answers", None):      # recorded answers send no request
         accounting = prepare_accounting(solvers, cfg, out_path.parent,
                                         ledger_path=budget_ledger, limit_usd=budget_usd,
                                         identity=_wref)

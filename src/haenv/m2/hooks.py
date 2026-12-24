@@ -111,6 +111,8 @@ def install() -> None:
             if core.is_m2_framed(raw):
                 from haenv.m2.background import sync_known_conditions
                 sync_known_conditions(raw)
+            if core.is_m2_case(raw):
+                core.accept_disease_names(raw)
             return truth, audit
 
         def gated_menu(next_call, raw, T):

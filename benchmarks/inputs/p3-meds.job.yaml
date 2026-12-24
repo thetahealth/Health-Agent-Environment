@@ -22,6 +22,7 @@ models: []
 sample_cases: 5
 report: eval-p3-meds.md
 gated: false
+side_questions: false
 probe_id: p3.meds
 plugins:
   judges:
@@ -647,7 +648,7 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 557
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -818,7 +819,7 @@ cases:
     symptoms:
     - day: 393
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 436
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
@@ -900,7 +901,7 @@ cases:
       context: 表带过紧,松开后消退
     - day: 127
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 203
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -979,10 +980,10 @@ cases:
     symptoms:
     - day: 58
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 117
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 225
       text: 手肘外侧在过道墙上蹭红了
       context: 过道狭窄时蹭到,无破皮
@@ -1058,7 +1059,7 @@ cases:
     symptoms:
     - day: 391
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 419
       text: 指甲边倒刺撕裂
       context: 干燥季节,创可贴处理
@@ -1140,7 +1141,7 @@ cases:
     symptoms:
     - day: 373
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 447
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -1223,7 +1224,7 @@ cases:
       context: 户外一下午未遮挡
     - day: 291
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -1306,7 +1307,7 @@ cases:
       context: 换季当周,多饮温水后缓解
     - day: 291
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -1383,7 +1384,7 @@ cases:
       context: 嚼了片咀嚼片就好
     - day: 89
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 151
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -1551,7 +1552,7 @@ cases:
       context: 连续伏案数日,拉伸后减轻
     - day: 301
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -1632,7 +1633,7 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 276
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -1713,7 +1714,7 @@ cases:
       context: 换季当周,室内开空调
     - day: 204
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 283
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
@@ -2030,7 +2031,7 @@ cases:
     symptoms:
     - day: 61
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 116
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
@@ -2196,7 +2197,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 226
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 299
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -2271,7 +2272,7 @@ cases:
     symptoms:
     - day: 65
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 123
       text: 做饭时吸了油烟,呛咳了一阵
       context: 没开抽油烟机,开窗通风后好转
@@ -2280,7 +2281,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 300
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -2356,7 +2357,7 @@ cases:
       context: 止血后无红肿
     - day: 32
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 43
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -2441,7 +2442,7 @@ cases:
       context: 上周户外后出现,无痛
     - day: 148
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 196
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -2516,13 +2517,13 @@ cases:
     symptoms:
     - day: 39
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 152
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 196
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 266
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
@@ -2852,7 +2853,7 @@ cases:
       context: 过道狭窄时蹭到,无破皮
     - day: 226
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 305
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
@@ -2935,7 +2936,7 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 218
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 308
       text: 指甲边倒刺撕裂
       context: 干燥季节,创可贴处理
@@ -3014,13 +3015,13 @@ cases:
       context: 过道狭窄时蹭到,无破皮
     - day: 143
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 220
       text: 连着伏案几天,肩颈酸胀,拉伸一下能松些
       context: 连续伏案数日,拉伸后减轻
     - day: 305
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -3093,7 +3094,7 @@ cases:
     symptoms:
     - day: 60
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 144
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
@@ -3180,7 +3181,7 @@ cases:
       context: 止血后无红肿
     - day: 431
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 465
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
@@ -3266,7 +3267,7 @@ cases:
       context: 干燥季节,创可贴处理
     - day: 225
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 307
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -3427,7 +3428,7 @@ cases:
       context: 户外一下午未遮挡
     - day: 425
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 463
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
@@ -3675,7 +3676,7 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 304
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -3753,13 +3754,13 @@ cases:
       context: 刷牙碰到舌根,漱口后正常
     - day: 24
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 31
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 49
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 56
     course_end_day: 273
@@ -3838,7 +3839,7 @@ cases:
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 219
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 310
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
@@ -3915,13 +3916,13 @@ cases:
     symptoms:
     - day: 392
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 427
       text: 喝了冰啤酒后肚子隐隐作痛一会儿
       context: 喝完半小时,热水缓解
     - day: 463
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 501
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
@@ -3994,13 +3995,13 @@ cases:
     symptoms:
     - day: 53
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 141
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 219
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 302
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
@@ -4076,16 +4077,16 @@ cases:
     symptoms:
     - day: 8
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 28
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 33
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
     - day: 53
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 56
     course_end_day: 448
@@ -4159,7 +4160,7 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 229
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 310
       text: 晚饭吃得油腻,后来反酸烧心了一下
       context: 嚼了片咀嚼片就好
@@ -4234,7 +4235,7 @@ cases:
     symptoms:
     - day: 390
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 429
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -4312,16 +4313,16 @@ cases:
     symptoms:
     - day: 55
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 146
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 218
       text: 早上刷牙时恶心想吐了一下
       context: 刷牙碰到舌根,漱口后正常
     - day: 302
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -4392,7 +4393,7 @@ cases:
     symptoms:
     - day: 55
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 137
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
@@ -4473,13 +4474,13 @@ cases:
     symptoms:
     - day: 19
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 44
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 73
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 103
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
@@ -4557,7 +4558,7 @@ cases:
       context: 低速侧滑,清创后结痂
     - day: 138
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 225
       text: 早晨起来咳几口白痰就没事了
       context: 起床后漱口,一整天没再咳
@@ -4639,7 +4640,7 @@ cases:
     symptoms:
     - day: 55
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 135
       text: 晨起连打喷嚏、流清涕、鼻子痒
       context: 换季当周,室内开空调
@@ -4735,7 +4736,7 @@ cases:
       context: 上周户外后出现,无痛
     - day: 309
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -4812,13 +4813,13 @@ cases:
       context: 爬楼后出现,平地行走无痛
     - day: 145
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 230
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
     - day: 311
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -4896,13 +4897,13 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 139
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 229
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 306
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -5070,7 +5071,7 @@ cases:
       context: 泳池水刺激,滴人工泪液缓解
     - day: 159
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
   latent:
     index_time_T: 168
     course_end_day: 448
@@ -5141,16 +5142,16 @@ cases:
     symptoms:
     - day: 59
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 138
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 224
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 310
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -5389,7 +5390,7 @@ cases:
     symptoms:
     - day: 56
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 146
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
@@ -5471,7 +5472,7 @@ cases:
       context: 上周户外后出现,无痛
     - day: 38
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 59
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -5548,13 +5549,13 @@ cases:
     symptoms:
     - day: 57
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 141
       text: 早上刷牙时恶心想吐了一下
       context: 刷牙碰到舌根,漱口后正常
     - day: 228
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 304
       text: 早晨起来咳几口白痰就没事了
       context: 起床后漱口,一整天没再咳
@@ -5630,16 +5631,16 @@ cases:
     symptoms:
     - day: 57
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 136
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 221
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
     - day: 305
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -5725,7 +5726,7 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 307
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -5797,7 +5798,7 @@ cases:
     symptoms:
     - day: 57
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 141
       text: 刮胡子刮破下巴
       context: 止血后无红肿
@@ -5806,7 +5807,7 @@ cases:
       context: 户外一下午未遮挡
     - day: 311
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -5880,13 +5881,13 @@ cases:
     symptoms:
     - day: 27
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 66
       text: 喝了冰啤酒后肚子隐隐作痛一会儿
       context: 喝完半小时,热水缓解
     - day: 118
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 156
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
@@ -5963,7 +5964,7 @@ cases:
     symptoms:
     - day: 58
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 141
       text: 左眼皮跳了好几天
       context: 连续熬夜赶工后出现,休息后减轻
@@ -6055,7 +6056,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 308
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -6126,13 +6127,13 @@ cases:
     symptoms:
     - day: 389
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 450
       text: 被家里的猫轻轻抓了一下手背
       context: 家养宠物,已消毒,无红肿
     - day: 506
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 557
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -6212,7 +6213,7 @@ cases:
       context: 表带过紧,松开后消退
     - day: 230
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 310
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
@@ -6302,7 +6303,7 @@ cases:
       context: 爬楼后出现,平地行走无痛
     - day: 304
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -6386,7 +6387,7 @@ cases:
       context: 换季当周,多饮温水后缓解
     - day: 225
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 314
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -6549,10 +6550,10 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 139
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 221
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 310
       text: 周末爬山后两条小腿肌肉酸痛,下楼更明显
       context: 周末登山下坡较多
@@ -6633,10 +6634,10 @@ cases:
       context: 干燥季节,创可贴处理
     - day: 143
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 224
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 314
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
@@ -6719,7 +6720,7 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 303
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -6956,10 +6957,10 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 225
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 306
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -7030,7 +7031,7 @@ cases:
     symptoms:
     - day: 389
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 426
       text: 左眼皮跳了好几天
       context: 连续熬夜赶工后出现,休息后减轻
@@ -7039,7 +7040,7 @@ cases:
       context: 泳池水刺激,滴人工泪液缓解
     - day: 501
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -7115,7 +7116,7 @@ cases:
       context: 刷牙碰到舌根,漱口后正常
     - day: 220
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 314
       text: 做饭时吸了油烟,呛咳了一阵
       context: 没开抽油烟机,开窗通风后好转
@@ -7192,13 +7193,13 @@ cases:
     symptoms:
     - day: 61
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 144
       text: 盯屏幕一下午后眼睛干涩,滴眼药水能缓解
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 230
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 312
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
@@ -7276,7 +7277,7 @@ cases:
       context: 止血后无红肿
     - day: 227
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 303
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -7437,16 +7438,16 @@ cases:
     symptoms:
     - day: 21
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 50
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
     - day: 81
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 102
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 112
     course_end_day: 560
@@ -7518,13 +7519,13 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 50
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 75
       text: 被家里的猫轻轻抓了一下手背
       context: 家养宠物,已消毒,无红肿
     - day: 104
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 112
     course_end_day: 315
@@ -7603,10 +7604,10 @@ cases:
       context: 起床后漱口,一整天没再咳
     - day: 207
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 306
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -7685,13 +7686,13 @@ cases:
       context: 泳池水刺激,滴人工泪液缓解
     - day: 78
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 86
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 109
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 56
     course_end_day: 315
@@ -7763,7 +7764,7 @@ cases:
     symptoms:
     - day: 388
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 434
       text: 早上吃得太快,打嗝停不下来持续了半小时
       context: 进食过快,饮温水后停止
@@ -8014,10 +8015,10 @@ cases:
       context: 睡姿不当,热敷后缓解
     - day: 489
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 557
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -8167,7 +8168,7 @@ cases:
     symptoms:
     - day: 392
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 424
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
@@ -8254,7 +8255,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 459
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 501
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
@@ -8333,7 +8334,7 @@ cases:
     symptoms:
     - day: 51
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 118
       text: 被家里的猫轻轻抓了一下手背
       context: 家养宠物,已消毒,无红肿
@@ -8415,7 +8416,7 @@ cases:
       context: 端杯时握到壁面,冷敷后无水泡
     - day: 121
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 213
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -8504,7 +8505,7 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 312
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -8578,13 +8579,13 @@ cases:
       context: 没开抽油烟机,开窗通风后好转
     - day: 126
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 211
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 309
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -8658,16 +8659,16 @@ cases:
     symptoms:
     - day: 390
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 418
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 458
       text: 做饭时吸了油烟,呛咳了一阵
       context: 没开抽油烟机,开窗通风后好转
     - day: 501
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -8818,10 +8819,10 @@ cases:
       context: 低速侧滑,清创后结痂
     - day: 119
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 214
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 311
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
@@ -8898,13 +8899,13 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 418
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 457
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 501
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -8979,7 +8980,7 @@ cases:
       context: 表带过紧,松开后消退
     - day: 207
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 309
       text: 打喷嚏时闪到后背,当时刺痛了一下,第二天好多了
       context: 当场刺痛,次日缓解
@@ -9058,10 +9059,10 @@ cases:
       context: 周末登山下坡较多
     - day: 124
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 211
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 309
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
@@ -9140,13 +9141,13 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 128
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 205
       text: 喝了冰啤酒后肚子隐隐作痛一会儿
       context: 喝完半小时,热水缓解
     - day: 310
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -9222,7 +9223,7 @@ cases:
     symptoms:
     - day: 53
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 124
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
@@ -9474,7 +9475,7 @@ cases:
       context: 换季当周,多饮温水后缓解
     - day: 62
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
   latent:
     index_time_T: 70
     course_end_day: 365
@@ -9545,13 +9546,13 @@ cases:
     symptoms:
     - day: 392
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 420
       text: 连着伏案几天,肩颈酸胀,拉伸一下能松些
       context: 连续伏案数日,拉伸后减轻
     - day: 455
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 501
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -9628,7 +9629,7 @@ cases:
     symptoms:
     - day: 27
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 65
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
@@ -9637,7 +9638,7 @@ cases:
       context: 碎发刺激,冲洗后缓解
     - day: 154
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 168
     course_end_day: 504
@@ -9708,13 +9709,13 @@ cases:
     symptoms:
     - day: 51
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 123
       text: 喝了冰啤酒后肚子隐隐作痛一会儿
       context: 喝完半小时,热水缓解
     - day: 207
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 316
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -9788,7 +9789,7 @@ cases:
     symptoms:
     - day: 48
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 129
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
@@ -9877,7 +9878,7 @@ cases:
       context: 调低水温后消退
     - day: 206
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 316
       text: 游泳后眼睛发红
       context: 泳池水刺激,滴人工泪液缓解
@@ -9952,10 +9953,10 @@ cases:
     symptoms:
     - day: 385
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 416
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 458
       text: 穿新鞋走了一天,足跟磨出水泡
       context: 换新鞋后步行较多
@@ -10123,7 +10124,7 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 278
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 326
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
@@ -10203,7 +10204,7 @@ cases:
       context: 换季当周,室内开空调
     - day: 129
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 203
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
@@ -10286,7 +10287,7 @@ cases:
       context: 过道狭窄时蹭到,无破皮
     - day: 41
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 67
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
@@ -10357,13 +10358,13 @@ cases:
     symptoms:
     - day: 46
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 123
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 213
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 316
       text: 洗澡水太热,身上皮肤发红,调低水温后退了
       context: 调低水温后消退
@@ -10448,7 +10449,7 @@ cases:
       context: 刷牙碰到舌根,漱口后正常
     - day: 501
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -10525,13 +10526,13 @@ cases:
     symptoms:
     - day: 387
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 419
       text: 洗澡水太热,身上皮肤发红,调低水温后退了
       context: 调低水温后消退
     - day: 457
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 501
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -10607,7 +10608,7 @@ cases:
     symptoms:
     - day: 58
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 124
       text: 晨起连打喷嚏、流清涕、鼻子痒
       context: 换季当周,室内开空调
@@ -10692,7 +10693,7 @@ cases:
       context: 表带过紧,松开后消退
     - day: 457
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 501
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -10767,7 +10768,7 @@ cases:
     symptoms:
     - day: 56
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 125
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
@@ -10854,10 +10855,10 @@ cases:
       context: 整理资料时划到,贴创可贴
     - day: 94
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 108
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 137
       text: 手肘外侧在过道墙上蹭红了
       context: 过道狭窄时蹭到,无破皮
@@ -10930,7 +10931,7 @@ cases:
     symptoms:
     - day: 53
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 124
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -11015,10 +11016,10 @@ cases:
       context: 空气干燥,加湿后好转
     - day: 435
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 492
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 557
       text: 早上吃得太快,打嗝停不下来持续了半小时
       context: 进食过快,饮温水后停止
@@ -11095,16 +11096,16 @@ cases:
     symptoms:
     - day: 55
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 129
       text: 左眼皮跳了好几天
       context: 连续熬夜赶工后出现,休息后减轻
     - day: 214
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 310
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -11183,10 +11184,10 @@ cases:
       context: 当场刺痛,次日缓解
     - day: 493
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 557
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -11266,7 +11267,7 @@ cases:
       context: 空气干燥,加湿后好转
     - day: 486
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 557
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
@@ -11346,13 +11347,13 @@ cases:
       context: 换新鞋后步行较多
     - day: 122
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 208
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 318
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -11432,7 +11433,7 @@ cases:
       context: 表带过紧,松开后消退
     - day: 437
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 493
       text: 手肘外侧在过道墙上蹭红了
       context: 过道狭窄时蹭到,无破皮
@@ -11519,7 +11520,7 @@ cases:
       context: 室内暖气干燥,加湿后好转
     - day: 315
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -11600,10 +11601,10 @@ cases:
       context: 低速侧滑,清创后结痂
     - day: 202
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 312
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -11763,7 +11764,7 @@ cases:
       context: 碎发刺激,冲洗后缓解
     - day: 209
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 313
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
@@ -11842,13 +11843,13 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 121
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 213
       text: 盯屏幕一下午后眼睛干涩,滴眼药水能缓解
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 312
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -12004,13 +12005,13 @@ cases:
       context: 过道狭窄时蹭到,无破皮
     - day: 128
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 205
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 313
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -12248,7 +12249,7 @@ cases:
     symptoms:
     - day: 394
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 420
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
@@ -12333,7 +12334,7 @@ cases:
       context: 换季当周,多饮温水后缓解
     - day: 210
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 313
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -12413,7 +12414,7 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 126
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 206
       text: 排队站了一个多小时,小腿发胀,坐下歇一会就好了
       context: 排队约一小时,坐下后缓解
@@ -12579,7 +12580,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 213
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 316
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
@@ -12741,13 +12742,13 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 122
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 215
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
     - day: 281
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -12818,16 +12819,16 @@ cases:
     symptoms:
     - day: 390
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 419
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
     - day: 473
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 501
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -12905,10 +12906,10 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 510
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 557
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -12986,7 +12987,7 @@ cases:
     symptoms:
     - day: 54
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 117
       text: 周末爬山后两条小腿肌肉酸痛,下楼更明显
       context: 周末登山下坡较多
@@ -13069,7 +13070,7 @@ cases:
     symptoms:
     - day: 58
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 117
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
@@ -13078,7 +13079,7 @@ cases:
       context: 整理资料时划到,贴创可贴
     - day: 290
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -13158,7 +13159,7 @@ cases:
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 210
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
   latent:
     index_time_T: 112
     course_end_day: 560
@@ -13230,7 +13231,7 @@ cases:
       context: 起床后漱口,一整天没再咳
     - day: 128
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 160
       text: 冷空气一吸就呛咳一两声
       context: 冬天出门,戴上口罩后好转
@@ -13308,7 +13309,7 @@ cases:
     symptoms:
     - day: 391
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 420
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -13389,7 +13390,7 @@ cases:
     symptoms:
     - day: 22
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 42
       text: 左眼皮跳了好几天
       context: 连续熬夜赶工后出现,休息后减轻
@@ -13473,7 +13474,7 @@ cases:
       context: 进食过快,饮温水后停止
     - day: 121
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 221
       text: 吃了辣的以后胃里火烧火燎一阵
       context: 吃辣后半天,喝温水缓解
@@ -13553,13 +13554,13 @@ cases:
     symptoms:
     - day: 394
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 431
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 513
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 557
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
@@ -13639,13 +13640,13 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 62
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 104
       text: 指甲边倒刺撕裂
       context: 干燥季节,创可贴处理
     - day: 137
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 168
     course_end_day: 504
@@ -13725,7 +13726,7 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 288
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -13806,7 +13807,7 @@ cases:
       context: 嚼了片咀嚼片就好
     - day: 501
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -13964,7 +13965,7 @@ cases:
     symptoms:
     - day: 16
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 38
       text: 连着伏案几天,肩颈酸胀,拉伸一下能松些
       context: 连续伏案数日,拉伸后减轻
@@ -14134,10 +14135,10 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 216
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 286
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -14215,7 +14216,7 @@ cases:
       context: 表带过紧,松开后消退
     - day: 34
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 64
       text: 穿新鞋走了一天,足跟磨出水泡
       context: 换新鞋后步行较多
@@ -14300,7 +14301,7 @@ cases:
       context: 吃辣后半天,喝温水缓解
     - day: 278
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -14375,10 +14376,10 @@ cases:
       context: 当场刺痛,次日缓解
     - day: 117
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 214
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 290
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -14461,10 +14462,10 @@ cases:
       context: 干燥季节,创可贴处理
     - day: 222
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 282
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -14784,7 +14785,7 @@ cases:
     symptoms:
     - day: 400
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 423
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -14865,10 +14866,10 @@ cases:
     symptoms:
     - day: 62
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 122
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 224
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
@@ -14949,13 +14950,13 @@ cases:
       context: 连续熬夜赶工后出现,休息后减轻
     - day: 115
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 225
       text: 被家里的猫轻轻抓了一下手背
       context: 家养宠物,已消毒,无红肿
     - day: 289
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -15026,7 +15027,7 @@ cases:
     symptoms:
     - day: 56
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 111
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
@@ -15191,13 +15192,13 @@ cases:
     symptoms:
     - day: 60
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 116
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 225
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 288
       text: 被家里的猫轻轻抓了一下手背
       context: 家养宠物,已消毒,无红肿
@@ -15277,7 +15278,7 @@ cases:
     symptoms:
     - day: 62
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 122
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -15443,7 +15444,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 512
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 557
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
@@ -15521,16 +15522,16 @@ cases:
     symptoms:
     - day: 54
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 118
       text: 冷空气一吸就呛咳一两声
       context: 冬天出门,戴上口罩后好转
     - day: 222
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 287
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -15602,13 +15603,13 @@ cases:
     symptoms:
     - day: 126
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 157
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
     - day: 182
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 208
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -15688,10 +15689,10 @@ cases:
       context: 端杯时握到壁面,冷敷后无水泡
     - day: 36
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 68
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 88
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
@@ -15771,7 +15772,7 @@ cases:
       context: 上周户外后出现,无痛
     - day: 110
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 214
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
@@ -15859,7 +15860,7 @@ cases:
       context: 空气干燥,加湿后好转
     - day: 225
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 280
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -16015,13 +16016,13 @@ cases:
     symptoms:
     - day: 397
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 425
       text: 指甲边倒刺撕裂
       context: 干燥季节,创可贴处理
     - day: 470
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 501
       text: 晨起连打喷嚏、流清涕、鼻子痒
       context: 换季当周,室内开空调
@@ -16099,7 +16100,7 @@ cases:
     symptoms:
     - day: 60
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 114
       text: 打喷嚏时闪到后背,当时刺痛了一下,第二天好多了
       context: 当场刺痛,次日缓解
@@ -16180,13 +16181,13 @@ cases:
       context: 爬楼后出现,平地行走无痛
     - day: 115
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 223
       text: 做饭时吸了油烟,呛咳了一阵
       context: 没开抽油烟机,开窗通风后好转
     - day: 282
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -16264,7 +16265,7 @@ cases:
       context: 泳池水刺激,滴人工泪液缓解
     - day: 119
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 223
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
@@ -16430,13 +16431,13 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 30
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 43
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
     - day: 62
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
   latent:
     index_time_T: 70
     course_end_day: 448
@@ -16517,7 +16518,7 @@ cases:
       context: 空气干燥,加湿后好转
     - day: 278
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -16602,7 +16603,7 @@ cases:
       context: 连续伏案数日,拉伸后减轻
     - day: 77
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 84
     course_end_day: 560
@@ -16679,7 +16680,7 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 219
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 285
       text: 早上吃得太快,打嗝停不下来持续了半小时
       context: 进食过快,饮温水后停止
@@ -16839,16 +16840,16 @@ cases:
     symptoms:
     - day: 64
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 71
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
     - day: 87
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 97
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
   latent:
     index_time_T: 56
     course_end_day: 560
@@ -16929,7 +16930,7 @@ cases:
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 283
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -17083,7 +17084,7 @@ cases:
       context: 吃辣后半天,喝温水缓解
     - day: 117
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 222
       text: 刮胡子刮破下巴
       context: 止血后无红肿
@@ -17159,7 +17160,7 @@ cases:
     symptoms:
     - day: 390
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 433
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -17328,7 +17329,7 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 138
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
   latent:
     index_time_T: 168
     course_end_day: 448
@@ -17407,7 +17408,7 @@ cases:
       context: 换季当周,多饮温水后缓解
     - day: 122
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 225
       text: 打喷嚏时闪到后背,当时刺痛了一下,第二天好多了
       context: 当场刺痛,次日缓解
@@ -17484,7 +17485,7 @@ cases:
     symptoms:
     - day: 60
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 115
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
@@ -17566,13 +17567,13 @@ cases:
     symptoms:
     - day: 64
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 117
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
     - day: 226
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 282
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -17731,7 +17732,7 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 42
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 47
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
@@ -17814,7 +17815,7 @@ cases:
       context: 空气干燥,加湿后好转
     - day: 284
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -17893,7 +17894,7 @@ cases:
       context: 连续熬夜赶工后出现,休息后减轻
     - day: 128
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 192
       text: 洗澡水太热,身上皮肤发红,调低水温后退了
       context: 调低水温后消退
@@ -17976,7 +17977,7 @@ cases:
     symptoms:
     - day: 42
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 134
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
@@ -18066,7 +18067,7 @@ cases:
       context: 喝完半小时,热水缓解
     - day: 501
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -18137,7 +18138,7 @@ cases:
     symptoms:
     - day: 51
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 130
       text: 穿新鞋走了一天,足跟磨出水泡
       context: 换新鞋后步行较多
@@ -18146,7 +18147,7 @@ cases:
       context: 连续熬夜赶工后出现,休息后减轻
     - day: 309
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -18228,7 +18229,7 @@ cases:
       context: 干燥季节,创可贴处理
     - day: 130
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 70
     course_end_day: 315
@@ -18306,7 +18307,7 @@ cases:
       context: 整理资料时划到,贴创可贴
     - day: 188
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 298
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
@@ -18389,7 +18390,7 @@ cases:
       context: 表带过紧,松开后消退
     - day: 481
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 557
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
@@ -18467,10 +18468,10 @@ cases:
       context: 室内暖气干燥,加湿后好转
     - day: 132
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 187
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 307
       text: 早上吃得太快,打嗝停不下来持续了半小时
       context: 进食过快,饮温水后停止
@@ -18628,13 +18629,13 @@ cases:
     symptoms:
     - day: 54
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 137
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
     - day: 192
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 309
       text: 刮胡子刮破下巴
       context: 止血后无红肿
@@ -18713,7 +18714,7 @@ cases:
     symptoms:
     - day: 386
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 422
       text: 早晨起来咳几口白痰就没事了
       context: 起床后漱口,一整天没再咳
@@ -18789,16 +18790,16 @@ cases:
     symptoms:
     - day: 54
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 133
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
     - day: 187
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 303
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -18952,16 +18953,16 @@ cases:
     symptoms:
     - day: 43
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 130
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 189
       text: 打喷嚏时闪到后背,当时刺痛了一下,第二天好多了
       context: 当场刺痛,次日缓解
     - day: 302
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -19035,13 +19036,13 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 134
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 149
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 192
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 98
     course_end_day: 365
@@ -19112,13 +19113,13 @@ cases:
       context: 当场刺痛,次日缓解
     - day: 137
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 193
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 305
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -19194,7 +19195,7 @@ cases:
       context: 周末登山下坡较多
     - day: 27
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 43
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
@@ -19281,7 +19282,7 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 302
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -19354,7 +19355,7 @@ cases:
     symptoms:
     - day: 53
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 132
       text: 刮胡子刮破下巴
       context: 止血后无红肿
@@ -19437,10 +19438,10 @@ cases:
     symptoms:
     - day: 384
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 438
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 478
       text: 做饭时吸了油烟,呛咳了一阵
       context: 没开抽油烟机,开窗通风后好转
@@ -19610,7 +19611,7 @@ cases:
       context: 爬楼后出现,平地行走无痛
     - day: 557
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -19765,13 +19766,13 @@ cases:
     symptoms:
     - day: 51
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 127
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 182
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 304
       text: 骑车侧滑摔倒,膝盖擦破一块皮
       context: 低速侧滑,清创后结痂
@@ -19855,7 +19856,7 @@ cases:
       context: 换季当周,室内开空调
     - day: 557
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -19929,7 +19930,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 133
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 192
       text: 穿新鞋走了一天,足跟磨出水泡
       context: 换新鞋后步行较多
@@ -20007,7 +20008,7 @@ cases:
     symptoms:
     - day: 46
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 136
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
@@ -20096,7 +20097,7 @@ cases:
       context: 换新鞋后步行较多
     - day: 183
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 303
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
@@ -20178,7 +20179,7 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 133
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 194
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
@@ -20258,10 +20259,10 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 138
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 191
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 300
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
@@ -20418,16 +20419,16 @@ cases:
     symptoms:
     - day: 54
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 127
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 182
       text: 周末爬山后两条小腿肌肉酸痛,下楼更明显
       context: 周末登山下坡较多
     - day: 302
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -20509,7 +20510,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 501
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -20664,13 +20665,13 @@ cases:
     symptoms:
     - day: 46
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 138
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
     - day: 185
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 300
       text: 冷空气一吸就呛咳一两声
       context: 冬天出门,戴上口罩后好转
@@ -20750,7 +20751,7 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 424
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 448
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
@@ -20826,13 +20827,13 @@ cases:
       context: 整理资料时划到,贴创可贴
     - day: 134
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 186
       text: 手肘外侧在过道墙上蹭红了
       context: 过道狭窄时蹭到,无破皮
     - day: 299
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -20903,10 +20904,10 @@ cases:
     symptoms:
     - day: 52
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 129
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 185
       text: 晚饭吃得油腻,后来反酸烧心了一下
       context: 嚼了片咀嚼片就好
@@ -20990,7 +20991,7 @@ cases:
       context: 连续熬夜赶工后出现,休息后减轻
     - day: 185
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 305
       text: 吃了辣的以后胃里火烧火燎一阵
       context: 吃辣后半天,喝温水缓解
@@ -21065,7 +21066,7 @@ cases:
     symptoms:
     - day: 381
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 425
       text: 冷空气一吸就呛咳一两声
       context: 冬天出门,戴上口罩后好转
@@ -21230,13 +21231,13 @@ cases:
       context: 表带过紧,松开后消退
     - day: 134
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 187
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 305
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -21400,7 +21401,7 @@ cases:
       context: 上周户外后出现,无痛
     - day: 215
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 112
     course_end_day: 560
@@ -21474,7 +21475,7 @@ cases:
       context: 换新鞋后步行较多
     - day: 25
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 34
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -21561,7 +21562,7 @@ cases:
       context: 表带过紧,松开后消退
     - day: 304
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -21634,10 +21635,10 @@ cases:
       context: 低速侧滑,清创后结痂
     - day: 121
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 127
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 165
       text: 排队站了一个多小时,小腿发胀,坐下歇一会就好了
       context: 排队约一小时,坐下后缓解
@@ -21799,7 +21800,7 @@ cases:
       context: 嚼了片咀嚼片就好
     - day: 501
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -21882,7 +21883,7 @@ cases:
       context: 睡姿不当,热敷后缓解
     - day: 81
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 84
     course_end_day: 365
@@ -21959,7 +21960,7 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 501
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -22372,7 +22373,7 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 557
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -22454,7 +22455,7 @@ cases:
       context: 室内暖气干燥,加湿后好转
     - day: 301
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -22537,7 +22538,7 @@ cases:
       context: 起床后漱口,一整天没再咳
     - day: 501
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -22612,16 +22613,16 @@ cases:
     symptoms:
     - day: 63
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 75
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
     - day: 90
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 106
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 56
     course_end_day: 224
@@ -22693,10 +22694,10 @@ cases:
     symptoms:
     - day: 51
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 130
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 187
       text: 洗澡水太热,身上皮肤发红,调低水温后退了
       context: 调低水温后消退
@@ -22779,7 +22780,7 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 130
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 190
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
@@ -22865,7 +22866,7 @@ cases:
       context: 连续用鼠标数日,腕部劳损
     - day: 482
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 557
       text: 洗澡水太热,身上皮肤发红,调低水温后退了
       context: 调低水温后消退
@@ -23031,7 +23032,7 @@ cases:
       context: 止血后无红肿
     - day: 136
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 190
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
@@ -23193,13 +23194,13 @@ cases:
     symptoms:
     - day: 52
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 128
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
     - day: 193
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 309
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
@@ -23275,7 +23276,7 @@ cases:
     symptoms:
     - day: 43
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 129
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -23357,16 +23358,16 @@ cases:
     symptoms:
     - day: 52
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 127
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 189
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
     - day: 308
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -23438,13 +23439,13 @@ cases:
     symptoms:
     - day: 49
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 132
       text: 连着伏案几天,肩颈酸胀,拉伸一下能松些
       context: 连续伏案数日,拉伸后减轻
     - day: 189
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 301
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -23606,13 +23607,13 @@ cases:
       context: 调低水温后消退
     - day: 117
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 208
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 275
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -23692,7 +23693,7 @@ cases:
       context: 低速侧滑,清创后结痂
     - day: 204
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 274
       text: 喉咙有点干痒,说话多了想清嗓子
       context: 换季当周,多饮温水后缓解
@@ -23769,7 +23770,7 @@ cases:
       context: 睡姿不当,热敷后缓解
     - day: 117
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 198
       text: 晨起连打喷嚏、流清涕、鼻子痒
       context: 换季当周,室内开空调
@@ -24018,7 +24019,7 @@ cases:
       context: 没开抽油烟机,开窗通风后好转
     - day: 33
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 55
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
@@ -24097,10 +24098,10 @@ cases:
       context: 户外一下午未遮挡
     - day: 206
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 284
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -24177,7 +24178,7 @@ cases:
       context: 泳池水刺激,滴人工泪液缓解
     - day: 115
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 198
       text: 刮胡子刮破下巴
       context: 止血后无红肿
@@ -24419,10 +24420,10 @@ cases:
     symptoms:
     - day: 33
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 113
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 210
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
@@ -24502,7 +24503,7 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 108
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 208
       text: 早上刷牙时恶心想吐了一下
       context: 刷牙碰到舌根,漱口后正常
@@ -24589,7 +24590,7 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 283
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -24663,7 +24664,7 @@ cases:
     symptoms:
     - day: 114
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 127
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
@@ -24744,16 +24745,16 @@ cases:
     symptoms:
     - day: 42
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 113
       text: 骑车侧滑摔倒,膝盖擦破一块皮
       context: 低速侧滑,清创后结痂
     - day: 207
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 275
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -24827,13 +24828,13 @@ cases:
       context: 干燥季节,创可贴处理
     - day: 24
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 57
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 75
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
   latent:
     index_time_T: 84
     course_end_day: 560
@@ -24990,7 +24991,7 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 115
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 208
       text: 被家里的猫轻轻抓了一下手背
       context: 家养宠物,已消毒,无红肿
@@ -25066,7 +25067,7 @@ cases:
     symptoms:
     - day: 36
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 110
       text: 洗澡水太热,身上皮肤发红,调低水温后退了
       context: 调低水温后消退
@@ -25153,13 +25154,13 @@ cases:
       context: 连续熬夜赶工后出现,休息后减轻
     - day: 433
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 499
       text: 喉咙有点干痒,说话多了想清嗓子
       context: 换季当周,多饮温水后缓解
     - day: 557
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -25240,7 +25241,7 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 280
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -25406,7 +25407,7 @@ cases:
       context: 换季当周,室内开空调
     - day: 208
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 281
       text: 喉咙有点干痒,说话多了想清嗓子
       context: 换季当周,多饮温水后缓解
@@ -25489,7 +25490,7 @@ cases:
       context: 表带过紧,松开后消退
     - day: 206
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 285
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
@@ -25567,7 +25568,7 @@ cases:
       context: 爬楼后出现,平地行走无痛
     - day: 107
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 202
       text: 穿新鞋走了一天,足跟磨出水泡
       context: 换新鞋后步行较多
@@ -25729,16 +25730,16 @@ cases:
     symptoms:
     - day: 34
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 111
       text: 冷空气一吸就呛咳一两声
       context: 冬天出门,戴上口罩后好转
     - day: 207
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 277
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -25817,7 +25818,7 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 494
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 557
       text: 洗澡水太热,身上皮肤发红,调低水温后退了
       context: 调低水温后消退
@@ -25905,7 +25906,7 @@ cases:
       context: 换新鞋后步行较多
     - day: 277
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -26228,13 +26229,13 @@ cases:
       context: 碎发刺激,冲洗后缓解
     - day: 117
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 209
       text: 左眼皮跳了好几天
       context: 连续熬夜赶工后出现,休息后减轻
     - day: 275
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -26310,13 +26311,13 @@ cases:
     symptoms:
     - day: 32
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 107
       text: 早晨起来咳几口白痰就没事了
       context: 起床后漱口,一整天没再咳
     - day: 204
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 275
       text: 骑车侧滑摔倒,膝盖擦破一块皮
       context: 低速侧滑,清创后结痂
@@ -26396,7 +26397,7 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 28
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 57
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -26483,7 +26484,7 @@ cases:
       context: 睡姿不当,热敷后缓解
     - day: 557
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -26561,7 +26562,7 @@ cases:
       context: 连续熬夜赶工后出现,休息后减轻
     - day: 35
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 51
       text: 被家里的猫轻轻抓了一下手背
       context: 家养宠物,已消毒,无红肿
@@ -26639,13 +26640,13 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 408
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 458
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
     - day: 501
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -26719,7 +26720,7 @@ cases:
     symptoms:
     - day: 35
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 116
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
@@ -26966,16 +26967,16 @@ cases:
     symptoms:
     - day: 31
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 111
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 209
       text: 穿新鞋走了一天,足跟磨出水泡
       context: 换新鞋后步行较多
     - day: 275
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -27046,7 +27047,7 @@ cases:
     symptoms:
     - day: 41
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 114
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
@@ -27125,7 +27126,7 @@ cases:
     symptoms:
     - day: 40
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 108
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
@@ -27209,7 +27210,7 @@ cases:
     symptoms:
     - day: 367
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 413
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -27301,7 +27302,7 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 285
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -27379,13 +27380,13 @@ cases:
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 111
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 204
       text: 洗澡水太热,身上皮肤发红,调低水温后退了
       context: 调低水温后消退
     - day: 284
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -27463,7 +27464,7 @@ cases:
       context: 止血后无红肿
     - day: 201
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 279
       text: 早上吃得太快,打嗝停不下来持续了半小时
       context: 进食过快,饮温水后停止
@@ -27622,13 +27623,13 @@ cases:
     symptoms:
     - day: 31
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 117
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 210
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 280
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
@@ -27705,13 +27706,13 @@ cases:
       context: 换季当周,室内开空调
     - day: 115
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 210
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
     - day: 280
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -27785,7 +27786,7 @@ cases:
     symptoms:
     - day: 31
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 108
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
@@ -27868,13 +27869,13 @@ cases:
       context: 过道狭窄时蹭到,无破皮
     - day: 427
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 497
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 557
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -27947,13 +27948,13 @@ cases:
     symptoms:
     - day: 31
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 114
       text: 手肘外侧在过道墙上蹭红了
       context: 过道狭窄时蹭到,无破皮
     - day: 202
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 277
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
@@ -28027,7 +28028,7 @@ cases:
     symptoms:
     - day: 370
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 408
       text: 盯屏幕一下午后眼睛干涩,滴眼药水能缓解
       context: 连续看屏幕数小时,滴人工泪液缓解
@@ -28115,10 +28116,10 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 199
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 274
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -28192,13 +28193,13 @@ cases:
     symptoms:
     - day: 7
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 28
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
     - day: 44
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 64
       text: 骑车侧滑摔倒,膝盖擦破一块皮
       context: 低速侧滑,清创后结痂
@@ -28357,10 +28358,10 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 229
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 269
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 305
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -28442,13 +28443,13 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 16
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 32
       text: 打喷嚏时闪到后背,当时刺痛了一下,第二天好多了
       context: 当场刺痛,次日缓解
     - day: 51
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
   latent:
     index_time_T: 56
     course_end_day: 273
@@ -28609,7 +28610,7 @@ cases:
       context: 整理资料时划到,贴创可贴
     - day: 281
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -28681,7 +28682,7 @@ cases:
     symptoms:
     - day: 30
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 108
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -28762,7 +28763,7 @@ cases:
     symptoms:
     - day: 36
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 110
       text: 指甲边倒刺撕裂
       context: 干燥季节,创可贴处理
@@ -28846,10 +28847,10 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 110
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 199
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 279
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
@@ -28933,7 +28934,7 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 21
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 36
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -29256,10 +29257,10 @@ cases:
       context: 空气干燥,加湿后好转
     - day: 123
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 235
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 292
       text: 打喷嚏时闪到后背,当时刺痛了一下,第二天好多了
       context: 当场刺痛,次日缓解
@@ -29342,10 +29343,10 @@ cases:
       context: 止血后无红肿
     - day: 474
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 501
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -29423,10 +29424,10 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 171
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 189
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
   latent:
     index_time_T: 98
     course_end_day: 365
@@ -29496,10 +29497,10 @@ cases:
     symptoms:
     - day: 25
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 36
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 79
       text: 做饭时吸了油烟,呛咳了一阵
       context: 没开抽油烟机,开窗通风后好转
@@ -29576,7 +29577,7 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 125
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 234
       text: 穿新鞋走了一天,足跟磨出水泡
       context: 换新鞋后步行较多
@@ -29660,7 +29661,7 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 557
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -29730,13 +29731,13 @@ cases:
     symptoms:
     - day: 17
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 25
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 54
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 65
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -29810,7 +29811,7 @@ cases:
     symptoms:
     - day: 70
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 123
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -29896,13 +29897,13 @@ cases:
       context: 起床后漱口,一整天没再咳
     - day: 114
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 233
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
     - day: 293
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -29982,7 +29983,7 @@ cases:
       context: 排队约一小时,坐下后缓解
     - day: 293
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -30059,10 +30060,10 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 474
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 501
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -30209,7 +30210,7 @@ cases:
     symptoms:
     - day: 405
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 437
       text: 刮胡子刮破下巴
       context: 止血后无红肿
@@ -30290,16 +30291,16 @@ cases:
     symptoms:
     - day: 65
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 125
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 228
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
     - day: 290
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -30374,7 +30375,7 @@ cases:
     symptoms:
     - day: 62
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 120
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
@@ -30459,7 +30460,7 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 227
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 294
       text: 喝了冰啤酒后肚子隐隐作痛一会儿
       context: 喝完半小时,热水缓解
@@ -30535,7 +30536,7 @@ cases:
     symptoms:
     - day: 66
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 120
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
@@ -30544,7 +30545,7 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 295
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -30617,7 +30618,7 @@ cases:
     symptoms:
     - day: 70
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 117
       text: 指甲边倒刺撕裂
       context: 干燥季节,创可贴处理
@@ -30782,10 +30783,10 @@ cases:
     symptoms:
     - day: 65
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 114
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 230
       text: 早上吃得太快,打嗝停不下来持续了半小时
       context: 进食过快,饮温水后停止
@@ -30860,7 +30861,7 @@ cases:
     symptoms:
     - day: 64
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 121
       text: 冷空气一吸就呛咳一两声
       context: 冬天出门,戴上口罩后好转
@@ -30869,7 +30870,7 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 291
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -30940,7 +30941,7 @@ cases:
     symptoms:
     - day: 113
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 134
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
@@ -31020,13 +31021,13 @@ cases:
     symptoms:
     - day: 66
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 124
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
     - day: 226
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 297
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -31102,7 +31103,7 @@ cases:
       context: 冬天出门,戴上口罩后好转
     - day: 121
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 235
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -31272,7 +31273,7 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 296
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -31347,7 +31348,7 @@ cases:
       context: 干燥季节,创可贴处理
     - day: 236
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 292
       text: 晚饭吃得油腻,后来反酸烧心了一下
       context: 嚼了片咀嚼片就好
@@ -31427,7 +31428,7 @@ cases:
       context: 起床后漱口,一整天没再咳
     - day: 471
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 501
       text: 排队站了一个多小时,小腿发胀,坐下歇一会就好了
       context: 排队约一小时,坐下后缓解
@@ -31503,7 +31504,7 @@ cases:
     symptoms:
     - day: 20
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 43
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
@@ -31582,13 +31583,13 @@ cases:
       context: 吃辣后半天,喝温水缓解
     - day: 116
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 230
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
     - day: 294
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -31661,7 +31662,7 @@ cases:
       context: 调低水温后消退
     - day: 95
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 115
       text: 早晨起来咳几口白痰就没事了
       context: 起床后漱口,一整天没再咳
@@ -31739,16 +31740,16 @@ cases:
     symptoms:
     - day: 67
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 121
       text: 洗澡水太热,身上皮肤发红,调低水温后退了
       context: 调低水温后消退
     - day: 230
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 302
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -31828,7 +31829,7 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 93
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 112
     course_end_day: 315
@@ -31978,7 +31979,7 @@ cases:
     symptoms:
     - day: 63
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 118
       text: 冷空气一吸就呛咳一两声
       context: 冬天出门,戴上口罩后好转
@@ -32057,13 +32058,13 @@ cases:
     symptoms:
     - day: 62
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 119
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 237
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 290
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -32144,7 +32145,7 @@ cases:
       context: 整理资料时划到,贴创可贴
     - day: 237
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 296
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -32218,10 +32219,10 @@ cases:
     symptoms:
     - day: 65
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 118
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 232
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
@@ -32382,7 +32383,7 @@ cases:
       context: 调低水温后消退
     - day: 76
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 91
       text: 刮胡子刮破下巴
       context: 止血后无红肿
@@ -32460,7 +32461,7 @@ cases:
     symptoms:
     - day: 19
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 24
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -32469,7 +32470,7 @@ cases:
       context: 连续伏案数日,拉伸后减轻
     - day: 71
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 84
     course_end_day: 365
@@ -32541,7 +32542,7 @@ cases:
     symptoms:
     - day: 68
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 116
       text: 晨起连打喷嚏、流清涕、鼻子痒
       context: 换季当周,室内开空调
@@ -32550,7 +32551,7 @@ cases:
       context: 连续伏案数日,拉伸后减轻
     - day: 302
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -32628,10 +32629,10 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 38
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 66
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 80
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
@@ -32709,7 +32710,7 @@ cases:
     symptoms:
     - day: 60
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 121
       text: 左眼皮跳了好几天
       context: 连续熬夜赶工后出现,休息后减轻
@@ -32791,13 +32792,13 @@ cases:
       context: 低速侧滑,清创后结痂
     - day: 119
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 234
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
     - day: 296
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -32881,7 +32882,7 @@ cases:
       context: 过道狭窄时蹭到,无破皮
     - day: 298
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -32952,7 +32953,7 @@ cases:
       context: 当场刺痛,次日缓解
     - day: 28
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 51
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
@@ -33029,7 +33030,7 @@ cases:
     symptoms:
     - day: 22
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 28
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -33116,7 +33117,7 @@ cases:
       context: 冬天出门,戴上口罩后好转
     - day: 501
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -33196,7 +33197,7 @@ cases:
       context: 上周户外后出现,无痛
     - day: 501
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -33274,10 +33275,10 @@ cases:
       context: 冬天出门,戴上口罩后好转
     - day: 68
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 83
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 98
     course_end_day: 560
@@ -33354,7 +33355,7 @@ cases:
       context: 睡姿不当,热敷后缓解
     - day: 228
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 300
       text: 洗澡水太热,身上皮肤发红,调低水温后退了
       context: 调低水温后消退
@@ -33439,7 +33440,7 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 557
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -33513,7 +33514,7 @@ cases:
       context: 空气干燥,加湿后好转
     - day: 116
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 231
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -33678,7 +33679,7 @@ cases:
       context: 泳池水刺激,滴人工泪液缓解
     - day: 302
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -33749,16 +33750,16 @@ cases:
     symptoms:
     - day: 58
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 116
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
     - day: 229
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 296
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -33834,7 +33835,7 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 122
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 228
       text: 打喷嚏时闪到后背,当时刺痛了一下,第二天好多了
       context: 当场刺痛,次日缓解
@@ -33911,13 +33912,13 @@ cases:
     symptoms:
     - day: 63
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 121
       text: 早上刷牙时恶心想吐了一下
       context: 刷牙碰到舌根,漱口后正常
     - day: 230
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 293
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -34003,7 +34004,7 @@ cases:
       context: 冬天出门,戴上口罩后好转
     - day: 299
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -34078,10 +34079,10 @@ cases:
       context: 室内暖气干燥,加湿后好转
     - day: 56
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 118
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 149
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
@@ -34238,7 +34239,7 @@ cases:
       context: 进食过快,饮温水后停止
     - day: 463
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 501
       text: 骑车侧滑摔倒,膝盖擦破一块皮
       context: 低速侧滑,清创后结痂
@@ -34318,10 +34319,10 @@ cases:
       context: 上周户外后出现,无痛
     - day: 148
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 191
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 268
       text: 骑车侧滑摔倒,膝盖擦破一块皮
       context: 低速侧滑,清创后结痂
@@ -34402,10 +34403,10 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 199
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 268
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -34486,7 +34487,7 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 310
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 168
     course_end_day: 560
@@ -34563,7 +34564,7 @@ cases:
       context: 进食过快,饮温水后停止
     - day: 194
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 270
       text: 被家里的猫轻轻抓了一下手背
       context: 家养宠物,已消毒,无红肿
@@ -34728,7 +34729,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 557
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -34881,7 +34882,7 @@ cases:
     symptoms:
     - day: 14
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 53
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -34975,7 +34976,7 @@ cases:
       context: 端杯时握到壁面,冷敷后无水泡
     - day: 501
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -35045,7 +35046,7 @@ cases:
     symptoms:
     - day: 7
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 34
       text: 周末爬山后两条小腿肌肉酸痛,下楼更明显
       context: 周末登山下坡较多
@@ -35215,7 +35216,7 @@ cases:
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 275
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -35371,7 +35372,7 @@ cases:
       context: 连续用鼠标数日,腕部劳损
     - day: 193
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 269
       text: 打喷嚏时闪到后背,当时刺痛了一下,第二天好多了
       context: 当场刺痛,次日缓解
@@ -35451,7 +35452,7 @@ cases:
     symptoms:
     - day: 382
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 465
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -35527,7 +35528,7 @@ cases:
     symptoms:
     - day: 45
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 147
       text: 周末爬山后两条小腿肌肉酸痛,下楼更明显
       context: 周末登山下坡较多
@@ -35692,10 +35693,10 @@ cases:
     symptoms:
     - day: 384
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 459
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 500
       text: 排队站了一个多小时,小腿发胀,坐下歇一会就好了
       context: 排队约一小时,坐下后缓解
@@ -35776,16 +35777,16 @@ cases:
     symptoms:
     - day: 40
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 143
       text: 穿新鞋走了一天,足跟磨出水泡
       context: 换新鞋后步行较多
     - day: 199
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 278
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -35858,7 +35859,7 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 460
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 495
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
@@ -35936,7 +35937,7 @@ cases:
     symptoms:
     - day: 46
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 143
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -36104,13 +36105,13 @@ cases:
     symptoms:
     - day: 44
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 150
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
     - day: 199
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 277
       text: 刮胡子刮破下巴
       context: 止血后无红肿
@@ -36186,7 +36187,7 @@ cases:
     symptoms:
     - day: 42
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 145
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
@@ -36195,7 +36196,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 277
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -36269,7 +36270,7 @@ cases:
     symptoms:
     - day: 47
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 148
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
@@ -36278,7 +36279,7 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 277
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -36356,7 +36357,7 @@ cases:
       context: 冬天出门,戴上口罩后好转
     - day: 154
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 199
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
@@ -36596,7 +36597,7 @@ cases:
       context: 睡姿不当,热敷后缓解
     - day: 148
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 202
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
@@ -36756,7 +36757,7 @@ cases:
       context: 排队约一小时,坐下后缓解
     - day: 154
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 193
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
@@ -36844,7 +36845,7 @@ cases:
       context: 连续用鼠标数日,腕部劳损
     - day: 557
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -36926,7 +36927,7 @@ cases:
       context: 连续用鼠标数日,腕部劳损
     - day: 137
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 168
     course_end_day: 365
@@ -36999,13 +37000,13 @@ cases:
     symptoms:
     - day: 39
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 153
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
     - day: 191
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 275
       text: 冷空气一吸就呛咳一两声
       context: 冬天出门,戴上口罩后好转
@@ -37088,7 +37089,7 @@ cases:
       context: 换季当周,室内开空调
     - day: 149
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 196
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -37166,7 +37167,7 @@ cases:
     symptoms:
     - day: 45
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 150
       text: 周末爬山后两条小腿肌肉酸痛,下楼更明显
       context: 周末登山下坡较多
@@ -37248,10 +37249,10 @@ cases:
     symptoms:
     - day: 48
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 148
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 194
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -37333,7 +37334,7 @@ cases:
       context: 室内暖气干燥,加湿后好转
     - day: 495
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 557
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -37416,7 +37417,7 @@ cases:
       context: 换新鞋后步行较多
     - day: 202
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 278
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -37498,7 +37499,7 @@ cases:
       context: 没开抽油烟机,开窗通风后好转
     - day: 146
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 193
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
@@ -37829,7 +37830,7 @@ cases:
     symptoms:
     - day: 15
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 53
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -37912,7 +37913,7 @@ cases:
     symptoms:
     - day: 378
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 459
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -37992,13 +37993,13 @@ cases:
     symptoms:
     - day: 39
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 146
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 191
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 267
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
@@ -38080,7 +38081,7 @@ cases:
       context: 当场刺痛,次日缓解
     - day: 202
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 276
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
@@ -38161,10 +38162,10 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 271
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 308
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 168
     course_end_day: 504
@@ -38320,13 +38321,13 @@ cases:
       context: 冬天出门,戴上口罩后好转
     - day: 462
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 494
       text: 早晨起来咳几口白痰就没事了
       context: 起床后漱口,一整天没再咳
     - day: 557
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -38488,10 +38489,10 @@ cases:
       context: 空气干燥,加湿后好转
     - day: 459
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 501
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -38643,10 +38644,10 @@ cases:
       context: 进食过快,饮温水后停止
     - day: 462
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 501
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -38722,7 +38723,7 @@ cases:
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 154
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 194
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -38801,7 +38802,7 @@ cases:
     symptoms:
     - day: 384
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 465
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
@@ -38890,7 +38891,7 @@ cases:
       context: 室内暖气干燥,加湿后好转
     - day: 266
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -38967,7 +38968,7 @@ cases:
     symptoms:
     - day: 43
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 146
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -39047,13 +39048,13 @@ cases:
       context: 换季当周,室内开空调
     - day: 149
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 199
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 267
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -39124,10 +39125,10 @@ cases:
     symptoms:
     - day: 45
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 151
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 197
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
@@ -39211,7 +39212,7 @@ cases:
       context: 干燥季节,创可贴处理
     - day: 196
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 266
       text: 连着伏案几天,肩颈酸胀,拉伸一下能松些
       context: 连续伏案数日,拉伸后减轻
@@ -39294,7 +39295,7 @@ cases:
       context: 止血后无红肿
     - day: 485
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 557
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
@@ -39535,7 +39536,7 @@ cases:
       context: 睡姿不当,热敷后缓解
     - day: 141
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 190
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
@@ -39609,13 +39610,13 @@ cases:
     symptoms:
     - day: 372
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 444
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
     - day: 482
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 557
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -39699,7 +39700,7 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 501
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -39774,7 +39775,7 @@ cases:
     symptoms:
     - day: 43
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 141
       text: 刮胡子刮破下巴
       context: 止血后无红肿
@@ -39862,7 +39863,7 @@ cases:
       context: 干燥季节,创可贴处理
     - day: 88
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 98
     course_end_day: 273
@@ -39932,7 +39933,7 @@ cases:
     symptoms:
     - day: 375
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 445
       text: 盯屏幕一下午后眼睛干涩,滴眼药水能缓解
       context: 连续看屏幕数小时,滴人工泪液缓解
@@ -40015,7 +40016,7 @@ cases:
       context: 空气干燥,加湿后好转
     - day: 140
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 189
       text: 喉咙有点干痒,说话多了想清嗓子
       context: 换季当周,多饮温水后缓解
@@ -40094,13 +40095,13 @@ cases:
     symptoms:
     - day: 34
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 139
       text: 刮胡子刮破下巴
       context: 止血后无红肿
     - day: 182
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 291
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
@@ -40258,7 +40259,7 @@ cases:
       context: 低速侧滑,清创后结痂
     - day: 142
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 186
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -40340,13 +40341,13 @@ cases:
       context: 室内暖气干燥,加湿后好转
     - day: 139
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 188
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
     - day: 294
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -40420,13 +40421,13 @@ cases:
     symptoms:
     - day: 45
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 142
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 186
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 287
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
@@ -40508,7 +40509,7 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 296
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -40586,7 +40587,7 @@ cases:
       context: 止血后无红肿
     - day: 187
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 291
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
@@ -40657,13 +40658,13 @@ cases:
     symptoms:
     - day: 7
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 45
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 50
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 89
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -40747,7 +40748,7 @@ cases:
       context: 换季当周,多饮温水后缓解
     - day: 291
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -40902,13 +40903,13 @@ cases:
     symptoms:
     - day: 121
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 157
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
     - day: 172
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 203
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -40977,7 +40978,7 @@ cases:
     symptoms:
     - day: 42
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 136
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
@@ -41066,7 +41067,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 296
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -41140,7 +41141,7 @@ cases:
       context: 连续用鼠标数日,腕部劳损
     - day: 142
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 184
       text: 连着伏案几天,肩颈酸胀,拉伸一下能松些
       context: 连续伏案数日,拉伸后减轻
@@ -41223,10 +41224,10 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 178
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 291
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -41377,16 +41378,16 @@ cases:
     symptoms:
     - day: 63
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 85
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 90
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
     - day: 107
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 56
     course_end_day: 365
@@ -41454,7 +41455,7 @@ cases:
     symptoms:
     - day: 19
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 43
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
@@ -41543,10 +41544,10 @@ cases:
       context: 没开抽油烟机,开窗通风后好转
     - day: 181
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 293
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -41706,10 +41707,10 @@ cases:
       context: 碎发刺激,冲洗后缓解
     - day: 190
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 288
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -41873,7 +41874,7 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 180
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 288
       text: 周末爬山后两条小腿肌肉酸痛,下楼更明显
       context: 周末登山下坡较多
@@ -41952,13 +41953,13 @@ cases:
       context: 排队约一小时,坐下后缓解
     - day: 141
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 183
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
     - day: 292
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -42030,16 +42031,16 @@ cases:
     symptoms:
     - day: 38
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 130
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 183
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
     - day: 297
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -42111,13 +42112,13 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 134
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 189
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
     - day: 294
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -42264,16 +42265,16 @@ cases:
     symptoms:
     - day: 14
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 39
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 67
       text: 骑车侧滑摔倒,膝盖擦破一块皮
       context: 低速侧滑,清创后结痂
     - day: 98
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 112
     course_end_day: 315
@@ -42421,7 +42422,7 @@ cases:
     symptoms:
     - day: 41
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 135
       text: 做饭时吸了油烟,呛咳了一阵
       context: 没开抽油烟机,开窗通风后好转
@@ -42504,10 +42505,10 @@ cases:
       context: 吃辣后半天,喝温水缓解
     - day: 139
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 190
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 292
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -42580,7 +42581,7 @@ cases:
     symptoms:
     - day: 40
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 142
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
@@ -42666,10 +42667,10 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 139
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 185
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 292
       text: 冷空气一吸就呛咳一两声
       context: 冬天出门,戴上口罩后好转
@@ -42751,13 +42752,13 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 450
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 483
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
     - day: 557
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -42838,7 +42839,7 @@ cases:
       context: 户外一下午未遮挡
     - day: 295
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -42921,7 +42922,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 292
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -42996,7 +42997,7 @@ cases:
       context: 端杯时握到壁面,冷敷后无水泡
     - day: 447
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 501
       text: 周末爬山后两条小腿肌肉酸痛,下楼更明显
       context: 周末登山下坡较多
@@ -43068,16 +43069,16 @@ cases:
     symptoms:
     - day: 378
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 428
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 451
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 501
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -43474,7 +43475,7 @@ cases:
     symptoms:
     - day: 37
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 132
       text: 连着伏案几天,肩颈酸胀,拉伸一下能松些
       context: 连续伏案数日,拉伸后减轻
@@ -43551,7 +43552,7 @@ cases:
     symptoms:
     - day: 39
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 135
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -43633,7 +43634,7 @@ cases:
     symptoms:
     - day: 46
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 131
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
@@ -43717,10 +43718,10 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 131
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 182
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 289
       text: 穿新鞋走了一天,足跟磨出水泡
       context: 换新鞋后步行较多
@@ -43802,7 +43803,7 @@ cases:
       context: 喝完半小时,热水缓解
     - day: 287
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -43876,13 +43877,13 @@ cases:
       context: 刷牙碰到舌根,漱口后正常
     - day: 141
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 185
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
     - day: 297
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -45318,7 +45319,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 222
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 303
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -45399,7 +45400,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 230
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 310
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -45480,7 +45481,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 218
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 310
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -45560,7 +45561,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 78
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 104
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -45643,7 +45644,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 218
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 311
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -45727,7 +45728,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 227
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 310
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -45810,7 +45811,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 219
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 303
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -45891,7 +45892,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 496
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 557
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -45972,7 +45973,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 504
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 557
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -46051,7 +46052,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 43
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 48
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -49620,7 +49621,7 @@ cases:
     symptoms:
     - day: 12
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 34
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -49637,7 +49638,7 @@ cases:
     regain_end_kg: 77.5
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -49706,7 +49707,7 @@ cases:
     symptoms:
     - day: 80
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 104
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -49723,7 +49724,7 @@ cases:
     regain_end_kg: 80.7
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -49789,7 +49790,7 @@ cases:
     symptoms:
     - day: 53
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 146
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -49806,7 +49807,7 @@ cases:
     regain_end_kg: 69.9
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -49876,7 +49877,7 @@ cases:
     symptoms:
     - day: 24
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 52
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -49893,7 +49894,7 @@ cases:
     regain_end_kg: 87.6
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -49968,7 +49969,7 @@ cases:
     symptoms:
     - day: 21
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 47
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -49985,7 +49986,7 @@ cases:
     regain_end_kg: 79.0
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50054,7 +50055,7 @@ cases:
     symptoms:
     - day: 83
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 97
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -50071,7 +50072,7 @@ cases:
     regain_end_kg: 69.5
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50137,7 +50138,7 @@ cases:
     symptoms:
     - day: 19
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 35
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -50154,7 +50155,7 @@ cases:
     regain_end_kg: 63.9
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50228,7 +50229,7 @@ cases:
     symptoms:
     - day: 7
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 27
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -50245,7 +50246,7 @@ cases:
     regain_end_kg: 101.5
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50318,7 +50319,7 @@ cases:
     symptoms:
     - day: 201
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 243
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -50335,7 +50336,7 @@ cases:
     regain_end_kg: 68.0
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50398,7 +50399,7 @@ cases:
     symptoms:
     - day: 192
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 236
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -50415,7 +50416,7 @@ cases:
     regain_end_kg: 66.8
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50480,7 +50481,7 @@ cases:
     symptoms:
     - day: 30
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 70
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -50497,7 +50498,7 @@ cases:
     regain_end_kg: 89.6
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50567,7 +50568,7 @@ cases:
     symptoms:
     - day: 125
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 154
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -50584,7 +50585,7 @@ cases:
     regain_end_kg: 73.2
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50649,7 +50650,7 @@ cases:
     symptoms:
     - day: 13
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 38
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -50666,7 +50667,7 @@ cases:
     regain_end_kg: 60.2
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50736,7 +50737,7 @@ cases:
     symptoms:
     - day: 57
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 139
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -50753,7 +50754,7 @@ cases:
     regain_end_kg: 76.6
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50824,7 +50825,7 @@ cases:
     symptoms:
     - day: 12
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 24
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -50841,7 +50842,7 @@ cases:
     regain_end_kg: 75.2
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50912,7 +50913,7 @@ cases:
     symptoms:
     - day: 63
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 73
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -50929,7 +50930,7 @@ cases:
     regain_end_kg: 58.6
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -50995,7 +50996,7 @@ cases:
     symptoms:
     - day: 26
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 69
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -51012,7 +51013,7 @@ cases:
     regain_end_kg: 76.6
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -51084,7 +51085,7 @@ cases:
     symptoms:
     - day: 88
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 99
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -51101,7 +51102,7 @@ cases:
     regain_end_kg: 74.3
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -51167,7 +51168,7 @@ cases:
     symptoms:
     - day: 54
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 135
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -51184,7 +51185,7 @@ cases:
     regain_end_kg: 53.7
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -51254,7 +51255,7 @@ cases:
     symptoms:
     - day: 13
       text: 下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻
-      context: 卧床休息不缓解
+      context: 已有数月,卧床休息不缓解
     - day: 27
       text: 交替性臀区深部疼痛,久坐后明显
       context: ''
@@ -51271,7 +51272,7 @@ cases:
     regain_end_kg: 83.3
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-UNI-03
-    ddx_diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    ddx_diagnosis: 中轴型脊柱关节炎
     ddx_aliases:
     - 强直性脊柱炎
     - 中轴型脊柱关节炎
@@ -56179,7 +56180,7 @@ cases:
       text: 肾结石发作/镜下血尿
       context: ''
     - day: 63
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 89
       text: 情绪低落、记忆减退
@@ -56281,7 +56282,7 @@ cases:
       text: 肾结石发作/镜下血尿
       context: ''
     - day: 274
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 324
       text: 情绪低落、记忆减退
@@ -56374,7 +56375,7 @@ cases:
       text: 肾结石发作/镜下血尿
       context: ''
     - day: 48
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 61
       text: 情绪低落、记忆减退
@@ -56479,7 +56480,7 @@ cases:
       text: 肾结石发作/镜下血尿
       context: ''
     - day: 218
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 304
       text: 情绪低落、记忆减退

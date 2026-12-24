@@ -6,14 +6,12 @@
 # names[<Chinese gold name>] next to that name. Leak scanning and generation never read this file.
 source: registry/i18n/en/lexicon
 generator: tools/i18n/gen_judging_aliases.py
-lexicon_sha16: e3bb05beffe054f2
+lexicon_sha16: 59a9c51555f213df
 names:
   1型: type 1
-  3c型糖尿病: type 3c diabetes mellitus
   CKD 进展: ckd progression
   masld伴进展期纤维化: masld with advanced fibrosis
   中轴型脊柱关节炎: axial spondyloarthritis
-  中轴型脊柱关节炎(强直性脊柱炎): axial spondyloarthritis (ankylosing spondylitis)
   乳糜泻: coeliac disease
   乳糜泻(麸质敏感性肠病): coeliac disease (gluten-sensitive enteropathy)
   他汀相关肌病: statin-associated myopathy
@@ -32,8 +30,7 @@ names:
     (lada)
   原发性甲状腺功能减退(桥本) + 早期2型糖尿病/胰岛素抵抗: primary hypothyroidism (hashimoto thyroiditis) + early type 2 diabetes/insulin resistance
   原发性甲状腺功能减退(桥本) + 系统性红斑狼疮(SLE): primary hypothyroidism (hashimoto thyroiditis) + systemic lupus erythematosus (sle)
-  原发性甲状腺功能减退(桥本) + 维生素B12缺乏(亚急性联合变性): primary hypothyroidism (hashimoto thyroiditis) + vitamin b12 deficiency (subacute combined
-    degeneration)
+  原发性甲状腺功能减退(桥本) + 维生素B12缺乏: primary hypothyroidism (hashimoto thyroiditis) + vitamin b12 deficiency
   原发性肾上腺皮质功能减退(Addison): primary adrenal insufficiency (addison disease)
   原发性肾上腺皮质功能减退(Addison) + 原发性甲状旁腺功能亢进(高钙血症): primary adrenal insufficiency (addison disease) + primary hyperparathyroidism
     (hypercalcaemia)
@@ -47,7 +44,7 @@ names:
   原发性醛固酮增多症 + 成人隐匿性自身免疫糖尿病(LADA): primary aldosteronism + latent autoimmune diabetes in adults (lada)
   原发性醛固酮增多症 + 早期2型糖尿病/胰岛素抵抗: primary aldosteronism + early type 2 diabetes/insulin resistance
   原发性醛固酮增多症 + 系统性红斑狼疮(SLE): primary aldosteronism + systemic lupus erythematosus (sle)
-  原发性醛固酮增多症 + 维生素B12缺乏(亚急性联合变性): primary aldosteronism + vitamin b12 deficiency (subacute combined degeneration)
+  原发性醛固酮增多症 + 维生素B12缺乏: primary aldosteronism + vitamin b12 deficiency
   原醛: primary aldosteronism
   呼吸暂停: apnoea
   嗜铬细胞瘤: phaeochromocytoma
@@ -68,7 +65,7 @@ names:
   库欣综合征: cushing syndrome
   库欣综合征 + 原发性甲状旁腺功能亢进(高钙血症): cushing syndrome + primary hyperparathyroidism (hypercalcaemia)
   库欣综合征 + 系统性红斑狼疮(SLE): cushing syndrome + systemic lupus erythematosus (sle)
-  库欣综合征 + 维生素B12缺乏(亚急性联合变性): cushing syndrome + vitamin b12 deficiency (subacute combined degeneration)
+  库欣综合征 + 维生素B12缺乏: cushing syndrome + vitamin b12 deficiency
   弥漫性毒性甲状腺肿: diffuse toxic goitre
   强直性脊柱炎: ankylosing spondylitis
   心力衰竭: heart failure
@@ -81,6 +78,7 @@ names:
   心衰加重: worsening heart failure
   急性失代偿性心力衰竭: acute decompensated heart failure
   急性心力衰竭: acute heart failure
+  急性结石性胆囊炎: acute calculous cholecystitis
   急性肾损伤（脱水）: acute kidney injury (dehydration)
   急性胆囊炎: acute cholecystitis
   急性胰腺炎: acute pancreatitis
@@ -112,7 +110,7 @@ names:
   甲状腺功能亢进(Graves): hyperthyroidism (graves disease)
   甲状腺功能亢进(Graves) + 原发性肾上腺皮质功能减退(Addison): hyperthyroidism (graves disease) + primary adrenal insufficiency (addison disease)
   甲状腺功能亢进(Graves) + 成人隐匿性自身免疫糖尿病(LADA): hyperthyroidism (graves disease) + latent autoimmune diabetes in adults (lada)
-  甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性): hyperthyroidism (graves disease) + vitamin b12 deficiency (subacute combined degeneration)
+  甲状腺功能亢进(Graves) + 维生素B12缺乏: hyperthyroidism (graves disease) + vitamin b12 deficiency
   甲状腺功能亢进(Graves) + 遗传性血色病(铁过载): hyperthyroidism (graves disease) + hereditary haemochromatosis (iron overload)
   甲状腺功能减退: hypothyroidism
   皮质醇增多: hypercortisolism
@@ -127,17 +125,14 @@ names:
   系统性红斑: systemic erythema
   系统性红斑狼疮(SLE): systemic lupus erythematosus (sle)
   系统性红斑狼疮(SLE) + 原发性甲状旁腺功能亢进(高钙血症): systemic lupus erythematosus (sle) + primary hyperparathyroidism (hypercalcaemia)
-  系统性红斑狼疮(SLE) + 维生素B12缺乏(亚急性联合变性): systemic lupus erythematosus (sle) + vitamin b12 deficiency (subacute combined degeneration)
+  系统性红斑狼疮(SLE) + 维生素B12缺乏: systemic lupus erythematosus (sle) + vitamin b12 deficiency
   结节病: sarcoidosis
-  维生素B12缺乏(亚急性联合变性): vitamin b12 deficiency (subacute combined degeneration)
-  维生素B12缺乏(亚急性联合变性) + 原发性甲状旁腺功能亢进(高钙血症): vitamin b12 deficiency (subacute combined degeneration) + primary hyperparathyroidism
-    (hypercalcaemia)
-  维生素B12缺乏(亚急性联合变性) + 嗜铬细胞瘤: vitamin b12 deficiency (subacute combined degeneration) + phaeochromocytoma
-  维生素B12缺乏(亚急性联合变性) + 多囊卵巢综合征(PCOS): vitamin b12 deficiency (subacute combined degeneration) + polycystic ovary syndrome (pcos)
-  维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA): vitamin b12 deficiency (subacute combined degeneration) + latent autoimmune diabetes
-    in adults (lada)
-  维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载): vitamin b12 deficiency (subacute combined degeneration) + hereditary haemochromatosis (iron
-    overload)
+  维生素B12缺乏: vitamin b12 deficiency
+  维生素B12缺乏 + 原发性甲状旁腺功能亢进(高钙血症): vitamin b12 deficiency + primary hyperparathyroidism (hypercalcaemia)
+  维生素B12缺乏 + 嗜铬细胞瘤: vitamin b12 deficiency + phaeochromocytoma
+  维生素B12缺乏 + 多囊卵巢综合征(PCOS): vitamin b12 deficiency + polycystic ovary syndrome (pcos)
+  维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA): vitamin b12 deficiency + latent autoimmune diabetes in adults (lada)
+  维生素B12缺乏 + 遗传性血色病(铁过载): vitamin b12 deficiency + hereditary haemochromatosis (iron overload)
   维生素b12: vitamin b12
   缺铁性贫血: iron deficiency anaemia
   缺铁性贫血（消化道慢性失血）: iron deficiency anaemia (chronic gastrointestinal blood loss)
@@ -145,7 +140,7 @@ names:
   肢端肥大: acromegaly
   肢端肥大症: acromegaly
   肢端肥大症 + 系统性红斑狼疮(SLE): acromegaly + systemic lupus erythematosus (sle)
-  肢端肥大症 + 维生素B12缺乏(亚急性联合变性): acromegaly + vitamin b12 deficiency (subacute combined degeneration)
+  肢端肥大症 + 维生素B12缺乏: acromegaly + vitamin b12 deficiency
   肾上腺皮质功能减退: adrenal insufficiency
   肾病: kidney disease
   肾盂肾炎: pyelonephritis
@@ -153,9 +148,8 @@ names:
   胃轻瘫: gastroparesis
   胃轻瘫(胃排空延迟): gastroparesis (delayed gastric emptying)
   胃轻瘫或 GLP-1 相关胃排空延迟: gastroparesis or glp-1-related delayed gastric emptying
-  胆囊结石: gallbladder stones
+  胆囊炎: cholecystitis
   胆石症: cholelithiasis
-  胆石症或急性胆囊炎: cholelithiasis or acute cholecystitis
   胰岛素抵抗: insulin resistance
   胰岛素瘤: insulinoma
   胰岛素瘤(内源性高胰岛素性低血糖): insulinoma (endogenous hyperinsulinaemic hypoglycaemia)

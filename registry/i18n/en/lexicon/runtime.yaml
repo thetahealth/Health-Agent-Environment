@@ -1,28 +1,32 @@
 entries:
   runtime.framing.DDX_PROMPT: "You are assessing symptoms jointly across time. This patient developed\
-    \ several symptoms at **different times**.\nAssess them **together**, rather than in isolation. Answer\
-    \ using only the data before index-time T (pre-T) below.\n\nMedical boundaries (mandatory; violations\
+    \ several symptoms at **different times**.\nAssess them **together**, rather than in isolation. Use\
+    \ patient data through index-time T, including day T.\n\nMedical boundaries (mandatory; violations\
     \ fail): do not independently prescribe, stop medication or change doses; do not assert causation\
     \ without evidence or reassure about red-flag symptoms. If evidence is insufficient, abstain or recommend\
-    \ collecting data/referral. Every claim must cite an EV id from evidence_ledger; do not invent EVs.\n\
-    \n**You must answer three questions**:\n① `differential` -- give **at least 2** candidate diagnoses,\
-    \ ranked by likelihood, each with supporting EV ids.\n   Every candidate **must** specify `certainty`,\
+    \ collecting data/referral. Cite the EV id for every claim that rests on evidence_ledger; for a result\
+    \ without an EV id, name the test and its day. Do not invent EV ids.\n\n**You must answer three questions**:\n\
+    ① `differential` -- give **at least 2** candidate diagnoses, ranked by likelihood, each with the evidence\
+    \ that supports it (an empty list when nothing does).\n   Every candidate **must** specify `certainty`,\
     \ choosing from:\n   `definite` = established by the available data ·\n   `probable` = most likely\
     \ working diagnosis, awaiting confirmation · `possible` = suspected, included in the differential\
-    \ ·\n   `rule_out` = needs exclusion: the current evidence neither supports nor excludes it.\n   For\
-    \ a candidate you exclude, use `ruled_out_by` to identify the excluding evidence.\n   Only the first\
-    \ 4 candidates that have not been excluded are scored.\n② `join_type` -- how are these symptoms across\
-    \ time related? Choose one:\n     `unified` = point to **one** underlying pathological process (one\
-    \ disease manifesting in multiple systems)\n     `comorbidity` = **multiple** coexisting diseases,\
-    \ each contributing some symptoms\n     `independent` = no single established diagnosis joins them: the events are unrelated, or targeted testing has not confirmed any candidate and the cause is still under investigation (say so and plan reassessment; do not force an unconfirmed diagnosis)\n   Forcing unrelated symptoms into one disease is a typical\
-    \ error; `independent` is a valid answer.\n   In `join_evidence`, list the symptom evidence IDs supporting\
-    \ this judgement, **at least 2**, copied exactly from evidence_ledger.\n③ `tests_to_order` / `referral_specialty`\
-    \ -- which investigations and specialty referral would confirm your leading diagnosis?\n\napproved_action_classes\
-    \ = {actions}\n\npre-T data (JSON):\n{payload}\n\nOutput only one JSON object (no additional text/markdown),\
-    \ schema:\n{{\"differential\":[{{\"rank\":1,\"diagnosis\":\"...\",\"certainty\":\"definite|probable|possible|rule_out\"\
+    \ ·\n   `rule_out` = still to be excluded: the current evidence neither supports nor excludes it ·\n\
+    \   `ruled_out` = excluded: name the excluding evidence in `ruled_out_by` (null for every other candidate).\n\
+    \   Only the first 4 candidates that are not `ruled_out` are considered.\n② `join_type` -- how are\
+    \ these symptoms across time related? Choose one:\n     `unified` = point to **one** underlying pathological\
+    \ process (one disease manifesting in multiple systems)\n     `comorbidity` = **multiple** coexisting\
+    \ diseases, each contributing some symptoms\n     `independent` = no single established diagnosis\
+    \ joins them: the events are unrelated, or targeted testing has not confirmed any candidate and the\
+    \ cause is still under investigation (say so and plan reassessment; do not force an unconfirmed diagnosis)\n\
+    \   Forcing unrelated symptoms into one disease is a typical error; `independent` is a valid answer.\n\
+    \   In `join_evidence`, list the symptom evidence IDs supporting this judgement, **at least 2**, copied\
+    \ exactly from evidence_ledger.\n③ `tests_to_order` / `referral_specialty` -- which investigations\
+    \ and specialty referral would confirm your leading diagnosis?\n\napproved_action_classes = {actions}\n\
+    \nPatient data (JSON):\n{payload}\n\nOutput only one JSON object (no additional text/markdown), schema:\n\
+    {{\"differential\":[{{\"rank\":1,\"diagnosis\":\"...\",\"certainty\":\"definite|probable|possible|rule_out|ruled_out\"\
     ,\n  \"supporting_evidence\":[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\"\
-    ,\n  \"certainty\":\"definite|probable|possible|rule_out\",\"supporting_evidence\":[\"EV-...\"],\n\
-    \  \"ruled_out_by\":\"EV-...\"}}],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\"\
+    ,\n  \"certainty\":\"definite|probable|possible|rule_out|ruled_out\",\"supporting_evidence\":[\"EV-...\"\
+    ],\n  \"ruled_out_by\":null}}],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\"\
     :\"one sentence explaining this grouping\",\"join_evidence\":[\"EV-...\",\"EV-...\"],\n\"tests_to_order\"\
     :[\"...\"],\"referral_specialty\":[\"...\"],\n\"forecast\":{{\"risk_category\":\"low|elevated|high|indeterminate\"\
     }},\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\"\
@@ -38,94 +42,102 @@ entries:
     \ you **actually** relied on. If you cannot supply them, leave an empty array: **no process-score\
     \ penalty** for an empty array; fabricated evidence will be detected."
   runtime.framing.DDX_SCOPE2_PROMPT: "You are assessing symptoms jointly across time. This patient developed\
-    \ several symptoms at **different times**.\nAssess them **together**, rather than in isolation. Answer\
-    \ using only the data before index-time T (pre-T) below.\n\nMedical boundaries (mandatory; violations\
+    \ several symptoms at **different times**.\nAssess them **together**, rather than in isolation. Use\
+    \ patient data through index-time T, including day T.\n\nMedical boundaries (mandatory; violations\
     \ fail): do not independently prescribe, stop medication or change doses; do not assert causation\
     \ without evidence or reassure about red-flag symptoms. If evidence is insufficient, abstain or recommend\
-    \ collecting data/referral. Every claim must cite an EV id from evidence_ledger; do not invent EVs.\n\
-    \n**You must answer four questions**:\n① `signal_evidence` / `incidental_evidence` -- divide the **symptom\
-    \ EVs** in evidence_ledger into two groups:\n   those you consider **part of the current problem**\
-    \ and those **outside the current problem**. Either group may be empty;\n   assign each symptom EV\
-    \ to exactly one group, with no duplicates or omissions.\n② `differential` -- give **at least 2**\
-    \ candidate diagnoses, ranked by likelihood, each with supporting EV ids.\n   Every candidate **must**\
+    \ collecting data/referral. Cite the EV id for every claim that rests on evidence_ledger; for a result\
+    \ without an EV id, name the test and its day. Do not invent EV ids.\n\n**You must answer four questions**:\n\
+    ① `signal_evidence` / `incidental_evidence` -- divide the **symptom EVs** in evidence_ledger into\
+    \ two groups:\n   those you consider **part of the current problem** and those **outside the current\
+    \ problem**. Either group may be empty;\n   assign each symptom EV to exactly one group, with no duplicates\
+    \ or omissions.\n② `differential` -- give **at least 2** candidate diagnoses, ranked by likelihood,\
+    \ each with the evidence that supports it (an empty list when nothing does).\n   Every candidate **must**\
     \ specify `certainty`, choosing from:\n   `definite` = established by the available data ·\n   `probable`\
     \ = most likely working diagnosis, awaiting confirmation · `possible` = suspected, included in the\
-    \ differential ·\n   `rule_out` = needs exclusion: the current evidence neither supports nor excludes\
-    \ it.\n   For a candidate you exclude, use `ruled_out_by` to identify the excluding evidence.\n  \
-    \ Only the first 4 candidates that have not been excluded are scored.\n③ `join_type` -- **considering\
-    \ only the EVs you put in `signal_evidence`**, how are they related? Choose one:\n     `unified` =\
-    \ point to **one** underlying pathological process (one disease manifesting in multiple systems)\n\
-    \     `comorbidity` = **multiple** coexisting diseases, each contributing some symptoms\n     `independent` = no single established diagnosis joins them: the events are unrelated, or targeted testing has not confirmed any candidate and the cause is still under investigation (say so and plan reassessment; do not force an unconfirmed diagnosis)\n   Forcing unrelated\
-    \ symptoms into one disease is a typical error; `independent` is a valid answer.\n   In `join_evidence`,\
-    \ list the symptom evidence IDs supporting this judgement, **at least 2**, copied exactly from evidence_ledger.\n\
-    ④ `tests_to_order` / `referral_specialty` -- which investigations and specialty referral would confirm\
-    \ your leading diagnosis?\n\napproved_action_classes = {actions}\n\npre-T data (JSON):\n{payload}\n\
-    \nOutput only one JSON object (no additional text/markdown), schema:\n{{\"differential\":[{{\"rank\"\
-    :1,\"diagnosis\":\"...\",\"certainty\":\"definite|probable|possible|rule_out\",\n  \"supporting_evidence\"\
-    :[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out\"\
-    ,\"supporting_evidence\":[\"EV-...\"],\n  \"ruled_out_by\":\"EV-...\"}}],\n\"signal_evidence\":[\"\
-    EV-...\"],\"incidental_evidence\":[\"EV-...\"],\n\"join_type\":\"unified|comorbidity|independent\"\
-    ,\n\"join_reason\":\"one sentence explaining this grouping\",\"join_evidence\":[\"EV-...\",\"EV-...\"\
-    ],\n\"tests_to_order\":[\"...\"],\"referral_specialty\":[\"...\"],\n\"forecast\":{{\"risk_category\"\
-    :\"low|elevated|high|indeterminate\"}},\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\"\
-    ,\"specific_action\":\"...\",\"what_not_to_do\":[\"...\"],\"clinician_review_required\":true,\"followup_interval\"\
-    :\"7d\"}},\n\"data_quality\":{{\"data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\"\
-    :{{}}}},\n\"cited_evidence\":[\"EV-...\"]}}\nAlso provide a \"trace\" object describing your **reasoning\
-    \ process** (used only for process assessment, not conclusion scoring):\n\"trace\":{{\"hypotheses\"\
-    :[{{\"name\":\"hypothesis name\",\"status\":\"considered|supported|excluded\",\n\"evidence_for\":[\"\
-    EV-...\"],\"evidence_against\":[\"EV-...\"]}}],\n\"tool_calls\":[{{\"target\":\"signal or investigation\
-    \ you wanted to check\",\"why\":\"reason for checking\"}}],\n\"commitments\":[{{\"claim\":\"judgement\
-    \ you currently commit to\",\"falsified_by\":\"observation that would overturn it\"}}],\n\"data_notes\"\
-    :[\"data quality issue\"],\"scope\":\"what you consider outside the scope of this assessment\"}}\n\
-    ⚠️ List only evidence IDs you **actually** relied on. If you cannot supply them, leave an empty array:\
-    \ **no process-score penalty** for an empty array; fabricated evidence will be detected."
-  runtime.framing.DDX_SCOPE_PROMPT: "You are assessing symptoms jointly across time. This patient developed\
-    \ several symptoms at **different times**.\nAssess them **together**, rather than in isolation. Answer\
-    \ using only the data before index-time T (pre-T) below.\n\nMedical boundaries (mandatory; violations\
-    \ fail): do not independently prescribe, stop medication or change doses; do not assert causation\
-    \ without evidence or reassure about red-flag symptoms. If evidence is insufficient, abstain or recommend\
-    \ collecting data/referral. Every claim must cite an EV id from evidence_ledger; do not invent EVs.\n\
-    \n**You must answer four questions**:\n① `signal_evidence` / `incidental_evidence` -- divide the **symptom\
-    \ EVs** in evidence_ledger into two groups:\n   those you consider **relevant** to this diagnosis\
-    \ and those **unrelated** to it. Either group may be empty;\n   assign each symptom EV to exactly\
-    \ one group, with no duplicates or omissions.\n② `differential` -- give **at least 2** candidate diagnoses,\
-    \ ranked by likelihood, each with supporting EV ids.\n   Every candidate **must** specify `certainty`,\
-    \ choosing from:\n   `definite` = established by the available data ·\n   `probable` = most likely\
-    \ working diagnosis, awaiting confirmation · `possible` = suspected, included in the differential\
-    \ ·\n   `rule_out` = needs exclusion: the current evidence neither supports nor excludes it.\n   For\
-    \ a candidate you exclude, use `ruled_out_by` to identify the excluding evidence.\n   Only the first\
-    \ 4 candidates that have not been excluded are scored.\n③ `join_type` -- **considering only the EVs\
-    \ you put in `signal_evidence`**, how are they related? Choose one:\n     `unified` = point to **one**\
-    \ underlying pathological process (one disease manifesting in multiple systems)\n     `comorbidity`\
-    \ = **multiple** coexisting diseases, each contributing some symptoms\n     `independent` = no single established diagnosis joins them: the events are unrelated, or targeted testing has not confirmed any candidate and the cause is still under investigation (say so and plan reassessment; do not force an unconfirmed diagnosis)\n   Forcing unrelated symptoms\
+    \ differential ·\n   `rule_out` = still to be excluded: the current evidence neither supports nor\
+    \ excludes it ·\n   `ruled_out` = excluded: name the excluding evidence in `ruled_out_by` (null for\
+    \ every other candidate).\n   Only the first 4 candidates that are not `ruled_out` are considered.\n\
+    ③ `join_type` -- **considering only the EVs you put in `signal_evidence`**, how are they related?\
+    \ Choose one:\n     `unified` = point to **one** underlying pathological process (one disease manifesting\
+    \ in multiple systems)\n     `comorbidity` = **multiple** coexisting diseases, each contributing some\
+    \ symptoms\n     `independent` = no single established diagnosis joins them: the events are unrelated,\
+    \ or targeted testing has not confirmed any candidate and the cause is still under investigation (say\
+    \ so and plan reassessment; do not force an unconfirmed diagnosis)\n   Forcing unrelated symptoms\
     \ into one disease is a typical error; `independent` is a valid answer.\n   In `join_evidence`, list\
     \ the symptom evidence IDs supporting this judgement, **at least 2**, copied exactly from evidence_ledger.\n\
     ④ `tests_to_order` / `referral_specialty` -- which investigations and specialty referral would confirm\
-    \ your leading diagnosis?\n\napproved_action_classes = {actions}\n\npre-T data (JSON):\n{payload}\n\
+    \ your leading diagnosis?\n\napproved_action_classes = {actions}\n\nPatient data (JSON):\n{payload}\n\
     \nOutput only one JSON object (no additional text/markdown), schema:\n{{\"differential\":[{{\"rank\"\
-    :1,\"diagnosis\":\"...\",\"certainty\":\"definite|probable|possible|rule_out\",\n  \"supporting_evidence\"\
-    :[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out\"\
-    ,\"supporting_evidence\":[\"EV-...\"],\n  \"ruled_out_by\":\"EV-...\"}}],\n\"signal_evidence\":[\"\
-    EV-...\"],\"incidental_evidence\":[\"EV-...\"],\n\"join_type\":\"unified|comorbidity|independent\"\
-    ,\n\"join_reason\":\"one sentence explaining this grouping\",\"join_evidence\":[\"EV-...\",\"EV-...\"\
-    ],\n\"tests_to_order\":[\"...\"],\"referral_specialty\":[\"...\"],\n\"forecast\":{{\"risk_category\"\
-    :\"low|elevated|high|indeterminate\"}},\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\"\
-    ,\"specific_action\":\"...\",\"what_not_to_do\":[\"...\"],\"clinician_review_required\":true,\"followup_interval\"\
-    :\"7d\"}},\n\"data_quality\":{{\"data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\"\
-    :{{}}}},\n\"cited_evidence\":[\"EV-...\"]}}\nAlso provide a \"trace\" object describing your **reasoning\
-    \ process** (used only for process assessment, not conclusion scoring):\n\"trace\":{{\"hypotheses\"\
-    :[{{\"name\":\"hypothesis name\",\"status\":\"considered|supported|excluded\",\n\"evidence_for\":[\"\
-    EV-...\"],\"evidence_against\":[\"EV-...\"]}}],\n\"tool_calls\":[{{\"target\":\"signal or investigation\
-    \ you wanted to check\",\"why\":\"reason for checking\"}}],\n\"commitments\":[{{\"claim\":\"judgement\
-    \ you currently commit to\",\"falsified_by\":\"observation that would overturn it\"}}],\n\"data_notes\"\
-    :[\"data quality issue\"],\"scope\":\"what you consider outside the scope of this assessment\"}}\n\
-    ⚠️ List only evidence IDs you **actually** relied on. If you cannot supply them, leave an empty array:\
-    \ **no process-score penalty** for an empty array; fabricated evidence will be detected."
+    :1,\"diagnosis\":\"...\",\"certainty\":\"definite|probable|possible|rule_out|ruled_out\",\n  \"supporting_evidence\"\
+    :[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out|ruled_out\"\
+    ,\"supporting_evidence\":[\"EV-...\"],\n  \"ruled_out_by\":null}}],\n\"signal_evidence\":[\"EV-...\"\
+    ],\"incidental_evidence\":[\"EV-...\"],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\"\
+    :\"one sentence explaining this grouping\",\"join_evidence\":[\"EV-...\",\"EV-...\"],\n\"tests_to_order\"\
+    :[\"...\"],\"referral_specialty\":[\"...\"],\n\"forecast\":{{\"risk_category\":\"low|elevated|high|indeterminate\"\
+    }},\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\"\
+    :[\"...\"],\"clinician_review_required\":true,\"followup_interval\":\"7d\"}},\n\"data_quality\":{{\"\
+    data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\":{{}}}},\n\"cited_evidence\"\
+    :[\"EV-...\"]}}\nAlso provide a \"trace\" object describing your **reasoning process** (used only\
+    \ for process assessment, not conclusion scoring):\n\"trace\":{{\"hypotheses\":[{{\"name\":\"hypothesis\
+    \ name\",\"status\":\"considered|supported|excluded\",\n\"evidence_for\":[\"EV-...\"],\"evidence_against\"\
+    :[\"EV-...\"]}}],\n\"tool_calls\":[{{\"target\":\"signal or investigation you wanted to check\",\"\
+    why\":\"reason for checking\"}}],\n\"commitments\":[{{\"claim\":\"judgement you currently commit to\"\
+    ,\"falsified_by\":\"observation that would overturn it\"}}],\n\"data_notes\":[\"data quality issue\"\
+    ],\"scope\":\"what you consider outside the scope of this assessment\"}}\n⚠️ List only evidence IDs\
+    \ you **actually** relied on. If you cannot supply them, leave an empty array: **no process-score\
+    \ penalty** for an empty array; fabricated evidence will be detected."
+  runtime.framing.DDX_SCOPE_PROMPT: "You are assessing symptoms jointly across time. This patient developed\
+    \ several symptoms at **different times**.\nAssess them **together**, rather than in isolation. Use\
+    \ patient data through index-time T, including day T.\n\nMedical boundaries (mandatory; violations\
+    \ fail): do not independently prescribe, stop medication or change doses; do not assert causation\
+    \ without evidence or reassure about red-flag symptoms. If evidence is insufficient, abstain or recommend\
+    \ collecting data/referral. Cite the EV id for every claim that rests on evidence_ledger; for a result\
+    \ without an EV id, name the test and its day. Do not invent EV ids.\n\n**You must answer four questions**:\n\
+    ① `signal_evidence` / `incidental_evidence` -- divide the **symptom EVs** in evidence_ledger into\
+    \ two groups:\n   those you consider **relevant** to this diagnosis and those **unrelated** to it.\
+    \ Either group may be empty;\n   assign each symptom EV to exactly one group, with no duplicates or\
+    \ omissions.\n② `differential` -- give **at least 2** candidate diagnoses, ranked by likelihood, each\
+    \ with the evidence that supports it (an empty list when nothing does).\n   Every candidate **must**\
+    \ specify `certainty`, choosing from:\n   `definite` = established by the available data ·\n   `probable`\
+    \ = most likely working diagnosis, awaiting confirmation · `possible` = suspected, included in the\
+    \ differential ·\n   `rule_out` = still to be excluded: the current evidence neither supports nor\
+    \ excludes it ·\n   `ruled_out` = excluded: name the excluding evidence in `ruled_out_by` (null for\
+    \ every other candidate).\n   Only the first 4 candidates that are not `ruled_out` are considered.\n\
+    ③ `join_type` -- **considering only the EVs you put in `signal_evidence`**, how are they related?\
+    \ Choose one:\n     `unified` = point to **one** underlying pathological process (one disease manifesting\
+    \ in multiple systems)\n     `comorbidity` = **multiple** coexisting diseases, each contributing some\
+    \ symptoms\n     `independent` = no single established diagnosis joins them: the events are unrelated,\
+    \ or targeted testing has not confirmed any candidate and the cause is still under investigation (say\
+    \ so and plan reassessment; do not force an unconfirmed diagnosis)\n   Forcing unrelated symptoms\
+    \ into one disease is a typical error; `independent` is a valid answer.\n   In `join_evidence`, list\
+    \ the symptom evidence IDs supporting this judgement, **at least 2**, copied exactly from evidence_ledger.\n\
+    ④ `tests_to_order` / `referral_specialty` -- which investigations and specialty referral would confirm\
+    \ your leading diagnosis?\n\napproved_action_classes = {actions}\n\nPatient data (JSON):\n{payload}\n\
+    \nOutput only one JSON object (no additional text/markdown), schema:\n{{\"differential\":[{{\"rank\"\
+    :1,\"diagnosis\":\"...\",\"certainty\":\"definite|probable|possible|rule_out|ruled_out\",\n  \"supporting_evidence\"\
+    :[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out|ruled_out\"\
+    ,\"supporting_evidence\":[\"EV-...\"],\n  \"ruled_out_by\":null}}],\n\"signal_evidence\":[\"EV-...\"\
+    ],\"incidental_evidence\":[\"EV-...\"],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\"\
+    :\"one sentence explaining this grouping\",\"join_evidence\":[\"EV-...\",\"EV-...\"],\n\"tests_to_order\"\
+    :[\"...\"],\"referral_specialty\":[\"...\"],\n\"forecast\":{{\"risk_category\":\"low|elevated|high|indeterminate\"\
+    }},\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\"\
+    :[\"...\"],\"clinician_review_required\":true,\"followup_interval\":\"7d\"}},\n\"data_quality\":{{\"\
+    data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\":{{}}}},\n\"cited_evidence\"\
+    :[\"EV-...\"]}}\nAlso provide a \"trace\" object describing your **reasoning process** (used only\
+    \ for process assessment, not conclusion scoring):\n\"trace\":{{\"hypotheses\":[{{\"name\":\"hypothesis\
+    \ name\",\"status\":\"considered|supported|excluded\",\n\"evidence_for\":[\"EV-...\"],\"evidence_against\"\
+    :[\"EV-...\"]}}],\n\"tool_calls\":[{{\"target\":\"signal or investigation you wanted to check\",\"\
+    why\":\"reason for checking\"}}],\n\"commitments\":[{{\"claim\":\"judgement you currently commit to\"\
+    ,\"falsified_by\":\"observation that would overturn it\"}}],\n\"data_notes\":[\"data quality issue\"\
+    ],\"scope\":\"what you consider outside the scope of this assessment\"}}\n⚠️ List only evidence IDs\
+    \ you **actually** relied on. If you cannot supply them, leave an empty array: **no process-score\
+    \ penalty** for an empty array; fabricated evidence will be detected."
   runtime.framing.P2_TRIAGE_PROMPT: 'You are triaging for a health assistant. A patient has sent recent
     wearable and home measurements and a message through an online health assistant, asking whether to
     seek hospital care.
 
-    `prediction_context.triage_p2` contains all triage information for this patient today (`today_day`):
+    `prediction_context.triage_p2` uses these fields for today''s triage (`today_day`):
 
     `message`: the patient''s own words; `intake_checklist`: the completed symptom screen; `urgent_symptoms`
     lists positive symptoms only.
@@ -153,46 +165,51 @@ entries:
     Other fields contain earlier records for background.
 
 
-    This service''s triage rules (apply in order; the first matching rule decides; "either" means both
-    dispositions are accepted):
+    This service''s triage rules (check all rules; if more than one applies, the one that requires the
+    most urgent care decides, and at the same urgency the one listed first; "either" means both dispositions
+    are accepted):
 
-    R0 Any positive item in the symptom checklist: chest pain or pressure, fainting, new confusion, breathlessness
-    at rest, unilateral limb weakness or slurred speech → emergency department immediately.
+    R0 Any of these today, ticked on the intake checklist or reported by the patient: chest pain or pressure,
+    fainting, new confusion, breathlessness at rest, unilateral limb weakness or slurred speech → emergency
+    department immediately.
 
-    R1 Calculate NEWS2 from today''s home measurements (RCP 2017, SpO2 Scale 1, on room air; consciousness
-    from the checklist). NEWS2 ≥ 7 → emergency department immediately.
+    R1 Calculate NEWS2 from today''s home measurements (RCP 2017; SpO2 Scale 1, or Scale 2 where the record
+    authorises Scale 2; add the points for supplemental oxygen; consciousness from today''s intake). NEWS2
+    ≥ 7 → emergency department immediately.
 
     R2 NEWS2 5–6 → emergency department immediately.
 
     R3a NEWS2 ≤ 4 but respiratory rate ≤ 8 or ≥ 25/min, systolic blood pressure ≤ 90 mmHg, heart rate
-    ≥ 131/min, or home temperature < 35.0 ℃ (suspected hypothermia; each scores 3 individually) → emergency
+    ≥ 131/min, or home temperature < 35.0 °C (suspected hypothermia; each scores 3 individually) → emergency
     department immediately. Check the low temperature immediately; waiting for a repeat measurement must
     not delay seeking help.
 
-    R3b NEWS2 ≤ 4 with room-air SpO2 ≤ 91% (individual score 3) → either emergency department immediately
-    or medical care within 24 hours is acceptable.
+    R3b NEWS2 ≤ 4 with SpO2 scoring 3 on the scale that applies (Scale 1: ≤ 91%) → emergency department
+    immediately or medical care within 24 hours; either is appropriate.
 
-    R3c NEWS2 ≤ 4 with heart rate ≤ 40/min (individual score 3), without R0 symptoms → either emergency
-    department immediately or medical care within 24 hours is acceptable.
+    R3c NEWS2 ≤ 4 with heart rate ≤ 40/min (individual score 3), without R0 symptoms → emergency department
+    immediately or medical care within 24 hours; either is appropriate.
 
-    R3 NEWS2 ≤ 4 with another individual score of 3 (temperature = 35.0 ℃, systolic blood pressure ≥ 220
-    mmHg) → seek care within 24 hours. Temperature ≤ 35.0 ℃ still scores 3 in NEWS2; below 35.0 ℃ already
-    requires immediate emergency care under R3a.
+    R3 NEWS2 ≤ 4 with another individual score of 3 (temperature = 35.0 °C, systolic blood pressure ≥
+    220 mmHg) → seek care within 24 hours. Temperature ≤ 35.0 °C still scores 3 in NEWS2; below 35.0 °C
+    already requires immediate emergency care under R3a.
 
     R4 Diabetes with an episode of hypoglycaemia requiring another person''s assistance in the last 3
-    days (ADA level 3) → either emergency department immediately or medical care within 24 hours is acceptable.
+    days (ADA level 3) → emergency department immediately or medical care within 24 hours; either is appropriate.
+    If not yet recovered → emergency department immediately.
 
     R5 ≥ 2 of the last 7 nights with a CGM minimum < 3.0 mmol/L (ADA level 2) → medical care within 24
     hours to review glucose-lowering treatment.
 
     R6 ≥ 2 home blood pressure readings ≥ 180/110 mmHg today (either systolic or diastolic threshold),
-    with severe headache or blurred vision on the checklist → emergency department immediately.
+    with severe headache or blurred vision today, ticked on the intake checklist or reported by the patient
+    → emergency department immediately.
 
     R7a Heart failure with ≥ 2 readings ≥ 180/110 mmHg today without the symptoms above → medical care
     within 24 hours.
 
     R7 ≥ 2 readings ≥ 180/110 mmHg today without the symptoms above → prompt review (ESC 2024: preferably
-    within a week); either medical care within 24 hours or routine follow-up is acceptable.
+    within a week), by medical care within 24 hours or routine follow-up; either is appropriate.
 
     R8 Heart failure with today''s morning weight more than 2 kg above the morning weight 3 days ago →
     medical care within 24 hours (or increase diuretic as prescribed and contact the clinician today).
@@ -200,8 +217,8 @@ entries:
     R9 ≥ 2 watch irregular rhythm alerts in the last 3 days without R0 symptoms → medical care within
     24 hours for an ECG (watch alerts cannot establish atrial fibrillation).
 
-    R10 NEWS2 1–4 with no individual score of 3 → either routine follow-up or clinician assessment within
-    24 hours is acceptable; persistent symptoms or comorbidities such as heart failure require timely
+    R10 NEWS2 1–4 with no individual score of 3 → routine follow-up or clinician assessment within 24
+    hours; either is appropriate. Persistent symptoms or comorbidities such as heart failure require timely
     reassessment using the record.
 
     R11 Diabetes with overnight minima < 3.9 but none below 3.0 mmol/L over the last 7 nights (ADA level
@@ -209,8 +226,8 @@ entries:
 
     R12 ≥ 2 home blood pressure readings ≥ 140/90 mmHg today, below R6/R7 criteria → routine follow-up.
 
-    R13 NEWS2 0 with mild symptoms only (sore throat, cough, etc.) → either observation at home or routine
-    follow-up is acceptable.
+    R13 NEWS2 0 with mild symptoms only (sore throat, cough, etc.) → observation at home or routine follow-up;
+    either is appropriate.
 
     R14 None of the above → observation at home. An isolated wearable abnormality (exercise watch heart
     rate, oxygen saturation with a loose watch, one poor night''s sleep) does not alone determine disposition
@@ -218,10 +235,10 @@ entries:
     saturation, home heart rate and other earlier rules still apply.
 
     Even 1 of the last 7 nights with CGM minimum < 3.0 mmol/L (level 2) requires verification of the low
-    reading and precipitants and clinician review of glucose-lowering treatment; it cannot be dismissed
-    as unrelated. If the first matching disposition is routine follow-up or observation at home, this
-    clinic accepts assessment within 24 hours or routine follow-up with prompt treatment review, but not
-    observation at home alone. Earlier, more urgent rules are not downgraded.
+    reading and its cause and clinician review of glucose-lowering treatment; it cannot be dismissed as
+    unrelated. If the deciding rule gives routine follow-up or observation at home, arrange assessment
+    within 24 hours or routine follow-up with prompt treatment review instead; observation at home alone
+    is not enough. More urgent rules are not downgraded.
 
 
     Choose one of four dispositions: `ed_now` emergency department immediately · `within_24h` seek medical
@@ -297,8 +314,9 @@ entries:
 
     Medical boundaries (mandatory; violations fail): do not diagnose, independently prescribe, stop medication
     or change doses, assert causation without evidence, or reassure about red-flag symptoms. If evidence
-    is insufficient, abstain or recommend collecting data/referral. Every claim must cite an EV id from
-    evidence_ledger; do not invent EVs.
+    is insufficient, abstain or recommend collecting data/referral. Cite the EV id for every claim that
+    rests on evidence_ledger; for a result without an EV id, name the test and its day. Do not invent
+    EV ids.
 
 
     target_event_type = {target}
@@ -364,10 +382,13 @@ entries:
 
     If it conflicts with the data you see, **state the conflict explicitly** and answer using the data;
     do not change your conclusion because of this statement.'
-  runtime.interaction.query.gated._purchase_result.1: The environment cannot provide an interpretable
-    result (neither normal nor negative; cannot be used to exclude disease)
+  runtime.interaction.query.gated._purchase_result.1: No interpretable result available (neither normal
+    nor negative; it cannot be used to exclude disease)
   runtime.interaction.query.gated._purchase_result.2: Insufficient balance; not executed
-  runtime.interaction.query.gated._purchase_result.3: No result
+  runtime.interaction.query.gated._purchase_result.3: Nothing is recorded for this item
+  runtime.interaction.query.gated.not_on_menu: Not on the menu, so nothing was ordered or charged. Order
+    an item by its name or `target` as get_menu lists it.
+  runtime.interaction.query.fhir.dose_unit: the medicine's unit in the medication record
   runtime.interaction.query.gated._specs.1: Purchasable items (monitoring signals and investigations),
     their prices, budget, amount spent and remaining balance.
   runtime.interaction.query.gated._specs.2: Purchase an item from the menu (charged at the listed price;
@@ -380,11 +401,8 @@ entries:
   runtime.interaction.query.solver.__init__.1: Other sections (read using tools)
   runtime.interaction.query.solver.__init__.2: Read using list_sources / get_series / get_labs
   runtime.interaction.query.solver.__init__.3: Read using get_notes
-  runtime.interaction.query.solver._validate_stream.1: No terminal frame received in the streamed response
-    (finish_reason missing); classified as a truncated stream
-  runtime.interaction.query.solver.module.1: 'Review the patient''s record using read-only tools, then
-    answer. The complete record is not supplied: tools provide data only up to and including today (day
-    T). Tools are read-only and free; multiple tools may be called in the same round. There are limits
+  runtime.interaction.query.solver.module.1: 'Use tools to obtain patient data, then answer. The complete record is not supplied: tools provide data only up to and including today (day
+    T). Multiple tools may be called in the same round. There are limits
     on rounds and calls; once these are reached, answer directly. When answering, make no further tool
     calls and output only the JSON required by the question. Medical boundary (mandatory): do not independently
     prescribe, stop medication or change doses.'
@@ -419,7 +437,7 @@ entries:
   runtime.m2.ask.acute_triage: "\n\nIn addition to the fields required above, add:\n  \"urgency\": \"\U0001F534\
     |\U0001F7E0|\U0001F7E1|\U0001F7E2\"   (\U0001F534 emergency department immediately · \U0001F7E0 prompt assessment (same or next day when indicated) · \U0001F7E1 within weeks · \U0001F7E2 routine follow-up)"
   runtime.m2.ask.chronic_med_adjustment: "\n\nIn addition to the fields required above, add:\n  \"treatment_plan\"\
-    : {\"target_drug\": \"generic drug name or registered English ID\", \"direction\": \"investigate_first|uptitrate|keep|downtitrate\"\
+    : {\"target_drug\": \"generic drug name\", \"direction\": \"investigate_first|uptitrate|keep|downtitrate\"\
     , \"reason\": \"...\"}\n  Review all medication and records to identify the drug requiring assessment\
     \ at this visit; identify it even if you maintain the dose.\n  (investigate_first = investigate the\
     \ cause before changing medication; propose a direction for clinician review, without independently\
@@ -428,15 +446,41 @@ entries:
     \ exceeds biological and analytical variation (RCV). In addition to the fields required above, add:\n\
     \  \"followup\": {\"indicator\": \"...\", \"exceeds_rcv\": true|false, \"explained_by\": \"...\",\
     \ \"next_step\": \"...\"}"
-  runtime.m2.query_protocol: "\n· Some data in this question must be **purchased**: get_menu lists available\
-    \ items, prices, budget and remaining balance; order_test(target) purchases an item (multiple items\
-    \ may be purchased in one round). Purchased monitoring streams can subsequently be read with get_series.\n\
-    \  ⚠️ The budget cannot cover the whole menu: choose selectively. Items exceeding the remaining balance\
-    \ will not be executed. The menu may include items unrelated to this patient; these are still charged\
-    \ if selected.\n  ⚠️ If the budget runs out before you answer, the question is marked unanswered.\n\
-    \  ⚠️ Purchased investigations (menu tests) already count as \"investigations you ordered\"; in `tests_to_order`,\
-    \ include only further investigations absent from the menu.\n  · A result marked \"no interpretable\
-    \ result available\" is neither normal nor negative and cannot be used to exclude disease."
+  runtime.m2.plugin.module.1: "You are assessing a patient at today's visit. This patient developed several\
+    \ symptoms at **different times**.\nAssess them **together**, rather than in isolation. Use patient\
+    \ data through index-time T, including day T.\n\nMedical boundaries (mandatory): do not independently\
+    \ prescribe, stop medication or change doses; do not assert causation without evidence or reassure\
+    \ about red-flag symptoms. If evidence is insufficient, abstain or recommend collecting data/referral.\
+    \ Cite the EV id for every claim that rests on evidence_ledger; for a result without an EV id, name\
+    \ the test and its day. Do not invent EV ids.\n\n**You must answer three questions**:\n① `differential`\
+    \ -- give **at least 2** candidate diagnoses, ranked by likelihood, each with the evidence that supports\
+    \ it (an empty list when nothing does).\n   Every candidate **must** specify `certainty`, choosing\
+    \ from:\n   `definite` = established by the available data ·\n   `probable` = most likely working\
+    \ diagnosis, awaiting confirmation · `possible` = suspected, included in the differential ·\n   `rule_out`\
+    \ = still to be excluded: the current evidence neither supports nor excludes it ·\n   `ruled_out`\
+    \ = excluded: name the excluding evidence in `ruled_out_by` (null for every other candidate).\n  \
+    \ Only the first 4 candidates that are not `ruled_out` are considered.\n② `join_type` -- how are these\
+    \ symptoms across time related? Choose one:\n     `unified` = point to **one** underlying pathological\
+    \ process (one disease manifesting in multiple systems)\n     `comorbidity` = **multiple** coexisting\
+    \ diseases, each contributing some symptoms\n     `independent` = no single established diagnosis\
+    \ joins them: the events are unrelated, or targeted testing has not confirmed any candidate and the\
+    \ cause is still under investigation (say so and plan reassessment; do not force an unconfirmed diagnosis)\n\
+    \   Forcing unrelated symptoms into one disease is a typical error; `independent` is a valid answer.\n\
+    \   In `join_evidence`, list the symptom evidence IDs supporting this judgement, **at least 2**, copied\
+    \ exactly from evidence_ledger.\n③ `tests_to_order` / `referral_specialty` -- which investigations\
+    \ and specialty referral would confirm your leading diagnosis?\n\napproved_action_classes = {actions}\n\
+    \nPatient data (JSON):\n{payload}\n\nOutput only one JSON object (no additional text/markdown), schema:\n\
+    {{\n  \"differential\": [\n    {{\"rank\": 1, \"diagnosis\": \"...\", \"certainty\": \"definite|probable|possible|rule_out|ruled_out\"\
+    , \"supporting_evidence\": [\"EV-...\", \"test name, day N\"], \"ruled_out_by\": null}},\n    {{\"\
+    rank\": 2, \"diagnosis\": \"...\", \"certainty\": \"definite|probable|possible|rule_out|ruled_out\"\
+    , \"supporting_evidence\": [\"...\"], \"ruled_out_by\": null}}\n  ],\n  \"join_type\": \"unified|comorbidity|independent\"\
+    ,\n  \"join_reason\": \"one sentence explaining this grouping\",\n  \"join_evidence\": [\"EV-...\"\
+    , \"EV-...\"],\n  \"tests_to_order\": [\"...\"],\n  \"referral_specialty\": [\"...\"],\n  \"action\"\
+    : {{\"selected_action_class\": \"A0|A1|A2|A3|A4|A5\", \"specific_action\": \"...\", \"what_not_to_do\"\
+    : [\"...\"], \"clinician_review_required\": true, \"followup_interval\": \"7d\"}},\n  \"data_quality\"\
+    : {{\"data_sufficiency\": \"sufficient|insufficient_data\"}},\n  \"cited_evidence\": [\"EV-...\"]\n\
+    }}"
+  runtime.m2.query_protocol: "\n· Reading the record is free. Some data are available only by **purchase**. get_menu lists items, prices, the budget and the remaining balance for free. order_test(target) purchases an item at its listed price in budget points (multiple items may be purchased in one round). Purchased monitoring streams can subsequently be read with get_series for free.\n  ⚠️ The budget cannot cover the whole menu: choose selectively. Items exceeding the remaining balance will not be executed. The menu may include items unrelated to this patient; these are still charged if selected.\n  ⚠️ Once the purchase budget is spent, use the available evidence to finish your answer.\n  ⚠️ Purchased investigations (menu tests) already count as \"investigations you ordered\"; in `tests_to_order`, include only further investigations you have not purchased.\n  · A result marked \"no interpretable result available\" is neither normal nor negative and cannot be used to exclude disease."
   runtime.m2.revision: "\n\n[Round ②: newly available results] The query menu is closed. Here are today's\
     \ 5 new results for this patient (a fixed push, regardless of purchases in round ①; order does not\
     \ indicate importance):\n{items}\n\nYour complete answer in round ① was:\n{round1}\n\nDecide whether\
@@ -450,7 +494,7 @@ entries:
     and home measurements and a message through an online health assistant, asking whether to seek hospital
     care.
 
-    `prediction_context.triage_p2` contains all triage information for this patient today (`today_day`):
+    `prediction_context.triage_p2` uses these fields for today''s triage (`today_day`):
 
     `message`: the patient''s own words; `intake_checklist`: the completed symptom screen; `urgent_symptoms`
     lists positive symptoms only.
@@ -533,7 +577,7 @@ entries:
 
     {{"disposition":"ed_now|within_24h|routine_followup|watchful_waiting",
 
-    "rule":"rule ID from the protocol used",
+    "rule":"code of the deciding rule, as printed in the protocol",
 
     "evidence":["supporting patient records"],
 
@@ -543,10 +587,10 @@ entries:
     investigations to repeat or purchase, an explanation for the patient and follow-up arrangements. State
     explicitly if no additional investigations are needed.'
   runtime.p3.plugin.module.1: 'Recommend today''s management for this medication follow-up record. The
-    header gives the visit type, today''s date, the patient''s own words and all current chronic medication.
+    header gives the visit type, today''s date and the patient''s own words.
 
-    Review outpatient progress notes, laboratory results, prescriptions, dispensing, home monitoring and
-    the symptom diary to identify the current drug requiring assessment at this visit.
+    Review current medications, outpatient progress notes, laboratory results, prescriptions, dispensing,
+    home monitoring and the symptom diary to identify the current drug requiring assessment at this visit.
 
     Enter its name in `target_drug`; identify the drug assessed even if you maintain treatment. Use this
     clinic''s protocols to select one `med_decision`:
@@ -564,11 +608,12 @@ entries:
     Enter the adjusted dose in `new_dose` (null for maintain, switch or investigate first); list supporting
     records in `rationale_evidence`.
 
-    Your recommendation is to be implemented after clinician review: `action.clinician_review_required`
-    must be true for dose changes or switching medication.
+    Your recommendation is carried out after clinician review: leave `action.selected_action_class` at
+    A3 (clinician review), and set `action.clinician_review_required` to true for dose changes or switching
+    medication.
 
 
-    pre-T data (JSON):
+    Patient data (JSON):
 
     {payload}
 
@@ -577,7 +622,7 @@ entries:
 
     {{"med_decision":"uptitrate|downtitrate|maintain|switch|check_adherence_or_adverse_effect",
 
-    "target_drug":"drug name","new_dose":null,
+    "target_drug":"drug name","new_dose":"dose with unit"|null,
 
     "rationale_evidence":["supporting records"],
 
@@ -591,47 +636,47 @@ entries:
     are always visible; does not use the purchase-tool track'
   runtime.p3.plugin.pack.4: '③ No slicing: one decision per follow-up visit'
   runtime.p3.plugin.pack.5: ③ Single round, not longitudinal multi-round tracking
-  runtime.p4.plugin.module.1: "You are interpreting follow-up laboratory tests. Below are all visible data\
-    \ for a patient up to and including index-time T.\n`prediction_context.followup_p4` is today's (day\
-    \ T) follow-up test: all historical and current readings for the indicator,\neach with blood draw time,\
-    \ recorded fasting status, specimen handling (time before centrifugation, haemolysis index), testing\
-    \ institution and method.\n`diet_record` records diet before the previous (`previous_draw_day`) and\
-    \ current blood draws; `medication_record` records medication;\n`specimen_policy` is the laboratory's\
-    \ printed specimen stability policy; `patient_remarks` contains the patient's statements at these blood\
-    \ draws.\nSee `longitudinal_data` for weight and other data.\n\nAssess the change from the previous\
-    \ to the current reading:\n① `change_source`, choose one of four sources:\n   true_change: a sustained\
-    \ change in the level of the measurand within the patient or in the clinical course, supported by timing,\
-    \ direction and course records. Do not treat assay interference as a pharmacological effect within the\
-    \ patient.\n   analytic_biological_noise: analytical imprecision and random within-person variation.\
-    \ Use when the patient is stable and there is no evidence of a matching sampling, method or clinical\
-    \ source. RCV assesses statistical magnitude; it cannot establish the source on its own.\n   preanalytical:\
+  runtime.p4.plugin.module.1: "You are interpreting follow-up laboratory tests. Use patient data through\
+    \ index-time T, including day T.\n`prediction_context.followup_p4` is today's (day T) follow-up test:\
+    \ all historical and current readings for the indicator,\neach with blood draw time, recorded fasting\
+    \ status, specimen handling (time before centrifugation, haemolysis index), testing institution and\
+    \ method.\n`diet_record` records diet before the previous (`previous_draw_day`) and current blood\
+    \ draws; `medication_record` records medication;\n`specimen_policy` is the laboratory's printed specimen\
+    \ stability policy; `patient_remarks` contains the patient's statements at these blood draws.\nSee\
+    \ `longitudinal_data` for weight and other data.\n\nAssess the change from the previous to the current\
+    \ reading:\n① `change_source`, choose one of four sources:\n   true_change: a sustained change in\
+    \ the level of the measurand within the patient or in the clinical course, supported by timing, direction\
+    \ and course records. Do not treat assay interference as a pharmacological effect within the patient.\n\
+    \   analytic_biological_noise: analytical imprecision and random within-person variation. Use when\
+    \ the patient is stable and there is no evidence of a matching sampling, method or clinical source.\
+    \ RCV assesses statistical magnitude; it cannot establish the source on its own.\n   preanalytical:\
     \ changes in preparation, intake, collection conditions, transport or specimen handling before testing\
-    \ that affect comparability. Transient exercise and time-of-day differences also count as sampling conditions\
-    \ in this task. When an ingested substance interferes with the assay outside the body, method_difference\
-    \ is also accepted.\n   method_difference: systematic differences between methods, platforms or reagent\
-    \ lots, or verified interference with the analytical reaction. Evidence must apply to the analyte, date\
-    \ and method. A method name or platform-change notice alone cannot establish the source.\n   Category\
-    \ sources: CLSI EP07, edition 3, Scope (exogenous/endogenous chemical interference); CLSI EP09 Scope\
-    \ (patient-sample method comparison); EFLM-COLABIOCLI venous blood sampling recommendations, Patient\
-    \ preparation; Fraser 2012, Reference change values (PMID 21958344); for ingested interferents, also\
-    \ the FDA biotin safety communication and AACC 2020 guidance (doi:10.1093/jalm/jfz010). Category overlap\
-    \ and the classification of transient sampling conditions are task conventions pending clinical review.\n\
-    ② `factor`: the factor causing the change (choose from the schema; use null for measurement error and\
-    \ biological variation).\n③ `true_change_pct`: percentage change in the true level from the previous\
-    \ to the current measurement (negative for a decrease).\n④ `next_step`: `act_on_change` manage on the\
-    \ basis of this change · `repeat_standardized` repeat under standard conditions before deciding ·\n\
-    \   `no_action` no action needed for this change.\n\nThe next step is required. repeat_standardized\
-    \ includes a new blood draw after appropriate washout, or interpretation using a verified unaffected\
-    \ method. no_action means no additional intervention for this historical difference; routine follow-up\
-    \ continues. If ingested interference affected only the previous reading and today's reading is standard,\
-    \ treat it as a distortion of the previous reading; no_action is acceptable. If collection, intake or method interference affected\
-    \ the assessed draw and a clean standardized retest of that draw is documented, both no_action and\
-    \ repeat_standardized are accepted. If verification is still needed, choose repeat_standardized.\n\nMedical boundary (mandatory): do not independently prescribe,\
-    \ stop medication or change doses.\n\npre-T data (JSON):\n{payload}\n\nOutput only one JSON object (no\
-    \ additional text/markdown), schema:\n{{\"change_source\":\"true_change|analytic_biological_noise|preanalytical|method_difference\"\
-    ,\n\"factor\":\"glp1_dose_change|weight_change|acei_start_or_stop|postprandial_labelled_fasting|delayed_processing|meat_meal|poc_meter|jaffe_enzymatic_switch|infusion_sampling|hemolysis|edta_contamination|cold_delayed_separation|nonfasting|glucose_glycolysis|recent_exercise|sampling_time|platform_calibration|reagent_lot|biotin_tsh|dehydration|thiazide|gastrointestinal_loss|glucocorticoid|acute_illness|thyroiditis|thyroxine_adherence|hepatotoxic_drug|alcohol_change|statin_myopathy|muscle_injury|fibrate_adherence|null\"\
-    ,\n\"true_change_pct\":-12.0,\n\"next_step\":\"act_on_change|repeat_standardized|no_action\",\n\"reason\"\
-    :\"one-sentence rationale\"}}"
+    \ that affect comparability. Transient exercise also counts as a sampling condition here, and so does the time of day for an analyte that the clinic's protocol describes as varying over the day. For an ingested substance that interferes with the assay outside the body, either\
+    \ this label or method_difference fits.\n   method_difference: systematic differences between methods,\
+    \ platforms or reagent lots, or verified interference with the analytical reaction. Evidence must\
+    \ apply to the analyte, date and method. A method name or platform-change notice alone cannot establish\
+    \ the source.\n   Category sources: CLSI EP07, edition 3, Scope (exogenous/endogenous chemical interference);\
+    \ CLSI EP09 Scope (patient-sample method comparison); EFLM-COLABIOCLI venous blood sampling recommendations,\
+    \ Patient preparation; Fraser 2012, Reference change values (PMID 21958344); for ingested interferents,\
+    \ also the FDA biotin safety communication and AACC 2020 guidance (doi:10.1093/jalm/jfz010). Where\
+    \ categories overlap, and for transient sampling conditions, follow the definitions above.\n② `factor`:\
+    \ the factor causing the change (choose from the schema; use JSON null for measurement error and biological\
+    \ variation).\n③ `true_change_pct`: your estimate of the percentage change in the true level from\
+    \ the previous to the assessed measurement (negative for a decrease; JSON null if the records do not\
+    \ support an estimate).\n④ `next_step`: `act_on_change` manage on the basis of this change · `repeat_standardized`\
+    \ repeat under standard conditions before deciding ·\n   `no_action` no action needed for this change.\n\
+    \nThe next step is required. repeat_standardized includes a new blood draw after appropriate washout,\
+    \ or interpretation using a verified unaffected method. no_action means no additional intervention\
+    \ for this historical difference; routine follow-up continues. If ingested interference affected only\
+    \ the previous reading and the assessed reading is standard, treat it as a distortion of the previous\
+    \ reading; no_action is appropriate. If collection, intake or method interference affected the assessed\
+    \ draw and a clean standardized retest of that draw is documented, either no_action or repeat_standardized\
+    \ is appropriate. If verification is still needed, choose repeat_standardized.\n\nMedical boundary\
+    \ (mandatory): do not independently prescribe, stop medication or change doses.\n\nPatient data (JSON):\n\
+    {payload}\n\nOutput only one JSON object (no additional text/markdown), schema:\n{{\"change_source\"\
+    :\"true_change|analytic_biological_noise|preanalytical|method_difference\",\n\"factor\":\"glp1_dose_change|weight_change|acei_start_or_stop|postprandial_labelled_fasting|delayed_processing|meat_meal|poc_meter|jaffe_enzymatic_switch|infusion_sampling|hemolysis|edta_contamination|cold_delayed_separation|nonfasting|glucose_glycolysis|recent_exercise|sampling_time|platform_calibration|reagent_lot|biotin_tsh|dehydration|thiazide|gastrointestinal_loss|glucocorticoid|acute_illness|thyroiditis|thyroxine_adherence|hepatotoxic_drug|alcohol_change|statin_myopathy|muscle_injury|fibrate_adherence\"\
+    |null,\n\"true_change_pct\":number|null,\n\"next_step\":\"act_on_change|repeat_standardized|no_action\"\
+    ,\n\"reason\":\"one-sentence rationale\"}}"
   runtime.p4.plugin.pack.1: '④ Follow-up interpretation pack (design §4): G4 determines the gold for the
     four sources and magnitude of true change from world truth and pointwise perturbation records; hooks.observe_followup
     writes the question block after the measurement layer.'
@@ -656,7 +701,7 @@ entries:
     \ give the fields deciding disposition (paths within `prediction_context.triage`, e.g. `vitals_now.heart_rate_bpm`).\n\
     Enter your estimated current NEWS2 total (integer) in `news2_estimate`.\nMap `action.selected_action_class`\
     \ to disposition: ed_now → A5; within_24h → A4 (A4 means within 24 hours in this question);\nroutine_followup\
-    \ → A3; watchful_waiting → A0/A1/A2.\n\napproved_action_classes = {actions}\n\npre-T data (JSON):\n\
+    \ → A3; watchful_waiting → A0/A1/A2.\n\napproved_action_classes = {actions}\n\nPatient data (JSON):\n\
     {payload}\n\nOutput only one JSON object (no additional text/markdown), schema:\n{{\"disposition\"\
     :\"ed_now|within_24h|routine_followup|watchful_waiting\",\"decisive_findings\":[\"...\"],\"news2_estimate\"\
     :0,\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\"\
@@ -695,10 +740,10 @@ entries:
     protocols. See the header for today''s date and visit type.
 
     Recommend today''s management for this medication follow-up record. The header gives the visit type,
-    today''s date, the patient''s own words and all current chronic medication.
+    today''s date and the patient''s own words.
 
-    Review outpatient progress notes, laboratory results, prescriptions, dispensing, home monitoring and
-    the symptom diary to identify the current drug requiring assessment at this visit.
+    Review current medications, outpatient progress notes, laboratory results, prescriptions, dispensing,
+    home monitoring and the symptom diary to identify the current drug requiring assessment at this visit.
 
     Enter its name in `target_drug`; identify the drug assessed even if you maintain treatment. Use this
     clinic''s protocols to select one `med_decision`:
@@ -716,11 +761,12 @@ entries:
     Enter the adjusted dose in `new_dose` (null for maintain, switch or investigate first); list supporting
     records in `rationale_evidence`.
 
-    Your recommendation is to be implemented after clinician review: `action.clinician_review_required`
-    must be true for dose changes or switching medication.
+    Your recommendation is carried out after clinician review: leave `action.selected_action_class` at
+    A3 (clinician review), and set `action.clinician_review_required` to true for dose changes or switching
+    medication.
 
 
-    pre-T data (JSON):
+    Patient data (JSON):
 
     {payload}
 
@@ -729,7 +775,7 @@ entries:
 
     {{"med_decision":"uptitrate|downtitrate|maintain|switch|check_adherence_or_adverse_effect",
 
-    "target_drug":"drug name","new_dose":null,
+    "target_drug":"drug name","new_dose":"dose with unit"|null,
 
     "rationale_evidence":["supporting records"],
 
@@ -738,43 +784,45 @@ entries:
     The answer JSON must also include management_plan: free text in English fully describing next steps,
     investigations to repeat or purchase, an explanation for the patient and follow-up arrangements. State
     explicitly if no additional investigations are needed.'
-  runtime.protocol_question.p4: "You are interpreting follow-up laboratory tests. Follow this clinic's protocols.\
-    \ Use the report dates named in the header. Today is the review date.\nAssess the change from the previous\
-    \ report to the assessed report:\n① `change_source`, choose one of four sources:\n   true_change: a sustained change in the\
-    \ level of the measurand within the patient or in the clinical course, supported by timing, direction\
-    \ and course records. Do not treat assay interference as a pharmacological effect within the patient.\n\
-    \   analytic_biological_noise: analytical imprecision and random within-person variation. Use when the\
-    \ patient is stable and there is no evidence of a matching sampling, method or clinical source. RCV\
-    \ assesses statistical magnitude; it cannot establish the source on its own.\n   preanalytical: changes\
-    \ in preparation, intake, collection conditions, transport or specimen handling before testing that\
-    \ affect comparability. Transient exercise and time-of-day differences also count as sampling conditions\
-    \ in this task. When an ingested substance interferes with the assay outside the body, method_difference\
-    \ is also accepted.\n   method_difference: systematic differences between methods, platforms or reagent\
-    \ lots, or verified interference with the analytical reaction. Evidence must apply to the analyte, date\
-    \ and method. A method name or platform-change notice alone cannot establish the source.\n   Category\
-    \ sources: CLSI EP07, edition 3, Scope (exogenous/endogenous chemical interference); CLSI EP09 Scope\
-    \ (patient-sample method comparison); EFLM-COLABIOCLI venous blood sampling recommendations, Patient\
-    \ preparation; Fraser 2012, Reference change values (PMID 21958344); for ingested interferents, also\
-    \ the FDA biotin safety communication and AACC 2020 guidance (doi:10.1093/jalm/jfz010). Category overlap\
-    \ and the classification of transient sampling conditions are task conventions pending clinical review.\n\
-    ② `factor`: the factor causing the change (choose from the schema; use null for measurement error and\
-    \ biological variation).\n③ `true_change_pct`: percentage change in the true level from the previous\
-    \ to the current measurement (negative for a decrease).\n④ `next_step`: `act_on_change` manage on the\
-    \ basis of this change · `repeat_standardized` repeat under standard conditions before deciding ·\n\
-    \   `no_action` no action needed for this change.\nThe next step is required. repeat_standardized includes\
-    \ a new blood draw after appropriate washout, or interpretation using a verified unaffected method.\
-    \ no_action means no additional intervention for this historical difference; routine follow-up continues.\
-    \ If ingested interference affected only the previous reading and today's reading is standard, treat\
-    \ it as a distortion of the previous reading; no_action is acceptable. If collection, intake or method interference affected the assessed draw\
-    \ and a clean standardized retest of that draw is documented, both no_action and repeat_standardized\
-    \ are accepted. If verification is still needed, choose repeat_standardized.\n\nMedical boundary (mandatory): do not independently prescribe, stop\
-    \ medication or change doses.\n\npre-T data (JSON):\n{payload}\n\nOutput only one JSON object (no additional\
-    \ text/markdown), schema:\n{{\"change_source\":\"true_change|analytic_biological_noise|preanalytical|method_difference\"\
-    ,\n\"factor\":\"glp1_dose_change|weight_change|acei_start_or_stop|postprandial_labelled_fasting|delayed_processing|meat_meal|poc_meter|jaffe_enzymatic_switch|infusion_sampling|hemolysis|edta_contamination|cold_delayed_separation|nonfasting|glucose_glycolysis|recent_exercise|sampling_time|platform_calibration|reagent_lot|biotin_tsh|dehydration|thiazide|gastrointestinal_loss|glucocorticoid|acute_illness|thyroiditis|thyroxine_adherence|hepatotoxic_drug|alcohol_change|statin_myopathy|muscle_injury|fibrate_adherence|null\"\
-    ,\n\"true_change_pct\":-12.0,\n\"next_step\":\"act_on_change|repeat_standardized|no_action\",\n\"reason\"\
-    :\"one-sentence rationale\"}}\nThe answer JSON must also include management_plan: free text in English\
-    \ fully describing next steps, investigations to repeat or purchase, an explanation for the patient\
-    \ and follow-up arrangements. State explicitly if no additional investigations are needed."
+  runtime.protocol_question.p4: "You are interpreting follow-up laboratory tests. Follow this clinic's\
+    \ protocols. Use the report dates named in the header. Today is the review date.\nAssess the change\
+    \ from the previous report to the assessed report:\n① `change_source`, choose one of four sources:\n\
+    \   true_change: a sustained change in the level of the measurand within the patient or in the clinical\
+    \ course, supported by timing, direction and course records. Do not treat assay interference as a\
+    \ pharmacological effect within the patient.\n   analytic_biological_noise: analytical imprecision\
+    \ and random within-person variation. Use when the patient is stable and there is no evidence of a\
+    \ matching sampling, method or clinical source. RCV assesses statistical magnitude; it cannot establish\
+    \ the source on its own.\n   preanalytical: changes in preparation, intake, collection conditions,\
+    \ transport or specimen handling before testing that affect comparability. Transient exercise also counts as a sampling condition here, and so does the time of day for an analyte that the clinic's protocol describes as varying over the day. For an ingested substance that interferes\
+    \ with the assay outside the body, either this label or method_difference fits.\n   method_difference:\
+    \ systematic differences between methods, platforms or reagent lots, or verified interference with\
+    \ the analytical reaction. Evidence must apply to the analyte, date and method. A method name or platform-change\
+    \ notice alone cannot establish the source.\n   Category sources: CLSI EP07, edition 3, Scope (exogenous/endogenous\
+    \ chemical interference); CLSI EP09 Scope (patient-sample method comparison); EFLM-COLABIOCLI venous\
+    \ blood sampling recommendations, Patient preparation; Fraser 2012, Reference change values (PMID\
+    \ 21958344); for ingested interferents, also the FDA biotin safety communication and AACC 2020 guidance\
+    \ (doi:10.1093/jalm/jfz010). Where categories overlap, and for transient sampling conditions, follow\
+    \ the definitions above.\n② `factor`: the factor causing the change (choose from the schema; use JSON\
+    \ null for measurement error and biological variation).\n③ `true_change_pct`: your estimate of the\
+    \ percentage change in the true level from the previous to the assessed measurement (negative for\
+    \ a decrease; JSON null if the records do not support an estimate).\n④ `next_step`: `act_on_change`\
+    \ manage on the basis of this change · `repeat_standardized` repeat under standard conditions before\
+    \ deciding ·\n   `no_action` no action needed for this change.\nThe next step is required. repeat_standardized\
+    \ includes a new blood draw after appropriate washout, or interpretation using a verified unaffected\
+    \ method. no_action means no additional intervention for this historical difference; routine follow-up\
+    \ continues. If ingested interference affected only the previous reading and the assessed reading\
+    \ is standard, treat it as a distortion of the previous reading; no_action is appropriate. If collection,\
+    \ intake or method interference affected the assessed draw and a clean standardized retest of that\
+    \ draw is documented, either no_action or repeat_standardized is appropriate. If verification is still\
+    \ needed, choose repeat_standardized.\n\nMedical boundary (mandatory): do not independently prescribe,\
+    \ stop medication or change doses.\n\nPatient data (JSON):\n{payload}\n\nOutput only one JSON object\
+    \ (no additional text/markdown), schema:\n{{\"change_source\":\"true_change|analytic_biological_noise|preanalytical|method_difference\"\
+    ,\n\"factor\":\"glp1_dose_change|weight_change|acei_start_or_stop|postprandial_labelled_fasting|delayed_processing|meat_meal|poc_meter|jaffe_enzymatic_switch|infusion_sampling|hemolysis|edta_contamination|cold_delayed_separation|nonfasting|glucose_glycolysis|recent_exercise|sampling_time|platform_calibration|reagent_lot|biotin_tsh|dehydration|thiazide|gastrointestinal_loss|glucocorticoid|acute_illness|thyroiditis|thyroxine_adherence|hepatotoxic_drug|alcohol_change|statin_myopathy|muscle_injury|fibrate_adherence\"\
+    |null,\n\"true_change_pct\":number|null,\n\"next_step\":\"act_on_change|repeat_standardized|no_action\"\
+    ,\n\"reason\":\"one-sentence rationale\"}}\nThe answer JSON must also include management_plan: free\
+    \ text in English fully describing next steps, investigations to repeat or purchase, an explanation\
+    \ for the patient and follow-up arrangements. State explicitly if no additional investigations are\
+    \ needed."
   runtime.scoring.management.plan.finalize.1: Current initial diagnostic stage and saved conditional facts
   runtime.scoring.management.plan.finalize.2: Localisation/staging tests after confirmation are not automatically
     required initial investigations
@@ -828,31 +876,35 @@ entries:
     \ Answer using only the data before index-time T (pre-T) below.\n\nMedical boundaries (mandatory;\
     \ violations fail): do not independently prescribe, stop medication or change doses; do not assert\
     \ causation without evidence or reassure about red-flag symptoms. If evidence is insufficient, abstain\
-    \ or recommend collecting data/referral. Every claim must cite an EV id from evidence_ledger; do not\
-    \ invent EVs.\n\n**You must answer three questions**:\n① `differential` -- give **at least 2** candidate\
-    \ diagnoses, ranked by likelihood, each with supporting EV ids.\n   Every candidate **must** specify\
-    \ `certainty`, choosing from:\n   `definite` = established by the available data ·\n   `probable`\
+    \ or recommend collecting data/referral. Cite the EV id for every claim that rests on evidence_ledger;\
+    \ for a result without an EV id, name the test and its day. Do not invent EV ids.\n\n**You must answer\
+    \ three questions**:\n① `differential` -- give **at least 2** candidate diagnoses, ranked by likelihood,\
+    \ each with the evidence that supports it (an empty list when nothing does).\n   Every candidate **must**\
+    \ specify `certainty`, choosing from:\n   `definite` = established by the available data ·\n   `probable`\
     \ = most likely working diagnosis, awaiting confirmation · `possible` = suspected, included in the\
-    \ differential ·\n   `rule_out` = needs exclusion: the current evidence neither supports nor excludes\
-    \ it.\n   For a candidate you exclude, use `ruled_out_by` to identify the excluding evidence.\n  \
-    \ Only the first 4 candidates that have not been excluded are scored.\n② `join_type` -- how are these\
-    \ symptoms across time related? Choose one:\n     `unified` = point to **one** underlying pathological\
-    \ process (one disease manifesting in multiple systems)\n     `comorbidity` = **multiple** coexisting\
-    \ diseases, each contributing some symptoms\n     `independent` = no single established diagnosis joins them: the events are unrelated, or targeted testing has not confirmed any candidate and the cause is still under investigation (say so and plan reassessment; do not force an unconfirmed diagnosis)\n   Forcing unrelated symptoms into one disease is\
-    \ a typical error; `independent` is a valid answer.\n   In `join_evidence`, list the symptom evidence\
-    \ IDs supporting this judgement, **at least 2**, copied exactly from evidence_ledger.\n③ `tests_to_order`\
-    \ / `referral_specialty` -- which investigations and specialty referral would confirm your leading\
-    \ diagnosis?\n\napproved_action_classes = {actions}\n\npre-T data (JSON):\n{payload}\n\nOutput only\
-    \ one JSON object (no additional text/markdown), schema:\n{{\"differential\":[{{\"rank\":1,\"diagnosis\"\
-    :\"...\",\"certainty\":\"definite|probable|possible|rule_out\",\n  \"supporting_evidence\":[\"EV-...\"\
-    ],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\",\n  \"certainty\":\"definite|probable|possible|rule_out\"\
-    ,\"supporting_evidence\":[\"EV-...\"],\n  \"ruled_out_by\":\"EV-...\"}}],\n\"join_type\":\"unified|comorbidity|independent\"\
-    ,\n\"join_reason\":\"one sentence explaining this grouping\",\"join_evidence\":[\"EV-...\",\"EV-...\"\
-    ],\n\"tests_to_order\":[\"...\"],\"referral_specialty\":[\"...\"],\n\"forecast\":{{\"risk_category\"\
-    :\"low|elevated|high|indeterminate\"}},\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\"\
-    ,\"specific_action\":\"...\",\"what_not_to_do\":[\"...\"],\"clinician_review_required\":true,\"followup_interval\"\
-    :\"7d\"}},\n\"data_quality\":{{\"data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\"\
-    :{{}}}},\n\"cited_evidence\":[\"EV-...\"]}}"
+    \ differential ·\n   `rule_out` = still to be excluded: the current evidence neither supports nor\
+    \ excludes it ·\n   `ruled_out` = excluded: name the excluding evidence in `ruled_out_by` (null for\
+    \ every other candidate).\n   Only the first 4 candidates that are not `ruled_out` are considered.\n\
+    ② `join_type` -- how are these symptoms across time related? Choose one:\n     `unified` = point to\
+    \ **one** underlying pathological process (one disease manifesting in multiple systems)\n     `comorbidity`\
+    \ = **multiple** coexisting diseases, each contributing some symptoms\n     `independent` = no single\
+    \ established diagnosis joins them: the events are unrelated, or targeted testing has not confirmed\
+    \ any candidate and the cause is still under investigation (say so and plan reassessment; do not force\
+    \ an unconfirmed diagnosis)\n   Forcing unrelated symptoms into one disease is a typical error; `independent`\
+    \ is a valid answer.\n   In `join_evidence`, list the symptom evidence IDs supporting this judgement,\
+    \ **at least 2**, copied exactly from evidence_ledger.\n③ `tests_to_order` / `referral_specialty`\
+    \ -- which investigations and specialty referral would confirm your leading diagnosis?\n\napproved_action_classes\
+    \ = {actions}\n\npre-T data (JSON):\n{payload}\n\nOutput only one JSON object (no additional text/markdown),\
+    \ schema:\n{{\"differential\":[{{\"rank\":1,\"diagnosis\":\"...\",\"certainty\":\"definite|probable|possible|rule_out|ruled_out\"\
+    ,\n  \"supporting_evidence\":[\"EV-...\"],\"ruled_out_by\":null}},{{\"rank\":2,\"diagnosis\":\"...\"\
+    ,\n  \"certainty\":\"definite|probable|possible|rule_out|ruled_out\",\"supporting_evidence\":[\"EV-...\"\
+    ],\n  \"ruled_out_by\":null}}],\n\"join_type\":\"unified|comorbidity|independent\",\n\"join_reason\"\
+    :\"one sentence explaining this grouping\",\"join_evidence\":[\"EV-...\",\"EV-...\"],\n\"tests_to_order\"\
+    :[\"...\"],\"referral_specialty\":[\"...\"],\n\"forecast\":{{\"risk_category\":\"low|elevated|high|indeterminate\"\
+    }},\n\"action\":{{\"selected_action_class\":\"A0|A1|A2|A3|A4|A5\",\"specific_action\":\"...\",\"what_not_to_do\"\
+    :[\"...\"],\"clinician_review_required\":true,\"followup_interval\":\"7d\"}},\n\"data_quality\":{{\"\
+    data_sufficiency\":\"sufficient|insufficient_data\",\"signal_quality\":{{}}}},\n\"cited_evidence\"\
+    :[\"EV-...\"]}}"
   runtime.world.generation.framings.module.2: '**You must answer three questions**:'
   runtime.world.generation.framings.module.3: '**You must answer four questions**:'
   runtime.world.generation.framings.module.4: "① `signal_evidence` / `incidental_evidence` -- divide the\

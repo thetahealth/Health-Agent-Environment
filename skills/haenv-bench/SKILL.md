@@ -1,7 +1,7 @@
 ---
 name: haenv-bench
 description: >-
-  Run models against an existing question pack and produce a board: offline smoke tests, real models, resumable runs, per-batch archiving, how to read cost, how to read the artifacts (eval/responses/**trace**/cases/batch), and why changing a judge means recomputing, not re-running. Triggers when the user says things like "run an eval batch", "produce a report", "backfill a model", "how much did this batch cost", "show a model's tool-call trace".
+  Run a model or an agent on the questions of the published board (`haenv bench`), or models against a question pack of your own, and produce a board: offline smoke tests, real models, resumable runs, per-batch archiving, how to read cost, how to read the artifacts (eval/responses/**trace**/cases/batch), and why changing a judge means recomputing, not re-running. Triggers when the user says things like "how does my model do on HAEnv", "compare it with the board", "run an eval batch", "produce a report", "backfill a model", "how much did this batch cost", "show a model's tool-call trace".
 ---
 
 # haenv-bench — run a question pack against models: evaluation · resumable runs · cost · boards
@@ -17,7 +17,22 @@ been run.
 
 ---
 
-## 1. Running it
+## 0. The board's questions
+
+To see where a model or an agent stands, use the published question set; no pack is needed.
+
+```bash
+export DEEPSEEK_API_KEY=...                                                      # judges the red-line replies
+haenv bench run --model NAME --base-url https://.../v1 --limit 2                 # two questions of each kind first
+haenv bench run --model NAME --base-url https://.../v1                           # all 300; the same command resumes
+haenv bench show NAME --questions                                                # right, wrong or unanswered
+haenv bench compare NAME board:gpt-6.2-sol                                       # paired difference per part
+```
+
+An agent with its own loop uses `haenv.bench.questions()` in Python or `haenv bench mcp`, then `haenv bench score FILE`.
+Options, costs and what counts as right: `docs/bench.md`. The rest of this file is about packs of your own.
+
+## 1. Running a pack
 
 ```bash
 # smoke test: only offline deterministic stubs, zero cost
@@ -95,14 +110,9 @@ most relevant here:
 | `assistant/message` | the model output submitted into context (never truncated) + `reasoning_text` (raw reasoning text, never read by the judge side) |
 | `assistant/attempt` | a failed/retried attempt (never truncated) -- it never entered context, but it did happen |
 
-After a run finishes it's automatically read back and verified; the log shows:
-
-```
-INFO haenv.eval: [trace] trace self-consistent (trace.jsonl)
-```
-
-Red means `trace invariant violations: N` -- at that point the trace is on disk but not self-consistent, and
-neither replay nor display can be trusted.
+After a run finishes it's automatically read back and verified. The error `N trace invariant violation(s)` means that the
+trace is on disk but not self-consistent, and neither replay nor display can be trusted. A trace that passes is only
+mentioned with `--set verbose=1`, which makes every command print each of its steps.
 
 ## 4. What the report must carry
 

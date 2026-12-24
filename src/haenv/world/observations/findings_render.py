@@ -86,9 +86,10 @@ def plausible_floor(spec: dict) -> float | None:
     return max(lo - (hi - lo), lo / 2.0)
 
 
-#: Co-secreted items share one draw: insulin and C-peptide leave the beta cell in equimolar
-#: amounts, so a case's insulin sits at the same depth of its band as its C-peptide.
-CO_DRAW = {"Insulin": "C_peptide"}
+#: Items that move together share one draw, so each sits at the same depth of its band. Insulin and
+#: C-peptide leave the beta cell in equimolar amounts. Renin drives aldosterone; drawn apart, two normal
+#: readings can form a ratio above 20, a positive screen for primary aldosteronism.
+CO_DRAW = {"Insulin": "C_peptide", "Aldosterone": "Renin"}
 
 _MAGS = ("mild", "moderate", "marked")
 
@@ -276,6 +277,9 @@ def _value(spec: dict, direction: str, magnitude: str | None,
     f_lo, f_hi = MAG_FACTOR.get(str(magnitude or "moderate"), MAG_FACTOR["moderate"])
     off = width * (f_lo + u * (f_hi - f_lo))
     val = (hi + off) if direction == "high" else (lo - off)
+    if direction == "high" and str(magnitude) == "marked" and spec.get("marked_high"):
+        a, b = spec["marked_high"]                     # registry/findings.yaml, with its source
+        val = a * (b / a) ** u
     pfl = plausible_floor(spec) if direction == "low" else None
     if pfl is not None and pfl < lo:
         f_lo, f_hi = LOW_MAG_FRAC.get(str(magnitude or "moderate"), LOW_MAG_FRAC["moderate"])
@@ -998,20 +1002,29 @@ def _tc_residual_ppf(p: float) -> float:
     return q[i] + (q[i + 1] - q[i]) * (p - lv[i]) / (lv[i + 1] - lv[i])
 
 
+#: [design] The residual is measured as a share of LDL-C at ordinary levels. The same share of a very high
+#: LDL-C (7.8 mmol/L: up to 4) would print a panel that does not add up, so its size is bounded in mmol/L.
+TC_RESIDUAL_MAX_MMOL = 0.6
+
+
+def _friedewald_residual(u: float, ldl: float, tg: float) -> float:
+    """rho at quantile `u` of the real signed distribution (its 2%-98% range), truncated at
+    TG / (2.2 * LDL), so TC >= LDL + HDL, and where |rho * LDL| reaches `TC_RESIDUAL_MAX_MMOL`."""
+    if ldl <= 0:
+        return 0.0
+    size = TC_RESIDUAL_MAX_MMOL / ldl
+    lo, hi = _tc_residual_cdf(-size), _tc_residual_cdf(min(size, tg / FRIEDEWALD_TG_DIVISOR / ldl))
+    return _tc_residual_ppf(lo + u * (hi - lo))
+
+
 def tc_friedewald_residual(cid: str, ldl: float, tg: float) -> float:
-    """rho for one case: the real signed distribution (its 2%-98% range) truncated at
-    TG / (2.2 * LDL)."""
-    cap = (tg / FRIEDEWALD_TG_DIVISOR) / ldl if ldl > 0 else float("inf")
-    lo = TC_RESIDUAL_Q_LEVELS[0]
-    return _tc_residual_ppf(lo + rng.unit(cid, "tc_residual") * (_tc_residual_cdf(cap) - lo))
+    """rho of one case's cross-surface TC."""
+    return _friedewald_residual(rng.unit(cid, "tc_residual"), ldl, tg)
 
 
 def panel_friedewald_residual(cid: str, ldl: float, tg: float) -> float:
-    """rho of a panel-internal derived TC: as `tc_friedewald_residual` (the real signed
-    distribution truncated at TG / (2.2 * LDL), so TC >= LDL + HDL), on its own draw."""
-    cap = (tg / FRIEDEWALD_TG_DIVISOR) / ldl if ldl > 0 else float("inf")
-    lo = TC_RESIDUAL_Q_LEVELS[0]
-    return _tc_residual_ppf(lo + rng.unit(cid, "tc_residual_panel") * (_tc_residual_cdf(cap) - lo))
+    """rho of a panel-internal derived TC, on its own draw."""
+    return _friedewald_residual(rng.unit(cid, "tc_residual_panel"), ldl, tg)
 
 
 def _stream_value_at(pts: list, day: int) -> float | None:

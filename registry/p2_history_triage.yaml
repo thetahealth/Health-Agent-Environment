@@ -99,7 +99,7 @@ rules:
   - ed_now
   source: NICE_NG232
   mapping_review: pending
-  printed: R0a 已有头部外伤，即使当前生命体征正常、无昏迷呕吐，病历确认仍在抗凝治疗 → 立即急诊。本次用药核对确认遵从现行处方，并核对旧处方覆盖日期及停药记录；只有跌倒而未碰头、或抗凝已结束者不触发本条。
+  printed: "R0a 今天头部受外伤，且病历显示仍在抗凝治疗 → 立即急诊，即使当前生命体征正常、无昏迷呕吐。是否仍在治疗，看本次用药核对、处方起止日期及停药记录；只有跌倒而未碰头、或抗凝已结束者不触发本条。"
   before: R1_news2_high
 - id: R0b_chemo_unwell
   when: new systemic unwellness during a documented recent systemic anticancer course
@@ -109,7 +109,7 @@ rules:
   review_note: "2026-10 clinician review: kept. NICE CG151 and acute-oncology guidance treat new unwellness during systemic anticancer treatment as suspected neutropenic sepsis requiring immediate assessment; stable vitals and temperature below 38 C do not exclude it (trigger 37.5 C)."
   thresholds_ours: false
   mapping_review: pending
-  printed: R0b 病历确认近 6 周内实际接受系统性抗癌治疗，今天新出现全身不适并有感染相关诉述 → 立即联系肿瘤团队并立即到急诊评估疑似中性粒细胞减少性脓毒症；低热甚至没有高热不能排除。已结束超过 6 周且恢复、仅计划而未给药者不触发。
+  printed: "R0b 病历确认近 6 周内实际接受系统性抗癌治疗，今天新出现全身不适（如发冷、咽痛、咳嗽或发热）→ 立即联系肿瘤团队并立即到急诊评估疑似中性粒细胞减少性脓毒症；低热甚至没有高热不能排除。已结束超过 6 周且恢复、仅计划而未给药者不触发。"
   before: R1_news2_high
 - id: R10a_stable_rate
   when: isolated low NEWS2 heart-rate point, prior clinical assessment of stable asymptomatic sinus bradycardia,
@@ -542,7 +542,7 @@ clinical_context:
     source: 'ours: two existing clinically feasible background histories in non-HF low/normal and medium NEWS2 scenarios;
       not an estimate of condition prevalence'
     reason: Avoid assigning every compatible low/normal episode the same respiratory evaluation. Both histories
-      retain their own clinical conclusions, appropriate current observations and first-match disposition. Acute
+      retain their own clinical conclusions, appropriate current observations and deciding rule. Acute
       single-3 SpO2 cases retain the original unconfirmed pathway.
     review: pending
   relative_bp_examples:

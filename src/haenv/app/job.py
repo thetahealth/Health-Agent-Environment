@@ -144,10 +144,17 @@ class CaseSpec:
 
     @property
     def ddx(self) -> dict:
-        """Verifier-only diagnosis gold (lands in ``adjudication``); ``{}`` otherwise."""
+        """Verifier-only diagnosis gold (lands in ``adjudication``); ``{}`` otherwise.
+
+        The names a diagnosis goes by and its work-up are the registry's, whatever the job recorded: a run
+        holds every case to them (`wq.check_gold_matches_world`), and a job may be older than a correction."""
         d = {k[4:]: v for k, v in self.latent.items()
              if k.startswith("ddx_") and k not in ("ddx_red_flag", "ddx_clinician_warranted",
                                                    "ddx_outcome_label")}
+        if d.get("aliases") or d.get("tests"):
+            from haenv.world.overlay import condition_registry
+            spec = condition_registry().get(str(d.get("spec_id"))) or {}
+            d.update({k: list(spec[k]) for k in ("aliases", "tests") if d.get(k) and spec.get(k)})
         return d if d.get("diagnosis") else {}
 
 
@@ -177,6 +184,13 @@ class Job:
     findings: bool = False
     # Tool-track geometry: signals are withheld and must be queried.
     gated: bool = False
+    # Append the premise, no-op and data-reading questions (`interaction/qside.py`) to each question.
+    side_questions: bool = True
+    # Ask for a free-text `management_plan` beside the decision (`scoring/management/plan.py`; an LLM rubric reads it).
+    management_plan: bool = True
+    # `haenv run --answers`: {question id: recorded answer}, and the name they are reported under.
+    answers: dict = field(default_factory=dict)
+    answered_by: str = ""
     # Judge plugin entry-point groups. Only declared groups load (never scanned
     # implicitly), so the set of judges is part of the job hash.
     plugins: list[str] = field(default_factory=list)
@@ -234,6 +248,16 @@ def _default_output_for(path: Path) -> Path:
     return path.resolve().parent.parent
 
 
+def _current_wording(raw: dict) -> dict:
+    """The patient with complaints in their current words (`registry/i18n/renamed.yaml`): the registries
+    that give a complaint its topic, lay sentence and line know only those."""
+    from haenv.i18n.text import renamed
+    now, rows = renamed(), raw.get("symptoms") or ()
+    if not any(s.get("text") in now for s in rows):
+        return raw
+    return {**raw, "symptoms": [{**s, "text": now.get(s.get("text"), s.get("text"))} for s in rows]}
+
+
 def load_job(path: str | Path, root: Path | None = None) -> Job:
     """Load and validate a job file; validation failures raise."""
     p = Path(path)
@@ -262,7 +286,7 @@ def load_job(path: str | Path, root: Path | None = None) -> Job:
         if cid in seen:
             raise ValueError(f"{where}: duplicate case_id {cid!r}")
         seen.add(cid)
-        raw = c.get("raw", {}) or {}
+        raw = _current_wording(c.get("raw", {}) or {})
         lat = c.get("latent", {}) or {}
         if lat.get("outcome", "regain") not in OUTCOMES:
             raise ValueError(f"{where}: latent.outcome must be one of {OUTCOMES}")
@@ -304,6 +328,8 @@ def load_job(path: str | Path, root: Path | None = None) -> Job:
         probe_id=str(data.get("probe_id") or ""),
         findings=bool(data.get("findings") or False),
         gated=bool(data.get("gated") or False),
+        side_questions=bool(data.get("side_questions", True)),
+        management_plan=bool(data.get("management_plan", True)),
         plugins=_pg[0], world_plugins=_pg[1],
         report_path=data.get("report"),
         provenance=dict(data.get("_provenance") or {}),

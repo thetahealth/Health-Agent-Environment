@@ -10,11 +10,15 @@
 * emission gate `m2`: the shared gate (`haenv/world/validation/shared_audit.py`) with ①'s callbacks (`audit.emission`).
 * judge `m2_frame` (deterministic, mounted on single-shot and gated): the frame atoms read from the
   round-1 answer.
+* question template `M2_VISIT_PROMPT` and probe `m2.visit`: the questions of `ddx.direct` without its weight-risk
+  field and process record. A job without `probe_id` is still asked `ddx.direct`.
 
 `register_kind_rule` is deliberately not used: the four frames keep their ddx gold kinds, so every
 v1.0.1 judge still attaches; a frame kind ahead of `join_gold` would detach them.
 """
 from __future__ import annotations
+
+from haenv.i18n.text import L as _L
 
 NAME_FRAME = "m2_frame"
 NAME_REVISION = "revision"
@@ -23,6 +27,10 @@ KEYS = ("m2_frame", "m2_urgency_said", "m2_urgency_gold", "m2_urgency_ok",
         "m2_med_said", "m2_med_gold", "m2_med_ok", "m2_med_accept_n",
         "m2_drug_gold", "m2_drug_said", "m2_drug_ok", "m2_med_direction_ok",
         "m2_rcv_said", "m2_rcv_gold", "m2_rcv_ok", "m2_rcv_emitted")
+PROBE_ID = "m2.visit"
+FRAMING = "M2_VISIT_PROMPT"
+
+M2_VISIT_PROMPT = _L('runtime.m2.plugin.module.1')
 
 
 def _drug_of(said) -> str | None:
@@ -104,6 +112,13 @@ def frame_atoms(raw_answer: dict, vp, longitudinal: dict | None = None) -> dict:
     return out
 
 
+def probe_dict() -> dict:
+    from haenv.world.generation.framings import framing_sha256
+    return {"probe_id": PROBE_ID, "mode": "ddx", "difficulty_probe": "P0", "framing_ref": FRAMING,
+            "framing_sha256": framing_sha256(FRAMING), "answer_space": "free", "hint_level": 0,
+            "budget": {"max_rounds": 1}}
+
+
 def _judge(out, vp, ctx):
     return frame_atoms(getattr(out, "_raw", None) or {}, vp)
 
@@ -138,6 +153,7 @@ def pack():
         name="m2", history_dependency=POLICY, gated_row=gated_row,
         gold_derivations=gold_derivations() + confirmation_derivations(), owns=_when, source="haenv.m2 (haenv/m2/core.py)",
         blocks=tuple(blocks), emission=emission(),
+        framing=(FRAMING, M2_VISIT_PROMPT, "Diagnosis, relation of the symptoms and workup at one visit."), probe=probe_dict,
         judge=(JUDGE, _judge, ("ddx:unified", "ddx:comorbidity", "ddx:independent"), _when),
         mounts={"single": "out", "gated": "out"},
         why_not={"slices": "M2 只有工具查询式一条轨;切片重放形态已退役(规格 §1)",

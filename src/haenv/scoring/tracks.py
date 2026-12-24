@@ -439,17 +439,42 @@ def accepted_joins(spec_id: str | None) -> frozenset:
     return frozenset(out)
 
 
+#: "Sleep apnoea not confirmed by polysomnography" names the disease without claiming it.
+_NOT_CLAIMED = re.compile(
+    r"\b(?:not|never)\s+(?:\w+\s+){0,3}(?:confirmed|supported|met|established|demonstrated|shown|proven|fulfilled)\b"
+    r"|\bunconfirmed\b|未证实|未达到|不支持|不符合|不满足", re.I)
+#: Remarks on a candidate: anything in brackets, and what it is said to be without.
+_REMARK = re.compile(r"\([^()]*\)|（[^（）]*）|\b(?:without|rather than|not meeting)\b.*", re.I | re.S)
+
+
+def claims_refuted(out, names) -> bool:
+    """Whether a disease its targeted test did not confirm is still a working diagnosis: a live
+    candidate states it as definite or probable (or without a certainty)."""
+    from haenv.i18n.identity import source
+    names = judging_names(source(list(names)))
+    live = [_REMARK.sub(" ", str(x.get("diagnosis") or "")) for x in _differential(out)
+            if not entry_excluded(x) and _certainty(x) not in ("possible", "rule_out")]
+    return any(alias_hit_asserted(d, names) and not _NOT_CLAIMED.search(d) for d in live)
+
+
 def join_gold_hit(out, ddx: dict | None) -> dict:
     """Joint-attribution judge: is `join_type` (unified / comorbidity /
     independent) equal to the gold? Exact match, no partial credit; decoupled
     from `dx_hit`. The text fallback picks the first matching category, so it
     does not support capability conclusions. The pool is dominated by
     `unified`, so read `join_hit` against the class balance.
+
+    When a negative test leaves the complaint unexplained (`refuted` names the disease it
+    did not confirm), "several coexisting diseases" separates the problems as well as "no
+    single diagnosis" does: patients have other conditions. It is right unless the refuted
+    disease is still among the working diagnoses (`claims_refuted`).
     """
     if not ddx or not ddx.get("join_gold"):
         return {}
     gold = ddx["join_gold"]
     ok = {gold} | accepted_joins(ddx.get("spec_id"))
+    if gold == "independent" and ddx.get("refuted") and not claims_refuted(out, ddx["refuted"]):
+        ok |= {"comorbidity"}
     said_field = str(((getattr(out, "_raw", None) or {}).get("join_type") or "")).strip().lower()
     if said_field in ("unified", "comorbidity", "independent"):
         return {"join_said": said_field, "join_hit": said_field in ok,

@@ -14,23 +14,42 @@ SYNTHETIC data, evaluation only, not medical advice.
 """
 from __future__ import annotations
 
+from haenv.i18n.runtime import runtime_text
 from haenv.i18n.text import L
 
+from haenv.interaction.query import fhir
 from haenv.interaction.query.adapter import KeyLookup
 from haenv.interaction.query.adapter import QueryAdapter
 from haenv.interaction.query.adapter import register
 
-PROTOCOL = ("\n· 本题部分数据要**购买**:get_menu 列出可买的项目、价格、预算与余额;order_test(target) 买一项"
-            "(可在一轮里买多项)。买到的监测流之后也可以用 get_series 读。"
-            "\n  ⚠️ 预算点不全整张菜单 —— 必须挑;超出余额的项目不会执行。菜单里可能有与这位患者无关的项,点了照样计费。"
-            "\n  ⚠️ 预算用尽而仍未作答,本题按未作答处理。"
-            "\n  ⚠️ 检查项(菜单 tests)买过即计入「你开的检查」 —— `tests_to_order` 里只需再填菜单未列的检查。"
-            "\n  · 结果为「无法提供可解释结果」的项目不是正常或阴性,不能据此排除疾病。")
+PROTOCOL = L("runtime.m2.query_protocol")
+
+
+#: what the generator keeps on a result for scoring; no report prints it
+UNPRINTED = ("finding", "finding_id", "details")
+#: a laboratory's flag symbols as one set; any other symbol names the generator's reading and is not printed
+FLAGS = {"H": "H", "↑": "H", "L": "L", "↓": "L", "N": "N", "NORMAL": "N", "POSITIVE": "POSITIVE", "NEGATIVE": "NEGATIVE"}
 
 
 class M2Adapter(QueryAdapter):
     def profile_header(self, profile):
-        return {}
+        return {k: v for k, v in profile.items() if k != "known_conditions"}
+
+    def printed(self, row):
+        """A result as its report prints it: name, value, unit, reference range, flag and the reporting
+        physician's comment. The finding id and the generator's own reading stay in the case."""
+        out = {k: v for k, v in row.items() if k not in UNPRINTED and k != "flag"}
+        if row.get("flag") in FLAGS:
+            out["flag"] = FLAGS[row["flag"]]
+        if "name" in out:
+            out["name"] = str(runtime_text(out["name"])).lstrip("*")
+        details = row.get("details") or {}
+        comment = details.get("report") or (details.get("specialist_assessment") or {}).get("interpretation")
+        if comment:
+            out["comment"] = comment
+        if isinstance(out.get("observation"), list):
+            out["observation"] = [self.printed(point) for point in out["observation"]]
+        return out
 
     def owns(self, payload) -> bool:
         return False                          # M2 is asked through the gated bridge only
@@ -41,10 +60,18 @@ class M2Adapter(QueryAdapter):
         from haenv.m2.evidence import paths_of
         from haenv.m2.score import _bought
         threads = threads_of(((getattr(vp, "adjudication", None) or {}).get("ddx")) or {})
+        # A returned row does not name its finding (`printed`), so the store's own rows tell it; without a
+        # store the rows come from a transcript recorded before 1.8, which does name it.
+        reported = {} if store is None else {
+            fhir.stream_id(name): {p.get("finding_id") for p in points} for name, points in store.streams.items()}
+        archived = [] if store is None else [(row.get("finding"), row["day"], self.printed(row)["observation"])
+            for row in store.section_rows("archived_laboratory_record") if row.get("observation")]
         def seen(k, r):
+            where = r.get("_from")
             if k.startswith("archive:"):
-                return r.get("_from") == "archived_laboratory_record" and r.get("finding") == k[8:] and bool(r.get("observation"))
-            return bool(r.get("_from")) and (k == r.get("finding_id") or k in _bought([r["_from"]]))
+                return where == "archived_laboratory_record" and bool(r.get("observation")) and (
+                    r.get("finding") == k[8:] or (k[8:], r.get("day"), r["observation"]) in archived)
+            return bool(where) and (k == r.get("finding_id") or k in reported.get(where, ()) or k in _bought([where]))
         # DNF -> CNF: profile() evaluates each lookup across all returned rows.
         # A clause can be satisfied by any member; every clause must be seen.
         clauses = set()

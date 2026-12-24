@@ -622,14 +622,15 @@ def _quant_suffix(payload, ctx: RunContext) -> str:
 def _base_render_for(solver, payload) -> tuple[str, str]:
     """Render the framing for this solver's cell via the probe layer; returns (text, probe_id).
     The probes and Q-side tables come from the run the solver is bound to
-    (`solver.run_ctx`); without loaded probes, falls back to `DEFAULT_PROBE`.
+    (`solver.run_ctx`). A job that names no probe is asked the built-in template of its
+    question type even where no `probes/` directory is loaded; a named probe must be registered.
     """
     mode = getattr(solver, "prompt_mode", "default")
     pid = resolve_probe(solver, mode)
     ctx = run_ctx_of(solver)
     _suf = (_premise_suffix(payload, ctx) + _noop_suffix(payload, ctx)
             + _quant_suffix(payload, ctx) + _gated_suffix(solver))
-    if ctx.probes:
+    if ctx.probes and (pid in ctx.probes or pid != DEFAULT_PROBE[mode]):
         return render_with_probe(payload, pid, ctx.probes,
                                  allow_retired=ctx.allow_retired) + _suf, pid
     return _render_prompt(payload, mode) + _suf, pid
@@ -638,4 +639,7 @@ def _base_render_for(solver, payload) -> tuple[str, str]:
 def render_for(solver, payload) -> tuple[str, str]:
     from haenv.app.pack_hooks import Stage
     from haenv.app.pack_hooks import call_hook
+    hooks = getattr(solver, "prompt_hooks", None)
+    if hooks is not None:
+        return hooks.call(Stage.PROMPT, _base_render_for, solver, payload)
     return call_hook(Stage.PROMPT, _base_render_for, solver, payload)

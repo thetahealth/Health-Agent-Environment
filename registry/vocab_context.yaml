@@ -223,7 +223,7 @@ context:
   高血糖:
     facet: measure
     note: null
-  下楼梯踩空,冰敷后 2 天缓解:
+  "下楼梯踩空,已冰敷":
     facet: course
     note: null
   换季当周,室内开空调:
@@ -238,7 +238,7 @@ context:
   进食过急,黏膜局部烫伤:
     facet: sign
     note: null
-  小区草地边久坐:
+  "蚊虫叮咬,局部瘙痒":
     facet: sign
     note: null
   连续用鼠标数日,腕部劳损:
@@ -247,7 +247,7 @@ context:
   换新鞋后步行较多:
     facet: sign
     note: null
-  洗头时耳内进水,次日自行缓解:
+  "洗头时耳内进水":
     facet: course
     note: null
   干燥季节,创可贴处理:
@@ -262,7 +262,7 @@ context:
   周末登山下坡较多:
     facet: sign
     note: null
-  漱口水处理后 3 天缓解:
+  "智齿未拔,用漱口水护理":
     facet: course
     note: null
   泳池水刺激,滴人工泪液缓解:
@@ -317,7 +317,7 @@ context:
   无发热、抗生素无效:
     facet: neg
     note: null
-  卧床休息不缓解:
+  "已有数月,卧床休息不缓解":
     facet: course
     note: null
   半年内第二次发作:

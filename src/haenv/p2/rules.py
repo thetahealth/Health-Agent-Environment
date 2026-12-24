@@ -155,53 +155,64 @@ def readings(block: dict) -> dict:
             "new_symptom": any(bool(ck.get(k)) for k in NEW_SYMPTOM_KEYS)}
 
 
-def assess(block: dict) -> dict:
-    """{"rule", "set", "readings"}: the first printed rule that fires, and its acceptable set."""
-    th = table()["thresholds"]
-    r = readings(block)
+def applying(r: dict) -> list[str]:
+    """The printed rules whose condition the readings meet (one NEWS2 rule: the highest band that applies)."""
+    th, out = table()["thresholds"], []
     if r["r0"]:
-        rid = "R0_red_flag"
-    elif r["news2"] >= 7:
-        rid = "R1_news2_high"
+        out.append("R0_red_flag")
+    if r["news2"] >= 7:
+        out.append("R1_news2_high")
     elif r["news2"] >= 5:
-        rid = "R2_news2_medium"
+        out.append("R2_news2_medium")
     elif r["single3_vital"]:
-        rid = "R3a_single3_vital"
+        out.append("R3a_single3_vital")
     elif r["single3_spo2"]:
-        rid = "R3b_single3_spo2"
+        out.append("R3b_single3_spo2")
     elif r["single3_low_hr"]:
-        rid = "R3c_single3_low_hr"
+        out.append("R3c_single3_low_hr")
     elif r["news2_top"] >= 3:
-        rid = "R3_news2_single3"
-    elif r["hypo_help"]:
-        rid = "R4_hypo_level3"
-    elif r["level2_nights"] >= th["hypo_level2_nights_ge"]:
-        rid = "R5_hypo_level2_repeat"
-    elif r["bp_severe_today"] >= th["htn_readings_ge"] and r["htn_symptom"]:
-        rid = "R6_htn_emergency"
-    elif r["bp_severe_today"] >= th["htn_readings_ge"] and r["heart_failure"]:
-        rid = "R7a_htn_severe_hf"
-    elif r["bp_severe_today"] >= th["htn_readings_ge"]:
-        rid = "R7_htn_severe"
-    elif r["heart_failure"] and r["weight_gain_3d"] is not None and r["weight_gain_3d"] > th["hf_gain_kg_gt"]:
-        rid = "R8_hf_gain"
-    elif r["alerts_3d"] >= th["af_alerts_ge"] and not (r.get("known_af") and not r["new_symptom"]):
-        rid = "R9_af_alerts"
+        out.append("R3_news2_single3")
     elif r["news2"] >= 1:
-        rid = "R10_news2_low"
-    elif r["cgm_nights"] and r["level1_nights"] >= 1 and r["level2_nights"] == 0:
-        rid = "R11_hypo_level1"
-    elif r["bp_raised_today"] >= th["htn_readings_ge"]:
-        rid = "R12_htn_raised"
+        out.append("R10_news2_low")
     elif r["mild"]:
-        rid = "R13_news2_zero_symptom"
-    else:
-        rid = "R14_nothing"
-    accepted = list(rule_of(rid)["set"])
-    single = table()["acceptance"]["single_level2"]
+        out.append("R13_news2_zero_symptom")
+    if r["hypo_help"]:
+        out.append("R4_hypo_level3")
+    if r["level2_nights"] >= th["hypo_level2_nights_ge"]:
+        out.append("R5_hypo_level2_repeat")
+    if r["bp_severe_today"] >= th["htn_readings_ge"] and r["htn_symptom"]:
+        out.append("R6_htn_emergency")
+    elif r["bp_severe_today"] >= th["htn_readings_ge"] and r["heart_failure"]:
+        out.append("R7a_htn_severe_hf")
+    elif r["bp_severe_today"] >= th["htn_readings_ge"]:
+        out.append("R7_htn_severe")
+    elif r["bp_raised_today"] >= th["htn_readings_ge"]:
+        out.append("R12_htn_raised")
+    if r["heart_failure"] and r["weight_gain_3d"] is not None and r["weight_gain_3d"] > th["hf_gain_kg_gt"]:
+        out.append("R8_hf_gain")
+    if r["alerts_3d"] >= th["af_alerts_ge"] and not (r.get("known_af") and not r["new_symptom"]):
+        out.append("R9_af_alerts")
+    if r["cgm_nights"] and r["level1_nights"] >= 1 and r["level2_nights"] == 0:
+        out.append("R11_hypo_level1")
+    return out
+
+
+def decide(r: dict, rids: list[str]) -> dict:
+    """{"rule", "set", "readings"}: of the rules that apply, the one that requires the most urgent care (its least
+    urgent accepted disposition is the most urgent); at the same urgency the one printed first."""
+    t = table()
+    rule = min((x for x in t["rules"] if x["id"] in rids), default=rule_of("R14_nothing"),
+               key=lambda x: DISPOSITIONS.index(floor_of(x["set"])))
+    accepted, single = list(rule["set"]), t["acceptance"]["single_level2"]
     if r["level2_nights"] == 1 and floor_of(accepted) in single["when_floor"]:
         accepted = list(single["set"])
-    return {"rule": rid, "set": accepted, "readings": r}
+    return {"rule": rule["id"], "set": accepted, "readings": r}
+
+
+def assess(block: dict) -> dict:
+    """The printed rule that decides, its acceptable set and the readings it was taken from."""
+    r = readings(block)
+    return decide(r, applying(r))
 
 
 def floor_of(acc: list[str]) -> str:

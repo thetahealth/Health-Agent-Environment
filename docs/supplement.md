@@ -1,5 +1,8 @@
 # HAEnv: specifications and additional results
 
+> This document describes the 1.3.1 board and its four packs. The 1.8.0 board scores the decisions alone:
+> [`bench.md`](bench.md).
+
 ## Access layer and traces
 
 HAEnv (Health Agent Environment) generates synthetic longitudinal patient records and evaluates clinical decisions against reference decisions derived from the same patient state. This supplement specifies access behavior, task scoring, generation checks and additional experimental results.

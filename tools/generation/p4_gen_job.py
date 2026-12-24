@@ -335,7 +335,7 @@ def _render(allc, plans, top, H1, h1, feas, variants=(6, 2), n=PS.DEFAULT_N, see
     ]
     body = {"job_id": "p4-followup", "pack": PS.header(n, seed), "task_type": "joint_dx", "multiround": False,
             "include_baseline": False, "models": [], "sample_cases": 5, "report": "eval-p4-followup.md",
-            "gated": False, "probe_id": "p4.followup", "plugins": {"judges": ["haenv.p4"]},
+            "gated": False, "side_questions": False, "probe_id": "p4.followup", "plugins": {"judges": ["haenv.p4"]},
             "_provenance": {"generator": 'tools/generation/p4_gen_job.py', "source_job": 'benchmarks/inputs/ddx-workup.job.yaml',
                             "source_sha16": hashlib.sha256(SRC.read_bytes()).hexdigest()[:16],
                             "topup": f"ddx_case_specs(only=independent, variants={variants[0]}, variant_start=6) + "

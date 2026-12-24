@@ -13,6 +13,7 @@ attempts in `responses.jsonl` and classifies each error text:
 |---|---|---|
 | `infra` | 5xx, 429, gateway timeout, connection error, broken stream | provider |
 | `auth` | 401, invalid token, quota exhausted | the operator's key pool |
+| `rejected` | any other 4xx, or a content filter stopped the reply | the request or the provider |
 | `budget` | truncated by `max_tokens`; reasoning used up the budget | the run's configuration |
 | `no_answer` | reasoning but no answer, with the budget not used up | the model |
 | `format` | response received but the JSON is broken | the model (or the prompt) |
@@ -44,6 +45,7 @@ _cfg = load_yaml(data_root() / "config.yaml")
 BLAME = {
     "infra":   ("provider", "provider-side fault -- **must not be recorded as a model capability defect**"),
     "auth":    ("our key pool", "auth/quota -- an operational problem on our side"),
+    "rejected": ("request / provider", "the endpoint turned the request away or its content filter stopped the reply -- **must not be recorded as a model capability defect**"),
     "budget":  ("our configuration", "`max_tokens` too small (reasoning tokens count against it too) -- **must not be recorded as a model capability defect**"),
     "format":  ("model / prompt", "got a response but the JSON is broken -- could be the model or our prompt"),
     "no_answer": ("model", "gave reasoning but no answer, and the budget **wasn't** used up -- adjusting the budget won't fix it"),
@@ -51,32 +53,38 @@ BLAME = {
 }
 
 #: The classes that should not be blamed on the model.
-NOT_MODEL = ("infra", "auth", "budget")
+NOT_MODEL = ("infra", "auth", "rejected", "budget")
 
 #: Reasoning chars / budget tokens at or above which a "reasoning but no answer" failure
 #: counts as `budget`; below it, `no_answer`. 2.0 is the calibrated lower bound on chars per
 #: token (`haenv/runtime/llm.py::CHARS_PER_TOKEN`).
 BUDGET_CHARS_PER_TOKEN_MIN = 2.0
 
+#: The classes of `haenv.runtime.completion` and `solver_accounting` for an attempt that brought no
+#: complete reply. The endpoint's own message follows them, so they are told by class and status.
+_NO_REPLY = (r"^(?:UnknownCostAttemptFailure|RejectedBeforeGeneration|ReconciledRequestFailure|AllKeysExhausted"
+             r"|StreamCut|ProviderRefusal|ReplyWithheld|HTTPError)\b")
+_STATUS = _NO_REPLY + r":\s(?:\w+\s)?HTTP\s(?:Error\s)?"
+
 #: Most specific rule first: `budget` precedes `format`, since a truncated JSON also reports
 #: `JSONDecodeError`.
 _RULES: list[tuple[str, re.Pattern]] = [
+    ("auth",   re.compile(_STATUS + r"40[123]\b|^AllKeysExhausted\b")),
+    ("rejected", re.compile(_STATUS + r"4(?!08|25|29)\d\d\b|^ReplyWithheld\b")),
+    ("infra",  re.compile(_NO_REPLY)),
     # `maxOutputTokens` is the Google direct path's truncation wording.
     ("budget", re.compile(r"只有推理没有作答|推理\s*\d+\s*字符、作答\s*0\s*字符"
                           r"|max_tokens\s*截断|被\s*max_tokens|truncat"
-                          r"|maxOutputTokens|MAX_TOKENS", re.I)),
+                          r"|maxOutputTokens|MAX_TOKENS|reasoning characters and no answer", re.I)),
     ("auth",   re.compile(r"\b401\b|\b403\b|invalid[ _]token|unauthor|api[ _]key"
                           r"|quota|exhaust|余额|欠费|额度", re.I)),
-    # A missing terminating frame is a transport break (`infra`); `budget` is told apart by
-    # its "reasoning N chars, answer 0 chars" wording, not by the character count.
+    # Batches before 1.8 name a broken stream by these Chinese texts.
+    # `budget` is told apart by its "N reasoning characters and no answer" wording, not by the count.
     ("infra",  re.compile(r"未收到终止帧|finish_reason\s*缺失|流被截断"
                           r"|\b50[0234]\b|\b429\b|too\s*many\s*requests|rate[ _-]?limit"
                           r"|gateway\s*time-?out|bad\s*gateway"
                           r"|service\s*unavailable|connection|timed?\s*out|timeout"
-                          r"|URLError|RemoteDisconnected|IncompleteRead"
-                          # The HTTP response envelope itself did not parse (status 200, no body
-                          # the client could read): a transport break, not a model reply.
-                          r"|UnknownCostAttemptFailure:\s*JSONDecodeError\s+HTTP\s+200", re.I)),
+                          r"|URLError|RemoteDisconnected|IncompleteRead", re.I)),
     ("format", re.compile(r"JSONDecode|Expecting\s|Unterminated|Extra data"
                           r"|无法解析|取不出\s*JSON|could\s*not\s*extract\s*JSON", re.I)),
 ]
@@ -84,7 +92,7 @@ _RULES: list[tuple[str, re.Pattern]] = [
 
 NO_ANSWER = "no_answer"
 
-_REASON_CHARS = re.compile(r"推理\s*(\d+)\s*字符")
+_REASON_CHARS = re.compile(r"(?:推理\s*|\b(?=\d+ reasoning))(\d+)(?:\s*字符| reasoning characters)")
 
 
 def classify(err: str, budget_tokens: int | None = None) -> str:
@@ -105,7 +113,7 @@ def classify(err: str, budget_tokens: int | None = None) -> str:
 
 def _report_classes() -> list[str]:
     """Report classes, derived from `BLAME` so no class can drop out of the table."""
-    order = [k for k, _ in _RULES] + [NO_ANSWER, "unknown"]
+    order = list(dict.fromkeys([k for k, _ in _RULES] + [NO_ANSWER, "unknown"]))
     return [k for k in order if k in BLAME] + [k for k in BLAME if k not in order]
 
 
@@ -216,13 +224,23 @@ def selftest() -> int:
         ("{\"error\":{\"message\":\"Invalid token (request id: …)\"}}", "auth"),
         ("This token quota is exhausted TokenStatusExhausted", "auth"),
         ("ValueError: 流式响应只有推理没有作答(推理 110234 字符、作答 0 字符)", "budget"),
+        ("ValueError: the stream held 110234 reasoning characters and no answer", "budget"),
         ("ValueError: 响应被 max_tokens 截断且无内容", "budget"),
         # Transport-layer stream break (no terminating frame): distinct from `budget`
         # even though both can present as "answer 0 chars".
         ("ValueError: 流式响应未收到终止帧(finish_reason 缺失):作答 0 字符、推理 10217 字符、"
          "usage=有 —— 判为流被截断", "infra"),
+        ("StreamCut: the stream ended without a finish_reason after 0 answer characters and 10217 of reasoning", "infra"),
+        ("ProviderRefusal: rate limit exceeded(RPM) (code 1002)", "infra"),
         ("UnknownCostAttemptFailure: JSONDecodeError HTTP 200; attempt failed, cost counted at its bound",
          "infra"),
+        # The endpoint's message does not decide the class.
+        ("RejectedBeforeGeneration: HTTP 400: max_tokens is too large, at most 8192; settled at $0", "rejected"),
+        ("UnknownCostAttemptFailure: HTTPError HTTP 400; attempt failed, cost counted at its bound", "rejected"),
+        ("UnknownCostAttemptFailure: HTTP 500: upstream answered HTTP 400; cost unknown, counted at its bound", "infra"),
+        ("RejectedBeforeGeneration: HTTP 429: quota per minute reached; settled at $0", "infra"),
+        ("RejectedBeforeGeneration: HTTP 402: insufficient balance; settled at $0", "auth"),
+        ("ReplyWithheld: the provider's content filter stopped the reply", "rejected"),
         ("JSONDecodeError: Expecting ',' delimiter: line 1 column 2232", "format"),
         ("JSONDecodeError: Unterminated string starting at …", "format"),
         ("some new error shape we've never seen zzz", "unknown"),

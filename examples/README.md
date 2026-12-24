@@ -26,4 +26,7 @@ How to write your own: [`docs/design/llm-judge-plugin.md`](../docs/design/llm-ju
 judges, [`docs/design/external-task-contract.md`](../docs/design/external-task-contract.md) for task
 types.
 
+[`agent-loop`](agent-loop/README.md) is not a plugin: it answers the board's questions with an agent loop of your own,
+over HTTP or MCP. [`inspect_ai`](inspect_ai/README.md) runs the criteria registry under UK AISI Inspect.
+
 *SYNTHETIC data, for evaluation only, not medical advice.*

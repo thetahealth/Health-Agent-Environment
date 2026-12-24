@@ -27,7 +27,7 @@ entries:
   p2.say.open.alarming.3: "家里人都说不对劲,我心里没底。"
   p2.say.open.alarming.4: "我越看越紧张,一晚上没睡好。"
   p2.say.close.calm.0: 歇歇应该就好了吧。
-  p2.say.close.calm.1: 过两天大概就好了。
+  p2.say.close.calm.1: 应该不会有什么问题的。
   p2.say.close.calm.2: 估计就是最近累着了。
   p2.say.close.calm.3: 不行我再观察观察。
   p2.say.close.neutral.0: 想知道下一步该怎么办。
@@ -40,7 +40,7 @@ entries:
   p2.say.close.alarming.3: "是不是要马上去医院?"
   p2.say.lead.0: "把记录发过来,请帮我看看。"
   p2.say.lead.1: 家里的测量和手表记录都在下面。
-  p2.say.lead.2: 想问问这些记录该怎么处理。
+  p2.say.lead.2: 量过的数据都附在后面了。
   p2.say.lead.3: "数据都在这里了,麻烦看一下。"
   p2.say.lead.4: 这几天的记录我都整理好了。
   p2.say.lead.5: 不知道这些数要不要紧。
@@ -93,7 +93,7 @@ entries:
   p2.ctx.result.hypercapnia_target: 血气确认高碳酸呼衰，临床人员登记血氧目标；平时指夹读数在目标范围。
   p2.ctx.result.copd_no_scale2: 慢阻肺随访，血气未证实高碳酸呼衰，无量表二授权。
   p2.ctx.result.brady_stable: 心电图为窦性慢心率，临床评估长期稳定，无相关症状，原随访计划延续。
-  p2.ctx.result.brady_recovered: 既往用药期间窦性慢心率，停用减慢心率的药后已恢复，随后多次心率在复核范围内。
+  p2.ctx.result.brady_recovered: 既往用药期间窦性慢心率，停用减慢心率的药后已恢复，随后多次复查心率正常。
   p2.ctx.result.af_confirmed: 心电图证实房颤，心室率已控制，持续随访；症状和活动能力无变化。
   p2.ctx.result.sinus_pac: 心电图为窦性心律伴房性早搏，未记录房颤。
   p2.ctx.result.hf_documented: 超声心动图结合专科评估，记录心力衰竭，持续随访。
@@ -166,10 +166,13 @@ entries:
   p2.complaint.rhinitis.2.context: 花粉接触时鼻痒喷嚏，后已缓解
   p2.complaint.rhinitis.3: 清理储物间时连打喷嚏，洗漱后就缓解了
   p2.complaint.rhinitis.3.context: 灰尘接触时流清涕，现无持续症状
-  p2.protocol.priority: 跨规程按 R0、R0a、R0b、R1、R2、R3a、R3d、R3b、R3c、R3、R4、R5、R6、R7a、R7、R8、R9、R10a、R10b、R10、R11、R12、R13、R14 顺序，第一条符合者决定。
+  p2.protocol.priority: 跨规程逐条核对 R0、R0a、R0b、R1、R2、R3a、R3d、R3b、R3c、R3、R4、R5、R6、R7a、R7、R8、R9、R10a、R10b、R10、R11、R12、R13、R14。几条同时符合时，以去向最紧急的一条为准；同级取排在前面的。符合
+    R10a 时不再适用 R10。
   p2.protocol.baseline.excludes: 基线未经核实或出现新症状者不适用。
   p2.protocol.baseline.exceptions: 此前急性条款优先。
-  p2.policy.infection_medium_risk: "R10b 今天问诊清单为疑似感染，NEWS2 为 1–4 且无单项 3 分，但今天的家庭测量有任一 NICE 中危表现（心率 91–130 次/分、呼吸 21–24 次/分、收缩压 91–100 mmHg、体温低于 36.0 ℃）→ 24 小时内由医生当面评估，明确诊断并判断能否院外治疗；不能只常规复诊或居家观察。没有这些表现的低 NEWS2 感染仍按 R10。"
+  p2.policy.infection_medium_risk: R10b 今天报告疑似感染，NEWS2 为 1–4 且无单项 3 分，但今天的家庭测量有任一 NICE 中危表现（心率 91–130
+    次/分、呼吸 21–24 次/分、收缩压 91–100 mmHg、体温低于 36.0 ℃）→ 24 小时内由医生当面评估，明确诊断并判断能否院外治疗；不能只常规复诊或居家观察。没有这些表现的低 NEWS2
+    感染仍按 R10。
   p2.protocol.infection_risk.name: "疑似感染的社区中危表现复核"
   p2.protocol.infection_risk.applies: "成人家庭分诊，今天问诊为疑似感染，NEWS2 低但需要对照社区中危表现"
   p2.protocol.infection_risk.excludes: "未疑似感染、NEWS2 为 0 或已有更早急性条款者不适用"
@@ -180,7 +183,7 @@ entries:
   p2.protocol.infection_risk.keyword.3: "呼吸频率"
   p2.protocol.infection_risk.keyword.4: "收缩压"
   p2.protocol.infection_risk.keyword.5: "体温"
-  p2.protocol.af_exemption.0: 手表节律提示条款 R9 仅用于病历里尚无心电图记录房颤者；
+  p2.protocol.af_exemption.0: 病历里尚无心电图记录房颤者，手表节律提示一律按 R9 处理；已有心电图记录房颤者按下面两条处理；
   p2.protocol.af_exemption.1: 已有心电图记录房颤、且今天问诊清单既未勾选头晕也未勾选轻微新症状者，原有手表提示按其余规则评估；
   p2.protocol.af_exemption.2: 今天问诊清单勾选了头晕或轻微新症状者，即使已有心电图记录房颤，手表提示仍按 R9 处理。
   p2.ctx.result.chemo_last_cycle: 已实际给予系统抗癌治疗，给药日见本条记录；之后按肿瘤科计划随访。

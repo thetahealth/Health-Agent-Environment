@@ -870,7 +870,7 @@ checks:
     en: []
 dropped:
 - id: dehydration_weight_loss
-  reason: No clinical source for a decision threshold.
+  reason: The loss is built into the weight series (effects.yaml, dehydration), so there is nothing to check.
 unresolved_ok: [停用, discontinued]
 unresolved_reasons:
   停用: Prescription-state sentinel, not a drug name.

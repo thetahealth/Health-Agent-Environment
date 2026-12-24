@@ -22,7 +22,7 @@ import urllib.request
 from haenv.runtime.completion import AccountedCompletion
 from haenv.runtime.budget import BudgetExceeded, BudgetLedger
 from haenv.runtime.pricing import PriceSchedule
-from haenv.runtime.completion import NoGenerationRecord
+from haenv.runtime.completion import NoGenerationRecord, ProviderRefusal, reply_failure
 
 
 def _hash(value) -> str:
@@ -46,6 +46,10 @@ def wire_settings(solver) -> dict:
         out["sampling"] = dict(solver.sampling)
     if getattr(solver, "query", None):             # query mode (`haenv/query`), only when set (answer view)
         out["query"] = dict(solver.query)
+    if getattr(solver, "extra_body", None):        # declared request fields, only when set (answer view)
+        out["extra_body"] = dict(solver.extra_body)
+    if getattr(solver, "wire_model", None):        # the endpoint's own name of the model, only when set
+        out["wire_model"] = solver.wire_model
     return out
 
 
@@ -294,9 +298,14 @@ class ResendLimitReached(RuntimeError):
 class SolverRequestAccountant:
     """One mutable request cursor per cell, never shared across solver copies.
 
-    A rate-limited attempt (429) is retried here with exponential backoff under a new
-    request identity; the wait happens outside the paid request slot. Each retry is
-    recorded (`drain_backoff`) and goes onto the cell's row.
+    A rate-limited attempt (429, or a rate limit said in an HTTP 200 reply) is retried here
+    with exponential backoff under a new request identity; the wait happens outside the paid
+    request slot. Each retry is recorded (`drain_backoff`) and goes onto the cell's row.
+
+    A reply on file that holds the endpoint's error, a broken stream or a stop by the content
+    filter (`completion.reply_failure`) is counted from the tokens it reports. It is never
+    replayed as an answer: a resumed run passes over it and asks again, as it does (up to
+    `max_resends` times) for a request that brought no reply.
 
     With `cell_v2` the request id is content-addressed:
     `solver:v2:{cell_v2}:{prompt_sha256[:16]}:{n}`, n = the how-many-th request of this
@@ -357,8 +366,6 @@ class SolverRequestAccountant:
 
     def _resume_id(self, base: str, prompt: str, solver) -> str:
         from haenv.runtime.completion import never_sent
-        from haenv.runtime.resume import OUR_SIDE_CLASSES
-        from haenv.runtime.ledger import retry_classifier
         if self._resend_exhausted:
             raise ResendLimitReached(f"Resend limit reached ({self.max_resends}); cell remains ABORT")
         for round in range(self.max_resends + 1):
@@ -382,14 +389,6 @@ class SolverRequestAccountant:
                             "settings": wire_settings(target)}
                 if not same_request(evidence.get("request"), identity, paid.upstream_declared):
                     return rid  # The normal sequence-mismatch path will step over it.
-                error = str(evidence.get("error_class", ""))
-                status = evidence.get("http_status")
-                if status is not None:
-                    error += f": HTTP Error {status}"
-                if evidence.get("transport_cut"):
-                    error += ": Connection reset by peer"
-                if retry_classifier().classify(error) not in OUR_SIDE_CLASSES:
-                    return rid
             elif prior["status"] not in ("reserved", "unknown", "unknown_capped"):
                 return rid
             if failed.is_file() or (prior is not None and prior["status"] in ("reserved", "unknown")):
@@ -437,7 +436,7 @@ class SolverRequestAccountant:
         return self.routes[min(_chain(self.model)["active"], len(self.routes) - 1)]
 
     def _one(self, solver, prompt, dispatch):
-        from haenv.runtime.completion import ReceiptSequenceMismatch
+        from haenv.runtime.completion import ProviderRefusal, ReceiptSequenceMismatch, reply_failure
         from haenv.runtime import relay_accounting
         from haenv.runtime.transport import WireMismatch
         from haenv.runtime.transport import verify_wire
@@ -478,6 +477,14 @@ class SolverRequestAccountant:
             try:
                 result = paid.request(request_id, prompt, wire_settings(target), send,
                                       attempt=attempt or None, cell=self.cell)
+                if (failure := reply_failure(result)) is not None:
+                    if saved_attempt is not None:
+                        self._note(request_id, prompt, route, f"passed over:{type(failure).__name__}")
+                        continue
+                    if isinstance(failure, ProviderRefusal) and failure.rate_limited:
+                        from haenv.runtime.scheduler import note_request_event
+                        note_request_event(throttles=1)
+                    raise failure
                 self._note(request_id, prompt, route, "answered", result)
                 if route is not None:
                     with _CHAINS_LOCK:
@@ -581,7 +588,7 @@ class SolverRequestAccountant:
                 retries += 1
                 self._events.append({"request_id": self.last_request_id,
                                      "http_status": getattr(error, "status", None),
-                                     "settled": type(error).__name__ == "RejectedBeforeGeneration",
+                                     "settled": type(error).__name__ in ("RejectedBeforeGeneration", "ProviderRefusal"),
                                      "backoff_s": round(delay, 3), "replayed": replayed})
                 if self.stop.is_set():
                     raise BudgetExceeded("Solver run stopped; no further requests may start") from None
@@ -1129,6 +1136,8 @@ class DeclaredPrices:
     input_per_million_usd: str
     output_per_million_usd: str
 
+    declared = True                      # no field: `completion.unbilled_rejection` asks for it
+
     @classmethod
     def of(cls, config_key: str, solver, price: dict) -> "DeclaredPrices":
         rates = []
@@ -1163,12 +1172,16 @@ class DeclaredPrices:
     def cost_receipt(self, response: dict) -> dict:
         """The request's cost at the declared price, from the endpoint's `usage`.
 
-        With both rates at 0 the cost is 0 whatever `usage` holds. Otherwise missing or
-        invalid token counts raise, and the request is counted at its reserved bound.
+        With both rates at 0 the cost is 0 whatever `usage` holds. A refusal without output costs
+        nothing either, although some endpoints repeat the size of the prompt in its `usage`.
+        Otherwise missing or invalid token counts raise, and the request is counted at its
+        reserved bound.
         """
         usage = response.get("usage") if isinstance(response, dict) else None
         prompt = usage.get("prompt_tokens") if isinstance(usage, dict) else None
         output = usage.get("completion_tokens") if isinstance(usage, dict) else None
+        if not output and isinstance(reply_failure(response), ProviderRefusal):
+            prompt = output = 0
         counted = all(type(n) is int and n >= 0 for n in (prompt, output))
         free = self.zero_bound_basis is not None
         if not counted and not free:

@@ -2,13 +2,13 @@
 import copy
 
 import haenv.world.validation.invariants as inv
-from haenv.world.observations.findings_render import tc_friedewald_residual
+from haenv.world.observations.findings_render import TC_RESIDUAL_MAX_MMOL, tc_friedewald_residual
 
 
 def _lipid_item():
-    # A fixed, reproducible positive control whose direct-LDL residual exceeds
-    # the old 15% Friedewald equality tolerance. This is a method effect, not a
-    # damaged sum or a change to the patient's diagnosis.
+    # A fixed, reproducible positive control near the largest direct-LDL residual.
+    # This is a method effect, not a damaged sum or a change to the patient's
+    # diagnosis.
     cid = "JD-02v6"
     ldl, hdl, tg = 3.5, 1.2, 1.5
     rho = tc_friedewald_residual(cid, ldl, tg)
@@ -32,7 +32,7 @@ def test_direct_ldl_residual_is_not_a_broken_cholesterol_sum():
     values = {x["finding_id"]: x["value"]
               for x in item["buy"]["results"]["lipids"]["observation"]}
     estimated = values["LDL"] + values["HDL"] + values["TG"] / 2.2
-    assert abs(values["TC"] - estimated) > 0.15 * estimated
+    assert 0.05 * estimated < abs(values["TC"] - estimated) <= TC_RESIDUAL_MAX_MMOL + 0.01
     assert inv.c8(item) == []
 
 

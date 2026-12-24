@@ -94,6 +94,7 @@ def finalize(raw, cid, plan):
                 ck[key] = False
         ck[R.HTN_SYMPTOM] = False
         # The symptom itself is unchanged; the patient's original tick omitted it.
+        from haenv.p2.statements import without_repeats
         extra = []
         for key, phrase in (('suspected_infection_today', 'p2.reading.infection'),
                             ('head_injury_today', 'p2.reading.head'),
@@ -101,7 +102,7 @@ def finalize(raw, cid, plan):
             if ck.get(key):
                 extra.append(L(phrase))
                 ck[key] = False
-        b['message'] = J('sentences', [b['message'], *extra])
+        b['message'] = J('sentences', [without_repeats(b['message'], extra), *extra])
         from haenv.p2 import render as RD
         from haenv.p2.statements import _leaves
         from haenv.i18n.identity import source
@@ -130,12 +131,18 @@ def finalize(raw, cid, plan):
     home = b['home_check_today']
     current = {field: home[field] for field in (*FIELDS.values(), 'on_oxygen')}
     first = dict(current)
+    from haenv.p2.channels import usual_pulse
+    own = usual_pulse(b)
+
+    def normal(field):
+        """The patient's own ordinary reading: the middle of the zero-point band, or of an assessed resting rate."""
+        return own if own is not None and field == FIELDS['hr'] else _normal(field, b)
     changed = uniform('p2-m5-repeat', cid) < config()['coverage']['repeat_share']
     if changed:
         if R.readings(b)['news2']:
             # An earlier normal set: only the parameters that score now differ (deterioration).
             parts = R.news2_parts(home, R.checklist_of(b), 2 if scale_of(b) == 2 else 1)
-            first.update({field: _normal(field, b) for key, field in FIELDS.items() if parts[key]})
+            first.update({field: normal(field) for key, field in FIELDS.items() if parts[key]})
         else:
             # A five-point Scale-1 first set, without a single three, and a later
             # complete repeat. Interiors use RCP Chart 1, not new thresholds.
@@ -152,7 +159,7 @@ def finalize(raw, cid, plan):
         fields = sorted(FIELDS.values())
         missing = fields[int(uniform('p2-m5-partial-field', cid) * len(fields))]
         parts = R.news2_parts(home, R.checklist_of(b), 2 if scale_of(b) == 2 else 1)
-        later = {field: (None if field == missing else _normal(field, b) if parts[key] else current[field])
+        later = {field: (None if field == missing else normal(field) if parts[key] else current[field])
                  for key, field in FIELDS.items()}
         home['observation_sets'].append(dict(day=b['today_day'], time=later_time,
                                              observations={**later, 'on_oxygen': current['on_oxygen']}))

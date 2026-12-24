@@ -11,6 +11,18 @@ import json
 INSTRUCTION = (_L('runtime.scoring.management.plan.module.1'))
 STUB_PLAN = (_L('runtime.scoring.management.plan.module.2'))
 BLOCKS = {'p2': 'triage_p2', 'p3': 'meds_p3', 'p4': 'followup_p4', 'm2': 'm2_frame'}
+#: whether questions ask for the plan; a job with `management_plan: false` asks for its decision only
+_ASKED = [True]
+
+
+def ask(wanted: bool) -> None:
+    """Set for the job that is about to run or to be served (`haenv run`, `serve.session`)."""
+    _ASKED[0] = bool(wanted)
+
+
+def asked(text):
+    """A question as this job asks it: without the plan request when the job leaves it out."""
+    return text if text is None or _ASKED[0] else str(text).replace(str(runtime_text(INSTRUCTION)), '')
 
 
 def answer(data):
@@ -146,7 +158,7 @@ def render_for(next_call, solver, payload):
     library = any(isinstance(pc.get(k), dict) and pc[k].get('rules_delivery') == 'library' for k in BLOCKS.values())
     if not library and (any(k in pc for k in BLOCKS.values()) or 'archived_laboratory_record' in pc):
         text += runtime_text(INSTRUCTION)
-    return text, pid
+    return asked(text), pid
 
 
 def protocol_question(next_call, pack, block):

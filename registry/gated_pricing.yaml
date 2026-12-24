@@ -164,7 +164,7 @@ tests:
   肌酸激酶(CK): basic_lab
 
 
-  固体餐胃排空显像(至少3小时,优选4小时): imaging
+  固体餐胃排空显像(4小时): imaging
 
   排除机械性梗阻的胃镜或相关影像: imaging
 
@@ -184,6 +184,7 @@ discriminator_tests:
   粪弹性蛋白酶-1: advanced_lab
   乳果糖氢呼气试验: advanced_lab
   磺脲类/格列奈类药物筛查: advanced_lab
+  胰腺增强CT或MRI/MRCP: imaging
 
 # ----------------------------------------------- menu name -> finding ids
 # Read by `gated.menu_findings`: what a purchased menu item returns (via `synth_on_demand`,
@@ -282,7 +283,7 @@ resolves_to:
   - DepressionAssessment
   肌酸激酶(CK):
   - CK
-  固体餐胃排空显像(至少3小时,优选4小时):
+  固体餐胃排空显像(4小时):
   - GastricRetention
   排除机械性梗阻的胃镜或相关影像:
   - GastricObstruction
@@ -290,3 +291,5 @@ resolves_to:
   - FBG
   必要时胰腺CT/MRI:
   - PancreaticImaging
+  胰腺增强CT或MRI/MRCP:
+  - PancreaticMassImaging

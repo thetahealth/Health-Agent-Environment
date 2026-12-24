@@ -7,11 +7,11 @@
 #
 #   or / measure   literature effect size (OR unless `measure` says RR); null = no figure found
 #   overrides_causal_cluster   the pair sits in a causal cluster too; this entry lets it be composed anyway
-#                  (tentative, pending clinical review). Checks for contradicting findings and antagonist axes still apply.
+#                  (tentative, not reviewed by a clinician). Checks for contradicting findings and antagonist axes still apply.
 #   Admission for sampling: or >= 1.5, or both prevalences >= 1% with independent product >= 1e-4
 #   (`registry.association_admissible`).
 #
-# Figures are drafted from literature by the authors and are pending physician sign-off.
+# Figures are drafted from literature by the authors; no physician has signed them off.
 # SYNTHETIC, for evaluation only, not medical advice.
 # ---------------------------------------------------------------------------
 

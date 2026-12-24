@@ -2,12 +2,15 @@
 
 | You want to know | Read |
 |---|---|
-| Freeze/source resources, validity evidence and shared references | [`anchor/README.md`](anchor/README.md) |
-| The current requirements and supported behavior | [`spec/spec.md`](spec/spec.md) |
-| How those requirements are verified | [`spec/testing.md`](spec/testing.md) |
+| How to run your model or agent on the board's questions | [`bench.md`](bench.md) |
 | What the data is, how it is generated, and where its gaps are | [`DATA_CARD.md`](DATA_CARD.md) |
+| The 36 red-line rules, each with two quoted sources | [`redline-rules.md`](redline-rules.md) |
+| The medical facts behind the diagnosis questions, each with its source or marked as open | [`diagnosis-evidence.md`](diagnosis-evidence.md) |
 | How to reproduce the numbers — what is free, what costs money | [`REPRODUCE.md`](REPRODUCE.md) |
 | Where the data comes from, and why it must not be used clinically | [`ETHICS.md`](ETHICS.md) |
+| The current requirements and supported behavior | [`spec/spec.md`](spec/spec.md) |
+| How those requirements are verified | [`spec/testing.md`](spec/testing.md) |
+| Freeze/source resources, validity evidence and shared references | [`anchor/README.md`](anchor/README.md) |
 | How the generator composes a trajectory (skeleton + residual) | [`design/skeleton-residual-diffusion.md`](design/skeleton-residual-diffusion.md) |
 | The architecture end to end, with diagrams: kernel contract, isolation, gatekeeping, scoring | [`design/architecture.html`](design/architecture.html) |
 | What each judge measures, in plain language | [`design/judges-explained.md`](design/judges-explained.md) |
@@ -36,7 +39,7 @@ are written to be read on their own:
 | Skill | Use it when you want to |
 |---|---|
 | [`haenv-synth`](../skills/haenv-synth/SKILL.md) | **generate** patients and questions — from a job file you write, or from a piece of case-description text — and read what the emission gate rejects |
-| [`haenv-bench`](../skills/haenv-bench/SKILL.md) | **run** a pack against models and read the board: resumable runs, per-batch artifacts, the tool-call trace, what a batch cost |
+| [`haenv-bench`](../skills/haenv-bench/SKILL.md) | **run** a model or an agent on the board's questions, or a pack of your own against several models, and read the results: resumable runs, per-batch artifacts, the tool-call trace, what a batch cost |
 | [`haenv-extend`](../skills/haenv-extend/SKILL.md) | **add your own** judge, indicator stream, event or task type, from a package outside the repository |
 
 Each is an index, not a second source of truth: what it says about the pipeline is checked against

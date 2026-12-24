@@ -12,6 +12,16 @@ def _leaves(message):
     return [message]
 
 
+def without_repeats(message, reports):
+    """The message without the family's own words for what one of the `reports` states: one fall, told once."""
+    from haenv.i18n.identity import source
+    from haenv.p2 import rules as R
+    context = R.table()["clinical_context"]
+    said = {source(L(s)) for key, family in (("p2.reading.head", "head_statement"), ("p2.reading.unwell", "unwell_statement"))
+            if L(key) in reports for s in context[family]}
+    return J("sentences", [m for m in _leaves(message) if source(m) not in said])
+
+
 def measured_message(block, cid):
     from haenv.p2 import render as RD
     cfg = contracts()

@@ -570,8 +570,8 @@ def near_miss(plan, cid, name, spec, coverage, rung):
     acting records use; the variant applies only where the planned dose position fits it, so no dose
     position or composition changes. `one_fact`: the archive's earlier dose is today's dose (pinned,
     `tolerated_rung`) and exactly one printed criterion fails; `different_dose`: every criterion is
-    met one rung above today's lowest dose ("A different current dose ... does not establish that
-    limit"). The statin keeps its existing alternative-cause archive."""
+    met one rung above today's lowest dose ("A current dose below that tolerated dose may still be
+    increased, but not beyond it"). The statin keeps its existing alternative-cause archive."""
     from haenv.p3.plan import conflicts
     cfg = conflicts().get("near_miss_archives")
     pos = plan.get("position")

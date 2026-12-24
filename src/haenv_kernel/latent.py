@@ -32,24 +32,36 @@ log = logging.getLogger("harness.latent")
 _WEIGHT = {"unit": "kg", "range": [40.0, 250.0], "max_weekly_delta": 1.5}   # weight is shared across metabolic diseases
 
 
-def event_weight_delta(raw, start, end):
-    """Amount explained by saved HF truth between two readings, including recovery.
+def event_weight_shift(events, day):
+    """Kilograms the saved events of a case add to its weight on a day.
 
-    Generation stores these sourced rows only with course coupling enabled. The
-    kernel reads that snapshot, without a host dependency or a query-time switch.
-    Overlapping complaints describe one fluid course, as in the generator.
+    Several complaints of one heart failure describe one fluid gain, so the largest counts. A
+    course of `weight_courses` is a line through its points, flat outside them.
     """
-    events = (((getattr(raw, "latent_premise", None) or {}).get("truth") or {})
-              .get("events") or {})
-    rows = [e for e in events.get("hf", ()) if e.get("source") and e.get("applied", True)]
+    fluid = max((e["gain_kg"] * min(1.0, max(0.0, (day - e["start"] + e["onset_days_before_episode"])
+                                             / e["onset_days_before_episode"]))
+                 for e in events.get("hf", ()) if e.get("source") and e.get("applied", True) and day <= e["end"]),
+                default=0.0)
 
-    def gain(day):
-        return max((e["gain_kg"] * min(1.0, max(0.0,
-                    (day - e["start"] + e["onset_days_before_episode"])
-                    / e["onset_days_before_episode"]))
-                    for e in rows if day <= e["end"]), default=0.0)
+    def on_line(points):
+        (a, x), (b, y) = points
+        return x + (y - x) * min(1.0, max(0.0, (day - a) / (b - a)))
 
-    return abs(gain(end) - gain(start))
+    return fluid + sum(on_line(c["points"]) for c in events.get("weight_courses", ()) if c.get("source"))
+
+
+def saved_events(raw):
+    """The event rows generation stored in the case, `{}` without course coupling."""
+    return (((getattr(raw, "latent_premise", None) or {}).get("truth") or {}).get("events") or {})
+
+
+def event_weight_delta(raw, start, end):
+    """Amount the saved events explain between two readings, including recovery.
+
+    The kernel reads the snapshot of the case, without a host dependency or a query-time switch.
+    """
+    events = saved_events(raw)
+    return abs(event_weight_shift(events, end) - event_weight_shift(events, start))
 
 
 _DISEASE_SIGNAL_DOMAIN_BASE: dict[str, dict[str, dict]] = {

@@ -1,7 +1,7 @@
 """Sourced M2 generation interventions; no changes to diagnostic judging."""
 from __future__ import annotations
 
-from haenv.i18n.text import J, L
+from haenv.i18n.text import L
 
 from copy import deepcopy
 
@@ -38,6 +38,21 @@ def _sample(cid, salt, interval):
     return lo + (hi - lo) * rng.unit(cid, "m2-diversity", salt)
 
 
+def incidental_factor(raw, drawn):
+    """The drawn factor, or the first one whose isolated result does not concern a disease the patient has
+    (`not_with`): a normal repeat glucose beside diabetes, or a normal repeat TSH beside thyroid disease,
+    contradicts the rest of the record."""
+    from haenv.m2.core import components
+    ddx = raw.adjudication["ddx"]
+    basics = (raw.latent_premise or {}).get("patient_basics") or {}
+    have = {"known": {basics.get("disease"), *(basics.get("comorbidities") or ())},
+            "hidden": set() if ddx.get("insufficient") else set(components(ddx["spec_id"])),
+            "streams": set(getattr(raw, "longitudinal_data", None) or {})}
+    factors = rules()["incidental"]["factors"]
+    return next((f for f in (drawn, *factors)
+                 if not any(have[k] & set(names) for k, names in f["not_with"].items())), factors[0])
+
+
 def incidental_records(raw, cid):
     """An isolated prior abnormality with complete follow-up, on both role sides.
 
@@ -48,18 +63,12 @@ def incidental_records(raw, cid):
     from haenv.resources.registry import load_findings
     from haenv.world.observations.findings_render import _band
     from haenv.world.observations.findings_render import _ndigits
-    from haenv.m2.core import _sex_spec, components
+    from haenv.m2.core import _sex_spec
     from haenv.m2.confirmation import plan_of
-    config = rules()
-    policy = config["incidental"]
+    policy = rules()["incidental"]
     confirmation = plan_of(raw)
     matched = "|".join(confirmation["pair"]) if confirmation else cid
-    f = rng.pick(policy["factors"], matched, "m2-diversity", "factor")
-    ddx = raw.adjudication["ddx"]
-    thyroid = config["presentations"]["groups"]["thyroid"]["components"]
-    if f["id"] == "illness_tsh" and not ddx.get("insufficient") and set(components(ddx["spec_id"])) & set(thyroid):
-        # A normal fasting repeat can also conflict with concurrent glycaemic gold.
-        f = next(factor for factor in policy["factors"] if factor["id"] == "exercise_alt")
+    f = incidental_factor(raw, rng.pick(policy["factors"], matched, "m2-diversity", "factor"))
     active = rng.unit(matched, "m2-diversity", "role") < policy["acting_share"]["value"]
     T = int(raw.prediction_context["prediction_time_T"])
     day = T - round(_sample(cid, "draw-day", policy["day_before_T"]))
@@ -79,9 +88,9 @@ def incidental_records(raw, cid):
                 "name": spec.get("name_cn", fid), "value": round(value, precision),
                 "unit": spec.get("unit", ""), "ref_low": lo, "ref_high": hi}
     labs = [report(day, high), report(repeat, normal)]
-    exposure_day = day - 2 if active else repeat + 1
-    notes = [{"day": exposure_day, "source": L("m2.source.clinic_interview"), "text": rng.pick(f["factor_text"], cid, "m2-diversity", "wording")},
-             {"day": repeat, "source": L("m2.source.clinic_recheck"),
+    interview = day - 2 if active else repeat + policy["later_interview"]["value"]
+    notes = [{"day": interview, "source": L("m2.source.clinic_interview"), "text": rng.pick(f["factor_text"], cid, "m2-diversity", "wording")},
+             {"day": repeat if active else interview + 1, "source": L("m2.source.clinic_recheck"),
               "text": f["active_context"] if active else f["inactive_context"],
               "followup": f["repeat_note"]}]
     clinical = [e for e in raw.evidence_ledger if e.get("symptom")
@@ -153,7 +162,8 @@ def overlapping_presentation(raw, cid):
             raise ValueError("M2 supplemental encounter supply cannot hold clinical details")
         notes[2 + i] = detail
     if competing:
-        notes[-1]["text"] = J("space", [notes[-1]["text"], *dict.fromkeys(competing)])
+        from haenv.m2.confirmation import add_clinician_note
+        add_clinician_note(raw, dict.fromkeys(competing))
     return {"changed_complaints": len(changed), "dispersed_details": len(moved)}
 
 

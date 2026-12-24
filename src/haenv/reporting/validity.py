@@ -142,7 +142,7 @@ def append_validity_profile(L, rows, dd) -> None:
                 L.append(f"> **This batch's readings cannot be published externally**: hit {len(_hit)} "
                          f"condition(s) held back from publication (`clinical_review: blocked` or `draft: true`) -- "
                          f"{', '.join('`' + x + '`' for x in _hit)}. "
-                         "A condition is released by its registry entry (`clinical_review: done`), not by a code default.\n")
+                         "A condition is released by its registry entry (`clinical_review: literature`), not by a code default.\n")
         # ---- 1a^4a. per-dimension separation (see `haenv/scoring/separation.py`) ----
         try:
             from haenv.world.generation.baselines import BASELINE_NAMES as _sp_bn

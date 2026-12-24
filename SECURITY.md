@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-HAEnv is pre-1.0. Only the latest release on `main` receives fixes.
+Only the latest release on `main` receives fixes.
 
 | Version | Supported |
 |---|---|

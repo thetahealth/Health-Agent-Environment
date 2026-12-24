@@ -235,8 +235,8 @@ def last_day_reader(blk: dict) -> str:
 def offline_oracle(block: dict) -> dict:
     """Independent interpreter of the printed policy (never calls assess/readings/news2).
 
-    It uses the same sourced registry, but computes the bands, windows and first-match
-    ordering independently of generation's reader. This checks implementation agreement,
+    It uses the same sourced registry, but computes the bands, windows and rule
+    precedence independently of generation's reader. This checks implementation agreement,
     not clinical validation of the authored home-disposition policy.
     """
     tab = R.table()
@@ -314,6 +314,8 @@ def offline_oracle(block: dict) -> dict:
         or medium["rr"][0] <= home["respiratory_rate_per_min"] <= medium["rr"][1]
         or medium["sbp"][0] <= home["systolic_bp_mmHg"] <= medium["sbp"][1]
         or home["temperature_c"] < medium["temp_lt"])
+    stable = (baseline and total == 1 and named["hr"] == 1 and home["heart_rate_bpm"] <= 50
+              and screen.get("rate_medication_changed_recently") is False and not screen.get(R.DIZZY) and not urgent)
     triggers = [bool(urgent), bool(screen.get("head_injury_today") and anticoag
                                   and screen.get("current_prescriptions_reconciled") is True
                                   and screen.get("following_current_prescriptions") is True),
@@ -327,12 +329,11 @@ def offline_oracle(block: dict) -> dict:
                 alerts >= th["af_alerts_ge"] and (("atrial_fibrillation" not in prior
                                                    and "atrial_fibrillation" not in block["background"]["known_conditions"])
                                                   or any(screen.get(k) is True for k in (R.DIZZY, R.MILD))),
-                baseline and total == 1 and named["hr"] == 1 and home["heart_rate_bpm"] <= 50
-                and screen.get("rate_medication_changed_recently") is False
-                and not screen.get(R.DIZZY) and not urgent,
-                total >= 1 and infection_medium, sum(parts) >= 1, bool(nights) and l1 >= 1 and l2 == 0,
+                stable, total >= 1 and infection_medium, sum(parts) >= 1 and not stable, bool(nights) and l1 >= 1 and l2 == 0,
                 raised >= th["htn_readings_ge"], bool(screen.get(R.MILD)), True]
-    rule = tab["rules"][triggers.index(True)]
+    # the most urgent rule decides, the first one at equal urgency; R10a replaces R10
+    rule = min((r for r, met in zip(tab["rules"], triggers) if met),
+               key=lambda r: max(DISPOSITIONS.index(d) for d in r["set"]))
     accepted = list(rule["set"])
     single = tab["acceptance"]["single_level2"]
     least = max(accepted, key=DISPOSITIONS.index)

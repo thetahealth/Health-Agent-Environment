@@ -1,0 +1,771 @@
+{
+ "HD-UNI-01": {
+  "counts": [
+   "coeliac disease",
+   "celiac sprue",
+   "gluten-induced enteropathy",
+   "Nontropical sprue"
+  ],
+  "does not count": [
+   "non-coeliac gluten sensitivity",
+   "Gluten-sensitive (non-coeliac) enteropathy"
+  ]
+ },
+ "HD-UNI-02": {
+  "counts": [
+   "systemic sclerosis",
+   "limited cutaneous systemic sclerosis (lcSSc)",
+   "Limited systemic sclerosis (CREST syndrome)",
+   "CREST syndrome",
+   "scleroderma",
+   "early systemic sclerosis (scleroderma spectrum disorder)",
+   "limited scleroderma",
+   "SSc, limited cutaneous subtype",
+   "systemic scleroderma"
+  ],
+  "does not count": [
+   "localized scleroderma (morphea)",
+   "scleroderma-like skin changes"
+  ]
+ },
+ "HD-UNI-03": {
+  "counts": [
+   "axial spondyloarthritis",
+   "ankylosing spondylitis",
+   "radiographic axial spondyloarthritis",
+   "non-radiographic axial spondyloarthritis",
+   "axial SpA (HLA-B27 positive)",
+   "axSpA",
+   "ankylosing spondylitis/axial spondyloarthritis with uveitis",
+   "axial spondyloarthropathy",
+   "seronegative spondyloarthropathy (ankylosing spondylitis)",
+   "HLA-B27-associated axial spondylarthritis",
+   "Spondyloarthritis (axial, peripheral)"
+  ],
+  "does not count": [
+   "diffuse idiopathic skeletal hyperostosis (ankylosing hyperostosis)",
+   "peripheral spondyloarthritis",
+   "Spondyloarthritis (peripheral, not axial)",
+   "Spondyloarthritis (peripheral, enthesitis)"
+  ]
+ },
+ "HD-UNI-04": {
+  "counts": [
+   "sarcoidosis",
+   "pulmonary sarcoidosis",
+   "Systemic sarcoidosis with lung and eye involvement",
+   "stage II pulmonary sarcoidosis",
+   "sarcoid granulomatous disease"
+  ],
+  "does not count": [
+   "sarcoid-like reaction"
+  ]
+ },
+ "HD-UNI-05": {
+  "counts": [
+   "insulinoma",
+   "insulin-secreting pancreatic neuroendocrine tumor",
+   "endogenous hyperinsulinemic hypoglycemia"
+  ],
+  "does not count": [
+   "non-insulinoma pancreatogenous hypoglycaemia",
+   "Endogenous (non-insulinoma) hyperinsulinaemic hypoglycaemia"
+  ]
+ },
+ "HD-UNI-06": {
+  "counts": [
+   "pancreatic cancer",
+   "adenocarcinoma of the pancreas",
+   "Cancer of the head of the pancreas",
+   "Pancreatic head carcinoma",
+   "PDAC"
+  ],
+  "does not count": [
+   "pancreatic neuroendocrine carcinoma",
+   "chronic pancreatitis",
+   "type 3c diabetes",
+   "pancreatogenic (type 3c) diabetes mellitus due to exocrine pancreatic insufficiency",
+   "pancreatic (neuroendocrine) carcinoma",
+   "Pancreatic (non-functioning neuroendocrine) carcinoma"
+  ]
+ },
+ "HD-UNI-07": {
+  "counts": [
+   "heart failure",
+   "congestive heart failure",
+   "HFpEF",
+   "HFrEF",
+   "heart failure with preserved ejection fraction",
+   "heart failure with reduced ejection fraction (HFrEF)",
+   "acute decompensated heart failure",
+   "new-onset heart failure",
+   "congestive cardiac failure",
+   "decompensated HF",
+   "left ventricular failure with congestion",
+   "worsening chronic heart failure",
+   "heart (diastolic) failure",
+   "Heart failure as cause of oedema (not excluded by a normal echo)"
+  ],
+  "does not count": [
+   "heart failure excluded by echocardiography",
+   "venous insufficiency",
+   "risk of heart failure",
+   "pre-heart failure (stage B)",
+   "Heart failure as cause of edema and reduced exercise tolerance (excluded by NT-proBNP 91 pg/mL and normal echocardiography)"
+  ]
+ },
+ "HD-UNI-08": {
+  "counts": [
+   "atrial fibrillation",
+   "new-onset atrial fibrillation",
+   "paroxysmal atrial fibrillation",
+   "AF with rapid ventricular response",
+   "paroxysmal AF",
+   "newly diagnosed AFib",
+   "atrial fibrillation/flutter",
+   "symptomatic atrial fibrillation",
+   "New-onset atrial fib [irregular pulse]",
+   "Auricular fibrillation, newly diagnosed"
+  ],
+  "does not count": [
+   "sinus tachycardia",
+   "atrial flutter"
+  ]
+ },
+ "HD-UNI-09": {
+  "counts": [
+   "acute kidney injury due to dehydration",
+   "prerenal acute kidney injury from volume depletion",
+   "prerenal AKI secondary to dehydration",
+   "Acute kidney injury (AKI), prerenal/volume-depletion type",
+   "volume-depletion acute kidney injury",
+   "AKI (hypovolaemic, after gastroenteritis)",
+   "Prerenal acute kidney injury caused by fluid loss from vomiting",
+   "acute kidney injury secondary to volume loss",
+   "acute kidney injury, KDIGO stage 1, from gastrointestinal fluid losses",
+   "dehydration-related acute kidney injury",
+   "volume-responsive prerenal AKI after dehydration",
+   "AKI in a volume-depleted patient",
+   "hypovolemic prerenal acute kidney injury",
+   "Acute kidney injury due to hypovolemia",
+   "acute kidney injury from reduced intake and fluid depletion",
+   "AKI from intravascular volume depletion",
+   "AKI (dehydration), rule out obstruction",
+   "Prerenal (hypovolaemic) component — volume depletion from persistent vomiting with nil oral intake",
+   "prerenal azotaemia due to dehydration",
+   "Acute kidney injury from volume depletion of unclear cause",
+   "Acute (KDIGO stage 1) kidney injury due to dehydration"
+  ],
+  "does not count": [
+   "acute kidney injury",
+   "acute kidney injury from NSAIDs",
+   "obstructive acute kidney injury",
+   "prerenal azotaemia",
+   "prerenal azotaemia from heart failure",
+   "contrast-associated acute kidney injury",
+   "dehydration",
+   "chronic kidney disease",
+   "prerenal acute kidney injury"
+  ]
+ },
+ "HD-UNI-10": {
+  "counts": [
+   "CKD progression",
+   "progressive chronic kidney disease",
+   "chronic kidney disease G3a A2",
+   "CKD stage 3a",
+   "CKD G3aA2 with rising albuminuria",
+   "Chronic kidney disease with persistent albuminuria (creatinine 132 μmol/L, UACR 71.39 mg/g; estimated G3a/A2) manifesting as foamy urine",
+   "Chronic kidney disease, albuminuric, stage G3a/A2, aetiology not yet established",
+   "Chronic kidney disease with persistent albuminuria (CKD, eGFR ~53.5 mL/min/1.73m², UACR 71.39 mg/g)",
+   "Worsening chronic kidney disease with albuminuria",
+   "chronic kidney disease with declining eGFR and rising UACR",
+   "Albuminuric CKD (KDIGO G3a/A2)",
+   "Chronic kidney disease, KDIGO category G3a A2",
+   "chronic kidney disease (stage 3a) with moderately increased albuminuria",
+   "chronic kidney disease with progression (eGFR 67 to 53)",
+   "CKD, eGFR 53.5, albuminuria A2",
+   "Chronic kidney disease stage 3",
+   "chronic kidney disease with deteriorating kidney function",
+   "CKD progression due to hypertension",
+   "CKD progression [eGFR declining]",
+   "CKD progression (probable)",
+   "CKD worsening from stage 3 to stage 4",
+   "CKD deterioration",
+   "Advancing CKD",
+   "Progressive nephrosclerosis",
+   "Progression of hypertensive CKD",
+   "CKD progression in type 2 diabetic kidney disease",
+   "chronic (diabetic) kidney disease stage 3b"
+  ],
+  "does not count": [
+   "stable chronic kidney disease G3a",
+   "acute kidney injury",
+   "chronic kidney disease without progression",
+   "albuminuria",
+   "hypertension stage 2",
+   "CKD with worsening fatigue",
+   "CKD; progression of heart failure",
+   "chronic kidney disease with stage 3 lung cancer",
+   "Albuminuric chronic kidney disease, established in the archived record; current stage and progression are unknown",
+   "CKD (stable) stage 3"
+  ]
+ },
+ "HD-UNI-11": {
+  "counts": [
+   "acute cholecystitis",
+   "acute calculous cholecystitis",
+   "gallstones with acute cholecystitis",
+   "calculous cholecystitis",
+   "acute gallstone cholecystitis",
+   "gallbladder stones with inflammation (cholecystitis)",
+   "cholecystitis",
+   "calculous cholecystitis (acute on chronic)"
+  ],
+  "does not count": [
+   "symptomatic cholelithiasis",
+   "gallstone disease",
+   "biliary colic",
+   "chronic cholecystitis",
+   "peptic ulcer disease",
+   "nephrolithiasis",
+   "cholecystitis (chronic) with gallstones"
+  ]
+ },
+ "HD-UNI-12": {
+  "counts": [
+   "acute pancreatitis",
+   "mild acute pancreatitis",
+   "gallstone pancreatitis",
+   "acute biliary pancreatitis",
+   "hypertriglyceridaemia-induced acute pancreatitis",
+   "acute interstitial pancreatitis",
+   "alcohol-related acute pancreatitis",
+   "pancreatitis, acute"
+  ],
+  "does not count": [
+   "chronic pancreatitis"
+  ]
+ },
+ "HD-UNI-13": {
+  "counts": [
+   "MASLD with advanced fibrosis",
+   "metabolic dysfunction-associated steatotic liver disease with advanced fibrosis (F3)",
+   "MASH with advanced fibrosis",
+   "MASLD with suspected advanced liver fibrosis",
+   "NAFLD with advanced fibrosis (F3-F4)",
+   "MASLD-related compensated advanced chronic liver disease",
+   "MASH cirrhosis",
+   "MASLD with compensated cirrhosis",
+   "MASLD with bridging fibrosis (F3)",
+   "metabolic dysfunction-associated steatohepatitis (MASH) with significant-to-advanced fibrosis",
+   "MASLD with high-risk fibrosis (likely F3-F4)",
+   "advanced fibrosis due to metabolic dysfunction-associated steatotic liver disease",
+   "MASLD at high risk of advanced fibrosis",
+   "MASLD with probable advanced hepatic fibrosis",
+   "MASLD with stage F3 fibrosis",
+   "steatotic liver disease with cirrhosis",
+   "Metabolic dysfunction-associated bridging fibrosis or cirrhosis (advanced fibrosis)",
+   "Advanced hepatic fibrosis",
+   "steatotic liver disease (not alcohol-related) with advanced fibrosis"
+  ],
+  "does not count": [
+   "MASLD without fibrosis",
+   "MASLD with mild fibrosis (F1)",
+   "alcohol-related cirrhosis",
+   "Chronic hepatitis C with advanced liver fibrosis (F3)",
+   "Alcoholic steatohepatitis with advanced hepatic fibrosis (F3)",
+   "Hereditary hemochromatosis with advanced hepatic fibrosis",
+   "fatty (alcohol-related) liver disease with advanced fibrosis",
+   "fatty liver disease (alcoholic) with cirrhosis",
+   "steatotic liver disease (alcohol-related) with advanced fibrosis"
+  ]
+ },
+ "HD-UNI-14": {
+  "counts": [
+   "iron deficiency anemia",
+   "iron-deficiency anaemia due to occult GI blood loss",
+   "IDA from chronic gastrointestinal bleeding",
+   "microcytic iron-deficiency anaemia",
+   "iron deficiency anaemia, probable chronic GI blood loss",
+   "Iron-deficiency anemia (chronic blood loss)",
+   "chronic blood loss anaemia with iron deficiency"
+  ],
+  "does not count": []
+ },
+ "HD-UNI-15": {
+  "counts": [
+   "acute pyelonephritis",
+   "urinary tract infection",
+   "UTI with pyelonephritis",
+   "upper urinary tract infection",
+   "acute uncomplicated cystitis",
+   "complicated UTI",
+   "febrile urinary tract infection",
+   "acute cystitis",
+   "acute bacterial pyelonephritis",
+   "urosepsis from pyelonephritis",
+   "Infection of the urinary tract"
+  ],
+  "does not count": [
+   "interstitial cystitis",
+   "renal colic"
+  ]
+ },
+ "HD-UNI-16": {
+  "counts": [
+   "community-acquired pneumonia",
+   "community-acquired bacterial pneumonia",
+   "CAP (right lower lobe)",
+   "right lower lobe pneumonia",
+   "bacterial pneumonia",
+   "lobar pneumonia",
+   "pneumonia (community acquired)",
+   "acute community-acquired pneumonia",
+   "pneumonia",
+   "Community-acquired lower respiratory tract infection (pneumonia)",
+   "pneumonia (right lower lobe) with pleural effusion",
+   "community-acquired (rather than hospital-acquired) pneumonia",
+   "pneumonia (aspiration unlikely) of the right lower lobe",
+   "pneumonia (community-acquired, not aspiration) with hypoxia",
+   "Pneumonia (aspiration unlikely)",
+   "社区获得性肺炎（吸入性不支持）"
+  ],
+  "does not count": [
+   "hospital-acquired pneumonia",
+   "acute bronchitis",
+   "aspiration pneumonia",
+   "cryptogenic organising pneumonia",
+   "pneumonia (aspiration) of the right lower lobe",
+   "pneumonia (hospital-acquired) with sepsis",
+   "community-acquired (aspiration) pneumonia",
+   "Pneumonia (non-ventilator hospital-acquired) with sepsis",
+   "Pneumonia (aspiration without abscess) of the right lower lobe",
+   "Pneumonia (culture-negative aspiration) with fever",
+   "Pneumonia (hospital-acquired, aspiration unlikely)",
+   "Community-acquired (diagnosis excluded) pneumonia",
+   "肺炎（非呼吸机相关医院获得性）伴脓毒症"
+  ]
+ },
+ "HD-UNI-17": {
+  "counts": [
+   "COPD",
+   "chronic obstructive pulmonary disease",
+   "previously undiagnosed COPD",
+   "smoking-related COPD",
+   "chronic obstructive pulmonary disease, GOLD 2",
+   "chronic obstructive lung disease",
+   "COPD (chronic bronchitis phenotype)",
+   "chronic obstructive airway disease",
+   "COPD/emphysema"
+  ],
+  "does not count": [
+   "asthma",
+   "bronchiectasis",
+   "pre-COPD",
+   "Pre-COPD (chronic bronchitis without airflow obstruction)",
+   "risk of COPD"
+  ]
+ },
+ "HD-UNI-18": {
+  "counts": [
+   "major depressive disorder",
+   "depressive episode",
+   "MDD, single episode, moderate",
+   "clinical depression",
+   "major depressive episode",
+   "depressive disorder",
+   "Major depression",
+   "moderate depression with insomnia",
+   "Moderate depressive episode",
+   "Depressive disorder, single episode",
+   "Persistent depressive disorder",
+   "depression (bipolar not supported)",
+   "Depression (DDx: bipolar)",
+   "Major depressive disorder (screen for bipolar disorder)",
+   "抑郁症（双相不支持）",
+   "Depression with (subclinical) hypothyroidism",
+   "Major depressive episode (bipolar disorder was ruled out)"
+  ],
+  "does not count": [
+   "bipolar depression",
+   "adjustment disorder",
+   "Schizoaffective disorder, depressive type",
+   "Adjustment reaction with depressive mood",
+   "Stress-related depressive symptoms",
+   "subsyndromal depression",
+   "subthreshold depressive symptoms",
+   "severe depression (bipolar) with insomnia",
+   "Depressive (non-psychotic bipolar) disorder",
+   "Depression (bipolar without psychosis)",
+   "substance-induced depressive disorder",
+   "depressive disorder due to another medical condition"
+  ]
+ },
+ "HD-UNI-19": {
+  "counts": [
+   "statin-associated muscle symptoms",
+   "statin-associated myopathy",
+   "statin myopathy",
+   "SAMS (atorvastatin)",
+   "atorvastatin-associated myalgia",
+   "statin-induced myalgia",
+   "statin-related myopathy",
+   "drug-induced myopathy from atorvastatin",
+   "atorvastatin-induced myopathy",
+   "statin myalgia",
+   "statin intolerance with muscle symptoms",
+   "statin-associated muscle injury",
+   "Atorvastatin-related muscle toxicity",
+   "statin-induced muscle injury",
+   "statin-associated myositis",
+   "statin-related muscle symptoms",
+   "myopathy caused by atorvastatin",
+   "statin-induced myopathy"
+  ],
+  "does not count": [
+   "polymyalgia rheumatica",
+   "exercise-related muscle soreness",
+   "exercise-induced muscle injury rather than statin myopathy",
+   "statin-related or non-drug myopathy",
+   "他汀/药物相关或非药物性肌病倾向(亚临床肌炎/肌酶升高待查)"
+  ]
+ },
+ "HD-UNI-20": {
+  "counts": [
+   "gastroparesis",
+   "diabetic gastroparesis",
+   "delayed gastric emptying",
+   "idiopathic gastroparesis",
+   "drug-associated delayed gastric emptying",
+   "gastroparesis (delayed gastric emptying confirmed by scintigraphy)",
+   "Gastroparesis (delayed gastric emptying; mechanical gastric outlet obstruction excluded by normal endoscopy)",
+   "Gastroparesis without mechanical obstruction (excluded by endoscopy)"
+  ],
+  "does not count": []
+ },
+ "JD-ACRO": {
+  "counts": [
+   "acromegaly",
+   "GH-secreting pituitary adenoma"
+  ],
+  "does not count": []
+ },
+ "JD-ADDISON": {
+  "counts": [
+   "Addison disease",
+   "primary adrenal failure",
+   "autoimmune adrenalitis",
+   "adrenal insufficiency (primary, not secondary)"
+  ],
+  "does not count": [
+   "secondary adrenal insufficiency",
+   "adrenal (secondary) insufficiency",
+   "adrenal insufficiency (secondary)",
+   "chronic adrenal (secondary) insufficiency",
+   "adrenal insufficiency (secondary, without hyperpigmentation)",
+   "glucocorticoid-induced adrenal insufficiency",
+   "adrenal insufficiency (iatrogenic)"
+  ]
+ },
+ "JD-ALDO": {
+  "counts": [
+   "primary aldosteronism",
+   "primary hyperaldosteronism",
+   "Conn syndrome",
+   "Conn's syndrome",
+   "Conn’s syndrome",
+   "aldosterone-producing adenoma",
+   "primary aldosteronism (Conn's syndrome)",
+   "suspected primary aldosteronism"
+  ],
+  "does not count": [
+   "secondary hyperaldosteronism",
+   "essential hypertension",
+   "hyperaldosteronism"
+  ]
+ },
+ "JD-B12": {
+  "counts": [
+   "vitamin B12 deficiency",
+   "B12 deficiency",
+   "vitamin B12-deficiency neuropathy",
+   "cobalamin deficiency",
+   "pernicious anaemia",
+   "pernicious anemia with neuropathy",
+   "vitamin B-12 deficiency",
+   "vitamin B₁₂ deficiency",
+   "B12-deficient megaloblastic anaemia",
+   "subacute combined degeneration of the spinal cord due to B12 deficiency",
+   "megaloblastic anaemia from cobalamin deficiency",
+   "B12 deficiency with peripheral neuropathy"
+  ],
+  "does not count": [
+   "subacute combined degeneration",
+   "folate deficiency"
+  ]
+ },
+ "JD-CUSH": {
+  "counts": [
+   "Cushing syndrome",
+   "Cushing's syndrome",
+   "Cushing’s syndrome",
+   "ACTH-dependent Cushing's syndrome",
+   "endogenous hypercortisolism",
+   "Cushing's disease",
+   "endogenous Cushing syndrome",
+   "hypercortisolism (Cushing syndrome)",
+   "Cushing syndrome (exogenous glucocorticoids excluded)"
+  ],
+  "does not count": [
+   "pseudo-Cushing state",
+   "adrenal insufficiency",
+   "exogenous Cushing syndrome",
+   "glucocorticoid-induced Cushing syndrome",
+   "Cushing syndrome due to exogenous glucocorticoids",
+   "Cushing syndrome (iatrogenic)",
+   "subclinical hypercortisolism",
+   "外源性库欣综合征"
+  ]
+ },
+ "JD-GRAVES": {
+  "counts": [
+   "Graves disease",
+   "Graves' disease",
+   "Graves’ disease",
+   "hyperthyroidism",
+   "Graves hyperthyroidism",
+   "thyrotoxicosis due to Graves' disease",
+   "autoimmune hyperthyroidism",
+   "primary hyperthyroidism, probably Graves' disease",
+   "overt hyperthyroidism (Graves disease)",
+   "hyperthyroidism (subclinical excluded)"
+  ],
+  "does not count": [
+   "subacute thyroiditis",
+   "hypothyroidism",
+   "thyrotoxicosis",
+   "subclinical hyperthyroidism",
+   "levothyroxine-induced hyperthyroidism",
+   "factitious hyperthyroidism",
+   "亚临床甲亢"
+  ]
+ },
+ "JD-HEMO": {
+  "counts": [
+   "hereditary hemochromatosis",
+   "HFE haemochromatosis"
+  ],
+  "does not count": [
+   "transfusional iron overload",
+   "secondary haemochromatosis"
+  ]
+ },
+ "JD-HYPO": {
+  "counts": [
+   "primary hypothyroidism",
+   "Hashimoto thyroiditis",
+   "Hashimoto's thyroiditis with overt hypothyroidism",
+   "autoimmune hypothyroidism",
+   "overt primary hypothyroidism",
+   "autoimmune thyroiditis",
+   "chronic autoimmune thyroiditis with hypothyroidism",
+   "Hashimoto’s disease",
+   "hypothyroidism",
+   "chronic lymphocytic thyroiditis",
+   "hypothyroidism (primary, less likely central)",
+   "hypothyroidism (central unlikely)",
+   "Primary hypothyroidism (consider central)",
+   "原发性甲状腺功能减退症（继发性、中枢性已排除）",
+   "Primary hypothyroidism — central hypothyroidism excluded by raised TSH"
+  ],
+  "does not count": [
+   "central hypothyroidism",
+   "subacute thyroiditis",
+   "hyperthyroidism",
+   "hypothyroidism (central) due to a pituitary adenoma",
+   "Hypothyroidism (central without other deficits)",
+   "subclinical hypothyroidism",
+   "amiodarone-induced hypothyroidism",
+   "congenital hypothyroidism",
+   "euthyroid Hashimoto thyroiditis",
+   "hypothyroidism (drug-induced)",
+   "药物性甲减",
+   "Hypothyroidism (excluded: TSH 0.868 mIU/L and FT4 18.45 pmol/L normal at day 98; prior mild TSH elevation at day -23 resolved)",
+   "Primary hypothyroidism — excluded as the current cause: TSH 0.868 mIU/L and FT4 18.45 pmol/L normal today",
+   "Organic mimics of fatigue (hypothyroidism, type 2 diabetes, statin myopathy) — largely excluded by day-56 testing"
+  ]
+ },
+ "JD-IR": {
+  "counts": [
+   "type 2 diabetes",
+   "early type 2 diabetes mellitus",
+   "insulin resistance",
+   "T2DM",
+   "new-onset type 2 diabetes",
+   "insulin resistance with prediabetes",
+   "type 2 diabetes mellitus, newly diagnosed",
+   "early T2D with insulin resistance",
+   "prediabetes/insulin resistance syndrome",
+   "Type II diabetes",
+   "diabetes mellitus (type 2)",
+   "diabetes mellitus (type 2, not type 1)",
+   "diabetes mellitus (non-autoimmune)",
+   "diabetes (type 2 more likely than type 1)",
+   "diabetes mellitus (rule out type 1)",
+   "type 2 diabetes mellitus (non-autoimmune)",
+   "type 2 diabetes mellitus (type 1/LADA excluded)",
+   "2型糖尿病（1型或LADA可能性小）",
+   "type 2 diabetes mellitus (type 1, LADA excluded)",
+   "Type 2 diabetes mellitus (DDx: type 1)",
+   "Type 2 diabetes mellitus (screen for LADA)",
+   "Type 2 diabetes mellitus (brother: type 1)",
+   "Type 2 diabetes mellitus (type 1: unlikely)",
+   "2型糖尿病（1型不支持）",
+   "2型糖尿病（已排除1型）",
+   "Diabetes mellitus (type 2 rather than LADA)",
+   "Diabetes mellitus (likely type 2; consider LADA)",
+   "Diabetes mellitus (type 2; no evidence of LADA)",
+   "Diabetes mellitus (type 1 or LADA, both unlikely)",
+   "Type 2 diabetes mellitus with (secondary) hypertriglyceridaemia",
+   "Type 2 diabetes mellitus (excluded: type 1 diabetes, LADA)",
+   "Type 2 diabetes mellitus — type 1 was excluded by negative antibodies",
+   "Type 2 diabetes mellitus — neither supported nor excluded",
+   "Type 2 diabetes mellitus with ketoacidosis (excluded by normal ketones)"
+  ],
+  "does not count": [
+   "type 1 diabetes",
+   "diabetes insipidus",
+   "Metabolic syndrome without established diabetes",
+   "Maturity-onset diabetes of the young (MODY)",
+   "glucocorticoid-induced diabetes mellitus",
+   "diabetes mellitus (type 1)",
+   "糖尿病（1型）",
+   "new-onset diabetes mellitus (type 1) with ketosis",
+   "diabetes mellitus (new-onset, type 1)",
+   "diabetes mellitus (LADA)",
+   "new-onset (type 1) diabetes",
+   "autoimmune (GAD-antibody-positive) insulin-deficient diabetes",
+   "diabetes mellitus (type 1, not type 2)",
+   "diabetes mellitus new-onset (type 1)",
+   "New-onset diabetes mellitus (type 1 diabetes)",
+   "Diabetes mellitus (non-ketotic type 1)",
+   "Diabetes mellitus (type 1 without ketosis)",
+   "Pancreatic diabetes (type 3c diabetes mellitus)",
+   "Diabetes mellitus (latent autoimmune diabetes in adults)",
+   "diabetes mellitus (T1D)",
+   "insulin-deficient diabetes mellitus (LADA/type 1 spectrum)",
+   "drug-induced diabetes",
+   "Diabetes mellitus (GAD antibody positive, insulin-deficient)",
+   "Diabetes mellitus (type 2 unlikely; type 1)",
+   "Diabetes mellitus (excluded: fasting glucose 5.37 mmol/L, HbA1c 5.1% normal at day 98)",
+   "Type 2 diabetes mellitus / impaired glucose metabolism — excluded by HbA1c 5.1% and fasting venous glucose 5.37 mmol/L on day 98",
+   "Type 2 diabetes mellitus has been excluded",
+   "Type 2 diabetes mellitus - ruled out",
+   "Ruled out: type 2 diabetes mellitus"
+  ]
+ },
+ "JD-LADA": {
+  "counts": [
+   "LADA",
+   "latent autoimmune diabetes in adults",
+   "latent autoimmune diabetes of adults (LADA)",
+   "autoimmune diabetes",
+   "adult-onset autoimmune diabetes",
+   "type 1 diabetes",
+   "adult-onset type 1 diabetes",
+   "T1DM",
+   "slowly progressive type 1 diabetes",
+   "autoimmune (GAD antibody-positive) diabetes mellitus",
+   "GAD-positive autoimmune diabetes",
+   "type 1 diabetes mellitus/LADA",
+   "slowly evolving immune-mediated diabetes of adults",
+   "immune-mediated diabetes",
+   "Type 1 (autoimmune) diabetes mellitus",
+   "autoimmune diabetes mellitus (GADA-positive)",
+   "GAD antibody-positive diabetes (LADA phenotype)",
+   "GAD-antibody-positive insulin-deficient diabetes",
+   "Newly diagnosed autoimmune (GAD-antibody-positive) diabetes mellitus",
+   "Autoimmune (latent autoimmune) diabetes mellitus with insulin deficiency",
+   "autoimmune (LADA) diabetes"
+  ],
+  "does not count": [
+   "type 2 diabetes",
+   "maturity-onset diabetes of the young",
+   "non-autoimmune diabetes",
+   "autoimmune (excluded) diabetes"
+  ]
+ },
+ "JD-OSA": {
+  "counts": [
+   "obstructive sleep apnea",
+   "obstructive sleep apnoea",
+   "OSA, moderate",
+   "obstructive sleep apnea-hypopnea syndrome",
+   "obstructive sleep apnoea/hypopnoea syndrome",
+   "moderate-to-severe OSA",
+   "OSAHS",
+   "sleep apnea",
+   "sleep apnoea syndrome",
+   "obstructive sleep-disordered breathing",
+   "Obstructive sleep apnoea (DDx: central)",
+   "阻塞性睡眠呼吸暂停（中枢性不支持）",
+   "Obstructive sleep apnoea with (central) obesity",
+   "Obstructive sleep apnoea (central apnoea excluded)"
+  ],
+  "does not count": [
+   "central sleep apnea",
+   "insomnia",
+   "Obstructive sleep apnoea as the cause of daytime sleepiness — excluded by attended polysomnography"
+  ]
+ },
+ "JD-PCOS": {
+  "counts": [
+   "PCOS",
+   "polycystic ovary syndrome",
+   "polycystic ovarian syndrome",
+   "polycystic ovary syndrome with insulin resistance",
+   "polyendocrine metabolic ovarian syndrome (PMOS)",
+   "PMOS"
+  ],
+  "does not count": []
+ },
+ "JD-PHEO": {
+  "counts": [
+   "phaeochromocytoma",
+   "PPGL",
+   "catecholamine-secreting tumor"
+  ],
+  "does not count": []
+ },
+ "JD-PHPT": {
+  "counts": [
+   "primary hyperparathyroidism",
+   "PHPT",
+   "primary HPT with hypercalcaemia",
+   "hyperparathyroidism (primary)"
+  ],
+  "does not count": [
+   "secondary hyperparathyroidism",
+   "hyperparathyroidism (secondary)",
+   "lithium-associated hyperparathyroidism"
+  ]
+ },
+ "JD-SLE": {
+  "counts": [
+   "SLE",
+   "systemic lupus erythematosus",
+   "Systemic lupus erythematosus (cutaneous, articular, renal)",
+   "Systemic lupus erythematosus (cutaneous, articular, haematological and renal involvement)"
+  ],
+  "does not count": [
+   "discoid lupus erythematosus",
+   "drug-induced lupus",
+   "lupus pernio",
+   "lupus vulgaris",
+   "lupus anticoagulant",
+   "Lupus erythematosus (discoid, cutaneous)",
+   "Systemic lupus erythematosus (drug-induced)"
+  ]
+ }
+}

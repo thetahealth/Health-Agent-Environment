@@ -57,3 +57,4 @@ entries:
   soc.tcm.dose.qiangli_dingxuan: 口服，一次4～6片，一日3次
   soc.tcm.dose.qingnao_jiangya: 糖衣片（片心重0.30g），口服，一次4～6片，一日3次
   soc.tcm.dose.niuhuang_jiangya: 大蜜丸（每丸重1.6g），口服，一次1～2丸，一日1次
+  dose.unit.U: U

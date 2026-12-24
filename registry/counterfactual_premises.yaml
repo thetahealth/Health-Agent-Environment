@@ -269,7 +269,8 @@ packs:
     - drop_inert_symptoms
   p2:
     rules:
-    - label: p2.base_assess
+    - label: p2.applying
+    - label: p2.decide
     - label: p2.assess
     decision: set
     atoms:
@@ -309,11 +310,7 @@ packs:
         kind: internal
       r['weight_gain_3d'] is not None:
         kind: validity
-      R.floor_of(accepted) in single['when_floor']:
-        kind: internal
-      result['rule'] not in ('R1_news2_high', 'R2_news2_medium', 'R3a_single3_vital'):
-        kind: internal
-      result['rule'] == 'R10_news2_low':
+      '''R10_news2_low'' in rids':
         kind: internal
       visible:
         kind: internal

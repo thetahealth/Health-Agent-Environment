@@ -6,7 +6,7 @@ HAEnv `1.7.0` adds an executable, primary-source verified registry of **74 cross
 clinical criteria** (`registry/criteria/`), a standalone Python evaluator (`haenv.criteria`), and
 a trilingual minimal-clinical-unit benchmark module (`haenv.benchmarks.juris_pluralism`) with
 eight final-string invariants and an [Inspect AI](../../examples/inspect_ai/README.md) adapter.
-All five `1.6.0` benchmark packs and the `1.6.0` leaderboard remain unchanged.
+It is separate from the five longitudinal packs and does not enter the leaderboard.
 
 ## Scope and composition (`roster=v74`)
 

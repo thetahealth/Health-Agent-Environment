@@ -896,6 +896,7 @@ def scrub_lab_interp_ledger(ledger: list[dict]) -> None:
 def scrub_menses_ledger(ledger: list[dict], age_range: str | None) -> None:
     """A patient aged 55 or more has no menses to mention, not even negated ("无月经过多"): those clauses
     leave the record's symptom and context text (`events_text.scrub_menses`)."""
+    from haenv.i18n.identity import source
     try:
         lo = int(str(age_range or "").split("-", 1)[0])
     except ValueError:
@@ -903,20 +904,40 @@ def scrub_menses_ledger(ledger: list[dict], age_range: str | None) -> None:
     if lo < MENOPAUSE_AGE:
         return
     for e in ledger:
-        if e.get("source_type") != "patient_reported_symptom":
+        if e.get("source_type", "patient_reported_symptom") != "patient_reported_symptom":
             continue
-        if e.get("symptom"):
-            e["symptom"] = scrub_menses(str(e["symptom"]))
-        if e.get("context"):
-            c = scrub_menses(str(e["context"]), keep_empty=False)
-            if c:
-                e["context"] = c
-            else:
-                e.pop("context")
+        for field in ("symptom", "context", "history"):    # `history`: the clinic's rows
+            if not e.get(field):
+                continue
+            said = str(source(e[field]))
+            kept = scrub_menses(said, keep_empty=field == "symptom")
+            if not kept:
+                e.pop(field)
+            elif kept != said:
+                e[field] = kept
 
 
 #: From this age band on a woman is taken as post-menopausal (median natural menopause ~51; band edge 55).
 MENOPAUSE_AGE = 55
+
+
+def settle_clinic_rows(raw) -> None:
+    """The clinic's rows repeat complaints (`relocate_event_history`, supplementary interviews). They fit the
+    patient as the ledger does: a complaint in words of the other sex takes the patient's own sentence of
+    that day, and no menses after the menopause."""
+    from haenv.i18n.identity import source
+    from haenv.world.observations.events_text import _norm_symptom
+    pc, user = raw.prediction_context or {}, raw.user_profile or {}
+    lay, words = symptom_lay(user.get("sex")), sex_words(user.get("sex"))
+    for section, field in (("event_history_record", "symptom"), ("outpatient_encounter_record", "text")):
+        for row in pc.get(section) or ():
+            said = str(source(row.get(field) or ""))
+            if any(w in said for w in words):
+                own = {_norm_symptom(w) for w in lay[said]}
+                row[field] = next(e["symptom"] for e in raw.evidence_ledger or ()
+                                  if e.get("symptom") and int(e["source_timestamp"]) == int(row["day"])
+                                  and _norm_symptom(source(e["symptom"])) in own)
+    scrub_menses_ledger(pc.get("event_history_record") or [], user.get("age_range"))
 
 
 def enter_symptoms(ledger: list[dict], sex: str | None = None, scene: str | None = None,

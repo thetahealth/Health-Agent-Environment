@@ -1253,6 +1253,7 @@ def _build_case_inner(cs: CaseSpec, max_rounds: int = 6, T: int | None = None,
             case_id=str(cs.case_id))
     events_mod.scrub_lab_interp_ledger(raw.evidence_ledger)
     events_mod.scrub_menses_ledger(raw.evidence_ledger, (raw.user_profile or {}).get("age_range"))
+    events_mod.settle_clinic_rows(raw)
     # (3d'') A reading quoted in a reported symptom is the patient's own (`realign_reported_readings`);
     # recorded in the audit only when a quoted value moved.
     from haenv.world.generation.build_clinical import realign_reported_readings as _realign_reported

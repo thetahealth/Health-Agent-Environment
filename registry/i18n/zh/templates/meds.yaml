@@ -7,3 +7,4 @@ med.event.restart: "恢复 {dose} {unit}"
 med.event.hold: "暂停（原剂量 {dose} {unit}）"
 med.event.stop: "停用（原剂量 {dose} {unit}）"
 med.event.dose_change: "剂量 {prev} → {new}"
+med.event.dose_change_unit: 剂量 {prev} → {new} {unit}

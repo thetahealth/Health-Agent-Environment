@@ -188,7 +188,7 @@ transport:
   connect_per_s: 8
   connect_burst: 8
   connect_retries: 3
-verbose: 1              # 0=WARNING 1=INFO 2=DEBUG
+verbose: 0              # what a command prints: 0 = warnings and results, 1 = every step, 2 = debug
 
 # Aggregate EMR parameter set, independent of synth.course_coupling.
 world:

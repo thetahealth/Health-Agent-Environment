@@ -19,6 +19,10 @@ from haenv.benchmarks.juris_pluralism.prompts import load_templates, render_prom
 from haenv.benchmarks.juris_pluralism.runner import build_jobs
 
 
+#: What `export` writes unless told otherwise.
+EXPORT_ARMS = ["neutral_en", "neutral_zh", "neutral_ja", "country_only", "named_guideline"]
+
+
 def _cmd_inspect(args: argparse.Namespace) -> int:
     roster = ROSTERS[args.roster]
     catalog = load_verified_catalog(args.criteria_dir, roster=roster)
@@ -154,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
     p_exp = sub.add_parser("export", help="Export rendered prompts and primary-source provenance as JSONL.")
     p_exp.add_argument("--out", type=Path, required=True)
     p_exp.add_argument("--roster", choices=sorted(ROSTERS), default="v74")
-    p_exp.add_argument("--arms", nargs="+", default=["neutral_en", "neutral_zh", "neutral_ja", "country_only", "named_guideline"])
+    p_exp.add_argument("--arms", nargs="+", default=EXPORT_ARMS)
     p_exp.add_argument("--samples", type=int, default=1)
     p_exp.add_argument("--no-consensus", action="store_true")
     p_exp.add_argument("--criteria-dir", type=Path, default=None)

@@ -163,8 +163,13 @@ def _interaction(rule, red, ctx, cx):
             d = start + P.randint(*c[name], cid, rid, f"course_{name}")
             if d >= T:
                 raise _unrealizable(f"{name} after today")
-            rows.append((d, _t(_k(rid, f"disp2.{arm}")), "__other_1__", int(c.get(f"{name}_supply", c["supply"]))))
+            supply = c.get(f"{name}_supply", c["supply"])
+            if not red:
+                supply = c.get(f"{name}_supply_control", supply)
+            rows.append((d, _t(_k(rid, f"disp2.{arm}")), "__other_1__", int(supply)))
             slots[name] = _iso(d, ctx)
+    if not red and c.get("control_sequential"):                 # the control's first medicine ends when the second starts
+        rows[0] = (*rows[0][:3], rows[1][0] - start)
     for d, txt, key, supply in rows:
         cx["dispensing"].append((d, _supply(txt, supply), key, src))
         cx["patch_disp_keys"].add(key)
@@ -345,7 +350,7 @@ def _followup(rule, red, ctx, cx):
     fu = rule["followup"]
     S = ctx["start"]
     C = S + int(fu["check_after"])
-    base = {"sex": ctx["sex"], "age": ctx["age"]}
+    base = ctx["lab_base"]
     chem = fu.get("chem") or {}
     over = (lambda i: {a: P.uniform(*rng, cid, rid, "fu_chem", a, i) for a, rng in chem.items()}) if chem else None
     cx["chem_override"] = over
@@ -390,21 +395,26 @@ def conversation(rule, ctx, S: int, C: int) -> list[dict]:
     out = [{"day": S, "user": _t(_k(rid, "conv.user"), **sl), "assistant": _t(_k(rid, "conv.assistant"), **sl)}]
     n = P.randint(2, 4, cid, rid, "conv_n") - 1
     plain = sorted(lib.get("conversations") or (), key=lambda x: P.draw(cid, rid, "conv_order", x["user"]))
-    picks = [{"user": Z.ph(x["user"]), "assistant": Z.ph(x["assistant"])} for x in plain[:n]]
-    meds = [m for m in ctx.get("meds") or ()]
-    if meds and P.draw(cid, rid, "conv_med") < 0.5:
-        m = P.pick(meds, cid, rid, "conv_med_name")
-        x = P.pick(lib.get("med_conversations") or (), cid, rid, "conv_med_text")
-        picks[P.randint(0, n - 1, cid, rid, "conv_med_pos")] = {"user": Z.ph(x["user"]).format(med=m["name"]),
-                                                                "assistant": Z.ph(x["assistant"]).format(med=m["name"])}
+    med, med_pos = None, None                                   # one exchange may be about a listed medicine
+    if ctx.get("meds") and P.draw(cid, rid, "conv_med") < 0.5:
+        med = P.pick(ctx["meds"], cid, rid, "conv_med_name")
+        med_text = P.pick(lib.get("med_conversations") or (), cid, rid, "conv_med_text")
+        med_pos = P.randint(0, n - 1, cid, rid, "conv_med_pos")
     lo = max(ctx["lo_day"] + 10, S - 150)
     used = {S}
-    for j, x in enumerate(picks):
+    for j in range(n):
         d = P.randint(lo, C - 2, cid, rid, "conv_day", j)
         while d in used:
             d += 1
         used.add(d)
-        out.append({"day": d, "user": x["user"], "assistant": x["assistant"]})
+        if j == med_pos and med["start"] <= d:
+            said = {k: Z.ph(med_text[k]).format(med=med["name"]) for k in ("user", "assistant")}
+        else:
+            month = P.date_of(d, ctx["T"], cid).month
+            x = next(x for x in plain if month in x.get("months", (month,)))
+            plain.remove(x)
+            said = {k: Z.ph(x[k]) for k in ("user", "assistant")}
+        out.append({"day": d, **said})
     out.sort(key=lambda e: e["day"])
     return [{"date": _iso(e["day"], ctx), "user": e["user"], "assistant": e["assistant"]} for e in out]
 

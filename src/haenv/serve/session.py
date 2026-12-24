@@ -11,6 +11,8 @@ from pathlib import Path
 from threading import RLock
 from types import SimpleNamespace
 
+from haenv.i18n.runtime import runtime_text
+from haenv.i18n.text import L
 from haenv.interaction.query.adapter import adapter_for, load_pack_adapters
 from haenv.interaction.query.tools import RecordStore, ToolSpec, call_tool
 
@@ -18,13 +20,12 @@ from haenv.interaction.query.tools import RecordStore, ToolSpec, call_tool
 class ToolSession:
     """A record store and private purchase state; calls are serialized per session."""
 
-    def __init__(self, payload, *, raw=None, max_points=400, max_calls=None,
-                 purchase_rounds=None, budget=None):
+    def __init__(self, payload, *, raw=None, max_points=400, max_calls=None, budget=None):
         load_pack_adapters()
         self.lock = RLock()
         self.payload, self.raw = payload, raw
         self.max_points, self.max_calls, self.n_calls = max_points, max_calls, 0
-        self.purchase_rounds, self.budget = purchase_rounds, budget
+        self.budget = budget
         self.groups: list[list[dict]] = []
         self.gc = None
         self.gated = isinstance(payload.prediction_context.get('m2_frame'), dict)
@@ -43,7 +44,7 @@ class ToolSession:
         return str(self.store.case_id or 'patient')
 
     def _refresh(self):
-        from haenv.interaction.gated import DEFAULT_BUDGET, MAX_ROUNDS, run_gated
+        from haenv.interaction.gated import DEFAULT_BUDGET, run_gated
         from haenv.interaction.query.gated import _specs
         from haenv.m2.query import ADAPTER
         outer = self
@@ -65,7 +66,7 @@ class ToolSession:
 
         solver = Solver()
         T = int(self.payload.prediction_context['prediction_time_T'])
-        rounds = self.purchase_rounds or MAX_ROUNDS
+        rounds = len(self.groups) + 1                       # the recorded orders, then their delivery
         _, trace = run_gated(self.raw, T, solver,
                             budget=DEFAULT_BUDGET if self.budget is None else self.budget,
                             max_rounds=rounds, trace=Recorder())
@@ -84,15 +85,15 @@ class ToolSession:
                                   if k == 'tool/call' and d['call_id'] == data['call_id'])
                     payload.longitudinal_data[target] = data['observation']
             gc = {**solver.gated_context, 'spent': trace.spent,
-                  'round': min(len(self.groups) + 1, rounds),
+                  'round': rounds,
                   'truncated_last_round': trace.truncated_targets,
                   'unavailable_results': trace.unavailable_results,
                   'menu': [i for i in trace.menu if i['target'] not in payload.longitudinal_data
                            and i['target'] not in trace.unavailable_results]}
         self.gc = gc
+        self._view_payload = payload
         self.store = RecordStore(payload, T, ADAPTER, max_points=self.max_points)
-        self._gated_specs = _specs(self.store, self.gc,
-                                   int(gc['round']) < int(gc['max_rounds']))
+        self._gated_specs = _specs(self.store, self.gc, True)
         return [call for call in trace.calls if call.round == len(self.groups)]
 
     def specs(self):
@@ -107,32 +108,27 @@ class ToolSession:
 
     def order_tests(self, targets):
         """Execute one purchase round in order, including refusals, using run_gated."""
-        from haenv.interaction.gated import ToolCall
-        from haenv.interaction.query.gated import _purchase_result
+        from haenv.interaction.query.gated import _purchase_result, not_on_menu, order_query, refused
         with self.lock:
             if not self.gated:
                 raise ValueError('This question has no purchase menu')
             if not targets:
                 return []
-            round_no = int(self.gc['round'])
-            if round_no >= int(self.gc['max_rounds']):
-                return [{'error': 'Purchase rounds exhausted'} for _ in targets]
-            queries = []
-            for target in targets:
-                item = self._addresses.get(target)
-                queries.append({'kind': str(item['kind']), 'target': str(item['target'])} if item else
-                               {'kind': 'test', 'target': target})
+            named = [order_query(self._addresses, target) for target in targets]
+            queries = [query for query in named if query]
+            receipts = []
             if self.gc['spent'] >= self.gc['budget']:
-                receipts = [ToolCall(round_no, q['kind'], q['target'], self.gc['spent'],
-                                     revealed=False, grounded=None, truncated=True) for q in queries]
-            else:
+                receipts = [refused(q['target'], self.gc, q['kind']) for q in queries]
+            elif queries:
                 self.groups.append(queries)
                 try:
                     receipts = self._refresh()
                 except Exception:
                     self.groups.pop()
                     raise
-            return [_purchase_result(receipt, self.store, self.gc) for receipt in receipts]
+            placed = iter(receipts)
+            return [_purchase_result(next(placed), self.store, self.gc) if query else not_on_menu(target)
+                    for target, query in zip(targets, named)]
 
     def order_test(self, target):
         # The gated query loop only schedules string targets. Other values reach
@@ -145,7 +141,7 @@ class ToolSession:
         """Use the function-call dispatcher verbatim, with the optional loop call limit."""
         with self.lock:
             if self.max_calls is not None and self.n_calls >= self.max_calls:
-                return {'error': '调用次数已用完'}, 'over_budget'
+                return {'error': runtime_text(L('runtime.interaction.query.loop.run_query.1'))}, 'over_budget'
             self.n_calls += 1
             return call_tool({s.name: s for s in self.specs()}, name, arguments)
 
@@ -174,6 +170,9 @@ def load_question(pack, question, **kwargs):
     from haenv.i18n.runtime import select_batch_language, require_assets
     language = select_batch_language([batch], requested=kwargs.pop('language', None))
     require_assets(language)
+    from haenv.world.protocols.library import pin_edition
+    meta = batch / 'batch.json'
+    pin_edition(json.loads(meta.read_text(encoding='utf-8')).get('protocol_edition') if meta.is_file() else None)
     with (batch / 'payloads.jsonl').open(encoding='utf-8') as stream:
         records = (json.loads(line) for line in stream if line.strip())
         row = next((r for r in records if r['case_id'] == question or r['sp'].get('case_id') == question), None)

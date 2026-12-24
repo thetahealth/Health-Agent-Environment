@@ -359,7 +359,7 @@ def check_rival_discriminable(spec_id: str, rivals, profile) -> list[dict]:
         df, un = r.get("discriminator_finding"), r.get("discriminator_unresolvable")
         if un:
             hits.append({"kind": "rival_unresolvable", "spec_id": spec_id,
-                         "rival": r.get("name"), "detail": str(un)[:80]})
+                         "rival": r.get("name"), "detail": str(un)})
             continue
         if not df:
             hits.append({"kind": "rival_discriminator_unlabeled", "spec_id": spec_id,

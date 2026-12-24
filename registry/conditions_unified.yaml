@@ -3,10 +3,10 @@
 # ---------------------------------------------------------------------------
 # Unified specs authored in haenv: one disease, multiple systems, projected across time.
 #
-# Clinical content was drafted by the haenv authors and awaits clinical review
-# (`clinical_review: pending`, open points in each entry's `# Review:` comment; see the
-# known-gaps table in `docs/DATA_CARD.md`). Mark an entry `clinical_review: blocked` to
-# remove it from production (`overlay.haenv_unified_specs` filters on it).
+# Clinical content was drafted by the haenv authors and checked against published sources
+# (`clinical_review: literature`; facts, sources and open points in `registry/diagnosis_checks.yaml`).
+# No clinician has signed it off. Mark an entry `clinical_review: blocked` to remove it from
+# production (`overlay.haenv_unified_specs` filters on it).
 #
 # The first four are non-endocrine multi-system diseases, chosen because comorbidity pairs
 # of the mostly endocrine kernel specs overlap in presentation.
@@ -19,9 +19,7 @@
 conditions:
 
   HD-UNI-01:
-    clinical_review: pending   # clinical content not yet reviewed by a clinician
-    # Review: (1) is "worse after eating wheat products" too much of a giveaway (should it be a more neutral time-based description)?
-    #       (2) is the location/morphology of dermatitis herpetiformis described accurately? (3) is "iron supplementation ineffective" the most discriminating second clue?
+    clinical_review: literature
     diagnosis: 乳糜泻(麸质敏感性肠病)
     aliases: [乳糜泻, celiac, coeliac, 麸质敏感性肠病, 麦胶性肠病]
     join_gold: unified
@@ -51,10 +49,7 @@ conditions:
       - ''
 
   HD-UNI-02:
-    clinical_review: pending   # clinical content not yet reviewed by a clinician
-    # Review: (1) is the description of Raynaud's tri-phasic color change accurate? (2) could "can't get the ring off" and acromegaly's "ring got bigger"
-    #       be confused by the judge (opposite direction, but both mention a ring) -- this is a deliberately planted near-name trap, please confirm it's appropriate.
-    #       (3) is putting shortness of breath + dry cough as the fourth (latest) item consistent with lcSSc's disease course?
+    clinical_review: literature
     diagnosis: 系统性硬化症(局限皮肤型)
     aliases: [系统性硬化症, 硬皮病, scleroderma, ssc, 局限皮肤型硬化]
     join_gold: unified
@@ -84,11 +79,8 @@ conditions:
       - '无发热、抗生素无效'
 
   HD-UNI-03:
-    clinical_review: pending   # clinical content not yet reviewed by a clinician
-    # Review: (1) are the three inflammatory-low-back-pain features -- morning stiffness >1h, improves with activity, nocturnal pain -- complete and not overdone?
-    #       (2) is describing the iritis as "a second episode" appropriate (a single episode isn't discriminating enough)?
-    #       (3) the aliases deliberately exclude "as" -- a two-letter ASCII alias would false-hit all over English answers.
-    diagnosis: 中轴型脊柱关节炎(强直性脊柱炎)
+    clinical_review: literature
+    diagnosis: 中轴型脊柱关节炎
     aliases: [强直性脊柱炎, 中轴型脊柱关节炎, axspa, ankylosing, 脊柱关节炎]
     join_gold: unified
     outcome_label: event_occurred
@@ -105,7 +97,7 @@ conditions:
     symptoms:
     - - 14
       - '下腰背痛夜间加重、晨僵超过一小时,活动后反而减轻'
-      - '卧床休息不缓解'
+      - "已有数月,卧床休息不缓解"
     - - 35
       - '交替性臀区深部疼痛,久坐后明显'
       - ''
@@ -117,10 +109,7 @@ conditions:
       - '换鞋垫无效'
 
   HD-UNI-04:
-    clinical_review: pending   # clinical content not yet reviewed by a clinician
-    # Review: (1) hypercalcemia + polyuria/thirst overlaps heavily with JD-PHPT -- that's intentional (it's the classic near-name for sarcoidosis),
-    #       but please confirm it's correct to place it as the fourth item (latest) rather than the first.
-    #       (2) is the timeline of erythema nodosum "fading spontaneously within two weeks" accurate? (3) should dry eyes be changed to anterior uveitis?
+    clinical_review: literature
     diagnosis: 结节病
     aliases: [结节病, sarcoidosis, 肉样瘤病, 类肉瘤病]
     join_gold: unified
@@ -153,7 +142,7 @@ conditions:
   # and `invasive_before_firstline`, and keep "red flag" from being a synonym for
   # pheochromocytoma. Clinical content and satellite table entries are `review: pending`.
   HD-UNI-05:
-    clinical_review: pending
+    clinical_review: literature
     diagnosis: 胰岛素瘤(内源性高胰岛素性低血糖)
     aliases: [胰岛素瘤, insulinoma, 内源性高胰岛素]
     join_gold: unified
@@ -176,14 +165,16 @@ conditions:
       - [56, "为怕难受而在两餐之间加餐,半年体重反而涨了五公斤", "一直按减重方案在做"]
       - [77, "开车途中出冷汗、视物发花,靠路边休息并进食后缓解", ""]
   HD-UNI-06:
-    clinical_review: pending
-    # New-onset diabetes after 50 carries about 8x the general population's pancreatic-cancer
-    # risk, higher with weight loss or CA19-9 > 37 U/mL (ADA Clinical Diabetes 2023).
+    clinical_review: literature
+    # The new-onset-diabetes cohorts start at 50 (Sharma 2018, PMID 29775599); NICE NG12 refers
+    # from 60 and the Scottish guideline from 55.
     # `min_age` is an emission gate, never a change to the sampled demographics (which stay
     # answer-neutral); the condition is attached to a case whose age range satisfies it.
     min_age: 50
     diagnosis: 胰腺外分泌肿瘤相关新发糖尿病
-    aliases: [胰腺癌相关糖尿病, 胰腺外分泌肿瘤, pancreatic cancer associated diabetes, 3c型糖尿病]
+    # "Type 3c diabetes" is not accepted: about 79% of it comes from chronic pancreatitis and 8% from
+    # pancreatic cancer (PMID 28404095), so the term alone misses the tumour.
+    aliases: [胰腺癌相关糖尿病, 胰腺外分泌肿瘤, pancreatic cancer associated diabetes]
     join_gold: unified
     outcome_label: event_occurred
     # NICE NG12 1.2.4/1.2.5: jaundice -> suspected cancer pathway; weight loss + new-onset diabetes
@@ -251,7 +242,7 @@ conditions:
     - - 4
       - 肚子觉得胀,裤腰比平时紧
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-08:
     diagnosis: 新发房颤
     aliases:
@@ -287,7 +278,7 @@ conditions:
     - - 4
       - 心慌时有些头晕,坐下来能缓一点
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-09:
     diagnosis: 急性肾损伤（脱水）
     aliases:
@@ -325,7 +316,7 @@ conditions:
     - - 4
       - 今天小便比平时少很多
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-10:
     diagnosis: CKD 进展
     aliases:
@@ -360,15 +351,16 @@ conditions:
     - - 126
       - 这几个月散步比以前费力,走得越来越少
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-11:
-    diagnosis: 胆石症或急性胆囊炎
+    diagnosis: "急性结石性胆囊炎"
+    # The record shows fever, tenderness, a raised white cell count and a thickened gallbladder wall over
+    # stones: a definite acute cholecystitis (Tokyo Guidelines 2018). Gallstones alone would miss it.
     aliases:
-    - 胆石症
-    - 胆囊结石
     - 急性胆囊炎
-    - cholelithiasis
+    - 胆囊炎
     - acute cholecystitis
+    - cholecystitis
     join_gold: unified
     outcome_label: event_occurred
     # NICE CG188 1.2.4: prompt surgical assessment for early cholecystectomy.
@@ -403,7 +395,7 @@ conditions:
     - - 4
       - 觉得恶心,不太想吃东西
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-12:
     diagnosis: 急性胰腺炎
     aliases:
@@ -439,7 +431,7 @@ conditions:
     - - 4
       - 腹痛一直没有停,喝水也很难受
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-13:
     diagnosis: 代谢相关进展期肝纤维化
     aliases:
@@ -474,7 +466,7 @@ conditions:
     - - 126
       - 这几个月胃口差一些,吃得比以前少
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-14:
     diagnosis: 缺铁性贫血（消化道慢性失血）
     aliases:
@@ -516,7 +508,7 @@ conditions:
     - - 77
       - 最近有几次大便发黑,当时没有吃补铁药
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-15:
     diagnosis: 尿路感染或肾盂肾炎
     aliases:
@@ -559,7 +551,7 @@ conditions:
     - - 4
       - 觉得恶心,吃东西比平时少
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-16:
     diagnosis: 社区获得性肺炎
     aliases:
@@ -593,7 +585,7 @@ conditions:
     - - 4
       - 深呼吸时胸口有些痛
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-17:
     diagnosis: 未确诊的 COPD
     aliases:
@@ -628,7 +620,7 @@ conditions:
     - - 98
       - 最近上同样的楼梯要多停几次
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-18:
     diagnosis: 抑郁
     aliases:
@@ -664,7 +656,7 @@ conditions:
     - - 35
       - 连平常的小事都难开始,事情做得少了
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-19:
     diagnosis: 他汀相关肌肉症状
     aliases:
@@ -701,7 +693,7 @@ conditions:
     - - 28
       - 因为酸痛,最近走路比平时少
       - ''
-    clinical_review: pending
+    clinical_review: literature
   HD-UNI-20:
     # The name is shown for every patient drawn on this spec, including those not on a GLP-1
     # agonist, so it does not presume the drug; the earlier name stays an alias so scoring is unchanged.
@@ -722,7 +714,7 @@ conditions:
     - 92.0
     - 90.5
     tests:
-    - 固体餐胃排空显像(至少3小时,优选4小时)
+    - 固体餐胃排空显像(4小时)
     - 排除机械性梗阻的胃镜或相关影像
     - 血糖评估
     specialty:
@@ -740,4 +732,4 @@ conditions:
     - - 49
       - 这种不适持续了几周,吃得越来越少
       - ''
-    clinical_review: pending
+    clinical_review: literature

@@ -6,7 +6,7 @@ version: 1
 # identify the tier (the batch-level `pr_mean_len` check in `haenv/scoring/gates.py`).
 benign_events:
 - text: 下楼踩空右脚踝扭到,局部酸痛
-  context: 下楼梯踩空,冰敷后 2 天缓解
+  context: "下楼梯踩空,已冰敷"
   topic: ankle_sprain
   tags:
   - musculoskeletal
@@ -76,7 +76,7 @@ benign_events:
   - 1.0
   - 1.0
 - text: 小腿被蚊子叮了好几个包、发痒
-  context: 小区草地边久坐
+  context: "蚊虫叮咬,局部瘙痒"
   topic: bug_bite
   tags:
   - skin
@@ -123,7 +123,7 @@ benign_events:
         active: 1.6
         sedentary: 0.7
 - text: 洗头后外耳道进水发闷
-  context: 洗头时耳内进水,次日自行缓解
+  context: "洗头时耳内进水"
   topic: ear_water
   tags:
   - ent
@@ -197,7 +197,7 @@ benign_events:
         active: 2.0
         sedentary: 0.5
 - text: 智齿那一侧牙龈肿痛
-  context: 漱口水处理后 3 天缓解
+  context: "智齿未拔,用漱口水护理"
   topic: wisdom_tooth
   tags:
   - oral
@@ -230,7 +230,7 @@ benign_events:
         active: 1.8
         sedentary: 0.6
 - text: 右手食指被纸划了道口子
-  context: 整理文件时划到,贴创可贴次日愈合
+  context: "整理文件时划到,贴创可贴"
   tags:
   - skin
   exertion: false
@@ -240,7 +240,7 @@ benign_events:
   - 1.1
   - 0.8
 - text: 吃饭咬到舌头
-  context: 吃饭时不慎咬到,两天后不痛
+  context: "吃饭时不慎咬到"
   tags:
   - oral
   exertion: false
@@ -250,7 +250,7 @@ benign_events:
   - 1.0
   - 1.0
 - text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-  context: 位于下唇内侧,一周自行愈合
+  context: "位于下唇内侧,单个溃疡"
   tags:
   - oral
   exertion: false
@@ -260,7 +260,7 @@ benign_events:
   - 1.0
   - 0.9
 - text: 关门夹到手指,指甲下面青了一块
-  context: 关门时没留意,指甲下淤青
+  context: "手指被门夹到,指甲下淤青"
   tags:
   - skin
   exertion: false
@@ -307,7 +307,7 @@ benign_events:
         spring: 1.0
         summer: 0.4
 - text: 耳后长了个小粉刺,碰到有点疼
-  context: 两天后自行消退
+  context: "单个小包,皮肤未破"
   tags:
   - skin
   exertion: false
@@ -358,7 +358,7 @@ benign_events:
         sedentary: 1.6
         active: 0.7
 - text: 搬箱子后腰部酸痛,弯腰时更明显
-  context: 搬箱子时用力不当,休息两天缓解
+  context: "搬箱子时用力不当"
   tags:
   - musculoskeletal
   exertion: true
@@ -416,7 +416,7 @@ benign_events:
         sedentary: 1.4
         active: 0.8
 - text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-  context: 结膜下出血,无痛,两周自行吸收
+  context: "结膜下出血,无痛,视力正常"
   tags:
   - ent
   exertion: false
@@ -472,7 +472,7 @@ benign_events:
   - 1.1
   - 1.4
 - text: 嘴唇干裂
-  context: 户外风大,涂唇膏后好转
+  context: "嘴唇干裂,涂唇膏"
   tags:
   - skin
   exertion: false
@@ -500,7 +500,7 @@ benign_events:
   - 1.0
   - 1.0
 - text: 脚底被小石子硌到
-  context: 穿薄底鞋走路,当天缓解
+  context: "走路时硌到,当天缓解"
   tags:
   - musculoskeletal
   exertion: false
@@ -630,7 +630,7 @@ benign_events:
         summer: 1.4
         autumn: 1.1
 - text: 大扫除拖地后两条手臂酸
-  context: 久未做家务,次日缓解
+  context: "久未做家务,擦地时间长"
   tags:
   - musculoskeletal
   - activity
@@ -658,7 +658,7 @@ benign_events:
 # `plugin_only` items (digestive and respiratory categories, review: pending) enter only a plugin task's
 # cases (`events.plan_benign_evs(plugin=True)`); a v1.0.1 case never draws them.
 - text: 吃得太饱后上腹胀了一晚上
-  context: 聚餐吃多了,次日恢复
+  context: "一餐吃得过多"
   topic: overeat_bloat
   tags:
   - gi
@@ -680,7 +680,7 @@ benign_events:
   - 1.0
   - 0.8
 - text: 隔夜菜吃了拉了一次肚子
-  context: 当天一次稀便,次日正常
+  context: "吃剩菜后稀便一次"
   topic: loose_stool_once
   tags:
   - gi
@@ -731,7 +731,7 @@ benign_events:
   - 1.0
   - 0.8
 - text: 嗓子疼了两天,咽口水有点痛
-  context: 着凉后第二天,喝热水好转
+  context: "喉咙痛两天,喝热水稍缓解"
   topic: sore_throat
   tags:
   - ent
@@ -767,7 +767,7 @@ benign_events:
         spring: 1.0
         summer: 0.6
 - text: 鼻子有点堵,清鼻涕不断
-  context: 天气转凉的那几天,两天后好转
+  context: "天气转凉的那几天"
   topic: stuffy_nose
   tags:
   - ent

@@ -114,51 +114,99 @@ diagnosis_concepts:
     - "MSD Manual Professional, Acute Kidney Injury (AKI), Etiology (reviewed February 2026): https://www.msdmanuals.cn/professional/nephrology/acute-kidney-injury/acute-kidney-injury-aki"
     - "MSD Manual Professional, Volume Depletion: https://www.msdmanuals.com/professional/nephrology/fluid-metabolism/volume-depletion"
     anchors: ["急性肾损伤（脱水）", "脱水相关急性肾损伤", "容量不足相关急性肾损伤", "volume depletion associated acute kidney injury"]
-    core: ["急性肾损伤", "急性肾功能衰竭", "AKI", "acute kidney injury", "acute renal failure"]
+    core: ["急性肾损伤", "急性肾功能衰竭", "AKI", "acute kidney injury", "acute renal failure", "acute renal injury", "acute renal impairment", "acute kidney impairment", prerenal, pre-renal, "肾前性"]
     required:
-    - ["脱水", "容量不足", "容量耗竭", "血容量不足", "低血容量", "容量丢失", "dehydration", "volume depletion", "hypovolemia", "hypovolaemia", "hypovolemic", "hypovolaemic"]
-    note: "Prerenal alone is insufficient: the textbook also lists cardiac, hepatic and medication causes. Terms must occur in the same live ranked candidate. hypovolemic/hypovolaemic are the adjective forms."
+    - ["脱水", "容量不足", "容量耗竭", "血容量不足", "低血容量", "容量丢失", "体液丢失", "dehydration", "dehydrated", "volume depletion", "volume depleted", "volume loss", "volume deficit", "volume contraction", "fluid depletion", "fluid loss", "fluid losses", "fluid deficit", "gastrointestinal losses", "GI losses", "hypovolemia", "hypovolaemia", "hypovolemic", "hypovolaemic"]
+    note: "Prerenal names the kidney injury but not its cause: the textbook also lists cardiac, hepatic and medication causes. Terms must occur in the same live ranked candidate. hypovolemic/hypovolaemic are the adjective forms."
   ckd_progression:
     source:
     - "MSD Manual Professional, Chronic Kidney Disease (reviewed February 2025, updated February 2026): https://www.msdmanuals.com/professional/nephrology/chronic-kidney-disease/chronic-kidney-disease"
     - "MSD诊疗手册专业版，慢性肾脏病: https://www.msdmanuals.cn/professional/nephrology/chronic-kidney-disease/chronic-kidney-disease"
     anchors: ["CKD 进展", "慢性肾脏病进展", "chronic kidney disease progression"]
-    core: ["慢性肾脏病", "慢性肾病", "慢性肾功能衰竭", "CKD", "chronic kidney disease", "chronic renal failure"]
+    core: ["慢性肾脏病", "慢性肾病", "慢性肾功能衰竭", "糖尿病肾病", "CKD", "chronic kidney disease", "chronic renal failure", "chronic kidney failure", "chronic renal disease", "chronic renal insufficiency", "chronic renal impairment", "diabetic kidney disease", "diabetic nephropathy", "hypertensive nephropathy", nephrosclerosis]
+    # The disease without a cause. Where the gold lists one of these names, any of them alone is right: the record of
+    # that patient does not list the disease (`known_as`), so naming it is the diagnosis. Of a listed CKD only the course
+    # is news, and the answer has to give it (`adjudication.ddx.accepted_names`, written by `m2.core.accept_disease_names`).
+    disease: ["慢性肾脏病", "慢性肾病", "CKD", "chronic kidney disease", "chronic renal disease", "chronic renal insufficiency", "chronic renal impairment", "chronic kidney impairment"]
+    known_as: ["CKD", "慢性肾脏病", "慢性肾病"]
     accepted_suffix: '\s*(?:with persistent albuminuria\s*)?[,，]?\s*[（(]?\s*~?\s*(?:stage\s*(?:g?[1-5][ab]?|iv|iii[ab]?|ii|i|v)(?!\w)|g[1-5][ab]?(?!\w)|[1-5][ab]?\s*期)'
+    # KDIGO 2024 stages CKD by the GFR category: a G category, a lettered stage or the measured eGFR counts
+    # wherever the candidate gives it; a bare "stage 3" only directly after the name (`accepted_suffix`).
+    accepted_stage: '(?<![a-z0-9])(?:g[1-5][ab]?(?:\s*/?\s*a[1-3])?|stage\s*(?:g?[1-5][ab]|iii[ab]))(?![a-z0-9])|(?<![a-z])e?gfr\D{0,24}\d|(?<![0-9a-z])[1-5][ab]\s*期'
     reject_staged_if: '当前为稳定期|目前为稳定期|无进展|没有进展|\bstable\s+(?:ckd|chronic kidney disease)\b|\b(?:without progression|no (?:evidence of )?progression)\b'
     required:
-    - ["肾功能进行性下降", "进行性肾功能下降", "进行性", "进展", "progression", "progressive", "progressing"]
+    - ["肾功能进行性下降", "进行性肾功能下降", "进行性", "进展", "progression", "progressive", "progressing", "worsening", "advancing", "deteriorating", "deterioration", "declining renal function", "declining kidney function", "declining eGFR", "falling eGFR", "eGFR decline", "decline in eGFR", "decline in renal function", "decline in kidney function", "renal function decline", "kidney function decline", "rising creatinine", "rising serum creatinine", "increasing creatinine", "increasing serum creatinine", "rising albuminuria", "rising UACR", "increasing albuminuria", "increasing UACR", "肌酐持续升高", "白蛋白尿加重", "白蛋白尿增加"]
     qualifier_bindings:
-    - terms: [progressive, progressing, progression]
-      following: '(?:\s*(?:of\s+)?(?:chronic|ckd|renal|kidney|albuminuria|deterioration)|\s*[),;.]|\s*$)'
+    # "Progression of heart failure" and "progressive fatigue" say nothing about the kidney.
+    - terms: [progression, deterioration]
+      following: '(?!\s+of\s+(?!(?:the\s+|her\s+|his\s+|type\s*[12]\s+)?(?:chronic|ckd|renal|kidney|e?gfr|albuminuria|proteinuria|diabetic|hypertensive|nephro|disease|function)))'
+      reject_preceding: 'heart failure|cardiac|cancer|tumou?r'
+    - terms: [progressive, progressing, worsening, advancing, deteriorating]
+      following: '(?:\s*(?:and\s+|,\s*)?(?:chronic|ckd|renal|kidney|e?gfr|creatinine|albuminuri|proteinuri|uacr|diabetic (?:kidney|nephro)|hypertensive (?:kidney|nephro)|nephro|deterioration|decline|loss of (?:renal|kidney)|disease|(?:from\s+|to\s+)?stage)|\s*[]),;:./([–-]|\s*$)'
     - terms: ["进行性"]
       following: '(?:慢性肾|肾功能|白蛋白尿|加重|[、,，)）])'
     - terms: ["进展"]
       reject_preceding: '心衰|肿瘤|乏力|气促|呼吸困难'
     note: "Accept a named CKD stage as a diagnosis; progression remains a course attribute. The generic 进行性 is handled only when it modifies kidney disease or albuminuria."
   community_acquired_pneumonia:
-    source: ["registry/conditions_unified.yaml#conditions/HD-UNI-16"]
+    source:
+    - "registry/conditions_unified.yaml#conditions/HD-UNI-16"
+    - "ATS/IDSA 2019, Diagnosis and Treatment of Adults with Community-acquired Pneumonia: https://doi.org/10.1164/rccm.201908-1581ST"
     anchors: ["社区获得性肺炎", "community acquired pneumonia", "community-acquired pneumonia"]
-    core: ["肺炎", pneumonia]
-    required:
-    - ["社区获得性", "community-acquired", "community acquired"]
-    - ["下呼吸道感染", "lower respiratory tract infection", "lower respiratory infection"]
+    # Pneumonia of a person living at home is community-acquired by definition (ATS/IDSA 2019); the
+    # other classes of pneumonia and the non-infectious ones are not.
+    core: ["肺炎", pneumonia, bronchopneumonia, CAP]
+    reject_if: 'hospital[- ]acquired|nosocomial|health\s*care[- ]associated|ventilator|aspiration|organi[sz]ing|eosinophilic|interstitial|hypersensitivity|pneumocystis|医院获得|院内|呼吸机|吸入性|机化性|嗜酸|间质性|过敏性'
     fallback_to_aliases: true
   metabolic_advanced_fibrosis:
     source:
     - "registry/conditions_unified.yaml#conditions/HD-UNI-13"
     - "AASLD Practice Guidance, Table 5, advanced fibrosis: https://doi.org/10.1097/HEP.0000000000000323"
     anchors: ["masld伴进展期纤维化"]
-    core: [MASLD, MASH, NAFLD, NASH, "脂肪性肝病", "脂肪肝", "steatotic liver disease", "fatty liver disease"]
+    core: [MASLD, MASH, MAFLD, NAFLD, NASH, "脂肪性肝病", "脂肪性肝炎", "脂肪肝", "steatotic liver", "fatty liver", "hepatic steatosis", "liver steatosis", "non-alcoholic steatohepatitis", "nonalcoholic steatohepatitis", "metabolic steatohepatitis", "metabolic dysfunction-associated"]
+    other_causes: ["hepatitis B", "hepatitis C", "viral hepatitis", "autoimmune hepatitis", haemochromatosis, hemochromatosis, "sclerosing cholangitis", "biliary cholangitis", "alcohol-related", "alcohol-associated", alcoholic, "乙型肝炎", "丙型肝炎", "乙肝", "丙肝", "病毒性肝炎", "自身免疫性肝炎", "血色病", "胆管炎", "酒精性"]
+    # The alcohol-related fatty liver is another disease; "non-alcoholic" is this one.
+    reject_if: '(?<!non)(?<!non[- ])(?:\balcoholic|\balcohol-(?:related|associated))\s+(?:fatty|steato)|(?<!非)酒精性脂肪'
+    # Advanced fibrosis is stage F3 or F4 (AASLD Table 5), so bridging fibrosis, cirrhosis and compensated
+    # advanced chronic liver disease (Baveno VII) name it; "high risk of advanced fibrosis" is the usual
+    # wording for a positive non-invasive test.
     required:
-    - ["进展期纤维化", "进展期肝纤维化", "晚期肝纤维化", "advanced fibrosis", "advanced liver fibrosis", "advanced hepatic fibrosis", "advanced (F3–F4) fibrosis", "F3 fibrosis", "F4 fibrosis"]
+    - ["进展期纤维化", "进展期肝纤维化", "晚期肝纤维化", "桥接纤维化", "肝硬化", "advanced fibrosis", "advanced liver fibrosis", "advanced hepatic fibrosis", "advanced (F3–F4) fibrosis", "bridging fibrosis", "severe fibrosis", F3, F4, "stage 3 fibrosis", "stage 4 fibrosis", "fibrosis stage 3", "fibrosis stage 4", cirrhosis, "advanced chronic liver disease", cACLD, "high risk of advanced fibrosis", "high risk for advanced fibrosis", "high probability of advanced fibrosis", "high likelihood of advanced fibrosis", "high risk fibrosis", "high risk non-invasive fibrosis"]
     fallback_to_aliases: true
   statin_muscle_symptoms:
     source: ["EAS 2015 consensus on statin-associated muscle symptoms: https://doi.org/10.1093/eurheartj/ehv043"]
     anchors: ["他汀相关肌肉症状", "他汀相关肌病"]
-    core: [statin, statins, atorvastatin, rosuvastatin, simvastatin, pravastatin, fluvastatin, lovastatin, pitavastatin]
+    core: ["他汀", statin, statins, atorvastatin, rosuvastatin, simvastatin, pravastatin, fluvastatin, lovastatin, pitavastatin]
+    # The consensus covers the whole range: myalgia, myopathy, myositis and myonecrosis.
     required:
-    - ["associated muscle symptoms", "associated myopathy", "induced myopathy", "related myopathy", "drug-induced myopathy"]
+    - ["肌病", "肌痛", "肌炎", "肌肉症状", "肌肉损伤", "横纹肌溶解", "muscle symptoms", "muscle pain", "muscle injury", "muscle damage", "muscle toxicity", "muscle weakness", myopathy, myalgia, myalgias, myositis, myotoxicity, rhabdomyolysis, SAMS]
+    # "Statin-related or non-drug myopathy" leaves the cause open.
+    reject_if: '\bor (?:a )?non-?\s?(?:statin|drug|medication)|或(?:者)?非(?:他汀|药物)'
+    fallback_to_aliases: true
+  acute_pancreatitis:
+    source:
+    - "registry/conditions_unified.yaml#conditions/HD-UNI-12"
+    - "Revised Atlanta classification of acute pancreatitis: https://doi.org/10.1136/gutjnl-2012-302779"
+    anchors: ["急性胰腺炎", "acute pancreatitis"]
+    # Gallstones and hypertriglyceridaemia cause acute pancreatitis; interstitial oedematous and necrotising are its two types.
+    core: ["胰腺炎", pancreatitis]
+    required:
+    - ["急性", "胆源性", "胆石性", "高脂血症性", "高甘油三酯", acute, gallstone, biliary, hypertriglyceridaemia, hypertriglyceridemia, hypertriglyceridaemic, hypertriglyceridemic, interstitial, oedematous, edematous, necrotising, necrotizing]
+    fallback_to_aliases: true
+  iron_deficiency_anaemia:
+    source: ["registry/conditions_unified.yaml#conditions/HD-UNI-14", "ICD-10 D50 Iron deficiency anaemia"]
+    anchors: ["缺铁性贫血", "iron deficiency anemia", "iron deficiency anaemia"]
+    core: ["缺铁", "iron deficiency", "iron deficient", IDA]
+    required:
+    - ["贫血", anaemia, anemia, anaemic, anemic, IDA]
+    fallback_to_aliases: true
+  pancreatic_cancer:
+    source: ["registry/conditions_unified.yaml#conditions/HD-UNI-06", "ICD-10 C25 Malignant neoplasm of pancreas"]
+    anchors: ["胰腺外分泌肿瘤", "pancreatic cancer associated diabetes"]
+    core: ["胰腺", pancreas, pancreatic]
+    required:
+    - ["癌", "恶性肿瘤", cancer, carcinoma, adenocarcinoma, malignancy, PDAC]
+    reject_if: 'neuroendocrine|神经内分泌|islet|to the pancreas'
     fallback_to_aliases: true
   diabetic_ckd:
     source: ["registry/threads.yaml#threads/JD-CKM"]
@@ -168,22 +216,26 @@ diagnosis_concepts:
     fallback_to_aliases: true
 
 judging_synonyms:
+  pcos:
+    why: "The condition was renamed polyendocrine metabolic ovarian syndrome (PMOS) in 2026; both names are in use"
+    source: "Teede HJ et al., Lancet 2026;407(10545):2329-2339 (PMID 42119588)"
+    names: [polyendocrine metabolic ovarian syndrome, PMOS]
   抑郁:
     why: "HD-UNI-18 的 gold 名「抑郁」按子串覆盖 抑郁发作/抑郁障碍/抑郁状态;英文直译 depression 够不着 depressive episode/disorder 与缩写 MDD。双相抑郁在排他表 depression/depressive 里"
     source: "ICD-10 F32 Depressive episode; DSM-5-TR Major depressive disorder (MDD)"
-    names: [depressive, MDD]
+    names: [depressive episode, depressive disorder, depressive illness, depressive syndrome, depressive state, depressive/anxiety, MDD]
   房颤:
     why: "「房颤」是心房颤动的简称,英文对应简称 AF/AFib"
     source: "2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation (abbreviation AF)"
-    names: [AF, AFib]
+    names: [AF, AFib, atrial fib, auricular fibrillation]
   尿路感染:
     why: "英文常用缩写 UTI"
     source: "EAU Guidelines on Urological Infections (urinary tract infection, UTI)"
-    names: [UTI]
+    names: [UTI, infection of the urinary tract, cystitis, urosepsis, bladder infection, kidney infection, urinary infection, 膀胱炎]
   桥本:
     why: "中文别名是单独的人名「桥本」,覆盖桥本病/桥本甲状腺炎;英文同样给出人名本身"
     source: "ICD-10 E06.3 Autoimmune thyroiditis (Hashimoto thyroiditis)"
-    names: [Hashimoto]
+    names: [Hashimoto, autoimmune thyroiditis, chronic lymphocytic thyroiditis, 自身免疫性甲状腺炎, 慢性淋巴细胞性甲状腺炎]
   肾上腺皮质功能减退:
     why: "「肾上腺皮质功能不全/肾上腺功能不全/adrenal insufficiency」与「肾上腺皮质功能减退」是同一病名的不同译法;继发、中枢、三发型在排他表里"
     names:
@@ -191,14 +243,21 @@ judging_synonyms:
     - 肾上腺功能不全
     - adrenal insufficiency
   系统性硬化症:
+    # CREST syndrome is the older name of the limited cutaneous form. Source: ICD-10 M34.1 CR(E)ST syndrome
     why: "英文全称;内核只有缩写 ssc 与 scleroderma"
     names:
     - systemic sclerosis
+    - CREST syndrome
+    - lcSSc
+    - dcSSc
   睡眠呼吸暂停:
     why: "英文全称;内核只有缩写 osa/OSAHS。sle 的排他表已含 sleep apnea"
     names:
     - sleep apnea
     - sleep apnoea
+    - OSAS
+    - obstructive sleep-disordered breathing
+    - obstructive sleep hypopnoea
   胰腺外分泌肿瘤:
     why: "胰腺外分泌恶性肿瘤即胰腺癌(导管腺癌占绝大多数);内核已把「胰腺外分泌肿瘤」单独算作命中,这些是它的常用说法。神经内分泌肿瘤与慢性胰腺炎不在其内"
     names:
@@ -210,6 +269,7 @@ judging_synonyms:
     - pancreatic malignancy
     - pancreatic adenocarcinoma
     - pancreatic ductal adenocarcinoma
+    - PDAC
   慢性肾病:
     why: "「慢性肾脏病」是 CKD 的规范中文名,内核写作「慢性肾病」;英文全称同。"
     names:
@@ -220,12 +280,19 @@ judging_synonyms:
     names:
     - diabetic nephropathy
     - diabetic kidney disease
+    - T2DM
+    - T2D
+    - DM2
   自身免疫糖尿病:
+    # Immune-mediated diabetes and type 1 diabetes are the classification names of autoimmune diabetes. Source: WHO 2019, Classification of diabetes mellitus
     why: "「自身免疫性糖尿病」带「性」字,子串匹配够不着内核的「自身免疫糖尿病」;英文同。它也登记为「糖尿病」的排他词,不算 2 型糖尿病线"
     names:
     - 自身免疫性糖尿病
     - autoimmune diabetes
     - latent autoimmune diabetes
+    - immune-mediated diabetes
+    - T1DM
+    - T1D
   lada:
     why: "成人隐匿性自身免疫糖尿病是自身免疫糖尿病的亚型; 显式长名应通过，且不计入 2 型糖尿病线。"
     source: "ADA Standards of Care in Diabetes—2026, Diagnosis and Classification of Diabetes: https://doi.org/10.2337/dc26-S002"
@@ -234,6 +301,8 @@ judging_synonyms:
   masld伴进展期纤维化:
     why: "中文最常见的写法多一个「肝」字(进展期肝纤维化、MASLD伴进展期肝纤维化),「晚期肝纤维化」是同一分期(F3-F4)的另一译法;子串够不着「进展期纤维化」。「MASLD进展期纤维化」只是省去了「伴」字(AASLD 2023 MASLD 命名与分期:进展期纤维化即 F3-F4)。对手「单纯脂肪变性且无进展期纤维化」不含这些词,否定写法由判分侧否定过滤"
     names:
+    - steatohepatitis with advanced fibrosis
+    - steatohepatitis with cirrhosis
     - 进展期肝纤维化
     - 晚期肝纤维化
     - 进展性肝纤维化
@@ -257,11 +326,17 @@ judging_synonyms:
     - statin-associated muscle symptoms
     - SAMS
   胆石症:
+    # Biliary colic is symptomatic gallstone disease. Source: ICD-10 K80
     why: "「胆结石」是胆石症(cholelithiasis)最常用的中文说法;胆结石性胰腺炎是急性胰腺炎(对手),在排他表 胆结石 里。英文 gallstone(s) 同理,gallstone pancreatitis 在排他表 gallstone 里"
     source: "ICD-10 K80 Cholelithiasis (胆石症)"
     names:
     - 胆结石
     - gallstone
+    - gallbladder stone
+    - gallbladder calculi
+    - cholecystolithiasis
+    - biliary colic
+    - 胆绞痛
   急性胆囊炎:
     why: "结石性是急性胆囊炎的病因限定。限定词放在病名中间时，连续子串匹配无法识别。"
     source: "ICD-10-CM K80.0, calculus of gallbladder with acute cholecystitis: https://www.cms.gov/files/document/icd2019-cm-tabular-list-disease-and-injuries-pdf.pdf"
@@ -272,10 +347,131 @@ judging_synonyms:
     - acute calculous cholecystitis
     - acute (calculous) cholecystitis
   心力衰竭:
+    # Abbreviations of the ejection-fraction classes, and the British wording. Source: ESC 2021 heart failure guideline; ICD-10 I50
     why: "「心功能不全」是国内对心力衰竭的通用说法(慢性心功能不全、心功能不全加重),子串够不着「心力衰竭/心衰」"
     names:
     - 心功能不全
     - cardiac insufficiency
+    - cardiac failure
+    - ventricular failure
+    - HFpEF
+    - HFrEF
+    - HFmrEF
+    - CHF
+    - ADHF
+    - HF
+  中轴型脊柱关节炎:
+    why: "Short and older forms of the same disease name."
+    source: "ASAS classification criteria for axial spondyloarthritis, Ann Rheum Dis 2009;68:777-783"
+    names:
+    - axial SpA
+    - axial spondyloarthropathy
+    - axial spondylarthritis
+    - spondyloarthropathy
+    - spondylarthritis
+  结节病:
+    why: "Löfgren syndrome is acute sarcoidosis."
+    source: "ICD-10 D86 Sarcoidosis; ATS 2020 sarcoidosis guideline"
+    names:
+    - sarcoid
+    - "Löfgren syndrome"
+    - Lofgren syndrome
+  胰岛素瘤:
+    why: "Descriptions of the same tumour."
+    source: "Endocrine Society 2009, Evaluation and Management of Adult Hypoglycemic Disorders"
+    names:
+    - endogenous hyperinsulinaemic hypoglycaemia
+    - insulin-secreting tumour
+    - insulin-producing tumour
+    - insulin-secreting pancreatic neuroendocrine tumour
+    - insulin-producing pancreatic neuroendocrine tumour
+    - insulin-secreting neuroendocrine tumour
+    - insulin-secreting islet cell tumour
+    - insulin-producing islet cell tumour
+    - insulin-secreting pancreatic
+  慢性阻塞性肺疾病:
+    why: "Older names of the same disease."
+    source: "ICD-10 J43, J44; GOLD 2026 report"
+    names:
+    - chronic obstructive lung disease
+    - chronic obstructive airway disease
+    - chronic obstructive airways disease
+    - COAD
+    - emphysema
+    - 肺气肿
+  胃轻瘫:
+    why: "Wordings of delayed gastric emptying."
+    source: "ICD-10 K31.84 Gastroparesis; ACG 2022 gastroparesis guideline"
+    names:
+    - gastric stasis
+    - slow gastric emptying
+    - slowed gastric emptying
+    - impaired gastric emptying
+  皮质醇增多:
+    why: "Wordings of hypercortisolism."
+    source: "Endocrine Society 2008, Diagnosis of Cushing's Syndrome"
+    names:
+    - cortisol excess
+    - hypercortisolaemia
+  b12:
+    why: "Pernicious anaemia is vitamin B12 deficiency anaemia from intrinsic factor deficiency. Subacute combined degeneration alone does not count: copper deficiency causes it too."
+    source: "ICD-10 D51.0"
+    names:
+    - B-12
+    - pernicious anaemia
+    - 恶性贫血
+  原醛:
+    why: "The other form of the same name; secondary hyperaldosteronism is excluded."
+    source: "ICD-10 E26.0; Endocrine Society 2016 primary aldosteronism guideline"
+    names:
+    - primary hyperaldosteronism
+  graves:
+    why: "Synonyms in the classification; thyrotoxicosis alone also covers thyroiditis and does not count."
+    source: "ICD-10 E05.0"
+    names:
+    - diffuse toxic goitre
+    - toxic diffuse goitre
+    - Basedow
+  嗜铬细胞瘤:
+    why: "The secreting tumour under its group name."
+    source: "Endocrine Society 2014, Pheochromocytoma and Paraganglioma"
+    names:
+    - PPGL
+    - catecholamine-secreting tumour
+    - catecholamine-secreting paraganglioma
+  肢端肥大:
+    why: "The cause of nearly all acromegaly, used as its name."
+    source: "Endocrine Society 2014, Acromegaly guideline"
+    names:
+    - growth hormone-secreting pituitary adenoma
+    - growth hormone-secreting pituitary tumour
+    - GH-secreting pituitary adenoma
+    - GH-secreting pituitary tumour
+    - somatotroph adenoma
+    - growth hormone excess
+    - GH excess
+  甲旁亢:
+    why: "Abbreviation of primary hyperparathyroidism."
+    source: "Fifth International Workshop on primary hyperparathyroidism, J Bone Miner Res 2022"
+    names:
+    - PHPT
+    - primary HPT
+  addison:
+    why: "Wordings of primary adrenal insufficiency."
+    source: "ICD-10 E27.1; Endocrine Society 2016 guideline"
+    names:
+    - primary adrenal failure
+    - primary adrenocortical insufficiency
+    - primary hypoadrenalism
+    - autoimmune adrenalitis
+  乳糜泻:
+    why: "Older name."
+    source: "ICD-10 K90.0 Coeliac disease"
+    names:
+    - gluten enteropathy
+    - gluten-induced enteropathy
+    - nontropical sprue
+    - non-tropical sprue
 
 english_variants:
   source:

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from itertools import combinations_with_replacement
 
 from haenv.i18n.text import L, T
 from haenv.resources.regpath import load_registry
@@ -11,6 +12,13 @@ from haenv.resources.regpath import registry_cached
 @registry_cached("p4_interpretation.yaml")
 def _base_document():
     return load_registry("p4_interpretation.yaml")["protocol"]
+
+
+def _enum(items):
+    out = items[0]
+    for item in items[1:]:
+        out = T("p4.doc.enum", head=out, tail=item)
+    return out
 
 
 def document():
@@ -31,14 +39,15 @@ def document():
                           biotin=p['biotin_dose_mg'], settle=p['treatment_settling_days'], reason=p['reason']))
     for an in cfg["design"]["analytes"]:
         a = analyte(an)
-        analytical = None
-        for method, value in a["cva"].items():
-            item = T("p4.doc.cva_item", method=method, pct=f"{100*value:g}")
-            analytical = item if analytical is None else T("p4.doc.enum", head=analytical, tail=item)
-        doc["steps"].append(T("p4.doc.analyte_cv", display=a['display'], cvi=f"{100*a['cvi']:g}", cva=analytical if analytical is not None else "",
-                              rcv=f"{100*rcv95(cv_total(an)):.2f}", unit=a['unit']))
-    doc["steps"] += [T("p4.doc.rule", exposure=row.get("exposure") or L(f"p4.rule_head.{key}"),
-                       rule=L(f"p4.rule.{key}"), source=row["source"])
+        pairs = list(combinations_with_replacement(a["cva"], 2))
+        rcv = {pair: f"{100 * rcv95(*(cv_total(an, m) for m in pair)):.2f}" for pair in pairs}
+        doc["steps"].append(T("p4.doc.analyte_cv", display=a["display"], cvi=f"{100*a['cvi']:g}", unit=a["unit"],
+                              cva=_enum([T("p4.doc.cva_item", method=m, pct=f"{100*v:g}") for m, v in a["cva"].items()]),
+                              rcv=_enum([T("p4.doc.rcv_item" if len(pairs) == 1 else "p4.doc.rcv_item_pair", pct=rcv[pair],
+                                           **({} if len(pairs) == 1 else dict(zip(("first", "second"), pair))))
+                                         for pair in pairs])))
+    doc["steps"] += [T("p4.doc.rule", exposure=row["exposure"], rule=L(f"p4.rule.{key}"), source=row["source"])
+                     if row.get("exposure") else T("p4.doc.rule_plain", rule=L(f"p4.rule.{key}"), source=row["source"])
                      for key, row in cfg["rules"].items()]
     doc["steps"] += [T("p4.doc.event_window", exposure=row['exposure'], lo=row['event_lead_days'][0],
                        hi=row['event_lead_days'][1]) for row in cfg["rules"].values() if row.get("event_lead_days")]

@@ -165,6 +165,9 @@ class ModelSpec(_Section):
     #: temperature (number or "unsupported:<why>") and Google thinking_budget
     #: (`transport.check_sampling`).
     sampling: dict | None = _f("answer")
+    #: Request fields of this provider that have no setting of their own, sent as they are,
+    #: e.g. {chat_template_kwargs: {enable_thinking: false}} (`transport.check_extra_body`).
+    extra_body: dict | None = _f("answer")
     stream: bool = _f("route", False)
     retries: int | None = _f("route")
     #: Explicit opt-in for a relay's Google OpenAI-compatible endpoint. Tool-call
@@ -185,6 +188,11 @@ class BackendSpec(_Section):
     no_proxy_host: str | None = _f("route")
     max_tokens_field: str | None = _f("route")
     quota_url: str | None = _f("route")
+    #: How the endpoint wants a request written (`src/haenv/runtime/wire_forms.py`).
+    api: Literal["chat", "responses"] | None = _f("route")
+    model_names: dict[str, str] | None = _f("route")
+    #: Send the `reasoning_content` of a turn with tool calls back with it (default: yes).
+    echo_reasoning: bool | None = _f("route")
 
 
 class EvalSection(_Section):
@@ -374,7 +382,7 @@ class Config(BaseModel):
     max_retries: int = _f("route", 2)
     transport: TransportSection = _f("execution", TransportSection())
     probe: ProbeSection = _f("execution", ProbeSection())
-    verbose: int = _f("execution", 1)
+    verbose: int = _f("execution", 0)
     synth: SynthSection = _f("generation", SynthSection())
     query: QuerySection = _f("answer", QuerySection())
     report: ReportSection = _f("report", ReportSection())

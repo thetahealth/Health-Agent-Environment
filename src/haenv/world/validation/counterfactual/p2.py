@@ -17,9 +17,8 @@ _ORDER = ("rr", "spo2", "sbp", "hr", "temp")
 
 @lru_cache(maxsize=1)
 def trace():
-    base = RuleTrace(clinical_rules._base_assess, label="p2.base_assess")
-    clinical = RuleTrace(clinical_rules._assess, label="p2.clinical_assess",
-                         replace_globals={"_base_assess": base.instrumented})
+    parts = {name: RuleTrace(getattr(R, name), label=f"p2.{name}").instrumented for name in ("applying", "decide")}
+    clinical = RuleTrace(clinical_rules._assess, label="p2.clinical_assess", replace_globals=parts)
     return RuleTrace(clinical_rules.assess, label="p2.assess", replace_globals={"_assess": clinical.instrumented})
 
 

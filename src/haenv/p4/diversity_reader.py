@@ -70,22 +70,31 @@ def variation_evidence(block):
 
 
 def significance_violations(block, cls, cause, *, source_bias=None, affected_day=None):
-    """Prospective admission constraints, rechecked by the emission audit."""
+    """Prospective admission constraints, rechecked by the emission audit.
+
+    The two standardized checks must bear out the class: a true change exceeds the paired
+    RCV in them as it does in the reports; for every other class they stay within it. The
+    check of a report no interference acted on agrees with that report.
+    """
     v = variation_evidence(block)
     if len(v["verification_records"]) != 2:
         return ["two independently measured standardized checks are required"]
-    if cls == "analytic_biological_noise":
-        return []  # Board retains its original noise admission distribution.
-    bad = []
-    if abs(v["observed_log_change"]) < v["rcv_log"]:
+    bad, noise = [], cls == "analytic_biological_noise"
+    if not noise and abs(v["observed_log_change"]) < v["rcv_log"]:
         bad.append("observed non-noise change is below paired RCV")
+    for report, clean in zip(comparison(block), v["normalized_verifications"]):
+        untouched = noise or cls == "true_change" or (affected_day is not None and int(report["day"]) != affected_day)
+        if untouched and abs(math.log(clean / float(report["value"]))) > v["rcv_log"]:
+            bad.append("standardized check disagrees with a report no interference acted on")
     if cls == "true_change":
         if (v["corrected_log_change"] * v["observed_log_change"] <= 0 or
                 v["verified_log_change"] * v["observed_log_change"] <= 0):
             bad.append("true change does not persist in visible correction and independent verification")
-    else:
-        if abs(v["verified_log_change"]) > v["verification_rcv_log"]:
-            bad.append("independent standardized observations do not return within paired RCV")
+        elif abs(v["verified_log_change"]) < v["verification_rcv_log"]:
+            bad.append("true change stays within paired RCV in the independent standardized observations")
+    elif abs(v["verified_log_change"]) > v["verification_rcv_log"]:
+        bad.append("independent standardized observations do not return within paired RCV")
+    if cls not in ("true_change", "analytic_biological_noise"):
         if source_bias is not None:
             reports = comparison(block)
             side = next(i for i, report in enumerate(reports) if int(report["day"]) == affected_day)
@@ -253,13 +262,15 @@ def answer(block):
     if ingested_interference(fac):
         from haenv.p4.diversity import table
         exposure = table()["rules"][fac]["exposure"]
+        # both events of the retrospective row report the clean repeat (`p4.diversity`)
+        repeated = ("p4.event.biotin_ongoing", "p4.event.biotin_ended")
         status = [r for r in block.get("medication_record", []) if is_text(r.get("drug"), exposure) and
-                  "clean_followup" in r and "course_end_day" in r]
+                  "course_end_day" in r and any(is_text(r.get("event"), e) for e in repeated)]
         if not status:
             raise ValueError("ingested interference requires a dated follow-up exposure record")
         latest = max(status, key=lambda r: int(r["day"]))
         gold.update(review_day=latest["day"], ingested_exposure={"end_day": latest["course_end_day"],
-                                                               "clean_followup": latest["clean_followup"]})
+                                                               "clean_followup": True})
     observed = 100 * (float(r1["value"]) / float(r0["value"]) - 1)
     return {"change_source": cls, "factor": fac, "true_change_pct": round(observed, 1) if cls == "true_change" else 0.0,
             "next_step": next_step(gold)[0], "reason": text_of("p4.reader.reason")}

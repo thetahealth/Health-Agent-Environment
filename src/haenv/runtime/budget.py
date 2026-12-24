@@ -164,7 +164,8 @@ def _summary(meta: dict, totals: list) -> dict:
     backends = meta.get("backend_totals", {})
     result["counted_backends"] = meta.get("counted_backends")
     result["by_backend"] = {b: {"committed_usd": str(v[0]), "settled_usd": str(v[1]),
-                                "in_flight_usd": str(v[6]), "counted": _included(b, meta.get("counted_backends"))}
+                                "unknown_capped_usd": str(v[3]), "in_flight_usd": str(v[6]),
+                                "counted": _included(b, meta.get("counted_backends"))}
                             for b, v in backends.items()}
     counted = _scope_totals(backends, meta.get("counted_backends")) if backends else totals
     result["counted_usd"] = str(counted[0])

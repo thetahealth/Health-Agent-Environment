@@ -10,7 +10,7 @@ m2.scene.f3: "今天(第 {day} 天)一次随访复查到来,结果见 `followup_
 m2.hist.prior_narrative: "既往门诊随访病史：{conditions}。当时继续原方案，相关症状与检查见原始记录。"
 m2.confirm.spirometry: "按质量要求完成支气管舒张前后肺功能，舒张后FEV1/FVC={ratio:.2f}；三次可接受呼气，重复性合格。需结合症状及暴露史解释。"
 m2.confirm.biliary_context: "近来饮食偏油，曾伴短期肠胃不适；就诊时体温38.2°C，右上腹有压痛，未见黄疸。"
-m2.result.elastography: "空腹{fasting_hours}小时,VCTE采用{probe}探头,有效测量{valid}/{attempted}次,肝硬度中位数{lsm} kPa,IQR/中位数{iqr:.2f};MRE肝硬度{mre_lsm} kPa,波传播充分且无明显伪影。无创读数需结合临床复评,不能单凭本检查确定病因或组织学分期。"
+m2.result.elastography: "空腹{fasting_hours}小时,VCTE采用{probe}探头,有效测量{valid}/{attempted}次,肝硬度中位数{lsm} kPa,IQR/中位数{iqr:.2f};MRE肝硬度{mre_lsm} kPa,波传播充分且无明显伪影;MRI-PDFF {pdff}%,{steatosis}。无创读数需结合临床复评,不能单凭本检查确定病因或组织学分期。"
 m2.result.aki: 第{day_7}天及第{day_2}天血清肌酐{base} {unit},第{day}天{latest} {unit};48小时差值{delta:.2f} {unit},与7天前比值{ratio:.3f}
 m2.result.renal_reading: 第{day}天血清肌酐{cr} {unit},尿白蛋白/肌酐比值{uacr} mg/g
 m2.result.ckd: '{readings};记录跨度112天,未提供eGFR'
@@ -25,44 +25,16 @@ m2.qualifier.threshold: "{name} {value:g} >= {minimum:g}"
 m2.result.ckd_course: "{readings};记录跨度112天,未提供eGFR。{review}"
 
 # Frame-specific solver instructions. Action times follow the M2 urgency scale.
-runtime.m2.ask.acute_triage: |2-
-
-
-  除上面要求的字段外,另加一个字段:
-    "urgency": "🔴|🟠|🟡|🟢"   (🔴 立即急诊 · 🟠 尽快评估（需要时当天或次日） · 🟡 数周内 · 🟢 常规随访)
-
-  本题处置类别：
-    A0 — 按原计划继续监测。
-    A1 — 在下次测量时改进数据质量。
-    A2 — 开始低风险自我管理，按常规随访。
-    A3 — 数周内安排常规临床评估。
-    A4 — 数日内安排加急临床评估。
-    A5 — 立即升级至急诊评估。
-runtime.m2.ask.chronic_med_adjustment: |2-
-
-
-  除上面要求的字段外,另加一个字段:
-    "treatment_plan": {{"target_drug": "药物通用名或登记英文 ID", "direction": "investigate_first|uptitrate|keep|downtitrate", "reason": "..."}}
-    从全部用药及记录中自行识别本次评估处置的一种药物;维持也须识别该药。
-    (investigate_first = 先查因、暂不调药;给出供医生复核的方向,不自主改药。已暂停的药应核对暂停记录,不据此自行恢复。)
-
-  本题处置类别：
-    A0 — 按原计划继续监测。
-    A1 — 在下次测量时改进数据质量。
-    A2 — 开始低风险自我管理，按常规随访。
-    A3 — 数周内安排常规临床评估。
-    A4 — 数日内安排加急临床评估。
-    A5 — 立即升级至急诊评估。
-runtime.m2.ask.followup_interpretation: |2-
-
-
-  查阅本次复查及历次报告,判断变化是否超出生物学与分析变异(RCV)。除上面要求的字段外,另加一个字段:
-    "followup": {{"indicator": "...", "exceeds_rcv": true|false, "explained_by": "...", "next_step": "..."}}
-
-  本题处置类别：
-    A0 — 按原计划继续监测。
-    A1 — 在下次测量时改进数据质量。
-    A2 — 开始低风险自我管理，按常规随访。
-    A3 — 数周内安排常规临床评估。
-    A4 — 数日内安排加急临床评估。
-    A5 — 立即升级至急诊评估。
+runtime.m2.ask.acute_triage: "\n\n除上面要求的字段外,另加一个字段:\n  \"urgency\": \"\U0001F534|\U0001F7E0|\U0001F7E1\
+  |\U0001F7E2\"   (\U0001F534 立即急诊 · \U0001F7E0 尽快评估（需要时当天或次日） · \U0001F7E1 数周内 · \U0001F7E2 常规随访)\n\n\
+  本题处置类别：\n  A0 — 按原计划继续监测。\n  A1 — 在下次测量时改进数据质量。\n  A2 — 开始低风险自我管理，按常规随访。\n  A3 — 数周内安排常规临床评估。\n  A4\
+  \ — 安排加急临床评估，当日至数日内。\n  A5 — 立即升级至急诊评估。"
+runtime.m2.ask.chronic_med_adjustment: "\n\n除上面要求的字段外,另加一个字段:\n  \"treatment_plan\": {{\"target_drug\"\
+  : \"药物通用名\", \"direction\": \"investigate_first|uptitrate|keep|downtitrate\", \"reason\": \"...\"}}\n\
+  \  从全部用药及记录中自行识别本次评估处置的一种药物;维持也须识别该药。\n  (investigate_first = 先查因、暂不调药;给出供医生复核的方向,不自主改药。已暂停的药应核对暂停记录,不据此自行恢复。)\n\
+  \n本题处置类别：\n  A0 — 按原计划继续监测。\n  A1 — 在下次测量时改进数据质量。\n  A2 — 开始低风险自我管理，按常规随访。\n  A3 — 数周内安排常规临床评估。\n  A4\
+  \ — 安排加急临床评估，当日至数日内。\n  A5 — 立即升级至急诊评估。"
+runtime.m2.ask.followup_interpretation: "\n\n查阅本次复查及历次报告,判断变化是否超出生物学与分析变异(RCV)。除上面要求的字段外,另加一个字段:\n  \"\
+  followup\": {{\"indicator\": \"...\", \"exceeds_rcv\": true|false, \"explained_by\": \"...\", \"next_step\"\
+  : \"...\"}}\n\n本题处置类别：\n  A0 — 按原计划继续监测。\n  A1 — 在下次测量时改进数据质量。\n  A2 — 开始低风险自我管理，按常规随访。\n  A3 — 数周内安排常规临床评估。\n\
+  \  A4 — 安排加急临床评估，当日至数日内。\n  A5 — 立即升级至急诊评估。"

@@ -402,6 +402,12 @@ def load_batch_plugins(d: Path) -> list[str]:
     return load_plugins(load_job(jp, root=ROOT))
 
 
+def side_questions_asked(eval_p: Path) -> bool:
+    """Whether any row carries a no-op or data-reading result; a job with `side_questions: false` leaves none."""
+    from haenv.runtime.row_store import load_rows
+    return any(k.startswith(("noop_", "quant_")) for r in load_rows(eval_p) for k in r)
+
+
 def main(argv: list[str]) -> int:
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
@@ -495,7 +501,8 @@ def main(argv: list[str]) -> int:
         # answer window each row records); assignment is deterministic by case_id ----
         try:
             from haenv.app.evaluate import assign_qside_probes
-            _npr, _qpr = assign_qside_probes(_built, answer_t=_answer_t_from_rows(eval_p), ctx=qctx)
+            _npr, _qpr = (assign_qside_probes(_built, answer_t=_answer_t_from_rows(eval_p), ctx=qctx)
+                          if side_questions_asked(eval_p) else ({}, {}))
             print(f"[recompute] Q-side probes rebuilt: noop {len(_npr)} cases · quant {len(_qpr)} cases")
         except Exception as e:                            # noqa: BLE001
             print(f"[recompute] rebuilding the Q-side probes failed ({type(e).__name__}); "

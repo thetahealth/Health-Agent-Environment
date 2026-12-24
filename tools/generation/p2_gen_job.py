@@ -238,8 +238,8 @@ def plan_items(by_tier: dict, cases: list[dict]) -> dict:
         for k, c in enumerate(sorted(cs, key=lambda c: u01("p2-turn", c["case_id"]))):
             cid = c["case_id"]
             s = strata[(k + off_s) % len(strata)]
-            if t in ("af_rvr", "rate_new"):
-                bb = False                   # fast AF at rest: no rate control on the list
+            if t in ("af_rvr", "rate_new", "rate_baseline"):
+                bb = False                   # no rate control beside fast AF at rest or a documented slow pulse
             elif sc in ("infection", "af"):
                 bb = s == "masked" or u01("p2-bb", cid) < BB_SHARE
             elif sc == "heart_failure":
@@ -394,7 +394,7 @@ def build(n: int, seed: str, refused=()) -> tuple[str, dict]:
     from haenv.p2.rules import table_sha16
     body = {"job_id": "p2-triage", "pack": PS.header(n, seed), "task_type": "joint_dx", "multiround": False,
             "include_baseline": False, "models": [], "sample_cases": 5, "report": "eval-p2-triage.md",
-            "gated": False, "probe_id": "p2.triage", "plugins": {"judges": ["haenv.p2"]},
+            "gated": False, "side_questions": False, "probe_id": "p2.triage", "plugins": {"judges": ["haenv.p2"]},
             "_provenance": {"generator": 'tools/generation/p2_gen_job.py', "source_job": 'benchmarks/inputs/ddx-workup.job.yaml',
                             "source_sha16": hashlib.sha256(SRC.read_bytes()).hexdigest()[:16],
                             "table_sha16": table_sha16(), "supply": st,

@@ -87,11 +87,10 @@ runtime.interaction.query.solver.protocol_text.1: '
   · 最多 {s0} 轮工具调用、合计 {s1} 次调用;一次调用最多返回 {s2} 个点或条目,超出时返回最近的部分并告诉你如何往前翻页。
 
   · 日期是病程日:今天是 T 日,负数是本记录第 0 天之前的历史。'
-runtime.interaction.query.solver._validate_stream.2: 流式响应只有推理没有作答(推理 {s0} 字符、作答 0 字符)
 runtime.protocol.review_interval: 本院复评间隔：该药加量（或开始用药）后约 {days} 天疗效才充分显现；加量（或开始用药）后 {early_days} 天内复查读数仍未达标，属疗效尚未显现，不据此判定加量无效。
 runtime.p2.triage_prompt: '你是"健康助手分诊"求解器。一位病人通过线上健康助手发来最近的可穿戴与家庭测量数据和一段话,问要不要去医院。
 
-  `prediction_context.triage_p2` 是今天(`today_day`)这位病人的全部分诊信息:
+  `prediction_context.triage_p2` 的今日分诊记录(`today_day`)使用以下字段:
 
   `message` 病人的原话;`intake_checklist` 已完成的问诊筛查,`urgent_symptoms` 只列阳性症状,
 

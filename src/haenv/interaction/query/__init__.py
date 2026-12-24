@@ -123,6 +123,9 @@ def _armed_row(o_row, gated: bool):
 
 def build_solvers_for(base, job, cfg):
     """Select the declared run geometry around the ordinary solver factory."""
+    if getattr(job, "answers", None):
+        from haenv.interaction.recorded import RecordedSolver
+        return [(job.answered_by, lambda: RecordedSolver(job.answered_by, job.answers))]
     if not _INSTALLED or not job_packs(job):
         return base(job, cfg)
     from haenv.interaction.query import stubs as _stubs

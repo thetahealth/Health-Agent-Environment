@@ -56,9 +56,10 @@ def _rank_of(out, names) -> dict:
 
 
 def _names(vp) -> list[str]:
-    """Gold diagnosis and aliases, plus the judging-side synonyms (`tracks.judging_names`)."""
+    """Gold diagnosis, aliases and the names right for this patient (`ddx.accepted_names`), plus the
+    judging-side synonyms (`tracks.judging_names`)."""
     from haenv.scoring.tracks import judging_names
     return judging_names([str(_gold(vp, "diagnosis") or "")]
-                         + [str(a) for a in (_gold(vp, "aliases") or [])])
+                         + [str(a) for a in (*(_gold(vp, "aliases") or ()), *(_ddx(vp).get("accepted_names") or ()))])
 
 

@@ -55,6 +55,15 @@ def _source(cite, url="", policy=None):
              policy=policy if policy is not None else L("protocol.source.provisional"))
 
 
+def _band(lo, hi, points):
+    """One NEWS2 band; the triage table writes an open end as -999 or 999."""
+    if lo <= -999:
+        return T("protocol.news2.band_to", hi=hi, pts=points)
+    if hi >= 999:
+        return T("protocol.news2.band_from", lo=lo, pts=points)
+    return T("protocol.news2.band", lo=lo, hi=hi, pts=points)
+
+
 def _clauses(text):
     # Split presentation only: joining recovers the exact existing policy.
     import re
@@ -117,8 +126,7 @@ def catalog() -> list[dict]:
             exceptions.append(triage["acceptance"]["single_level2"]["printed"])
         if meta.get("scoring"):
             bands = [T("protocol.news2.bands", label=L(f"protocol.news2.field.{k}"),
-                       bands=J("semicolon", [T("protocol.news2.band", lo=lo, hi=hi, pts=pts)
-                                             for lo, hi, pts in triage["news2"][k]]))
+                       bands=J("semicolon", [_band(*b) for b in triage["news2"][k]]))
                      for k in ("rr", "spo2", "sbp", "hr", "temp")]
             bands.append(T("protocol.news2.confusion", points=triage['news2']['new_confusion_points']))
             steps.append(T("protocol.news2.sum", bands=J("lines", bands)))

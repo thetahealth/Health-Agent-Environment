@@ -6,6 +6,10 @@ import copy
 from haenv.world.generation.rng import unit
 from haenv.world.truth import plan_of
 from haenv.world.truth.registry import effects
+from haenv_kernel.latent import event_weight_shift
+
+#: Genuine reports at most this many days apart describe one course of an illness.
+COURSE_GAP_DAYS = 2
 
 
 def _schedule(raw):
@@ -17,41 +21,116 @@ def _schedule(raw):
             if e.get("source_type") == "patient_reported_symptom"]
 
 
-def _episodes(schedule, topics, *, genuine=False):
-    # A report without an explicit endpoint describes its own day. Never invent a window.
-    return sorted({(int(e["day"]), int(e.get("end_day", e["day"])))
-                   for e in schedule if e.get("topic") in topics
+def _episodes(schedule, topics, *, genuine=False, question_day=None):
+    """First and last day of every episode reported under `topics`.
+
+    A benign report describes its own day. A genuine one belongs to the patient's present illness,
+    which lasts to the last genuine report of the same course and, when that course reaches the
+    question day, is still there on it. An explicit `end_day` always holds.
+    """
+    days = sorted({int(e["day"]) for e in schedule if e.get("kind") == "real_symptom"}
+                  | ({int(question_day)} if question_day is not None else set()))
+
+    def last_day(e):
+        last = int(e.get("end_day", e["day"]))
+        if "end_day" not in e and e.get("kind") == "real_symptom":
+            for day in days:
+                if last < day <= last + COURSE_GAP_DAYS:
+                    last = day
+        return last
+
+    return sorted({(int(e["day"]), last_day(e)) for e in schedule if e.get("topic") in topics
                    and (not genuine or e.get("kind") == "real_symptom")})
+
+
+def _question_day(raw):
+    return (getattr(raw, "prediction_context", None) or {}).get("prediction_time_T")
+
+
+def _source_texts(raw):
+    """Evidence id -> the canonical source phrase of a complaint, never the rendered language."""
+    from haenv.i18n.identity import source
+    return {e.get("evidence_id"): source(e.get("symptom", "")) for e in getattr(raw, "evidence_ledger", ()) or ()}
 
 
 def fever_days(raw, schedule=None):
     """The symptom schedule's fever days, including the registered URI fever topic."""
-    from haenv.i18n.identity import source
-    texts = {e.get("evidence_id"): source(e.get("symptom", ""))
-             for e in getattr(raw, "evidence_ledger", ()) or ()}
+    texts = _source_texts(raw)
     schedule = _schedule(raw) if schedule is None else schedule
-    # URI is shared by febrile and cough-only complaints. Read the canonical source phrase,
-    # never the rendered language, and do not turn a cough-only episode into fever.
+    # URI is shared by febrile and cough-only complaints: a cough-only episode is no fever.
     rows = [e for e in schedule if e.get("topic") == "low_grade_fever"
             or e.get("topic") == "acute_uri" and any(
                 w in str(texts.get(e.get("evidence_id"), e.get("symptom", "")))
                 for w in ("发热", "低热", "发烧", "低烧", "高烧"))]
-    return _episodes(rows, {"low_grade_fever", "acute_uri"})
+    others = [e for e in schedule if e not in rows]
+    return _episodes(rows + [{**e, "topic": None} for e in others], {"low_grade_fever", "acute_uri"},
+                     question_day=_question_day(raw))
+
+
+def _components(raw):
+    from haenv.m2.core import components
+    return components(((getattr(raw, "adjudication", None) or {}).get("ddx") or {}).get("spec_id", ""))
 
 
 def hf_episodes(raw, schedule=None):
     """Dyspnoea/oedema episodes only in a case with heart failure."""
-    from haenv.m2.core import components
     lp = getattr(raw, "latent_premise", None) or {}
     pb = lp.get("patient_basics") or {}
-    sid = ((getattr(raw, "adjudication", None) or {}).get("ddx") or {}).get("spec_id", "")
     known = set((getattr(raw, "user_profile", None) or {}).get("known_conditions") or ())
     known.update(pb.get("comorbidities") or ())
     known.add(pb.get("disease"))
-    if "HD-UNI-07" not in components(sid) and "heart_failure" not in known:
+    if "HD-UNI-07" not in _components(raw) and "heart_failure" not in known:
         return []
     return _episodes(_schedule(raw) if schedule is None else schedule,
-                     {"exertional_limitation", "nocturnal_awakening"}, genuine=True)
+                     {"exertional_limitation", "nocturnal_awakening"}, genuine=True, question_day=_question_day(raw))
+
+
+def _applied(name):
+    """The weight row of a registered event, `{}` when the event or the row is switched off."""
+    row = (effects().get("events") or {}).get(name) or {}
+    weight = row.get("weight") or {}
+    return weight if weight and row.get("applied", True) and weight.get("applied", True) else {}
+
+
+def _draw(cid, name, bounds, day):
+    lo, hi = bounds
+    return lo + (hi - lo) * unit(str(cid), f"truth-{name}-weight", day)
+
+
+def weight_courses(raw, schedule=None):
+    """The weight an illness takes away and the change the patient reports, up to the question day.
+
+    A course is a line through its `points` ([day, kilograms against the course without it]),
+    flat before the first and after the last. The first day of the record keeps its weight.
+    """
+    T = _question_day(raw)
+    schedule = _schedule(raw) if schedule is None else schedule
+    genuine = [e for e in schedule if e.get("kind") == "real_symptom" and T is not None and int(e["day"]) <= T]
+    if weight_protected(raw) or not genuine:
+        return []
+    out = []
+    row = _applied("dehydration")
+    readings = [q["value"] for q in (raw.longitudinal_data or {}).get("weight") or () if q["ts"] <= T]
+    if row and readings and "HD-UNI-09" in _components(raw):
+        first = max(min(int(e["day"]) for e in genuine) - 1, T - row["within_days"])
+        lost = readings[-1] * _draw(raw.case_id, "dehydration", row["loss_fraction_range"], first)
+        out.append({"event": "dehydration", "points": [[first, 0.0], [T, -lost]], "source": row["source"]})
+    row = _applied("reported_weight_change")
+    if row:
+        from haenv.world.observations.events_text import reported_weight
+        texts, courses = _source_texts(raw), []
+        for e in genuine:
+            change = reported_weight(texts.get(e.get("evidence_id"), e.get("symptom", "")))
+            if change is None:
+                continue
+            # A named amount is complete when it is reported; "I have been gaining weight" goes on.
+            end, kg, source = ((T, _draw(raw.case_id, "gain", row["gain_kg_range"], int(e["day"])), row["source"])
+                               if change == "gain" else (int(e["day"]), float(change), "SYMPTOM_TEXT"))
+            start = max(0, end - row["span_days"])
+            courses.append({"event": "reported_weight_change", "source": source,
+                            "points": [[start, 0.0], [end, kg * (end - start) / row["span_days"]]]})
+        out += sorted(courses, key=lambda c: -abs(c["points"][-1][1]))[:1]      # several reports, one change
+    return out
 
 
 def weight_protected(raw):
@@ -67,11 +146,11 @@ def weight_protected(raw):
     return not diagnosis or signal in FORBIDDEN
 
 
-def make_plan(cid, *, baseline_temp, fever=(), hf=(), medication=None, protect_weight=False):
+def make_plan(cid, *, baseline_temp, fever=(), hf=(), courses=(), medication=None, protect_weight=False):
     """Snapshot the registered parameters and medication timeline, without reading a switch."""
     doc = effects()
     events = doc.get("events") or {}
-    out = {"baseline_temp": baseline_temp, "fever": [], "hf": [], "drug_vitals": [],
+    out = {"baseline_temp": baseline_temp, "fever": [], "hf": [], "weight_courses": list(courses), "drug_vitals": [],
            "fever_effect": copy.deepcopy(events.get("fever") or {})}
     row = events.get("fever") or {}
     if row.get("body_temp") and row.get("applied", True) and row["body_temp"].get("applied", True):
@@ -105,7 +184,7 @@ def prepare(raw, schedule, *, baseline_temp):
     plan = lp.setdefault("truth", {"version": 1, "observables": {}, "constraints": {}})
     event_plan = make_plan(raw.case_id, baseline_temp=baseline_temp,
                           fever=fever_days(raw, schedule), hf=hf_episodes(raw, schedule),
-                          medication=lp.get("world_medication"), protect_weight=weight_protected(raw))
+                          courses=weight_courses(raw, schedule), medication=lp.get("world_medication"), protect_weight=weight_protected(raw))
     plan["events"] = event_plan
     # The p2 renderer receives this existing plan object, rather than the raw case. Keep its
     # event reference here as well so it can use the same saved parameters without a global cache.
@@ -155,11 +234,7 @@ def increment(plan, sig, day):
         delta = e["body_temp"]["level_c"] - plan["baseline_temp"]
         hr = e.get("resting_hr") or {}
         return delta if sig == "body_temp" else delta * hr.get("per_degree_c", 0) if hr.get("applied", True) else 0.0
-    if sig == "weight":
-        # Multiple complaints from one HF course must not multiply the fluid gain.
-        return max((e["gain_kg"] * min(1.0, max(0.0, (day - e["start"] + e["onset_days_before_episode"])
-                    / e["onset_days_before_episode"])) for e in plan["hf"] if day <= e["end"]), default=0.0)
-    return 0.0
+    return event_weight_shift(plan, day) if sig == "weight" else 0.0
 
 
 def drug_vitals(plan, sig, day):

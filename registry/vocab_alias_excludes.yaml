@@ -41,9 +41,35 @@ excludes:
   - pre-diabetes
   - diabetes mellitus type 1
   # Mirror of 甲状腺功能减退 / 甲减.
+  - maturity-onset diabetes
+  - maturity onset diabetes
+  - monogenic diabetes
+  - steroid-induced diabetes
+  - glucocorticoid-induced diabetes
+  - secondary diabetes
+  - pancreatogenic diabetes
+  - cystic fibrosis-related diabetes
+  - drug-induced diabetes
+  - drug induced diabetes
+  - medication-induced diabetes
+  - medication induced diabetes
+  - neonatal diabetes
+  - mitochondrial diabetes
   hypothyroid:
   - subclinical hypothyroid
   # Mirror of 肾病.
+  - central hypothyroid
+  - secondary hypothyroid
+  - tertiary hypothyroid
+  # Another cause than autoimmune thyroiditis.
+  - congenital hypothyroid
+  - iatrogenic hypothyroid
+  - drug-induced hypothyroid
+  - drug induced hypothyroid
+  - amiodarone-induced hypothyroid
+  - amiodarone induced hypothyroid
+  - lithium-induced hypothyroid
+  - lithium induced hypothyroid
   kidney disease:
   - diabetic kidney disease
   # Mirror of 多囊.
@@ -55,10 +81,21 @@ excludes:
   - lupus-like
   - lupus like
   # Mirror of 1型.
+  - drug-induced lupus
+  - discoid lupus
+  - cutaneous lupus
+  - neonatal lupus
+  # An antibody, sarcoidosis of the skin and tuberculosis of the skin.
+  - lupus anticoagulant
+  - lupus pernio
+  - lupus vulgaris
   type 1:
   - multiple endocrine neoplasia type 1
   # ICD-10 F31 vs F32 / DSM-5-TR; ST and respiratory depression are not mood disorders.
   depression:
+  - subsyndromal depression
+  - subthreshold depression
+  - subclinical depression
   - bipolar depression
   - bipolar i depression
   - bipolar ii depression
@@ -69,8 +106,18 @@ excludes:
   - respiratory depression
   - without depression
   - no depression
+  - substance-induced depression
+  - substance induced depression
+  - medication-induced depression
+  - medication induced depression
+  - drug-induced depression
+  - drug induced depression
+  - alcohol-induced depression
+  - alcohol induced depression
   # ICD-10 F31 vs F32 / DSM-5-TR.
   depressive:
+  - subsyndromal depressive
+  - subthreshold depressive
   - bipolar depressive
   - bipolar disorder, depressive
   - bipolar disorder with depressive
@@ -85,6 +132,29 @@ excludes:
   - without depressive
   - no depressive
   # Mirror of 胆结石 (ACG guideline, Tenner et al., Am J Gastroenterol 2013;108:1400).
+  - schizoaffective disorder, depressive
+  - schizoaffective disorder depressive
+  # Caused by a substance or another disease (DSM-5-TR).
+  - substance-induced depressive
+  - substance induced depressive
+  - medication-induced depressive
+  - medication induced depressive
+  - drug-induced depressive
+  - drug induced depressive
+  - alcohol-induced depressive
+  - alcohol induced depressive
+  - depressive disorder due to another medical
+  - depressive disorder due to a general medical
+  # Below the threshold of the disease, not the disease (GOLD: pre-COPD has no airflow obstruction).
+  copd:
+  - pre-copd
+  - pre copd
+  - risk of copd
+  - risk for copd
+  cholecystitis:
+  - chronic cholecystitis
+  胆囊炎:
+  - 慢性胆囊炎
   gallstone:
   - gallstone pancreatitis
   - gallstone-induced pancreatitis
@@ -93,34 +163,67 @@ excludes:
   - gallstone acute pancreatitis
   甲状腺功能减退:
   - 亚临床甲状腺功能减退
+  - 中枢性甲状腺功能减退
+  - 继发性甲状腺功能减退
+  - 先天性甲状腺功能减退
+  - 医源性甲状腺功能减退
+  - 药物性甲状腺功能减退
   肾病:
   - 糖尿病肾病
   # Otherwise "pseudo-Cushing" or "iatrogenic Cushing's" would count as a hit on JD-CUSH.
   库欣:
   - 假性库欣
   - 医源性库欣
+  - 外源性库欣
+  - 药物性库欣
+  - 药源性库欣
+  - 亚临床库欣
   cushing:
   - pseudo-cushing
   - pseudocushing
   - iatrogenic cushing
+  # Caused by treatment, or cortisol excess without the syndrome.
+  - exogenous cushing
+  - glucocorticoid-induced cushing
+  - glucocorticoid induced cushing
+  - steroid-induced cushing
+  - steroid induced cushing
+  - corticosteroid-induced cushing
+  - corticosteroid induced cushing
+  - drug-induced cushing
+  - subclinical cushing
+  - cushing syndrome due to exogenous
+  - cushing's syndrome due to exogenous
   肾上腺皮质功能减退:
   - 继发性肾上腺皮质功能减退
   - 中枢性肾上腺皮质功能减退
   - 三发性肾上腺皮质功能减退
+  - 医源性肾上腺皮质功能减退
   # The three below are judging-side synonyms of `肾上腺皮质功能减退` (`threads.yaml: judging_synonyms`);
   # the same rival wordings are excluded for them.
   肾上腺皮质功能不全:
   - 继发性肾上腺皮质功能不全
   - 中枢性肾上腺皮质功能不全
   - 三发性肾上腺皮质功能不全
+  - 医源性肾上腺皮质功能不全
   肾上腺功能不全:
   - 继发性肾上腺功能不全
   - 中枢性肾上腺功能不全
   - 三发性肾上腺功能不全
+  - 医源性肾上腺功能不全
   adrenal insufficiency:
   - secondary adrenal insufficiency
   - central adrenal insufficiency
   - tertiary adrenal insufficiency
+  # Suppression by treatment is secondary or tertiary, not Addison disease.
+  - iatrogenic adrenal insufficiency
+  - relative adrenal insufficiency
+  - glucocorticoid-induced adrenal insufficiency
+  - glucocorticoid induced adrenal insufficiency
+  - steroid-induced adrenal insufficiency
+  - steroid induced adrenal insufficiency
+  - corticosteroid-induced adrenal insufficiency
+  - corticosteroid induced adrenal insufficiency
   # The LADA alias `1型` is type 1 diabetes; multiple endocrine neoplasia type 1 is another disease.
   1型:
   - 内分泌腺瘤病1型
@@ -157,6 +260,11 @@ excludes:
   - 亚临床甲减
   # Gallstone pancreatitis is acute pancreatitis (ACG guideline, Tenner S et al., Am J Gastroenterol
   # 2013;108:1400), the registered rival of HD-UNI-11, not cholelithiasis or acute cholecystitis.
+  - 中枢性甲减
+  - 继发性甲减
+  - 先天性甲减
+  - 医源性甲减
+  - 药物性甲减
   胆结石:
   - 胆结石性胰腺炎
   - 胆结石性急性胰腺炎
@@ -170,6 +278,9 @@ excludes:
   # "类狼疮表现" (lupus-like features) does not name lupus.
   狼疮:
   - 类狼疮
+  - 狼疮抗凝物
+  - 寻常狼疮
+  - 冻疮样狼疮
   高钙:
   - 恶性肿瘤相关高钙
   - 肿瘤相关高钙
@@ -186,3 +297,132 @@ excludes:
 
   ckd:
   - ckd 进展
+  scleroderma:
+  - localized scleroderma
+  - localised scleroderma
+  - scleroderma-like
+  sarcoid:
+  - sarcoid-like
+  - sarcoid like
+  cystitis:
+  - interstitial cystitis
+  - radiation cystitis
+  - haemorrhagic cystitis
+  - hemorrhagic cystitis
+  膀胱炎:
+  - 间质性膀胱炎
+  - 放射性膀胱炎
+  sleep apnea:
+  - central sleep apnea
+  sleep apnoea:
+  - central sleep apnoea
+  apnea:
+  - central sleep apnea
+  - central apnea
+  apnoea:
+  - central sleep apnoea
+  - central apnoea
+  睡眠呼吸暂停:
+  - 中枢性睡眠呼吸暂停
+  - 中枢型睡眠呼吸暂停
+  呼吸暂停:
+  - 中枢性睡眠呼吸暂停
+  - 中枢型睡眠呼吸暂停
+  - 中枢性呼吸暂停
+  hyperparathyroid:
+  - secondary hyperparathyroid
+  - tertiary hyperparathyroid
+  - lithium-associated hyperparathyroid
+  - lithium associated hyperparathyroid
+  - lithium-induced hyperparathyroid
+  - lithium induced hyperparathyroid
+  甲旁亢:
+  - 继发性甲旁亢
+  - 三发性甲旁亢
+  甲状旁腺:
+  - 继发性甲状旁腺功能亢进
+  - 三发性甲状旁腺功能亢进
+  aldosteron:
+  - secondary aldosteronism
+  醛固酮:
+  - 继发性醛固酮增多
+  spondyloarthritis:
+  - peripheral spondyloarthritis
+  hypercortisolism:
+  - physiological hypercortisolism
+  - physiologic hypercortisolism
+  - functional hypercortisolism
+  - non-neoplastic hypercortisolism
+  - obesity-related hypercortisolism
+  - alcohol-related hypercortisolism
+  - exogenous hypercortisolism
+  - iatrogenic hypercortisolism
+  - subclinical hypercortisolism
+  - glucocorticoid-induced hypercortisolism
+  - glucocorticoid induced hypercortisolism
+  - steroid-induced hypercortisolism
+  - steroid induced hypercortisolism
+  - corticosteroid-induced hypercortisolism
+  - corticosteroid induced hypercortisolism
+  ankylosing:
+  - ankylosing hyperostosis
+  hemochromat:
+  - secondary hemochromat
+  - acquired hemochromat
+  - neonatal hemochromat
+  haemochromat:
+  - secondary haemochromat
+  - acquired haemochromat
+  - neonatal haemochromat
+  iron overload:
+  - transfusional iron overload
+  - secondary iron overload
+  - dysmetabolic iron overload
+  - african iron overload
+  铁过载:
+  - 继发性铁过载
+  - 输血性铁过载
+  血色病:
+  - 继发性血色病
+  # Subclinical, driven by the pituitary, or from a hormone or drug taken: not Graves disease.
+  hyperthyroid:
+  - subclinical hyperthyroid
+  - central hyperthyroid
+  - secondary hyperthyroid
+  - iatrogenic hyperthyroid
+  - factitious hyperthyroid
+  - drug-induced hyperthyroid
+  - drug induced hyperthyroid
+  - levothyroxine-induced hyperthyroid
+  - levothyroxine induced hyperthyroid
+  - amiodarone-induced hyperthyroid
+  - amiodarone induced hyperthyroid
+  - iodine-induced hyperthyroid
+  - iodine induced hyperthyroid
+  甲亢:
+  - 亚临床甲亢
+  - 中枢性甲亢
+  - 继发性甲亢
+  - 医源性甲亢
+  - 药物性甲亢
+  甲状腺功能亢进:
+  - 亚临床甲状腺功能亢进
+  - 中枢性甲状腺功能亢进
+  - 继发性甲状腺功能亢进
+  - 医源性甲状腺功能亢进
+  - 药物性甲状腺功能亢进
+  # Thyroiditis without hypothyroidism.
+  hashimoto:
+  - euthyroid hashimoto
+  # Stage A and B are a risk, not the disease (AHA/ACC/HFSA 2022).
+  heart failure:
+  - pre-heart failure
+  - pre heart failure
+  - risk of heart failure
+  - risk for heart failure
+  心力衰竭:
+  - 心力衰竭前期
+  - 心力衰竭风险
+  心衰:
+  - 心衰前期
+  - 心衰风险

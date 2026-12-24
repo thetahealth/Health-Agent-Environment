@@ -1,6 +1,6 @@
 # Inspect AI Adapter for HAEnv Cross-Jurisdictional Criteria
 
-This example exposes HAEnv's verified cross-jurisdictional clinical criteria (`v1.7.0`) as a
+This example exposes the verified cross-jurisdictional clinical criteria of HAEnv (roster `v74`) as a
 standard [UK AISI Inspect AI](https://inspect.aisi.org.uk/) `Task`.
 
 ## Quick start

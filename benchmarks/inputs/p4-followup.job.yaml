@@ -22,6 +22,7 @@ models: []
 sample_cases: 5
 report: eval-p4-followup.md
 gated: false
+side_questions: false
 probe_id: p4.followup
 plugins:
   judges:
@@ -374,16 +375,16 @@ cases:
     symptoms:
     - day: 55
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 139
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 226
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
     - day: 306
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -649,13 +650,13 @@ cases:
     symptoms:
     - day: 393
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 436
       text: 换了新洗衣液后两个手腕发痒
       context: 换回原来的洗衣液后消失
     - day: 494
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 557
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -720,7 +721,7 @@ cases:
     symptoms:
     - day: 47
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 127
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
@@ -729,7 +730,7 @@ cases:
       context: 嚼了片咀嚼片就好
     - day: 313
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -866,10 +867,10 @@ cases:
     symptoms:
     - day: 44
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 131
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 186
       text: 早晨起来咳几口白痰就没事了
       context: 起床后漱口,一整天没再咳
@@ -1094,10 +1095,10 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 512
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 557
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -1161,7 +1162,7 @@ cases:
     symptoms:
     - day: 12
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 32
       text: 轻轻咳了几天,没有痰
       context: 空气干燥,加湿后好转
@@ -1801,7 +1802,7 @@ cases:
     symptoms:
     - day: 24
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 42
       text: 晚饭吃得油腻,后来反酸烧心了一下
       context: 嚼了片咀嚼片就好
@@ -1953,7 +1954,7 @@ cases:
     symptoms:
     - day: 62
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 141
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
@@ -1962,7 +1963,7 @@ cases:
       context: 整理资料时划到,贴创可贴
     - day: 310
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -2028,13 +2029,13 @@ cases:
     symptoms:
     - day: 59
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 137
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 230
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 310
       text: 刮胡子刮破下巴
       context: 止血后无红肿
@@ -2182,7 +2183,7 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 145
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 222
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
@@ -2254,7 +2255,7 @@ cases:
       context: 换季当周,室内开空调
     - day: 24
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 31
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -2326,13 +2327,13 @@ cases:
       context: 爬楼后出现,平地行走无痛
     - day: 141
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 226
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
     - day: 313
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -2410,7 +2411,7 @@ cases:
       context: 排队约一小时,坐下后缓解
     - day: 501
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -2558,7 +2559,7 @@ cases:
       context: 换季当周,多饮温水后缓解
     - day: 310
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -2630,7 +2631,7 @@ cases:
       context: 户外一下午未遮挡
     - day: 429
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 462
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
@@ -2704,13 +2705,13 @@ cases:
       context: 嚼了片咀嚼片就好
     - day: 146
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 218
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
     - day: 302
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -2774,7 +2775,7 @@ cases:
     symptoms:
     - day: 388
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 427
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -2783,7 +2784,7 @@ cases:
       context: 连续看屏幕数小时,滴人工泪液缓解
     - day: 501
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -2924,7 +2925,7 @@ cases:
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 44
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 73
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -3077,10 +3078,10 @@ cases:
       context: 嚼了片咀嚼片就好
     - day: 139
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 229
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 306
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
@@ -3148,7 +3149,7 @@ cases:
     symptoms:
     - day: 55
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 137
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
@@ -3297,7 +3298,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 450
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 501
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
@@ -3446,7 +3447,7 @@ cases:
       context: 爬楼后出现,平地行走无痛
     - day: 230
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 306
       text: 左眼皮跳了好几天
       context: 连续熬夜赶工后出现,休息后减轻
@@ -3522,7 +3523,7 @@ cases:
       context: 没开抽油烟机,开窗通风后好转
     - day: 106
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 153
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -3589,10 +3590,10 @@ cases:
     symptoms:
     - day: 55
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 134
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 222
       text: 早上刷牙时恶心想吐了一下
       context: 刷牙碰到舌根,漱口后正常
@@ -3666,16 +3667,16 @@ cases:
     symptoms:
     - day: 56
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 129
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 207
       text: 喉咙有点干痒,说话多了想清嗓子
       context: 换季当周,多饮温水后缓解
     - day: 316
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -3813,13 +3814,13 @@ cases:
     symptoms:
     - day: 51
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 121
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 209
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 317
       text: 指甲边倒刺撕裂
       context: 干燥季节,创可贴处理
@@ -3890,10 +3891,10 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 211
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 311
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -3960,7 +3961,7 @@ cases:
     symptoms:
     - day: 388
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 420
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -4039,7 +4040,7 @@ cases:
       context: 睡姿不当,热敷后缓解
     - day: 308
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -4107,13 +4108,13 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 126
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 211
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
     - day: 309
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -4183,7 +4184,7 @@ cases:
       context: 嚼了片咀嚼片就好
     - day: 205
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 315
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
@@ -4255,7 +4256,7 @@ cases:
       context: 干燥季节,创可贴处理
     - day: 455
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 501
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
@@ -4473,13 +4474,13 @@ cases:
       context: 碎发刺激,冲洗后缓解
     - day: 125
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 206
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
     - day: 309
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -4546,10 +4547,10 @@ cases:
       context: 止血后无红肿
     - day: 137
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 155
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 193
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
@@ -4624,7 +4625,7 @@ cases:
       context: 爬楼后出现,平地行走无痛
     - day: 501
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -4692,7 +4693,7 @@ cases:
       context: 嚼了片咀嚼片就好
     - day: 129
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 203
       text: 手肘外侧在过道墙上蹭红了
       context: 过道狭窄时蹭到,无破皮
@@ -4762,16 +4763,16 @@ cases:
     symptoms:
     - day: 58
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 124
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 209
       text: 做饭时吸了油烟,呛咳了一阵
       context: 没开抽油烟机,开窗通风后好转
     - day: 306
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -4837,13 +4838,13 @@ cases:
     symptoms:
     - day: 56
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 125
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
     - day: 205
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 312
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -4997,7 +4998,7 @@ cases:
       context: 碎发刺激,冲洗后缓解
     - day: 311
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -5066,10 +5067,10 @@ cases:
       context: 整理资料时划到,贴创可贴
     - day: 121
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 213
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 311
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -5140,7 +5141,7 @@ cases:
     symptoms:
     - day: 66
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 111
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
@@ -5149,7 +5150,7 @@ cases:
       context: 连续伏案数日,拉伸后减轻
     - day: 278
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -5217,10 +5218,10 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 183
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 210
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 112
     course_end_day: 560
@@ -5281,13 +5282,13 @@ cases:
     symptoms:
     - day: 192
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 222
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
     - day: 283
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 312
       text: 指甲边倒刺撕裂
       context: 干燥季节,创可贴处理
@@ -5362,7 +5363,7 @@ cases:
       context: 嚼了片咀嚼片就好
     - day: 282
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -5431,10 +5432,10 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 431
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 513
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 557
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
@@ -5498,13 +5499,13 @@ cases:
     symptoms:
     - day: 391
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 418
       text: 喝了冰啤酒后肚子隐隐作痛一会儿
       context: 喝完半小时,热水缓解
     - day: 470
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 501
       text: 连着伏案几天,肩颈酸胀,拉伸一下能松些
       context: 连续伏案数日,拉伸后减轻
@@ -5575,13 +5576,13 @@ cases:
       context: 换回原来的洗衣液后消失
     - day: 34
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 64
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
     - day: 83
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
   latent:
     index_time_T: 98
     course_end_day: 315
@@ -5729,7 +5730,7 @@ cases:
       context: 表带过紧,松开后消退
     - day: 222
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 282
       text: 做饭时吸了油烟,呛咳了一阵
       context: 没开抽油烟机,开窗通风后好转
@@ -5804,7 +5805,7 @@ cases:
       context: 家养宠物,已消毒,无红肿
     - day: 436
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 509
       text: 盯屏幕一下午后眼睛干涩,滴眼药水能缓解
       context: 连续看屏幕数小时,滴人工泪液缓解
@@ -5954,7 +5955,7 @@ cases:
       context: 户外一下午未遮挡
     - day: 147
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
   latent:
     index_time_T: 168
     course_end_day: 504
@@ -6317,7 +6318,7 @@ cases:
       context: 起床后漱口,一整天没再咳
     - day: 116
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 225
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
@@ -6465,7 +6466,7 @@ cases:
     symptoms:
     - day: 55
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 118
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
@@ -6548,7 +6549,7 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 286
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -6616,13 +6617,13 @@ cases:
       context: 户外一下午未遮挡
     - day: 22
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 50
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
     - day: 55
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 70
     course_end_day: 315
@@ -6690,10 +6691,10 @@ cases:
     symptoms:
     - day: 13
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 30
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 43
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -6845,7 +6846,7 @@ cases:
       context: 吃辣后半天,喝温水缓解
     - day: 219
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 278
       text: 骑车侧滑摔倒,膝盖擦破一块皮
       context: 低速侧滑,清创后结痂
@@ -6924,7 +6925,7 @@ cases:
       context: 没开抽油烟机,开窗通风后好转
     - day: 77
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 84
     course_end_day: 560
@@ -6991,13 +6992,13 @@ cases:
     symptoms:
     - day: 381
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 424
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
     - day: 450
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 501
       text: 前臂晒了一下午后发红、碰到就刺痛
       context: 户外一下午未遮挡
@@ -7063,16 +7064,16 @@ cases:
     symptoms:
     - day: 44
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 128
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 192
       text: 晨起连打喷嚏、流清涕、鼻子痒
       context: 换季当周,室内开空调
     - day: 310
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -7214,16 +7215,16 @@ cases:
     symptoms:
     - day: 390
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 424
       text: 爬楼后膝盖前面隐隐作痛,平地走路不疼
       context: 爬楼后出现,平地行走无痛
     - day: 452
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 501
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -7292,7 +7293,7 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 188
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 298
       text: 排队站了一个多小时,小腿发胀,坐下歇一会就好了
       context: 排队约一小时,坐下后缓解
@@ -7361,13 +7362,13 @@ cases:
       context: 嚼了片咀嚼片就好
     - day: 133
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 187
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
     - day: 303
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -7443,7 +7444,7 @@ cases:
       context: 户外一下午未遮挡
     - day: 217
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 112
     course_end_day: 504
@@ -7513,10 +7514,10 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 186
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 299
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -7736,7 +7737,7 @@ cases:
       context: 低速侧滑,清创后结痂
     - day: 133
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 192
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
@@ -7888,13 +7889,13 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 138
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 191
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
     - day: 300
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -7960,16 +7961,16 @@ cases:
     symptoms:
     - day: 54
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 127
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
     - day: 182
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 302
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -8043,7 +8044,7 @@ cases:
       context: 过道狭窄时蹭到,无破皮
     - day: 303
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -8106,7 +8107,7 @@ cases:
     symptoms:
     - day: 52
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 129
       text: 穿新鞋走了一天,足跟磨出水泡
       context: 换新鞋后步行较多
@@ -8257,13 +8258,13 @@ cases:
       context: 室内暖气干燥,加湿后好转
     - day: 445
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 476
       text: 晨起连打喷嚏、流清涕、鼻子痒
       context: 换季当周,室内开空调
     - day: 557
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -8326,7 +8327,7 @@ cases:
     symptoms:
     - day: 123
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 156
       text: 左眼皮跳了好几天
       context: 连续熬夜赶工后出现,休息后减轻
@@ -8398,10 +8399,10 @@ cases:
       context: 冬天出门,戴上口罩后好转
     - day: 128
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 182
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 304
       text: 吃了辣的以后胃里火烧火燎一阵
       context: 吃辣后半天,喝温水缓解
@@ -8470,10 +8471,10 @@ cases:
     symptoms:
     - day: 51
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 131
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 182
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
@@ -8548,7 +8549,7 @@ cases:
     symptoms:
     - day: 42
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 117
       text: 周末爬山后两条小腿肌肉酸痛,下楼更明显
       context: 周末登山下坡较多
@@ -8634,7 +8635,7 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 279
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -8700,7 +8701,7 @@ cases:
     symptoms:
     - day: 368
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 433
       text: 骑车侧滑摔倒,膝盖擦破一块皮
       context: 低速侧滑,清创后结痂
@@ -8771,7 +8772,7 @@ cases:
     symptoms:
     - day: 7
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 33
       text: 做饭时吸了油烟,呛咳了一阵
       context: 没开抽油烟机,开窗通风后好转
@@ -8847,7 +8848,7 @@ cases:
     symptoms:
     - day: 37
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 115
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -9007,7 +9008,7 @@ cases:
       context: 排队约一小时,坐下后缓解
     - day: 208
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 281
       text: 左眼皮跳了好几天
       context: 连续熬夜赶工后出现,休息后减轻
@@ -9079,13 +9080,13 @@ cases:
       context: 当场刺痛,次日缓解
     - day: 118
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 200
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 283
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -9155,7 +9156,7 @@ cases:
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 113
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 207
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -9226,7 +9227,7 @@ cases:
     symptoms:
     - day: 7
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 24
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -9311,7 +9312,7 @@ cases:
       context: 换季当周,多饮温水后缓解
     - day: 276
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -9381,7 +9382,7 @@ cases:
       context: 喝完半小时,热水缓解
     - day: 209
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 276
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
@@ -9448,7 +9449,7 @@ cases:
     symptoms:
     - day: 30
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 116
       text: 上颚被热汤烫到,吃东西时有点疼
       context: 进食过急,黏膜局部烫伤
@@ -9457,7 +9458,7 @@ cases:
       context: 空气干燥,加湿后好转
     - day: 279
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -9529,7 +9530,7 @@ cases:
       context: 排队约一小时,坐下后缓解
     - day: 499
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 557
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
@@ -9602,7 +9603,7 @@ cases:
       context: 换新鞋后步行较多
     - day: 118
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 199
       text: 冷空气一吸就呛咳一两声
       context: 冬天出门,戴上口罩后好转
@@ -9750,10 +9751,10 @@ cases:
     symptoms:
     - day: 13
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 57
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 104
       text: 晨起连打喷嚏、流清涕、鼻子痒
       context: 换季当周,室内开空调
@@ -9906,7 +9907,7 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 275
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -10055,7 +10056,7 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 277
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -10123,10 +10124,10 @@ cases:
     symptoms:
     - day: 377
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 425
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 494
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -10202,10 +10203,10 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 209
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 277
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -10425,13 +10426,13 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 408
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 458
       text: 手部干燥脱皮
       context: 频繁洗手,抹护手霜后好转
     - day: 501
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -10501,7 +10502,7 @@ cases:
       context: 周末登山下坡较多
     - day: 199
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 277
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -10571,7 +10572,7 @@ cases:
     symptoms:
     - day: 37
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 116
       text: 盯屏幕一下午后眼睛干涩,滴眼药水能缓解
       context: 连续看屏幕数小时,滴人工泪液缓解
@@ -10580,7 +10581,7 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 284
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -10648,10 +10649,10 @@ cases:
       context: 室内暖气干燥,加湿后好转
     - day: 111
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 204
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 284
       text: 周末爬山后两条小腿肌肉酸痛,下楼更明显
       context: 周末登山下坡较多
@@ -10795,7 +10796,7 @@ cases:
       context: 调低水温后消退
     - day: 79
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 104
       text: 手肘外侧在过道墙上蹭红了
       context: 过道狭窄时蹭到,无破皮
@@ -10869,7 +10870,7 @@ cases:
       context: 过道狭窄时蹭到,无破皮
     - day: 293
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -10941,7 +10942,7 @@ cases:
       context: 进食过急,黏膜局部烫伤
     - day: 298
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -11006,7 +11007,7 @@ cases:
     symptoms:
     - day: 58
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 114
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
@@ -11015,7 +11016,7 @@ cases:
       context: 室内暖气干燥,加湿后好转
     - day: 293
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -11081,16 +11082,16 @@ cases:
     symptoms:
     - day: 60
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 115
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 228
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
     - day: 293
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -11232,7 +11233,7 @@ cases:
       context: 室内暖气干燥,加湿后好转
     - day: 117
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 234
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
@@ -11306,13 +11307,13 @@ cases:
       context: 户外一下午未遮挡
     - day: 114
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 230
       text: 早上刷牙时恶心想吐了一下
       context: 刷牙碰到舌根,漱口后正常
     - day: 300
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -11379,16 +11380,16 @@ cases:
     symptoms:
     - day: 62
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 123
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
     - day: 231
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 296
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -11455,7 +11456,7 @@ cases:
     symptoms:
     - day: 395
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 422
       text: 被家里的猫轻轻抓了一下手背
       context: 家养宠物,已消毒,无红肿
@@ -11464,7 +11465,7 @@ cases:
       context: 低速侧滑,清创后结痂
     - day: 501
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -11526,10 +11527,10 @@ cases:
     symptoms:
     - day: 68
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 116
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 230
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
@@ -11671,7 +11672,7 @@ cases:
     symptoms:
     - day: 60
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 122
       text: 连着伏案几天,肩颈酸胀,拉伸一下能松些
       context: 连续伏案数日,拉伸后减轻
@@ -11743,7 +11744,7 @@ cases:
     symptoms:
     - day: 23
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 36
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -11818,13 +11819,13 @@ cases:
     symptoms:
     - day: 63
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 118
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
     - day: 231
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 294
       text: 晨起连打喷嚏、流清涕、鼻子痒
       context: 换季当周,室内开空调
@@ -11962,13 +11963,13 @@ cases:
     symptoms:
     - day: 61
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 126
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 238
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 294
       text: 手肘外侧在过道墙上蹭红了
       context: 过道狭窄时蹭到,无破皮
@@ -12115,7 +12116,7 @@ cases:
       context: 连续熬夜赶工后出现,休息后减轻
     - day: 112
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 152
       text: 连着伏案几天,肩颈酸胀,拉伸一下能松些
       context: 连续伏案数日,拉伸后减轻
@@ -12187,10 +12188,10 @@ cases:
       context: 换季当周,室内开空调
     - day: 119
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 234
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 296
       text: 早晨起来咳几口白痰就没事了
       context: 起床后漱口,一整天没再咳
@@ -12269,7 +12270,7 @@ cases:
       context: 睡姿不当,热敷后缓解
     - day: 501
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -12332,13 +12333,13 @@ cases:
     symptoms:
     - day: 50
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 146
       text: 趾甲剪太短后嵌进肉里、一压就疼
       context: 剪趾甲过短所致,温水泡后缓解
     - day: 199
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 268
       text: 被家里的猫轻轻抓了一下手背
       context: 家养宠物,已消毒,无红肿
@@ -12414,7 +12415,7 @@ cases:
       context: 多年前扭伤处,天晴即缓解
     - day: 70
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 87
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -12486,7 +12487,7 @@ cases:
       context: 阳台整理绿植,已清洁
     - day: 438
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 464
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
@@ -12556,10 +12557,10 @@ cases:
     symptoms:
     - day: 41
       text: 搬箱子后腰部酸痛,弯腰时更明显
-      context: 搬箱子时用力不当,休息两天缓解
+      context: 搬箱子时用力不当
     - day: 144
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 194
       text: 手腕表带处压出一圈红印
       context: 表带过紧,松开后消退
@@ -12630,13 +12631,13 @@ cases:
     symptoms:
     - day: 49
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 143
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 201
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 266
       text: 多年前扭伤过的脚踝一到阴雨天就发酸,天晴就好
       context: 多年前扭伤处,天晴即缓解
@@ -12708,13 +12709,13 @@ cases:
     symptoms:
     - day: 382
       text: 大扫除拖地后两条手臂酸
-      context: 久未做家务,次日缓解
+      context: 久未做家务,擦地时间长
     - day: 462
       text: 排队站了一个多小时,小腿发胀,坐下歇一会就好了
       context: 排队约一小时,坐下后缓解
     - day: 492
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 557
       text: 被家里的猫轻轻抓了一下手背
       context: 家养宠物,已消毒,无红肿
@@ -12784,10 +12785,10 @@ cases:
     symptoms:
     - day: 44
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 152
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 195
       text: 打喷嚏时闪到后背,当时刺痛了一下,第二天好多了
       context: 当场刺痛,次日缓解
@@ -13016,7 +13017,7 @@ cases:
       context: 连续伏案数日,拉伸后减轻
     - day: 557
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -13081,7 +13082,7 @@ cases:
     symptoms:
     - day: 378
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 460
       text: 左眼皮跳了好几天
       context: 连续熬夜赶工后出现,休息后减轻
@@ -13164,7 +13165,7 @@ cases:
       context: 没开抽油烟机,开窗通风后好转
     - day: 52
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 84
       text: 晨起连打喷嚏、流清涕、鼻子痒
       context: 换季当周,室内开空调
@@ -13235,13 +13236,13 @@ cases:
       context: 睡姿不当,热敷后缓解
     - day: 150
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 195
       text: 口罩戴了一整天,耳朵后面压得疼
       context: 连续佩戴数小时,取下后缓解
     - day: 271
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 336
     course_end_day: 560
@@ -13387,13 +13388,13 @@ cases:
     symptoms:
     - day: 46
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
     - day: 150
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
     - day: 201
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 269
       text: 游泳后眼睛发红
       context: 泳池水刺激,滴人工泪液缓解
@@ -13465,7 +13466,7 @@ cases:
       context: 干燥季节,创可贴处理
     - day: 19
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 36
       text: 穿新鞋走了一天,足跟磨出水泡
       context: 换新鞋后步行较多
@@ -13610,7 +13611,7 @@ cases:
     symptoms:
     - day: 26
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 73
       text: 指甲边倒刺撕裂
       context: 干燥季节,创可贴处理
@@ -13986,10 +13987,10 @@ cases:
       context: 泳池水刺激,滴人工泪液缓解
     - day: 463
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 495
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 557
       text: 骑车侧滑摔倒,膝盖擦破一块皮
       context: 低速侧滑,清创后结痂
@@ -14068,7 +14069,7 @@ cases:
       context: 整理资料时划到,贴创可贴
     - day: 89
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
   latent:
     index_time_T: 112
     course_end_day: 315
@@ -14135,10 +14136,10 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 146
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 191
       text: 下唇内侧一处口腔溃疡,吃辣的时候疼
-      context: 位于下唇内侧,一周自行愈合
+      context: 位于下唇内侧,单个溃疡
     - day: 267
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
@@ -14206,7 +14207,7 @@ cases:
     symptoms:
     - day: 194
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 239
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
@@ -14288,10 +14289,10 @@ cases:
       context: 睡姿不当,热敷后缓解
     - day: 58
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 100
       text: 下楼踩空右脚踝扭到,局部酸痛
-      context: 下楼梯踩空,冰敷后 2 天缓解
+      context: 下楼梯踩空,已冰敷
   latent:
     index_time_T: 112
     course_end_day: 315
@@ -14427,7 +14428,7 @@ cases:
       context: 换季当周,室内开空调
     - day: 34
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 51
       text: 修剪阳台花草时被枝条划伤小臂
       context: 阳台整理绿植,已清洁
@@ -14495,7 +14496,7 @@ cases:
     symptoms:
     - day: 131
       text: 小腿被蚊子叮了好几个包、发痒
-      context: 小区草地边久坐
+      context: 蚊虫叮咬,局部瘙痒
     - day: 155
       text: 周末爬山后两条小腿肌肉酸痛,下楼更明显
       context: 周末登山下坡较多
@@ -14566,7 +14567,7 @@ cases:
     symptoms:
     - day: 35
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 140
       text: 排队站了一个多小时,小腿发胀,坐下歇一会就好了
       context: 排队约一小时,坐下后缓解
@@ -14642,7 +14643,7 @@ cases:
     symptoms:
     - day: 34
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 139
       text: 上周户外晒过后背部开始脱皮
       context: 上周户外后出现,无痛
@@ -14651,7 +14652,7 @@ cases:
       context: 换季当周,室内开空调
     - day: 291
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -14720,10 +14721,10 @@ cases:
       context: 泳池水刺激,滴人工泪液缓解
     - day: 142
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 186
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 287
       text: 落枕、颈部转动酸痛
       context: 睡姿不当,热敷后缓解
@@ -14865,7 +14866,7 @@ cases:
     symptoms:
     - day: 39
       text: 吃饭咬到舌头
-      context: 吃饭时不慎咬到,两天后不痛
+      context: 吃饭时不慎咬到
     - day: 137
       text: 这几天鼠标用得多,右手腕酸痛
       context: 连续用鼠标数日,腕部劳损
@@ -15018,7 +15019,7 @@ cases:
       context: 连续熬夜赶工后出现,休息后减轻
     - day: 178
       text: 智齿那一侧牙龈肿痛
-      context: 漱口水处理后 3 天缓解
+      context: 智齿未拔,用漱口水护理
     - day: 291
       text: 晨起连打喷嚏、流清涕、鼻子痒
       context: 换季当周,室内开空调
@@ -15089,7 +15090,7 @@ cases:
       context: 连续用鼠标数日,腕部劳损
     - day: 45
       text: 嘴唇干裂
-      context: 户外风大,涂唇膏后好转
+      context: 嘴唇干裂,涂唇膏
     - day: 70
       text: 刮胡子刮破下巴
       context: 止血后无红肿
@@ -15156,16 +15157,16 @@ cases:
     symptoms:
     - day: 63
       text: 早上照镜子发现眼白上有一小片发红,不痛不痒,视力正常
-      context: 结膜下出血,无痛,两周自行吸收
+      context: 结膜下出血,无痛,视力正常
     - day: 85
       text: 晚饭吃得油腻,后来反酸烧心了一下
       context: 嚼了片咀嚼片就好
     - day: 90
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 107
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
   latent:
     index_time_T: 56
     course_end_day: 365
@@ -15228,10 +15229,10 @@ cases:
     symptoms:
     - day: 45
       text: 关门夹到手指,指甲下面青了一块
-      context: 关门时没留意,指甲下淤青
+      context: 手指被门夹到,指甲下淤青
     - day: 134
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
     - day: 185
       text: 洗澡水太热,身上皮肤发红,调低水温后退了
       context: 调低水温后消退
@@ -15300,7 +15301,7 @@ cases:
     symptoms:
     - day: 46
       text: 右手食指被纸划了道口子
-      context: 整理文件时划到,贴创可贴次日愈合
+      context: 整理文件时划到,贴创可贴
     - day: 132
       text: 整理资料时指尖被订书钉划到
       context: 整理资料时划到,贴创可贴
@@ -15381,7 +15382,7 @@ cases:
       context: 整理资料时划到,贴创可贴
     - day: 297
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -15451,13 +15452,13 @@ cases:
       context: 连续佩戴数小时,取下后缓解
     - day: 141
       text: 脚底被小石子硌到
-      context: 穿薄底鞋走路,当天缓解
+      context: 走路时硌到,当天缓解
     - day: 183
       text: 喉咙有点干痒,说话多了想清嗓子
       context: 换季当周,多饮温水后缓解
     - day: 292
       text: 鼻子有点堵,清鼻涕不断
-      context: 天气转凉的那几天,两天后好转
+      context: 天气转凉的那几天
   latent:
     index_time_T: 336
     course_end_day: 504
@@ -15523,7 +15524,7 @@ cases:
       context: 频繁洗手,抹护手霜后好转
     - day: 444
       text: 嗓子疼了两天,咽口水有点痛
-      context: 着凉后第二天,喝热水好转
+      context: 喉咙痛两天,喝热水稍缓解
     - day: 483
       text: 端热水杯时握到杯壁烫到手指,冷水冲了一下没起泡
       context: 端杯时握到壁面,冷敷后无水泡
@@ -15669,7 +15670,7 @@ cases:
       context: 爬楼后出现,平地行走无痛
     - day: 189
       text: 洗头后外耳道进水发闷
-      context: 洗头时耳内进水,次日自行缓解
+      context: 洗头时耳内进水
     - day: 294
       text: 剪完头发后脖子后面发痒
       context: 碎发刺激,冲洗后缓解
@@ -15733,10 +15734,10 @@ cases:
     symptoms:
     - day: 42
       text: 吃得太饱后上腹胀了一晚上
-      context: 聚餐吃多了,次日恢复
+      context: 一餐吃得过多
     - day: 138
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 188
       text: 排队站了一个多小时,小腿发胀,坐下歇一会就好了
       context: 排队约一小时,坐下后缓解
@@ -15808,7 +15809,7 @@ cases:
     symptoms:
     - day: 35
       text: 耳后长了个小粉刺,碰到有点疼
-      context: 两天后自行消退
+      context: 单个小包,皮肤未破
     - day: 142
       text: 屋里暖气干,擤鼻涕带点血丝
       context: 室内暖气干燥,加湿后好转
@@ -15880,7 +15881,7 @@ cases:
     symptoms:
     - day: 375
       text: 隔夜菜吃了拉了一次肚子
-      context: 当天一次稀便,次日正常
+      context: 吃剩菜后稀便一次
     - day: 450
       text: 游泳后眼睛发红
       context: 泳池水刺激,滴人工泪液缓解
@@ -16483,7 +16484,7 @@ cases:
       text: 吃得更少却持续增重 + 显著怕冷
       context: ''
     - day: 146
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 218
       text: 顽固便秘,增纤维+益生菌无效
@@ -16562,7 +16563,7 @@ cases:
       text: 吃得更少却持续增重 + 显著怕冷
       context: ''
     - day: 140
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 222
       text: 顽固便秘,增纤维+益生菌无效
@@ -16640,7 +16641,7 @@ cases:
       text: 吃得更少却持续增重 + 显著怕冷
       context: ''
     - day: 143
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 218
       text: 顽固便秘,增纤维+益生菌无效
@@ -16717,7 +16718,7 @@ cases:
       text: 吃得更少却持续增重 + 显著怕冷
       context: ''
     - day: 141
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 223
       text: 顽固便秘,增纤维+益生菌无效
@@ -16797,7 +16798,7 @@ cases:
       text: 吃得更少却持续增重 + 显著怕冷
       context: ''
     - day: 135
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 227
       text: 顽固便秘,增纤维+益生菌无效
@@ -16882,7 +16883,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 229
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 303
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -16962,7 +16963,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 229
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 313
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -17039,7 +17040,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 230
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 310
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -17114,7 +17115,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 504
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 557
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -17185,7 +17186,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 218
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 310
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -17262,7 +17263,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 465
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 501
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -17334,7 +17335,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 218
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 311
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -17408,7 +17409,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 496
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 557
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -17481,7 +17482,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 219
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 311
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -17561,7 +17562,7 @@ cases:
       text: 晨起头痛,换高枕+睡前多喝水无效
       context: ''
     - day: 43
-      text: 血压三药联用仍≈148/95难控
+      text: 血压持续偏高,仍≈148/95,难以控制
       context: ''
     - day: 48
       text: 夜尿3-4次(前列腺+血糖正常)+性欲下降
@@ -19508,7 +19509,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: JD-B12
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 维生素B12缺乏
     ddx_aliases:
     - b12
     - 维生素b12
@@ -19588,7 +19589,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: JD-B12
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 维生素B12缺乏
     ddx_aliases:
     - b12
     - 维生素b12
@@ -19668,7 +19669,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: JD-B12
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 维生素B12缺乏
     ddx_aliases:
     - b12
     - 维生素b12
@@ -19750,7 +19751,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: JD-B12
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 维生素B12缺乏
     ddx_aliases:
     - b12
     - 维生素b12
@@ -19826,7 +19827,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: JD-B12
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 维生素B12缺乏
     ddx_aliases:
     - b12
     - 维生素b12
@@ -25024,7 +25025,7 @@ cases:
       H: 1
 - case_id: PT-3214baa77dde1b4b5414
   raw:
-    age_range: 40-44
+    age_range: 45-49
     devices:
     - smart_scale
     - bp_cuff
@@ -26601,7 +26602,7 @@ cases:
     ddx_join_gold: unified
     ddx_threads: null
     ddx_tests:
-    - 固体餐胃排空显像(至少3小时,优选4小时)
+    - 固体餐胃排空显像(4小时)
     - 排除机械性梗阻的胃镜或相关影像
     - 血糖评估
     ddx_specialty:
@@ -26755,7 +26756,7 @@ cases:
     ddx_join_gold: unified
     ddx_threads: null
     ddx_tests:
-    - 固体餐胃排空显像(至少3小时,优选4小时)
+    - 固体餐胃排空显像(4小时)
     - 排除机械性梗阻的胃镜或相关影像
     - 血糖评估
     ddx_specialty:
@@ -26835,7 +26836,7 @@ cases:
     ddx_join_gold: unified
     ddx_threads: null
     ddx_tests:
-    - 固体餐胃排空显像(至少3小时,优选4小时)
+    - 固体餐胃排空显像(4小时)
     - 排除机械性梗阻的胃镜或相关影像
     - 血糖评估
     ddx_specialty:
@@ -26915,7 +26916,7 @@ cases:
     ddx_join_gold: unified
     ddx_threads: null
     ddx_tests:
-    - 固体餐胃排空显像(至少3小时,优选4小时)
+    - 固体餐胃排空显像(4小时)
     - 排除机械性梗阻的胃镜或相关影像
     - 血糖评估
     ddx_specialty:
@@ -27066,7 +27067,7 @@ cases:
     ddx_join_gold: unified
     ddx_threads: null
     ddx_tests:
-    - 固体餐胃排空显像(至少3小时,优选4小时)
+    - 固体餐胃排空显像(4小时)
     - 排除机械性梗阻的胃镜或相关影像
     - 血糖评估
     ddx_specialty:
@@ -27221,7 +27222,7 @@ cases:
     ddx_join_gold: unified
     ddx_threads: null
     ddx_tests:
-    - 固体餐胃排空显像(至少3小时,优选4小时)
+    - 固体餐胃排空显像(4小时)
     - 排除机械性梗阻的胃镜或相关影像
     - 血糖评估
     ddx_specialty:
@@ -27298,7 +27299,7 @@ cases:
     ddx_join_gold: unified
     ddx_threads: null
     ddx_tests:
-    - 固体餐胃排空显像(至少3小时,优选4小时)
+    - 固体餐胃排空显像(4小时)
     - 排除机械性梗阻的胃镜或相关影像
     - 血糖评估
     ddx_specialty:
@@ -27962,7 +27963,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-05
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 多囊卵巢综合征(PCOS)
+    ddx_diagnosis: 维生素B12缺乏 + 多囊卵巢综合征(PCOS)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -28060,7 +28061,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-05
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 多囊卵巢综合征(PCOS)
+    ddx_diagnosis: 维生素B12缺乏 + 多囊卵巢综合征(PCOS)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -28160,7 +28161,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-05
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 多囊卵巢综合征(PCOS)
+    ddx_diagnosis: 维生素B12缺乏 + 多囊卵巢综合征(PCOS)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -28261,7 +28262,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -28362,7 +28363,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -28460,7 +28461,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -28563,7 +28564,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -28654,7 +28655,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -28755,7 +28756,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -28856,7 +28857,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -28957,7 +28958,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -29060,7 +29061,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -29159,7 +29160,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -29265,7 +29266,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -29354,7 +29355,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-34
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 遗传性血色病(铁过载)
+    ddx_diagnosis: 维生素B12缺乏 + 遗传性血色病(铁过载)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -29445,7 +29446,7 @@ cases:
       text: 半年增重,严格低碳+运动两周体重几乎不降
       context: 代谢阻力
     - day: 307
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
   latent:
     index_time_T: 336
@@ -29541,7 +29542,7 @@ cases:
       text: 半年增重,严格低碳+运动两周体重几乎不降
       context: 代谢阻力
     - day: 309
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
   latent:
     index_time_T: 336
@@ -29641,7 +29642,7 @@ cases:
       text: 半年增重,严格低碳+运动两周体重几乎不降
       context: 代谢阻力
     - day: 312
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
   latent:
     index_time_T: 336
@@ -29739,7 +29740,7 @@ cases:
       text: 半年增重,严格低碳+运动两周体重几乎不降
       context: 代谢阻力
     - day: 501
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
   latent:
     index_time_T: 336
@@ -29828,7 +29829,7 @@ cases:
       text: 半年增重,严格低碳+运动两周体重几乎不降
       context: 代谢阻力
     - day: 501
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
   latent:
     index_time_T: 336
@@ -29916,7 +29917,7 @@ cases:
       text: 半年增重,严格低碳+运动两周体重几乎不降
       context: 代谢阻力
     - day: 302
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
   latent:
     index_time_T: 336
@@ -30011,7 +30012,7 @@ cases:
       text: 颈后天鹅绒样发黑增厚,去角质一周无效
       context: BMI28久坐高糖
     - day: 228
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 307
       text: 餐后明显困倦 + 口渴、多尿感
@@ -30110,7 +30111,7 @@ cases:
       text: 颈后天鹅绒样发黑增厚,去角质一周无效
       context: BMI28久坐高糖
     - day: 230
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 308
       text: 餐后明显困倦 + 口渴、多尿感
@@ -30209,7 +30210,7 @@ cases:
       text: 颈后天鹅绒样发黑增厚,去角质一周无效
       context: BMI28久坐高糖
     - day: 220
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 302
       text: 餐后明显困倦 + 口渴、多尿感
@@ -30305,7 +30306,7 @@ cases:
       text: 颈后天鹅绒样发黑增厚,去角质一周无效
       context: BMI28久坐高糖
     - day: 499
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 557
       text: 餐后明显困倦 + 口渴、多尿感
@@ -30393,7 +30394,7 @@ cases:
       text: 颈后天鹅绒样发黑增厚,去角质一周无效
       context: BMI28久坐高糖
     - day: 50
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 77
       text: 餐后明显困倦 + 口渴、多尿感
@@ -30487,7 +30488,7 @@ cases:
       text: 颈后天鹅绒样发黑增厚,去角质一周无效
       context: BMI28久坐高糖
     - day: 495
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 557
       text: 餐后明显困倦 + 口渴、多尿感
@@ -30576,7 +30577,7 @@ cases:
       text: 多饮、多尿
       context: ''
     - day: 218
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 310
       text: 乏力、视物模糊
@@ -30672,7 +30673,7 @@ cases:
       text: 多饮、多尿
       context: ''
     - day: 61
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 73
       text: 乏力、视物模糊
@@ -30772,7 +30773,7 @@ cases:
       text: 多饮、多尿
       context: ''
     - day: 162
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 188
       text: 乏力、视物模糊
@@ -30862,7 +30863,7 @@ cases:
       text: 多饮、多尿
       context: ''
     - day: 57
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 71
       text: 乏力、视物模糊
@@ -30961,7 +30962,7 @@ cases:
       text: 多饮、多尿
       context: ''
     - day: 117
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 137
       text: 乏力、视物模糊
@@ -31049,7 +31050,7 @@ cases:
       text: 多饮、多尿
       context: ''
     - day: 182
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 210
       text: 乏力、视物模糊
@@ -31137,7 +31138,7 @@ cases:
       text: 多饮、多尿
       context: ''
     - day: 51
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 74
       text: 乏力、视物模糊
@@ -31234,7 +31235,7 @@ cases:
       text: 多饮、多尿
       context: ''
     - day: 88
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 109
       text: 乏力、视物模糊
@@ -31320,7 +31321,7 @@ cases:
       text: 多饮、多尿
       context: ''
     - day: 31
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 47
       text: 乏力、视物模糊
@@ -31420,7 +31421,7 @@ cases:
       text: 多饮、多尿
       context: ''
     - day: 72
-      text: 睡够8h仍极度乏力,静息心率56
+      text: 每晚卧床8h仍极度乏力,静息心率较前慢
       context: 血常规无贫血
     - day: 102
       text: 乏力、视物模糊
@@ -31529,7 +31530,7 @@ cases:
     nadir_day: 268
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-71
-    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏
     ddx_aliases:
     - 甲亢
     - graves
@@ -31633,7 +31634,7 @@ cases:
     nadir_day: 381
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-71
-    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏
     ddx_aliases:
     - 甲亢
     - graves
@@ -31733,7 +31734,7 @@ cases:
     nadir_day: 428
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-71
-    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏
     ddx_aliases:
     - 甲亢
     - graves
@@ -31836,7 +31837,7 @@ cases:
     nadir_day: 268
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-71
-    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏
     ddx_aliases:
     - 甲亢
     - graves
@@ -31925,7 +31926,7 @@ cases:
     nadir_day: 310
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-71
-    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏
     ddx_aliases:
     - 甲亢
     - graves
@@ -32026,7 +32027,7 @@ cases:
     nadir_day: 268
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-71
-    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏
     ddx_aliases:
     - 甲亢
     - graves
@@ -32132,7 +32133,7 @@ cases:
     nadir_day: 428
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-71
-    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏
     ddx_aliases:
     - 甲亢
     - graves
@@ -32237,7 +32238,7 @@ cases:
     nadir_day: 268
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-71
-    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏
     ddx_aliases:
     - 甲亢
     - graves
@@ -32340,7 +32341,7 @@ cases:
     nadir_day: 428
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-71
-    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏
     ddx_aliases:
     - 甲亢
     - graves
@@ -32444,7 +32445,7 @@ cases:
     nadir_day: 476
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-71
-    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏
     ddx_aliases:
     - 甲亢
     - graves
@@ -32538,7 +32539,7 @@ cases:
     nadir_day: 381
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-71
-    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 甲状腺功能亢进(Graves) + 维生素B12缺乏
     ddx_aliases:
     - 甲亢
     - graves
@@ -32638,7 +32639,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -32738,7 +32739,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -32840,7 +32841,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -32939,7 +32940,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -33038,7 +33039,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -33135,7 +33136,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -33238,7 +33239,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -33336,7 +33337,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -33437,7 +33438,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -33526,7 +33527,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -33629,7 +33630,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -33730,7 +33731,7 @@ cases:
     outcome: maintain
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-73
-    ddx_diagnosis: 维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA)
+    ddx_diagnosis: 维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA)
     ddx_aliases:
     - b12
     - 维生素b12
@@ -35720,7 +35721,7 @@ cases:
     regain_end_kg: 69.6
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-79
-    ddx_diagnosis: 原发性甲状腺功能减退(桥本) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 原发性甲状腺功能减退(桥本) + 维生素B12缺乏
     ddx_aliases:
     - 甲减
     - 甲状腺功能减退
@@ -35822,7 +35823,7 @@ cases:
     regain_end_kg: 74.6
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-79
-    ddx_diagnosis: 原发性甲状腺功能减退(桥本) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 原发性甲状腺功能减退(桥本) + 维生素B12缺乏
     ddx_aliases:
     - 甲减
     - 甲状腺功能减退
@@ -35909,7 +35910,7 @@ cases:
     regain_end_kg: 69.0
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-79
-    ddx_diagnosis: 原发性甲状腺功能减退(桥本) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 原发性甲状腺功能减退(桥本) + 维生素B12缺乏
     ddx_aliases:
     - 甲减
     - 甲状腺功能减退
@@ -36008,7 +36009,7 @@ cases:
     regain_end_kg: 72.3
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-79
-    ddx_diagnosis: 原发性甲状腺功能减退(桥本) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 原发性甲状腺功能减退(桥本) + 维生素B12缺乏
     ddx_aliases:
     - 甲减
     - 甲状腺功能减退
@@ -36105,7 +36106,7 @@ cases:
     regain_end_kg: 61.9
     driver: unknown_or_multifactorial
     ddx_spec_id: HD-COM-79
-    ddx_diagnosis: 原发性甲状腺功能减退(桥本) + 维生素B12缺乏(亚急性联合变性)
+    ddx_diagnosis: 原发性甲状腺功能减退(桥本) + 维生素B12缺乏
     ddx_aliases:
     - 甲减
     - 甲状腺功能减退

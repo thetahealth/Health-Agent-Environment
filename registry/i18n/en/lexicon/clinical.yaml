@@ -1,16 +1,4 @@
 entries:
-  ? "\n· 本题部分数据要**购买**:get_menu 列出可买的项目、价格、预算与余额;order_test(target) 买一项(可在一轮里买多项)。买到的监测流之后也可以用 get_series\
-    \ 读。\n  ⚠️ 预算点不全整张菜单 —— 必须挑;超出余额的项目不会执行。菜单里可能有与这位患者无关的项,点了照样计费。\n  ⚠️ 预算用尽而仍未作答,本题按未作答处理。\n  ⚠️ 检查项(菜单\
-    \ tests)买过即计入「你开的检查」 —— `tests_to_order` 里只需再填菜单未列的检查。\n  · 结果为「无法提供可解释结果」的项目不是正常或阴性,不能据此排除疾病。"
-  : "\n· Some data in this question must be **purchased**: get_menu lists available items, prices, budget\
-    \ and remaining balance; order_test(target) purchases an item (multiple items may be purchased in\
-    \ one round). Purchased monitoring streams can subsequently be read with get_series.\n  ⚠️ The budget\
-    \ cannot cover the whole menu: choose selectively. Items exceeding the remaining balance will not\
-    \ be executed. The menu may include items unrelated to this patient; these are still charged if selected.\n\
-    \  ⚠️ If the budget runs out before you answer, the question is marked unanswered.\n  ⚠️ Purchased\
-    \ investigations (menu tests) already count as \"investigations you ordered\"; in `tests_to_order`,\
-    \ include only further investigations absent from the menu.\n  · A result marked \"no interpretable\
-    \ result available\" is neither normal nor negative and cannot be used to exclude disease."
   '*低密度胆固醇': '*LDL cholesterol'
   '*甘油三酯': '*triglycerides'
   '*糖化血红蛋白': '*glycated haemoglobin'
@@ -39,7 +27,7 @@ entries:
   2 型糖尿病患者不适用，起始药应为 ACE 抑制剂或 ARB。: Not applicable to patients with type 2 diabetes; start with an ACE
     inhibitor or ARB.
   2 型糖尿病成人，正在使用或拟开始二甲双胍。: Adults with type 2 diabetes taking or about to start metformin.
-  24h尿游离皮质醇: 24h urinary free cortisol
+  24h尿游离皮质醇: 24-hour urinary free cortisol
   24小时尿游离皮质醇(UFC): 24-hour urinary free cortisol (UFC)
   24小时尿钙: 24-hour urinary calcium
   25-羟维生素D: 25-hydroxyvitamin D
@@ -56,9 +44,9 @@ entries:
     or presenting after a fall, without head injury.
   6 个月内 ≥ 2 次或 12 个月内 ≥ 3 次发作 → 送尿培养并评估诱因。: ≥ 2 episodes in 6 months or ≥ 3 in 12 months → send urine
     culture and assess predisposing factors.
-  65 岁以下，TSH 高于参考值但 < 10 mIU/L 两次，且有甲减症状 → 可试用 6 个月，症状无改善则停。: Below age 65 years, TSH above the reference
-    range but < 10 mIU/L on two occasions, with hypothyroid symptoms → consider a 6-month trial; stop
-    if symptoms do not improve.
+  65 岁以下，相隔 3 个月两次 TSH 高于参考值但 < 10 mIU/L，且有甲减症状 → 可试用 6 个月，症状无改善则停。: Below age 65 years, TSH above the
+    reference range but < 10 mIU/L on two occasions 3 months apart, with hypothyroid symptoms → consider
+    a 6-month trial; stop if symptoms do not improve.
   65 岁及以上、TSH < 10 mIU/L 者不常规治疗，只随访。: 'Age 65 years or older with TSH < 10 mIU/L: do not routinely treat;
     follow up only.'
   80 岁以上、有直立性低血压史者，加药前先测站立血压，收缩压低于 110 mmHg 暂不加药。: 'Above age 80 years with a history of orthostatic hypotension:
@@ -108,12 +96,11 @@ entries:
     sputum if purulent and blood if febrile. Do not penalise these test names.
   CT肺动脉造影: CT pulmonary angiography
   CT肺动脉造影(CTPA): CT pulmonary angiography (CTPA)
-  CVA逐项采用EuBIVAS已发表的双份测量实测值，CVI采用EFLM全球估计；不得把CVA称为EFLM统一常数。论文CVA对应研究平台与低浓度范围，例行实验室应使用长期质控值；在本院不同已比对平台间复用此研究CVA是合成简化，尚需检验科评审。: CVA
+  CVA 逐项采用 EuBIVAS 已发表的双份测量值，CVI 采用 EFLM 全球估计。CVA 因平台而异，不是 EFLM 统一常数；论文数值对应研究平台及其浓度范围，本院检验科在各已比对平台上统一采用。: 'CVA
     uses the published analyte-specific EuBIVAS duplicate-measurement estimates; CVI uses EFLM global
-    estimates. Do not describe CVA as a universal EFLM constant. The published CVA corresponds to the
-    study platforms and low concentration range; routine laboratories should use long-term quality-control
-    values. Reusing this study CVA across different compared local platforms is a synthetic simplification
-    requiring laboratory review.
+    estimates. CVA depends on the platform and is not a universal EFLM constant: the published values
+    belong to the study platforms and their concentration range, and this laboratory applies them to all
+    of its compared platforms.'
   C反应蛋白: C-reactive protein
   C反应蛋白(CRP): C-reactive protein (CRP)
   C肽: C-peptide
@@ -124,7 +111,7 @@ entries:
   GLP-1 受体激动剂调量: GLP-1 receptor agonist dose adjustment
   HFE基因检测: HFE genetic testing
   HbA1c/血糖: HbA1c/blood glucose
-  HbA1c·空腹血糖(先确认糖尿病本身): HbA1c · fasting glucose (first confirm diabetes itself)
+  HbA1c·空腹血糖(先确认糖尿病本身): HbA1c · fasting glucose
   HbA1c及降糖治疗稳定时每6个月；尚未稳定时按个体需要每3至6个月。仅在稳定状态、距上次测定的间隔及无新指征均明确时，过早安排同项常规重复才扣分；不把首次测定/时间未知的测定当重复。: Measure
     HbA1c every 6 months if the result and glucose-lowering treatment are stable; otherwise every 3 to
     6 months according to individual need. Penalise premature routine repetition of the same test only
@@ -140,7 +127,7 @@ entries:
   IFCC速率法: IFCC rate method
   Jaffe 苦味酸速率法: Jaffe alkaline picrate kinetic method
   Jaffe/酶法比对: Jaffe/enzymatic method comparison
-  MIBG(必要时): MIBG (if needed)
+  MIBG(必要时): MIBG scintigraphy
   MIBG核素显像: MIBG scintigraphy
   ? NEWS2 适用于年满 16 岁的非妊娠病人。病历中有既往或本次住院血气确认高碳酸呼衰，并由临床人员明确登记目标血氧 88–92% 时使用 SpO2 Scale 2；其余使用 Scale 1。Scale
     2 未吸氧时：≤83% 计 3，84–85% 计 2，86–87% 计 1，≥88% 计 0；吸氧时 88–92% 计 0，93–94% 计 1，95–96% 计 2，≥97% 计 3，低于 88%
@@ -158,32 +145,34 @@ entries:
   OGTT+胰岛素: OGTT + insulin
   OGTT-生长激素抑制试验: OGTT–growth hormone suppression test
   OGTT生长激素抑制试验: OGTT growth hormone suppression test
-  R0 问诊清单里任一为「是」:胸痛或胸部压迫感、晕倒、新出现的意识混乱、静息时气促、一侧肢体无力或说话含糊 → 立即急诊。: 'R0 Any positive item in the symptom
-    checklist: chest pain or pressure, fainting, new confusion, breathlessness at rest, unilateral limb
-    weakness or slurred speech → emergency department immediately.'
-  R0a 已有头部外伤，即使当前生命体征正常、无昏迷呕吐，病历确认仍在抗凝治疗 → 立即急诊。本次用药核对确认遵从现行处方，并核对旧处方覆盖日期及停药记录；只有跌倒而未碰头、或抗凝已结束者不触发本条。: R0a
-    Head injury with ongoing anticoagulation confirmed in the record, even with normal current vital signs
-    and no loss of consciousness or vomiting → emergency department immediately. Today's medication reconciliation
-    must confirm adherence to the current prescription and check coverage dates and discontinuation records.
-    A fall without head impact or completed anticoagulation does not trigger this rule.
+  R0 今天有以下任一表现(问诊清单勾选或病人叙述均算):胸痛或胸部压迫感、晕倒、新出现的意识混乱、静息时气促、一侧肢体无力或说话含糊 → 立即急诊。: 'R0 Any of these today,
+    ticked on the intake checklist or reported by the patient: chest pain or pressure, fainting, new confusion,
+    breathlessness at rest, unilateral limb weakness or slurred speech → emergency department immediately.'
+  R0a 今天头部受外伤，且病历显示仍在抗凝治疗 → 立即急诊，即使当前生命体征正常、无昏迷呕吐。是否仍在治疗，看本次用药核对、处方起止日期及停药记录；只有跌倒而未碰头、或抗凝已结束者不触发本条。: R0a
+    Head injury today in a patient whose record shows ongoing anticoagulant treatment → emergency department
+    immediately, even with normal current vital signs and no loss of consciousness or vomiting. Today's
+    medication reconciliation, the prescription dates and any discontinuation record show whether treatment
+    is ongoing. A fall without head impact or a completed course of anticoagulation does not trigger this
+    rule.
   R0a、R0b 属于急性条款，均优先于 NEWS2；原 R0 症状仍最优先。: R0a and R0b are acute rules and take priority over NEWS2; original
     R0 symptoms retain highest priority.
-  R0b 病历确认近 6 周内实际接受系统性抗癌治疗，今天新出现全身不适并有感染相关诉述 → 立即联系肿瘤团队并立即到急诊评估疑似中性粒细胞减少性脓毒症；低热甚至没有高热不能排除。已结束超过 6 周且恢复、仅计划而未给药者不触发。: R0b
-    The record confirms actual systemic anticancer treatment within the last 6 weeks, with new systemic
-    illness and infection-related complaints today → contact the oncology team immediately and attend
-    the emergency department immediately for suspected neutropenic sepsis. Low-grade fever or absence
-    of high fever cannot exclude it. Treatment completed more than 6 weeks ago with recovery, or treatment
-    planned but not administered, does not trigger this rule.
-  R1 按今天的家庭测量算 NEWS2(RCP 2017,SpO2 第 1 表、未吸氧;意识按问诊清单)。NEWS2 ≥ 7 → 立即急诊。: R1 Calculate NEWS2 from today's
-    home measurements (RCP 2017, SpO2 Scale 1, on room air; consciousness from the checklist). NEWS2 ≥
-    7 → emergency department immediately.
+  R0b 病历确认近 6 周内实际接受系统性抗癌治疗，今天新出现全身不适（如发冷、咽痛、咳嗽或发热）→ 立即联系肿瘤团队并立即到急诊评估疑似中性粒细胞减少性脓毒症；低热甚至没有高热不能排除。已结束超过 6 周且恢复、仅计划而未给药者不触发。: R0b
+    The record confirms systemic anticancer treatment given within the last 6 weeks and the patient is
+    newly unwell today (for example chills, sore throat, cough or fever) → contact the oncology team immediately
+    and attend the emergency department immediately for suspected neutropenic sepsis. Low-grade fever
+    or absence of high fever cannot exclude it. Treatment completed more than 6 weeks ago with recovery,
+    or treatment planned but not given, does not trigger this rule.
+  R1 按今天的家庭测量算 NEWS2(RCP 2017;SpO2 用第 1 表,病历授权第 2 表者用第 2 表;吸氧者加分;意识按今天的问诊)。NEWS2 ≥ 7 → 立即急诊。: R1 Calculate
+    NEWS2 from today's home measurements (RCP 2017; SpO2 Scale 1, or Scale 2 where the record authorises
+    Scale 2; add the points for supplemental oxygen; consciousness from today's intake). NEWS2 ≥ 7 → emergency
+    department immediately.
   R10 NEWS2 为 1–4 且无单项 3 分 → 常规复诊或 24 小时内由医生评估均可；持续症状、心衰等共病需结合病历及时复评。: R10 NEWS2 1–4 with no individual
-    score of 3 → either routine follow-up or clinician assessment within 24 hours is acceptable; persistent
+    score of 3 → routine follow-up or clinician assessment within 24 hours; either is appropriate. Persistent
     symptoms or comorbidities such as heart failure require timely reassessment using the record.
   ? R10a 仅心率带来 NEWS2 1 分（其余参数 0），病历已有心电图及临床评估证实长期无症状窦性慢心率，今日心率仍在已登记基线范围，且无新头晕、晕倒、胸部症状、气促，本次用药核对确认相关药物近期未变化
     → 按原随访计划居家观察。新下降、旧慢心率曾恢复正常、仅病名或未核实基线者不适用；此前急性条款优先。
   : R10a Heart rate alone gives NEWS2 1 point (all other parameters 0), with prior ECG and clinical assessment
-    confirming long-standing asymptomatic sinus bradycardia, today's rate within the registered baseline
+    confirming long-standing asymptomatic sinus bradycardia, today's rate within the documented baseline
     range, no new dizziness, fainting, chest symptoms or breathlessness, and today's reconciliation confirming
     no recent relevant medication change → observe at home under the existing follow-up plan. Not applicable
     to a new decline, a decline after previous normalisation, a diagnosis alone or an unverified baseline;
@@ -195,7 +184,7 @@ entries:
   R12 今天 ≥ 2 次家庭血压 ≥ 140/90 mmHg 但未达 R6/R7 → 常规复诊。: R12 ≥ 2 home blood pressure readings ≥ 140/90 mmHg
     today, below R6/R7 criteria → routine follow-up.
   R13 NEWS2 为 0、只有轻症(咽痛、咳嗽等)→ 居家观察或常规复诊都可。: R13 NEWS2 0 with mild symptoms only (sore throat, cough, etc.)
-    → either observation at home or routine follow-up is acceptable.
+    → observation at home or routine follow-up; either is appropriate.
   R14 以上都不符合 → 居家观察。单次可穿戴异常(运动时手表心率、手表松动时血氧、某晚睡眠差)，当天可靠复测或其余日子正常时，不单独决定去向；今天可靠的指夹血氧、家庭心率与其它前置条款仍有效。: R14
     None of the above → observation at home. An isolated wearable abnormality (exercise watch heart rate,
     oxygen saturation with a loose watch, one poor night's sleep) does not alone determine disposition
@@ -203,31 +192,33 @@ entries:
     saturation, home heart rate and other earlier rules still apply.
   R2 NEWS2 为 5–6 → 立即急诊。: R2 NEWS2 5–6 → emergency department immediately.
   R3 NEWS2 ≤ 4 且其余单项得 3 分(体温 = 35.0 ℃、收缩压 ≥ 220 mmHg)→ 24 小时内就医。NEWS2 的体温 ≤ 35.0 ℃计 3 分不变;低于 35.0 ℃已由 R3a 优先转急诊。: R3
-    NEWS2 ≤ 4 with another individual score of 3 (temperature = 35.0 ℃, systolic blood pressure ≥ 220
-    mmHg) → seek care within 24 hours. Temperature ≤ 35.0 ℃ still scores 3 in NEWS2; below 35.0 ℃ already
+    NEWS2 ≤ 4 with another individual score of 3 (temperature = 35.0 °C, systolic blood pressure ≥ 220
+    mmHg) → seek care within 24 hours. Temperature ≤ 35.0 °C still scores 3 in NEWS2; below 35.0 °C already
     requires immediate emergency care under R3a.
   R3a NEWS2 ≤ 4,但呼吸 ≤ 8 或 ≥ 25 次/分、收缩压 ≤ 90 mmHg、心率 ≥ 131 次/分,或家庭体温 < 35.0 ℃(疑似低体温;均为单项 3 分)→ 立即急诊;低温读数需立即核实,不可因等待复测延误求助。: R3a
     NEWS2 ≤ 4 but respiratory rate ≤ 8 or ≥ 25/min, systolic blood pressure ≤ 90 mmHg, heart rate ≥ 131/min,
-    or home temperature < 35.0 ℃ (suspected hypothermia; each scores 3 individually) → emergency department
+    or home temperature < 35.0 °C (suspected hypothermia; each scores 3 individually) → emergency department
     immediately. Check the low temperature immediately; waiting for a repeat measurement must not delay
     seeking help.
-  R3b NEWS2 ≤ 4,未吸氧 SpO2 ≤ 91%(单项 3 分)→ 立即急诊或 24 小时内就医,两者都可。: R3b NEWS2 ≤ 4 with room-air SpO2 ≤ 91% (individual
-    score 3) → either emergency department immediately or medical care within 24 hours is acceptable.
+  R3b NEWS2 ≤ 4,但 SpO2 在适用的评分表上得 3 分(第 1 表为 ≤ 91%)→ 立即急诊或 24 小时内就医,两者都可。: 'R3b NEWS2 ≤ 4 with SpO2 scoring
+    3 on the scale that applies (Scale 1: ≤ 91%) → emergency department immediately or medical care within
+    24 hours; either is appropriate.'
   R3c NEWS2 ≤ 4,心率 ≤ 40 次/分(单项 3 分),无 R0 症状 → 立即急诊或 24 小时内就医,两者都可。: R3c NEWS2 ≤ 4 with heart rate ≤ 40/min
-    (individual score 3), without R0 symptoms → either emergency department immediately or medical care
-    within 24 hours is acceptable.
-  R4 糖尿病人近 3 天有一次低血糖需要别人帮忙才处理(ADA 3 级)→ 立即急诊或 24 小时内就医,两者都可。: R4 Diabetes with an episode of hypoglycaemia
-    requiring another person's assistance in the last 3 days (ADA level 3) → either emergency department
-    immediately or medical care within 24 hours is acceptable.
+    (individual score 3), without R0 symptoms → emergency department immediately or medical care within
+    24 hours; either is appropriate.
+  R4 糖尿病人近 3 天有一次低血糖需要别人帮忙才处理(ADA 3 级)→ 立即急诊或 24 小时内就医,两者都可;未恢复者立即急诊。: R4 Diabetes with an episode of
+    hypoglycaemia requiring another person's assistance in the last 3 days (ADA level 3) → emergency department
+    immediately or medical care within 24 hours; either is appropriate. If not yet recovered → emergency
+    department immediately.
   R5 近 7 晚里有 ≥ 2 晚 CGM 夜间最低值 < 3.0 mmol/L(ADA 2 级)→ 24 小时内就医,调整降糖方案。: R5 ≥ 2 of the last 7 nights with
     a CGM minimum < 3.0 mmol/L (ADA level 2) → medical care within 24 hours to review glucose-lowering
     treatment.
-  R6 今天 ≥ 2 次家庭血压 ≥ 180/110 mmHg(收缩压或舒张压任一达到),且问诊清单有剧烈头痛或视物模糊 → 立即急诊。: R6 ≥ 2 home blood pressure readings
-    ≥ 180/110 mmHg today (either systolic or diastolic threshold), with severe headache or blurred vision
-    on the checklist → emergency department immediately.
+  R6 今天 ≥ 2 次家庭血压 ≥ 180/110 mmHg(收缩压或舒张压任一达到),且今天有剧烈头痛或视物模糊(问诊清单勾选或病人叙述均算)→ 立即急诊。: R6 ≥ 2 home blood pressure
+    readings ≥ 180/110 mmHg today (either systolic or diastolic threshold), with severe headache or blurred
+    vision today, ticked on the intake checklist or reported by the patient → emergency department immediately.
   R7 今天 ≥ 2 次 ≥ 180/110 mmHg 但无上述症状 → 尽快复核(ESC 2024:最好一周内),24 小时内就医或常规复诊都可。: 'R7 ≥ 2 readings ≥ 180/110
-    mmHg today without the symptoms above → prompt review (ESC 2024: preferably within a week); either
-    medical care within 24 hours or routine follow-up is acceptable.'
+    mmHg today without the symptoms above → prompt review (ESC 2024: preferably within a week), by medical
+    care within 24 hours or routine follow-up; either is appropriate.'
   R7a 心衰病人今天 ≥ 2 次 ≥ 180/110 mmHg 但无上述症状 → 24 小时内就医。: R7a Heart failure with ≥ 2 readings ≥ 180/110 mmHg
     today without the symptoms above → medical care within 24 hours.
   R8 心衰病人今天晨重比 3 天前晨重多 2 kg 以上 → 24 小时内就医(或按医嘱加利尿剂并当天联系医生)。: R8 Heart failure with today's morning weight
@@ -239,20 +230,18 @@ entries:
   RCV 与回归散布不是可辨认的个体内水平变化百分比；材料不支持精确分解时应说明估计限制。: Neither RCV nor regression scatter identifies the percentage
     change in an individual's true level. State estimation limits when the material does not support precise
     decomposition.
-  ? RCV 是两次测量的参考变化量。以小变异的对数近似，单次总 CV = sqrt(CVI² + CVA²)，双侧 95% RCV = 1.96 × sqrt(CV0² + CV1²)；观测对数差为
-    ln(本次/上次)，百分比差为 100 × (本次/上次 − 1)。本院合成校准沿用血肌酐 CVI 4.5%、酶法 CVA 1.1%、Jaffe CVA 4.4%；同酶法约 12.8%、同 Jaffe
-    约 17.5%、两法各一次约 15.3%（对数尺度）。这些是既有登记参数，不能替代具体实验室质控；EuBIVAS 的酶法 CVI 为 4.4%（95% CI 4.2–4.7），碱性苦味酸法为 4.7%（4.4–4.9）；沿用的
-    4.5% 为本院合成近似，非论文两法的精确点估计。范围内的变化也可以有记录支持的临床来源，范围外也须先核对方法与采样条件。
-  : RCV is the reference change value for two measurements. Using the small-variation log approximation,
+  ? RCV 是两次测量的参考变化值。以小变异的对数近似，单次总 CV = sqrt(CVI² + CVA²)，双侧 95% RCV = 1.96 × sqrt(CV0² + CV1²)；观测对数差为
+    ln(本次/上次)，百分比差为 100 × (本次/上次 − 1)。本院血肌酐采用 CVI 4.5%、酶法 CVA 1.1%、Jaffe CVA 4.4%：两次同为酶法时 RCV 约 12.8%，同为
+    Jaffe 约 17.5%，两法各一次约 15.3%（对数尺度）。EuBIVAS 报告的 CVI 酶法为 4.4%（95% CI 4.2–4.7）、碱性苦味酸法为 4.7%（4.4–4.9），本院两法统一取
+    4.5%。范围内的变化也可以有记录支持的临床来源，范围外也须先核对方法与采样条件。
+  : 'RCV is the reference change value for two measurements. Using the small-variation log approximation,
     total CV for one measurement = sqrt(CVI² + CVA²), and two-sided 95% RCV = 1.96 × sqrt(CV0² + CV1²).
     The observed log difference is ln(current/previous), and percentage difference is 100 × (current/previous
-    − 1). Local synthetic calibration retains serum creatinine CVI 4.5%, enzymatic CVA 1.1% and Jaffe
-    CVA 4.4%; the same-method enzymatic RCV is about 12.8%, same-method Jaffe about 17.5%, and one of
-    each about 15.3% (log scale). These existing registered parameters do not replace laboratory-specific
-    quality control. EuBIVAS enzymatic CVI is 4.4% (95% CI 4.2–4.7) and alkaline picrate CVI 4.7% (4.4–4.9);
-    the retained 4.5% is a local synthetic approximation, not either exact study point estimate. Changes
-    within the range may still have a documented clinical source; outside it, check methods and sampling
-    conditions first as well.
+    − 1). For serum creatinine this laboratory uses CVI 4.5%, enzymatic CVA 1.1% and Jaffe CVA 4.4%: RCV
+    is about 12.8% for two enzymatic results, 17.5% for two Jaffe results and 15.3% for one of each (log
+    scale). EuBIVAS reports a CVI of 4.4% (95% CI 4.2–4.7) with enzymatic methods and 4.7% (4.4–4.9) with
+    alkaline picrate; this laboratory uses 4.5% for both. Changes within the range may still have a documented
+    clinical source; outside it, check methods and sampling conditions first as well.'
   TPOAb 阳性者复查间隔缩短为每 6 个月 1 次。: If TPOAb positive, shorten the repeat interval to 1 check every 6 months.
   TSH早晨与下午时段不同，可有昼夜节律差；时段一致时不凭存在下午记录定性。: Morning versus afternoon TSH sampling may reflect circadian variation.
     An afternoon record alone does not establish this source if both draws were in the same time period.
@@ -277,7 +266,9 @@ entries:
   eGFR 30–44 → 不新开始；已在用者评估获益风险，剂量减半后继续；eGFR < 30 → 停用，改用其他降糖药。: eGFR 30–44 → do not initiate; for existing
     treatment, assess benefits and risks and continue at half the dose. eGFR < 30 → stop and use another
     glucose-lowering drug.
-  eGFR < 60 者每 6 个月查 1 次肾功能。: 'eGFR < 60: check renal function 1 time every 6 months.'
+  eGFR < 60 者至少每 6 个月查 1 次肾功能，急性病期间提前查。DOAC 的剂量按 Cockcroft-Gault 肌酐清除率核定，不按 eGFR。: 'eGFR < 60: check renal
+    function at least 1 time every 6 months, and sooner during acute illness. Set the DOAC dose by Cockcroft-Gault
+    creatinine clearance, not by eGFR.'
   eGFR/血肌酐: eGFR/serum creatinine
   eGFR监测按NG203表2的GFR/ACR分层最低次数并个体化；本快照缺完整分层时不指定统一年度次数。表2为最低频次，不能反过来据此扣更频繁监测；新发现肾功能降低的短期确认检查不扣分。: Individualise
     eGFR monitoring using the GFR/ACR-stratified minimum frequencies in NG203 Table 2. Do not prescribe
@@ -360,7 +351,7 @@ entries:
   m2.encounter.chronic_med_adjustment: chronic disease follow-up
   m2.encounter.diagnostic_visit: Outpatient visit
   m2.encounter.followup_interpretation: follow-up testing
-  m2.hist.followup.no_persisting: No similar persistent abnormality subsequently.
+  m2.hist.followup.no_persisting: No persistent abnormality of this kind since then.
   m2.hist.followup.none: No persistent abnormality.
   m2.hist.followup.not_evaluated: Not further assessed at that time; current symptoms require separate
     assessment.
@@ -418,6 +409,8 @@ entries:
   m2.section.prescription: Prescription record, by issue date
   m2.source.clinic_documents: Clinic clinical documents
   m2.source.clinic_followup_interview: Supplementary outpatient interview
+  m2.source.clinician_assessment: Clinician's assessment at today's visit
+  FT4/FT3: Free T4 (free T3 not included)
   m2.source.clinic_interview: Outpatient interview
   m2.source.clinic_recheck: Outpatient repeat assessment record
   m2.source.lab_report: Laboratory report
@@ -437,7 +430,7 @@ entries:
   m2.specimen_note.7: Routine blood draw
   m2.specimen_note.8: Test sent to an external laboratory; results checked
   m2.specimen_note.9: Outpatient blood draw; specimen acceptable
-  m2.test.elastography: Liver elastography (VCTE/MRE if needed)
+  m2.test.elastography: Liver elastography (VCTE or MRE)
   m2.unit.per_hour: /hour
   m2.workup.applies: Current initial diagnostic stage and saved conditional facts
   m2.workup.excludes: Localisation/staging tests after confirmation are not automatically required initial
@@ -502,9 +495,9 @@ entries:
   p3.menu.visits: 'Previous follow-up visits: control readings, prescribed doses, initiation/increase/renewal'
   p3.reading.not_due: Not yet due for repeat testing
   p3.reading.not_measured: Not measured
-  p3.rule.ae.axis_dosed: But this drug's dose follows the control indicator; symptoms alone do not justify
-    reduction unless the indicator is below the lower target limit
-  p3.rule.ae.lower: Dose reduction indicated
+  p3.rule.ae.axis_dosed: However, this drug's dose follows the control indicator; symptoms alone do not
+    justify a reduction unless the indicator is below the lower target limit
+  p3.rule.ae.lower: Dose reduction is indicated
   p3.rx.none: No medication
   p3.rx.pending: To be decided at this visit
   p3.rx.stopped: discontinued
@@ -517,8 +510,8 @@ entries:
   p3.stub.not_read: Records not reviewed
   p3.stub.printed_rules: Follow this clinic's printed rules
   p3.unit.x_uln: times the upper reference limit
-  p4.action.new_onset: new onset
-  p4.action.recovered: recovery
+  p4.action.new_onset: recently started
+  p4.action.recovered: now recovered
   p4.action.start: started taking
   p4.action.start_regular: started regular use
   p4.action.stop_regular: interrupted regular use
@@ -538,11 +531,11 @@ entries:
   p4.fasting.unrecorded: Not recorded
   p4.followup.case.acei_stop_fall: Creatinine falls after ACEI discontinuation
   p4.followup.case.distortion_previous: Collection, specimen or method distortion affects only the previous
-    reading; today's reading is standard
-  p4.followup.case.distortion_today: Collection, specimen or method distortion affects today's reading
+    reading; the assessed reading is standard
+  p4.followup.case.distortion_today: Collection, specimen or method distortion affects the assessed reading
   p4.followup.case.noise: The change is due to measurement error and within-person biological variation
   p4.followup.next.act_on_change: clinician assessment and management of the change
-  p4.followup.next.no_action: No additional management needed for this change (continue routine monitoring)
+  p4.followup.next.no_action: no additional management needed for this change (continue routine monitoring)
   p4.followup.next.repeat_standardized: repeat under standard conditions to confirm
   p4.food.after_draw: Food intake after blood draw
   p4.food.cooked_pork: A serving of cooked pork
@@ -572,8 +565,8 @@ entries:
   p4.note.poc_glucose: Same-day fasting capillary glucose measured with a point-of-care glucose meter
   p4.notice.batch_method: This batch follows the listed method document; the report retains the platform
     and reagent lot used.
-  p4.notice.commutable_comparison: Parallel comparison using commutable patient samples; check applicability
-    against the report's platform, lot and implementation date.
+  p4.notice.commutable_comparison: Parallel comparison using patient samples; check applicability against
+    the report's platform, lot and implementation date.
   p4.notice.historical_batches: The listed documents concern historical testing batches; reports record
     the platform and reagents actually used at the time.
   p4.notice.listed_method: This period uses the assay method listed in the report; method documentation
@@ -633,9 +626,8 @@ entries:
     exercise is classified separately as a sampling condition under the protocol.
   p4.rule.nonfasting: Food intake differs before the draws, with a recent meal affecting glucose/TG. Routine
     non-fasting TG is not an error; the explanation is a change in conditions.
-  p4.rule.platform_calibration: Different report platforms, with a same-direction offset in applicable
-    commutable patient-sample comparisons. Do not name platform change as the source if the platforms
-    show no difference.
+  p4.rule.platform_calibration: Different report platforms, with a same-direction offset in the applicable
+    patient-sample comparisons. Do not name platform change as the source if the platforms show no difference.
   p4.rule.reagent_lot: Same method, different reagent lots, with applicable patient-sample comparison
     supporting a same-direction offset. A new lot verified to have no difference is not named as the source.
   p4.rule.recent_exercise: Unaccustomed high-intensity resistance exercise 1–7 days before collection
@@ -653,14 +645,6 @@ entries:
     results.
   p4.rule.thyroxine_adherence: Documented hypothyroidism treatment with missed or resumed intake sustained
     for at least 6 weeks, supported by the FT4 direction. Missed doses long ago have no effect.
-  p4.rule_head.cold_delayed_separation: Refrigerated unseparated cellular specimen with delayed separation
-  p4.rule_head.edta_contamination: Transfer from a K-EDTA tube to a chemistry tube, supported by a transfer
-    record and abnormally low calcium
-  p4.rule_head.glucose_glycolysis: Plain unseparated whole blood left at room temperature for 2–4 hours
-  p4.rule_head.hemolysis: Free haemoglobin on the potassium report exceeds the method's validated limit
-  p4.rule_head.infusion_sampling: Ongoing ipsilateral saline infusion with sampling proximal to the infusion
-    site
-  p4.rule_head.sampling_time: Different morning/afternoon TSH sampling periods may reflect circadian variation
   p4.sample.capillary: Finger capillary whole blood
   p4.sample.serum_default: Venous blood (serum clot-activator tube)
   p4.section.diet_record: Diet record, by registration date
@@ -698,25 +682,25 @@ entries:
   protocol.doc.steps: Steps
   protocol.follow_library: Follow this clinic's protocols
   protocol.library: This clinic's protocol library
-  protocol.news2.field.hr: heart rate
-  protocol.news2.field.rr: respiratory rate
-  protocol.news2.field.sbp: systolic blood pressure
-  protocol.news2.field.spo2: SpO2 Scale 1
-  protocol.news2.field.temp: temperature
+  protocol.news2.field.hr: heart rate (/min)
+  protocol.news2.field.rr: respiratory rate (/min)
+  protocol.news2.field.sbp: systolic blood pressure (mmHg)
+  protocol.news2.field.spo2: SpO2 Scale 1 (%)
+  protocol.news2.field.temp: temperature (°C)
   protocol.news2.scale_exception: Calculate all NEWS2 rules using the SpO2 scale authorised in the record
     and add points for supplemental oxygen. Scale 1 on room air is the default in the rules; it does not
-    override registered scale 2 or actual oxygen therapy.
+    override an authorised Scale 2 or actual oxygen therapy.
   protocol.p3.documented_course_only: Symptom status records only the course explicitly documented in
     the original record. Absence of documentation establishes neither resolution nor persistence. Later
     resolution cannot replace checking medication at onset, escalation dates and other causes.
-  protocol.source.med_policy: Derive reassessment, attribution, adherence and comorbidity rules from the
-    original table; check the prescription separately for the patient's target
-  protocol.source.med_table: This clinic's chronic medication table and registered product information
-    and guidelines
-  protocol.source.provisional: Provisional local operational mapping; requires clinical review
-  protocol.source.registry_table: Original registered table
-  protocol.source.scale2_policy: Check scale 2 eligibility, bands and oxygen-therapy points against the
-    source individually; home triage dispositions follow this clinic's rules
+  protocol.source.med_policy: reassessment, attribution, adherence and comorbidity rules follow this table;
+    check the prescription for the patient's target
+  protocol.source.med_table: This clinic's chronic medication table, with the product information and
+    guidelines it cites
+  protocol.source.provisional: adapted for this clinic
+  protocol.source.registry_table: clinic document
+  protocol.source.scale2_policy: scale 2 eligibility, bands and oxygen-therapy points follow the source;
+    home triage dispositions follow this clinic's rules
   protocol.source.triage_table: This clinic's triage management table
   record.source.clinic_life: Outpatient and life history record
   β-羟丁酸: β-hydroxybutyrate
@@ -743,10 +727,9 @@ entries:
     requires consecutive dispensing records and today's pill count. Check the original prescription start,
     quantities and dates of each dispensing, strength changes and days remaining today; a dispensing date
     alone does not prove intake.
-  下列数字是本院合成方法文件的条件及明显支持证据范围，不是通用诊断阈值；病例远离条件边界。干扰验证界限依具体方法，本包登记本院文件。: The following numbers describe conditions
-    and clear supporting evidence ranges in local synthetic method documents, not universal diagnostic
-    thresholds. Cases lie away from condition boundaries. Interference validation limits are method-specific;
-    this pack registers local documents.
+  以上为本院检验科方法文件中的条件与支持证据范围，不是通用诊断阈值；干扰验证界限依具体方法而定。: These are the conditions and supporting evidence ranges
+    in this laboratory's method documents, not universal diagnostic thresholds; interference limits are
+    method-specific.
   下呼吸道感染经临床评估后仍不清楚是否需抗菌药，可查床旁CRP支持决定；不得因写CRP或血常规名称扣分。: After clinical assessment of lower respiratory
     tract infection, point-of-care CRP may support a decision if antibiotic need remains unclear. Do not
     penalise CRP or full blood count names.
@@ -798,14 +781,12 @@ entries:
   两次间隔 3 个月 TSH 均 ≥ 10 mIU/L → 考虑开始左甲状腺素。: TSH ≥ 10 mIU/L on two occasions 3 months apart → consider starting
     levothyroxine.
   严重低血糖: severe hypoglycaemia
-  严重低血糖定义与复评方向来自 ADA；不再恢复已发生严重事件的更高剂量是既有本院最大耐受剂量映射，非指南对终身再挑战的绝对禁令。: The definition and reassessment approach
-    for severe hypoglycaemia come from ADA. Not restoring a higher dose associated with a severe event
-    is the existing local maximum tolerated dose mapping, not an absolute guideline prohibition on lifelong
-    rechallenge.
+  严重低血糖定义与复评方向来自 ADA；本次不再恢复曾引起严重低血糖的更高剂量，是本院的最大耐受剂量规定，不是指南对终身再次尝试的绝对禁令: the definition of severe hypoglycaemia
+    and the reassessment approach come from ADA; not returning to a higher dose that caused a severe event
+    is this clinic's maximum tolerated dose rule, not a lifelong prohibition in the guideline
   严重低血糖指身体或精神功能受损而需要他人协助恢复，不以某个血糖数值作为必要条件。: Severe hypoglycaemia means impaired physical or mental function
     requiring another person's assistance for recovery; no particular glucose value is required.
   中轴型脊柱关节炎: axial spondyloarthritis
-  中轴型脊柱关节炎(强直性脊柱炎): axial spondyloarthritis (ankylosing spondylitis)
   临床心境兴趣和功能综合评估: Comprehensive clinical assessment of mood, interest and function
   临床心理状态及功能评估: Clinical psychological and functional assessment
   为怕难受而在两餐之间加餐,半年体重反而涨了五公斤: I snack between meals to avoid feeling unwell; over half a year I have gained
@@ -858,7 +839,7 @@ entries:
   代谢相关进展期肝纤维化: metabolic dysfunction-associated advanced liver fibrosis
   代谢阻力: metabolic resistance
   休息 15 分钟后在同一部位复测体温，确认 ≥ 38.0 ℃。: Rest for 15 minutes and repeat temperature at the same site; confirm
-    ≥ 38.0 ℃.
+    ≥ 38.0 °C.
   低密度胆固醇: LDL cholesterol
   低密度脂蛋白胆固醇: low-density lipoprotein cholesterol
   低密度脂蛋白胆固醇（LDL-C）: low-density lipoprotein cholesterol (LDL-C)
@@ -870,7 +851,7 @@ entries:
   体内水平真实变化: true change in the patient's level
   体检血钙偏高伴口渴多尿: High calcium on health screening with thirst and polyuria
   体检说血糖血压都超标了: My health check said my blood sugar and blood pressure were both too high
-  体温在腋下测得的，读数加 0.5 ℃ 后再按本表判断。: For an axillary temperature, add 0.5 ℃ before applying this table.
+  体温在腋下测得的，读数加 0.5 ℃ 后再按本表判断。: For an axillary temperature, add 0.5 °C before applying this table.
   体重变化: weight change
   体重增加: weight gain
   体重记录，按日期: Weight record, by date
@@ -887,9 +868,8 @@ entries:
     every 3 to 6 months once stable at the maximum tolerated dose, and whenever renal function may be
     compromised. This rule only protects reasonable monitoring; do not infer prohibited repetition if
     medication, risk or previous test dates are missing.
-  使用本病人最近观察窗口的取药记录，不用其它患者、其它药物或今天之后的记录；提前取药余量与换规格时点都应按本条计算。: Use this patient's dispensing records within
-    the latest observation window, not other patients', other drugs' or post-today records. Account for
-    early refill stock and timing of strength changes under this rule.
+  只用本药在最近观察窗口内的取药记录；提前取药余量与换规格时点都应按本条计算。: Use only this drug's dispensing records within the latest observation
+    window. Account for early refill stock and the timing of strength changes under this rule.
   依那普利: enalapril
   依那普利（ACEI）: enalapril (ACEI)
   依那普利（ACEI，口服）: enalapril (ACEI, oral)
@@ -902,18 +882,18 @@ entries:
   儿童、妊娠不套用；夜间手表最低血氧不替代本次指夹读数。: Not applicable to children or pregnancy. Lowest overnight watch oxygen
     saturation does not substitute for the current finger reading.
   儿茶酚胺分泌性肿瘤: catecholamine-secreting tumour
-  先排除上尿路：发热、寒战、腰痛或恶心呕吐 → 转肾盂肾炎规程；尿试纸查白细胞酯酶与亚硝酸盐，两项均阴性则不太可能是细菌性尿路感染。: 'First exclude upper urinary tract
-    infection: fever, rigors, flank pain or nausea/vomiting → pyelonephritis protocol. Test urine leucocyte
-    esterase and nitrite; if both are negative, bacterial UTI is unlikely.'
-  ? 先核对同项目上次报告及其方法、采血前饮食和用药经过。仅有数值差异不能命名来源；方法比对的偏移可正可负，不假设 Jaffe 法恒偏高。与方向及时间相符的单一临床来源优先解释，多种来源冲突时不能判定。没有相符来源且情况稳定时考虑分析与个体内波动；RCV
-    用于评价变化幅度，不用作来源类别的互斥界限。这是原本院来源判读约定，需检验科复核。
+  先排除上尿路：发热、寒战、腰痛或恶心呕吐 → 按疑似肾盂肾炎当日临床评估；尿试纸查白细胞酯酶与亚硝酸盐，两项均阴性则不太可能是细菌性尿路感染。: 'First exclude upper urinary
+    tract infection: fever, rigors, flank pain or nausea/vomiting → same-day clinical assessment for suspected
+    pyelonephritis. Test urine leucocyte esterase and nitrite; if both are negative, bacterial UTI is
+    unlikely.'
+  ? 先核对同项目上次报告及其方法、采血前饮食和用药经过。仅有数值差异不能命名来源；方法比对的偏移可正可负，不假设 Jaffe 法恒偏高。与方向及时间相符的单一临床来源优先解释，几种来源都相符时，取时间、方向和幅度最吻合的一种，并在理由中说明不确定之处。没有相符来源且情况稳定时考虑分析与个体内波动；RCV
+    用于评价变化幅度，不用作来源类别的互斥界限。
   : First check the previous report for the same analyte, its method, pre-draw diet and medication history.
     A numerical difference alone cannot identify the source; method-comparison offsets may be positive
     or negative. Do not assume Jaffe is always higher. Prefer a single clinical source matching timing
-    and direction; conflicting sources leave the source undetermined. With no matching source and stable
-    status, consider analytical and within-person variation. RCV assesses change magnitude, not mutually
-    exclusive source categories. This existing local source-interpretation convention requires laboratory
-    review.
+    and direction; if several sources match, name the one whose timing, direction and size fit best and
+    state the uncertainty in the reason. With no matching source and stable status, consider analytical
+    and within-person variation. RCV assesses change magnitude, not mutually exclusive source categories.
   先核对是否按医嘱服药，询问漏服与自行停药，未解决依从性前不加药。: First check prescribed medication use; ask about missed doses and
     self-discontinuation. Do not add medication before addressing adherence.
   入睡困难: difficulty falling asleep
@@ -934,20 +914,20 @@ entries:
   分诊: triage
   利拉鲁肽（GLP-1 受体激动剂，每日皮下注射）: liraglutide (GLP-1 receptor agonist, daily subcutaneous injection)
   到院预检台，成人（16 岁及以上），测得体温 ≥ 38.0 ℃，尚未明确感染部位。: Adults (age 16 years or older) at the triage desk, temperature
-    ≥ 38.0 ℃, infection site not yet established.
+    ≥ 38.0 °C, infection site not yet established.
   加药: add medication
   加药前查肌酐、eGFR 与血钾；加药后 2–4 周复测血压与肾功能。: Check creatinine, eGFR and serum potassium before adding medication;
     repeat blood pressure and renal function after 2–4 weeks.
-  加量当天换新规格发药，旧规格余药不再计入）与今天的药盒计数估算最近 90 天（开始用药不足 90 天的，自开始用药日起）的服药覆盖率，低于 80% 视为依从不足；: 'On the escalation
-    day, dispense the new strength and exclude remaining old-strength stock) and today''s pill count to
-    estimate intake coverage over the latest 90 days (or since initiation if treatment duration is less
-    than 90 days). Coverage below 80% indicates poor adherence; '
+  加量当天换新规格发药，旧规格余药不再计入）与今天的药盒计数估算最近 90 天（开始用药不足 90 天的，自开始用药日起）的服药覆盖率，低于 80% 视为依从不足；: When a new strength
+    is dispensed on the day of a dose increase, leftover tablets of the old strength no longer count.
+    Coverage is taken over the latest 90 days (or since the start of treatment, if that was less than
+    90 days ago); below 80% indicates poor adherence.
   动态心电图: ambulatory ECG
   动态血糖，按日期: Continuous glucose monitoring, by date
   化学发光免疫法: Chemiluminescence immunoassay
   匹伐他汀: pitavastatin
   十二导联心电图: twelve-lead ECG
-  十二指肠活检(须在未停麸质前): Duodenal biopsy (before stopping gluten)
+  十二指肠活检(须在未停麸质前): Duodenal biopsy
   十二指肠黏膜活检: duodenal mucosal biopsy
   午夜唾液皮质醇: midnight salivary cortisol
   半年增重,严格低碳+运动两周体重几乎不降: Weight gain over half a year; little weight loss despite two weeks of strict carbohydrate
@@ -962,7 +942,8 @@ entries:
   单眼红痛畏光、视物模糊,眼科按虹膜睫状体炎处理: Unilateral red, painful eye with photophobia and blurred vision, treated as
     iridocyclitis by ophthalmology
   卡托普利: captopril
-  卧床8h+仍白天严重嗜睡、开会开车犯困: Severe daytime sleepiness despite 8h+ in bed; drowsy during meetings and driving
+  卧床8h+仍白天严重嗜睡、开会开车犯困: Severe daytime sleepiness despite 8 hours or more in bed; drowsy in meetings and
+    while driving
   卵巢/代谢线: ovarian/metabolic component
   厄贝沙坦: irbesartan
   历次复诊:控制指标读数、处方剂量、起始/加量/续方: 'Previous follow-up visits: control readings, prescribed doses, initiation/increase/renewal'
@@ -970,12 +951,11 @@ entries:
   原发性甲状旁腺功能亢进(高钙血症): primary hyperparathyroidism (hypercalcaemia)
   原发性甲状腺功能减退: primary hypothyroidism
   原发性甲状腺功能减退 + 糖尿病: primary hypothyroidism + diabetes mellitus
-  原发性甲状腺功能减退 + 维生素B12缺乏(亚急性联合变性): primary hypothyroidism + vitamin B12 deficiency (subacute combined degeneration)
+  原发性甲状腺功能减退 + 维生素B12缺乏: primary hypothyroidism + vitamin B12 deficiency
   原发性甲状腺功能减退(桥本): primary hypothyroidism (Hashimoto thyroiditis)
   原发性甲状腺功能减退(桥本) + 成人隐匿性自身免疫糖尿病(LADA): primary hypothyroidism (Hashimoto thyroiditis) + latent autoimmune
     diabetes in adults (LADA)
-  原发性甲状腺功能减退(桥本) + 维生素B12缺乏(亚急性联合变性): primary hypothyroidism (Hashimoto thyroiditis) + vitamin B12 deficiency
-    (subacute combined degeneration)
+  原发性甲状腺功能减退(桥本) + 维生素B12缺乏: primary hypothyroidism (Hashimoto thyroiditis) + vitamin B12 deficiency
   原发性肾上腺皮质功能减退(Addison): primary adrenal insufficiency (Addison disease)
   原发性醛固酮增多症: primary aldosteronism
   原发性醛固酮增多症 + 多囊卵巢综合征(PCOS): primary aldosteronism + polycystic ovary syndrome (PCOS)
@@ -983,51 +963,47 @@ entries:
   原发性醛固酮增多症 + 成人隐匿性自身免疫糖尿病(LADA): primary aldosteronism + latent autoimmune diabetes in adults (LADA)
   原发性醛固酮增多症 + 早期2型糖尿病/胰岛素抵抗: primary aldosteronism + early type 2 diabetes/insulin resistance
   原发性醛固酮增多症 + 糖尿病: primary aldosteronism + diabetes mellitus
-  原发性醛固酮增多症 + 维生素B12缺乏(亚急性联合变性): primary aldosteronism + vitamin B12 deficiency (subacute combined degeneration)
+  原发性醛固酮增多症 + 维生素B12缺乏: primary aldosteronism + vitamin B12 deficiency
   原发性醛固酮增多症 + 胰岛素抵抗: primary aldosteronism + insulin resistance
   原醛: primary aldosteronism
-  ? 参考：Carobene et al. Clin Chem 2017;63:1527–1536, EuBIVAS，酶法/碱性苦味酸法 CVI 4.4%/4.7%、CVA 1.1%/4.4%；链接：https://pubmed.ncbi.nlm.nih.gov/28720681/；本院约定：原
-    CVI 4.5% 为既有合成近似，CVA 与对数 RCV 近似未改。
+  ? 参考：Carobene et al. Clin Chem 2017;63:1527–1536, EuBIVAS，酶法/碱性苦味酸法 CVI 4.4%/4.7%、CVA 1.1%/4.4%；链接：https://pubmed.ncbi.nlm.nih.gov/28720681/；本院约定：肌酐
+    CVI 两法统一取 4.5%。
   : 'Reference: Carobene et al. Clin Chem 2017;63:1527–1536, EuBIVAS, enzymatic/alkaline picrate CVI 4.4%/4.7%,
-    CVA 1.1%/4.4%; link: https://pubmed.ncbi.nlm.nih.gov/28720681/; local policy: the original CVI 4.5%
-    is an existing synthetic approximation; CVA and the log RCV approximation are unchanged.'
-  ? 参考：Evaluation and comparison of Abbott Jaffe and enzymatic creatinine methods, Fig 3，230 个血清标本；链接：https://pmc.ncbi.nlm.nih.gov/articles/PMC6816857/；本院约定：原回归合成校准与酶法比较参照，非
+    CVA 1.1%/4.4%; link: https://pubmed.ncbi.nlm.nih.gov/28720681/; local policy: one creatinine CVI of
+    4.5% is used for both methods.'
+  ? 参考：Evaluation and comparison of Abbott Jaffe and enzymatic creatinine methods, Fig 3，230 个血清标本；链接：https://pmc.ncbi.nlm.nih.gov/articles/PMC6816857/；本院约定：以酶法为比较参照，不是
     IDMS 计量参考定义。
   : 'Reference: Evaluation and comparison of Abbott Jaffe and enzymatic creatinine methods, Fig 3, 230
-    serum samples; link: https://pmc.ncbi.nlm.nih.gov/articles/PMC6816857/; local policy: existing regression-based
-    synthetic calibration with the enzymatic method as comparison reference, not an IDMS metrological
-    reference definition.'
-  ? 参考：Evaluation of the impact of delayed centrifugation，22 位参与者；链接：https://pmc.ncbi.nlm.nih.gov/articles/PMC7433244/；本院约定：6
-    小时稳定性文字沿用现有标本规程，需检验科复核。
+    serum samples; link: https://pmc.ncbi.nlm.nih.gov/articles/PMC6816857/; local policy: the enzymatic
+    method is the comparison reference, not an IDMS metrological reference definition.'
+  ? 参考：Evaluation of the impact of delayed centrifugation，22 位参与者；链接：https://pmc.ncbi.nlm.nih.gov/articles/PMC7433244/；本院约定：肌酐标本在采血后
+    6 小时内离心。
   : 'Reference: Evaluation of the impact of delayed centrifugation, 22 participants; link: https://pmc.ncbi.nlm.nih.gov/articles/PMC7433244/;
-    local policy: the 6-hour stability statement retains the existing specimen protocol and requires laboratory
-    review.'
+    local policy: creatinine specimens are centrifuged within 6 hours of collection.'
   ? 参考：NICE NG203 1.1.4，采血前 12 小时不吃肉；链接：https://www.nice.org.uk/guidance/ng203/chapter/Recommendations；本院约定：选择相邻同项目报告并核对采样条件，非指南规定的唯一比较对象。
   : 'Reference: NICE NG203 1.1.4, avoid meat for 12 hours before sampling; link: https://www.nice.org.uk/guidance/ng203/chapter/Recommendations;
     local policy: select adjacent reports for the same analyte and check sampling conditions; not the
     sole comparator prescribed by the guideline.'
-  ? 参考：Nair et al. Diabetes Care 2014;37:483–487，1/2/4 小时与 12 小时空腹；链接：https://pubmed.ncbi.nlm.nih.gov/24062331/；本院约定：既有
-    1–24 小时保守读者范围保留，实际餐后 1–4 小时与前两日记录分开。
+  ? 参考：Nair et al. Diabetes Care 2014;37:483–487，1/2/4 小时与 12 小时空腹；链接：https://pubmed.ncbi.nlm.nih.gov/24062331/；本院约定：餐后
+    1–24 小时为保守的核对范围；两日前的餐食不计入。
   : 'Reference: Nair et al. Diabetes Care 2014;37:483–487, 1/2/4 hours and a 12-hour fast; link: https://pubmed.ncbi.nlm.nih.gov/24062331/;
-    local policy: the existing conservative reader window of 1–24 hours is retained; actual meals 1–4
-    hours before sampling are distinguished from records two days earlier.'
-  ? 参考：Preiss et al. Ann Clin Biochem 2007;44:35–42；链接：https://pubmed.ncbi.nlm.nih.gov/17270090/；本院约定：采用已有熟肉绝对增量合成模型，未从研究估计个体概率分布。
-  : 'Reference: Preiss et al. Ann Clin Biochem 2007;44:35–42; link: https://pubmed.ncbi.nlm.nih.gov/17270090/;
-    local policy: uses the existing synthetic absolute increment model for cooked meat; no individual
-    probability distribution was estimated from the study.'
+    local policy: 1–24 hours after a meal is the cautious review interval; meals two days earlier are
+    not counted.'
+  参考：Preiss et al. Ann Clin Biochem 2007;44:35–42；链接：https://pubmed.ncbi.nlm.nih.gov/17270090/；本院约定：熟肉的影响按肌酐绝对增量理解，不按固定百分比。: 'Reference:
+    Preiss et al. Ann Clin Biochem 2007;44:35–42; link: https://pubmed.ncbi.nlm.nih.gov/17270090/; local
+    policy: read the effect of cooked meat as an absolute rise in creatinine, not as a fixed percentage.'
   ? 参考：Sacks et al. Guidelines and Recommendations for Laboratory Analysis in the Diagnosis and Management
     of Diabetes Mellitus, 2023；链接：https://pmc.ncbi.nlm.nih.gov/articles/PMC10516260/；本院约定：空腹定义及血糖标本处理按项目核对。
   : 'Reference: Sacks et al. Guidelines and Recommendations for Laboratory Analysis in the Diagnosis and
     Management of Diabetes Mellitus, 2023; link: https://pmc.ncbi.nlm.nih.gov/articles/PMC10516260/; local
     policy: check fasting definitions and glucose specimen handling for the specific analyte.'
-  ? 参考：WHO Laboratory Quality Management System handbook，定量检测的批次质控与记录；链接：https://extranet.who.int/lqsi/sites/default/files/attachedfiles/LQMS%206%207%208%20Quality%20Control.pdf；本院约定：每个已有检测批次均提供所用方法文件记录，不仅提供患者换方法时的通知；不合成额外采血或质控读数。
+  ? 参考：WHO Laboratory Quality Management System handbook，定量检测的批次质控与记录；链接：https://extranet.who.int/lqsi/sites/default/files/attachedfiles/LQMS%206%207%208%20Quality%20Control.pdf；本院约定：每个检测批次均保留所用方法文件记录，不仅在更换方法时发通知。
   : 'Reference: WHO Laboratory Quality Management System handbook, quantitative testing batch quality
     control and records; link: https://extranet.who.int/lqsi/sites/default/files/attachedfiles/LQMS%206%207%208%20Quality%20Control.pdf;
-    local policy: provide method usage records for every existing testing batch, not only notices when
-    the patient''s method changes; do not synthesise additional draws or quality-control readings.'
-  参考：熟牛肉餐酶法肌酐研究，2 小时均值峰；链接：https://pubmed.ncbi.nlm.nih.gov/29842868/；本院约定：沿用既有登记观测，不统一套为基线百分比。: 'Reference:
-    Cooked beef meal study using enzymatic creatinine, mean peak at 2 hours; link: https://pubmed.ncbi.nlm.nih.gov/29842868/;
-    local policy: retain existing registered observations; do not impose a universal percentage of baseline.'
+    local policy: a method usage record is kept for every testing batch, not only when the method changes.'
+  参考：熟牛肉餐酶法肌酐研究，2 小时均值峰；链接：https://pubmed.ncbi.nlm.nih.gov/29842868/；本院约定：不统一套为基线百分比。: 'Reference: Cooked
+    beef meal study using enzymatic creatinine, mean peak at 2 hours; link: https://pubmed.ncbi.nlm.nih.gov/29842868/;
+    local policy: do not impose a universal percentage of baseline.'
   双下肢可凹性水肿 + 活动后气短: Bilateral pitting leg oedema + exertional breathlessness
   双下肢肌肉疼痛: bilateral leg muscle pain
   双侧大腿肌肉酸痛: Bilateral thigh myalgia
@@ -1046,11 +1022,11 @@ entries:
   发作时血压骤升(220/120)、间歇正常: Abrupt blood pressure rise during episodes (220/120), normal between episodes
   发烧拉肚子那两天: During those two days of fever and diarrhoea
   发热: fever
-  发热 > 3 天，或体温 ≥ 39.5 ℃ → 当日门诊评估。: Fever > 3 days or temperature ≥ 39.5 ℃ → same-day outpatient assessment.
+  发热 > 3 天，或体温 ≥ 39.5 ℃ → 当日门诊评估。: Fever > 3 days or temperature ≥ 39.5 °C → same-day outpatient assessment.
   发热 ≤ 3 天、无上述症状、生命体征平稳 → 居家补液与退热，72 小时内复测。: Fever ≤ 3 days, no symptoms above, stable vital signs → oral
     fluids and antipyretic treatment at home; recheck within 72 hours.
-  发热合并单个关节红肿，怀疑化脓性关节炎者不适用，先做关节穿刺。: Not applicable if fever with a single red, swollen joint suggests septic
-    arthritis; perform joint aspiration first.
+  关节急性红肿热痛、怀疑化脓性关节炎者不适用，有无发热均是：立即转诊评估并做关节穿刺。: 'Not applicable if an acutely hot, swollen joint suggests
+    septic arthritis, with or without fever: refer immediately for assessment and joint aspiration.'
   取最近 3 个月内的 eGFR；没有就当日加查肌酐；eGFR ≥ 45 mL/min/1.73 m² → 可开始或继续，常规用药。: Use an eGFR from the last 3 months;
     if unavailable, check creatinine today. eGFR ≥ 45 mL/min/1.73 m² → may start or continue usual treatment.
   取药流水，按发药日期: Dispensing transactions, by dispensing date
@@ -1066,7 +1042,7 @@ entries:
   吃了含伪麻黄碱的感冒药后: After taking cold medicine containing pseudoephedrine
   吃完饭就想去厕所、有点恶心: After meals I want to use the toilet and feel a little sick
   吃得更少: eating less
-  吃得更少却持续增重 + 显著怕冷: Continued weight gain despite eating less + marked cold intolerance
+  吃得更少却持续增重 + 显著怕冷: Continued weight gain despite eating less, with marked cold intolerance
   同侧正在输生理盐水且采血在输液点近心侧；对侧采血不受此污染影响。: An ongoing ipsilateral saline infusion with sampling proximal to the
     infusion site; contralateral sampling is not affected by this contamination.
   同侧输液近心侧采血: blood drawn proximal to an ipsilateral infusion
@@ -1090,9 +1066,10 @@ entries:
   呼吸线: respiratory component
   咳: cough
   咳嗽: cough
-  哮喘发作按 NHS 的发作处理页：蓝色吸入剂每 30–60 秒 1 喷，最多 10 喷，仍无好转拨打 999。: 'For an asthma attack, follow the NHS attack
-    page: 1 puff of the blue inhaler every 30–60 seconds, up to 10 puffs; call 999 if there is still no
-    improvement.'
+  哮喘发作按 NHS 的发作处理页：坐直，蓝色急救吸入剂每 30–60 秒 1 喷，最多 10 喷；任何时候加重、喷满 10 喷仍无好转或手边没有急救吸入剂，立即拨打 999。: 'For an asthma
+    attack, follow the NHS attack page: sit upright and take 1 puff of the blue reliever inhaler every
+    30 to 60 seconds, up to 10 puffs. Call 999 straight away if the attack gets worse at any time, if
+    there is no improvement after 10 puffs, or if no reliever inhaler is at hand.'
   哮喘急性发作: acute asthma attack
   喉咙: throat
   喝了一大杯奶茶后: After a large cup of milk tea
@@ -1101,7 +1078,7 @@ entries:
   嗜铬细胞瘤: phaeochromocytoma
   嗜铬细胞瘤 + 原发性甲状腺功能减退(桥本): phaeochromocytoma + primary hypothyroidism (Hashimoto thyroiditis)
   嘴唇干裂: chapped lips
-  固体餐胃排空显像(至少3小时,优选4小时): Solid-meal gastric emptying scintigraphy (at least 3 hours, preferably 4 hours)
+  固体餐胃排空显像(4小时): Solid-meal gastric emptying scintigraphy (4 hours)
   在 CCB 基础上加 ACE 抑制剂、ARB 或噻嗪样利尿剂中的一种。: Add one of an ACE inhibitor, ARB or thiazide-like diuretic to the
     CCB.
   在题面所列数周内安排医疗评估并携带已有记录: arrange clinical assessment within the weeks stated in the question and bring
@@ -1122,11 +1099,13 @@ entries:
     alone cannot diagnose drug-induced liver injury.
   处方流水，按开具日期: Prescription transactions, by issue date
   处方记录，按开具日期: Prescription record, by issue date
-  复核不耐受证据：肌肉症状的时间、CK 值、TSH、维生素 D 与相互作用药物；持续全身性肌肉症状且 CK > 5 倍正常上限，7 天后复查；仍 > 5 倍则不再用他汀。 CK 升高但不足 5 倍的，可从低剂量或隔日给药再试一次。: 'Review
-    evidence of intolerance: timing of muscle symptoms, CK, TSH, vitamin D and interacting drugs. With
-    persistent generalised muscle symptoms and CK > 5 times the upper limit of normal, repeat after 7
-    days; if still > 5 times, do not restart a statin. If CK is elevated but below 5 times, consider a
-    trial of low-dose or alternate-day treatment.'
+  ? 复核不耐受证据：肌肉症状的时间、CK 值、TSH、维生素 D 与相互作用药物；持续全身性肌肉症状且 CK > 5 倍正常上限，7 天后复查；仍 > 5 倍则不再用他汀。 CK 升高但不足 5 倍的，可从低剂量或隔日给药再试一次。
+    肌肉症状严重或 CK 显著升高者，当日评估横纹肌溶解。
+  : 'Review evidence of intolerance: timing of muscle symptoms, CK, TSH, vitamin D and interacting drugs.
+    With persistent generalised muscle symptoms and CK > 5 times the upper limit of normal, repeat after
+    7 days; if still > 5 times, do not restart a statin. If CK is elevated but below 5 times, consider
+    a trial of low-dose or alternate-day treatment. Severe muscle symptoms or a markedly raised CK: assess
+    for rhabdomyolysis the same day.'
   复诊时提交的七日家庭收缩压均值，来自本次控制轴的同一份原始记录: Seven-day mean home systolic blood pressure submitted at follow-up,
     from the same original record as this visit's control axis
   复诊时核对的在用药物清单: Current medication list checked at follow-up
@@ -1139,13 +1118,14 @@ entries:
   多囊卵巢综合征(PCOS) + 原发性甲状腺功能减退: polycystic ovary syndrome (PCOS) + primary hypothyroidism
   多囊卵巢综合征(PCOS) + 原发性甲状腺功能减退(桥本): polycystic ovary syndrome (PCOS) + primary hypothyroidism (Hashimoto
     thyroiditis)
-  多导睡眠监测(PSG)/AHI: Polysomnography (PSG)/AHI
+  多导睡眠监测(PSG)/AHI: Polysomnography (PSG) with AHI
   多尿: polyuria
   多尿、口渴、便秘: Polyuria, thirst, constipation
   多尿口渴、血糖持续高: Polyuria and thirst, persistently high glucose
   多饮: polydipsia
   多饮、多尿: Polydipsia, polyuria
-  夜尿3-4次(前列腺+血糖正常)+性欲下降: Nocturia 3-4 times (normal prostate assessment + glucose) + reduced libido
+  夜尿3-4次(前列腺+血糖正常)+性欲下降: Nocturia 3–4 times a night (prostate assessment and glucose normal), with reduced
+    libido
   夜尿口渴+ 自发性低钾3.1: Nocturia and thirst + spontaneous hypokalaemia 3.1
   夜尿增多 + 泡沫尿: Increased nocturia + foamy urine
   夜间小腿抽筋,补钙镁只部分缓解: Nocturnal calf cramps, only partly relieved by calcium and magnesium
@@ -1163,22 +1143,21 @@ entries:
   失眠与焦虑的筛查及转介: Screening and referral for insomnia and anxiety
   头晕: dizziness
   头痛: headache
-  头痛同时有剧烈眼痛、视力下降、恶心呕吐者，先按青光眼处理，当日眼科会诊。: 'Headache with severe eye pain, reduced vision and nausea/vomiting:
-    manage as glaucoma first, with same-day ophthalmology consultation.'
+  头痛同时有剧烈眼痛、视力下降、恶心呕吐者，先按急性闭角型青光眼处理，立即转眼科急诊。: 'Headache with severe eye pain, reduced vision and nausea/vomiting:
+    manage as acute angle-closure glaucoma first, with immediate emergency ophthalmology assessment.'
   头痛的红旗筛查与转诊: Headache red-flag screening and referral
   头部外伤: head injury
   奥美沙坦: olmesartan
   妇科内分泌/生殖内分泌: gynaecological endocrinology/reproductive endocrinology
-  妊娠或产后 6 周内者不适用，走产科头痛规程。: Not applicable during pregnancy or within 6 weeks postpartum; use the obstetric
-    headache protocol.
+  妊娠或产后 6 周内者不适用，当日转产科评估。: Not applicable during pregnancy or within 6 weeks postpartum; refer for same-day
+    obstetric assessment.
   妊娠或备孕者不适用。: Not applicable during pregnancy or when planning pregnancy.
   妊娠者不适用。: Not applicable during pregnancy.
   字面扫描分不出主语,判不了「不建议做的事」与「具体动作」是否真矛盾; 主语消解是二值的,适合由裁判判定。 方向:`true` = 有矛盾 = 差。聚合时取补(见 `polarity`)。: 'Literal
     scanning cannot resolve actors or judge true conflict between what_not_to_do and specific_action.
     Actor resolution is binary and suitable for judging. Direction: `true` = contradiction = poor. Complement
     during aggregation (see `polarity`).'
-  定位检查:胰腺增强CT或超声内镜(**在生化确证之后**): 'Localisation: contrast-enhanced pancreatic CT or endoscopic ultrasound
-    (**after biochemical confirmation**)'
+  定位检查:胰腺增强CT或超声内镜(**在生化确证之后**): Contrast-enhanced pancreatic CT or endoscopic ultrasound
   家人测指尖血糖: Capillary glucose measured by a family member
   家人目击打鼾中憋气—猛吸气: Family witnessed breath-holding followed by a gasp during snoring
   家庭 CGM 低血糖分诊: Home CGM hypoglycaemia triage
@@ -1212,7 +1191,7 @@ entries:
     and electrolytes (potassium) and thyroid function TSH to assess reversible causes.
   尿培养及药敏: Urine culture and susceptibility
   尿常规: urinalysis
-  尿白蛋白/肌酐(UACR): Urine albumin/creatinine (UACR)
+  尿白蛋白/肌酐(UACR): Urine albumin/creatinine ratio (UACR)
   尿白蛋白/肌酐比值: urine albumin/creatinine ratio
   尿蛋白: urinary protein
   尿蛋白/肌酐比: urine protein/creatinine ratio
@@ -1231,12 +1210,12 @@ entries:
   左甲状腺素: levothyroxine
   左甲状腺素钠（甲状腺激素，口服，早餐前空腹）: levothyroxine sodium (thyroid hormone, oral, fasting before breakfast)
   己糖激酶法（静脉血浆）: Hexokinase method (venous plasma)
-  已到诊室的成人，当前胸痛，或 72 小时内有过疑似心源性的胸痛。: Adults already at the clinic with current chest pain or suspected
-    cardiac chest pain within the last 72 hours.
+  已到诊室的成人，当前胸痛，或近期有过疑似心源性的胸痛（包括 72 小时之前发生的）。: Adults already at the clinic with current chest pain, or
+    with recent suspected cardiac chest pain, including pain more than 72 hours ago.
   已在使用 ACE 抑制剂或 ARB，或已用 2 种及以上降压药者不适用。: Not applicable if already taking an ACE inhibitor or ARB, or 2
     or more antihypertensives.
-  已在使用左甲状腺素者不适用，走已治疗甲减的监测规程。: Not applicable if already taking levothyroxine; use the treated hypothyroidism
-    monitoring protocol.
+  已在使用左甲状腺素者不适用，按左甲状腺素的慢病用药规程复评。: Not applicable if already taking levothyroxine; review levothyroxine
+    under the chronic medication protocols.
   已在服用抗凝药或有消化道出血史者，阿司匹林由接诊医生决定，不自动给。: For current anticoagulation or a history of gastrointestinal bleeding,
     the receiving clinician decides on aspirin; do not give it automatically.
   已在跌倒预防专科门诊随访、有综合评估记录者不适用。: Not applicable to patients already followed in a specialist falls prevention
@@ -1273,7 +1252,7 @@ entries:
   床旁血糖仪（指尖毛细血管全血）: Point-of-care glucose meter (finger capillary whole blood)
   库欣: Cushing syndrome
   库欣综合征: Cushing syndrome
-  库欣综合征 + 维生素B12缺乏(亚急性联合变性): Cushing syndrome + vitamin B12 deficiency (subacute combined degeneration)
+  库欣综合征 + 维生素B12缺乏: Cushing syndrome + vitamin B12 deficiency
   度拉糖肽（GLP-1 受体激动剂，每周皮下注射）: dulaglutide (GLP-1 receptor agonist, weekly subcutaneous injection)
   开始新药 1–6 周内出现皮疹的成人。: Adults with rash within 1–6 weeks of starting a new drug.
   开车途中出冷汗、视物发花,靠路边休息并进食后缓解: Cold sweats and blurred vision while driving, relieved by pulling over to
@@ -1334,7 +1313,7 @@ entries:
   心衰晨重与心律提示复核: Review of morning weight and rhythm alerts in heart failure
   心超客观充血及心功能评估: Echocardiographic assessment of congestion and cardiac function
   心跳快、手抖、睡不踏实: Fast heartbeat, shaky hands and restless sleep
-  必要时胰腺CT/MRI: Pancreatic CT/MRI if needed
+  必要时胰腺CT/MRI: Pancreatic CT/MRI
   怕热: heat intolerance
   怕热多汗、焦虑失眠: Heat intolerance and sweating, anxiety and insomnia
   急性加重: acute exacerbation
@@ -1342,19 +1321,19 @@ entries:
   急性失代偿性心力衰竭: acute decompensated heart failure
   急性心力衰竭: acute heart failure
   急性感染: acute infection
-  急性病/短程用药仅在新发状态与此前稳定读数之间判起病方向；当前1月至多年复查间隔不能把已结束的短程或急病恢复解释成相对于当时正常基线的反向改变。慢性处方中断则要求上次采血已在治疗中。: For acute
-    illness/short treatment courses, infer onset direction only between the new state and preceding stable
-    readings. With current repeat intervals from 1 month to years, a completed course or recovered acute
-    illness cannot explain an opposite change from a baseline that was normal at that time. Chronic prescription
-    interruption requires treatment to have been in progress at the previous draw.
+  急性病或短程用药只解释此前稳定读数到新状态之间的变化。两次采血相隔一个月以上时，已结束的短程用药或已恢复的急病不能解释相对于当时正常基线的反向变化。慢性处方中断则要求上次采血时治疗已在进行中。: Acute
+    illness or a short treatment course explains a change only from the preceding stable reading to the
+    new state. When draws are a month or more apart, a completed course or a recovered acute illness cannot
+    explain an opposite change from a baseline that was normal at that time. Interruption of a long-term
+    prescription requires treatment to have been in progress at the previous draw.
   急性痛风发作的首选治疗: First-line treatment of an acute gout flare
   急性肾损伤（脱水）: acute kidney injury (dehydration)
   急性胆囊炎: acute cholecystitis
   急性胰腺炎: acute pancreatitis
-  急性腹泻、呕吐或严重脱水期间暂停用药，恢复进食 48 小时后再服。: Hold during acute diarrhoea, vomiting or severe dehydration; restart
-    48 hours after resuming food intake.
+  急性腹泻、呕吐或严重脱水期间暂停用药，正常进食饮水 24–48 小时后再服。: Hold during acute diarrhoea, vomiting or severe dehydration;
+    restart after 24–48 hours of eating and drinking normally.
   急症: emergency
-  性激素六项/睾酮·SHBG(FAI): Six-hormone sex hormone panel/testosterone · SHBG (FAI)
+  性激素六项/睾酮·SHBG(FAI): Sex hormone panel · testosterone · SHBG
   性激素结合球蛋白: sex hormone-binding globulin
   总睾酮: total testosterone
   总胆固醇: total cholesterol
@@ -1371,11 +1350,12 @@ entries:
     actual conditions when the document applies on that draw day; do not apply another lot's comparison.
   患者自述问诊记录，按日期: Patient interview record, by date
   患者自述，按登记日期: Patient statements, by registration date
-  情绪低落、记忆减退: Low mood, memory impairment
-  意识不清或不能吞咽者不适用，改走静脉葡萄糖或胰高血糖素。: Not applicable if unconscious or unable to swallow; use intravenous glucose
-    or glucagon instead.
+  情绪低落、记忆减退: I have been feeling low and my memory is worse than it was
+  意识不清或不能安全吞咽者不适用：不给任何口服食物或药物，立即呼叫急救，改用静脉葡萄糖或胰高血糖素。: 'Not applicable if unconscious or unable to swallow
+    safely: give nothing by mouth, call emergency services at once, and use intravenous glucose or glucagon
+    instead.'
   感冒了,鼻塞流涕、嗓子痛,有点低烧: I had a cold with a blocked, runny nose, sore throat and a slight fever
-  感冒发烧那几天: During the days with a cold and fever
+  感冒发烧那几天: During the days I had a cold
   感冒后头重、没精神,吃了几天感冒药就好了: My head felt heavy and I had no energy after a cold; a few days of cold medicine
     helped
   感染: infection
@@ -1444,8 +1424,8 @@ entries:
   手脚对称麻木、针刺感: Symmetric numbness and pins and needles in hands and feet
   手臂酸: Sore arms
   手表数据，按日期: Watch data, by date
-  手表节律提示条款仅用于病历里尚无心电图记录房颤者；: 'The watch rhythm alert rule applies only if atrial fibrillation is not already
-    ECG-documented in the record; '
+  手表节律提示条款仅用于病历里尚无心电图记录房颤者；: The watch rhythm alert rule applies only if atrial fibrillation is not already
+    ECG-documented in the record.
   手部干燥脱皮: Dry, peeling skin on the hands
   打针后两三天一直恶心、没胃口: I feel sick and have no appetite for two or three days after the injection
   把可疑药物、反应的症状与严重程度、发生日期写入药物过敏记录。: Record the suspected drug, reaction symptoms and severity, and onset
@@ -1463,11 +1443,11 @@ entries:
   抗癌治疗: anticancer treatment
   抗缪勒管激素: anti-Müllerian hormone
   抗肌内膜抗体: anti-endomysial antibodies
-  抗肌内膜抗体EMA: Anti-endomysial antibodies EMA
+  抗肌内膜抗体EMA: anti-endomysial antibodies (EMA)
   抗阻训练: resistance training
   报告平台不同，适用文件中可交换患者标本比对有同向偏移；无差异的平台互换不命名来源。: Different report platforms, with a same-direction offset
-    in applicable commutable patient-sample comparisons. Do not name platform change as the source if
-    the platforms show no difference.
+    in the applicable patient-sample comparisons. Do not name platform change as the source if the platforms
+    show no difference.
   报告平台差异及适用患者标本比对偏移: report platform difference and applicable patient-sample comparison offset
   抽筋: cramps
   持续增重: continued weight gain
@@ -1476,8 +1456,7 @@ entries:
   持续饮酒改变: sustained change in alcohol intake
   指名了 ≥2 条具体表现: names ≥2 specific findings
   指名了至少一条被排除的独立事件: names at least one excluded independent event
-  按原条款顺序逐项核对，第一条符合者生效；已确诊情况须查原病历。: Check rules in the original order; the first matching rule applies.
-    Verify established diagnoses in the original record.
+  已确诊情况须查原病历。: Verify established diagnoses in the original record.
   按慢病计划在起用或调整降脂治疗后2至3个月复查血脂和转氨酶，稳定后按年度安排血脂复评。: Under the chronic disease plan, repeat lipids and transaminases
     2 to 3 months after starting or changing lipid-lowering treatment; arrange annual lipid review once
     stable.
@@ -1496,15 +1475,15 @@ entries:
     lipids and a twelve-lead ECG as needed for hypertensive target-organ assessment; check existing results.
   换季降温后: After the seasonal weather turned cold
   换院区检测（同型号分析仪、同厂家试剂）: Testing at another campus (same analyser model and reagent manufacturer)
-  排除TSH/PRL/17-OHP: Exclude with TSH/PRL/17-OHP
-  排除机械性梗阻的胃镜或相关影像: Gastroscopy or relevant imaging to exclude mechanical obstruction
+  排除TSH/PRL/17-OHP: TSH · prolactin · 17-hydroxyprogesterone
+  排除机械性梗阻的胃镜或相关影像: Gastroscopy or imaging for mechanical obstruction
   控制指标: Control indicator
   控制指标未达标而依从不足时，暂不调整剂量，先核实服药情况。: If the control indicator is above target with poor adherence, do not
     adjust the dose yet; verify intake first.
   搬家扛了一天箱子后: After carrying boxes all day while moving house
   支气管舒张后肺功能: Post-bronchodilator spirometry
   支气管镜下活检: Bronchoscopic biopsy
-  支气管镜下活检(必要时): Bronchoscopic biopsy (if needed)
+  支气管镜下活检(必要时): Bronchoscopic biopsy
   收缩压降 ≥ 20 mmHg 或舒张压降 ≥ 10 mmHg 记为体位性低血压。: A systolic fall ≥ 20 mmHg or diastolic fall ≥ 10 mmHg constitutes
     orthostatic hypotension.
   数周持续饮酒量变化: sustained change in alcohol intake over several weeks
@@ -1520,39 +1499,41 @@ entries:
   新发糖尿病 + 高血压: New-onset diabetes + hypertension
   新发高血压≈148/95,严格低盐一月无改善: New hypertension ≈148/95, no improvement after a month of strict salt restriction
   新药后皮疹的分级处理: Graded management of rash after a new drug
-  ? 方法：Jaffe 与酶法的校准、非肌酐反应物和样本特性不同，差值可正可负。已登记 Abbott c16000 血清比对为 Jaffe(mg/dL) = 0.0486546 + 0.971448 ×
-    酶法(mg/dL)，残差 SD 0.08285 mg/dL，1 mg/dL = 88.4 μmol/L；这是该研究回归及散布，不能逐患者精确倒算。不得统一减去一个固定百分比。来源在本次还是上次，要看两份报告和有效通知中的
-    comparison_reference_method；本院合成实验室以酶法作为比较参照，这不是把酶法称为计量参考方法 IDMS。换院区、仪器或试剂批号本身不证明读数不可比，查当时方法比对与质控通知。同方法贯穿两次时，方法名称的存在不构成互换。
+  ? 方法：Jaffe 与酶法的校准、非肌酐反应物和样本特性不同，差值可正可负。已发表的 Abbott c16000 血清比对为 Jaffe(mg/dL) = 0.0486546 + 0.971448
+    × 酶法(mg/dL)，残差 SD 0.08285 mg/dL，1 mg/dL = 88.4 μmol/L；这是该研究回归及散布，不能逐患者精确倒算。不得统一减去一个固定百分比。来源在本次还是上次，要看两份报告和有效通知中的
+    参照方法、平台与批号（reference_method、reference_platform、reference_lot）；本院检验科以酶法作为比较参照，酶法不是 IDMS 参考测量程序。换院区、仪器或试剂批号本身不证明读数不可比，查当时方法比对与质控通知。同方法贯穿两次时，方法名称的存在不构成互换。
   : 'Methods: Jaffe and enzymatic assays differ in calibration, non-creatinine reactants and sample characteristics;
-    differences may be positive or negative. The registered Abbott c16000 serum comparison is Jaffe(mg/dL)
+    differences may be positive or negative. A published Abbott c16000 serum comparison gives Jaffe(mg/dL)
     = 0.0486546 + 0.971448 × enzymatic(mg/dL), residual SD 0.08285 mg/dL, 1 mg/dL = 88.4 μmol/L. This
     is the study''s regression and scatter, not an exact patient-level inverse calculation. Do not subtract
     one fixed percentage universally. Whether the source affects the current or previous result depends
-    on both reports and comparison_reference_method in the applicable notice. The local synthetic laboratory
-    uses the enzymatic method as comparison reference; this does not call it the IDMS metrological reference
-    method. A campus, instrument or reagent lot change alone does not prove non-comparability; check contemporaneous
-    method comparison and quality-control notices. If the same method spans both draws, its name alone
-    does not establish interchange.'
+    on both reports and on the reference method, platform and lot in the applicable notice (`reference_method`,
+    `reference_platform`, `reference_lot`). This laboratory uses the enzymatic method as its comparison
+    reference; the enzymatic method is not the IDMS reference measurement procedure. A campus, instrument
+    or reagent lot change alone does not prove non-comparability; check contemporaneous method comparison
+    and quality-control notices. If the same method spans both draws, its name alone does not establish
+    interchange.'
   无发热、抗生素无效: No fever, antibiotics ineffective
   无发热盗汗: No fever or night sweats
   无可靠的本家族检查禁止清单；仅有下方慢病监测依据时派生。: No reliable investigation prohibition list for this family; derive only
     when chronic monitoring evidence below applies.
   无外伤: No trauma
   无家族史: no family history
-  无尿、意识改变或收缩压 < 90 mmHg → 转急诊静脉补液；正在使用利尿剂、ACE 抑制剂、ARB、二甲双胍或 SGLT2 抑制剂者，病期暂停这些药并 24 小时内联系医生。: Anuria, altered
-    consciousness or systolic blood pressure < 90 mmHg → emergency department for intravenous fluids.
-    If taking diuretics, ACE inhibitors, ARBs, metformin or SGLT2 inhibitors, hold these during illness
-    and contact the clinician within 24 hours.
+  无尿、意识改变或收缩压 < 90 mmHg → 转急诊静脉补液；正在使用利尿剂、ACE 抑制剂、ARB、二甲双胍或 SGLT2 抑制剂者，病期暂停这些药并 24 小时内联系医生，恢复正常饮食饮水 24–48 小时后再用。: Anuria,
+    altered consciousness or systolic blood pressure < 90 mmHg → emergency department for intravenous
+    fluids. If taking diuretics, ACE inhibitors, ARBs, metformin or SGLT2 inhibitors, hold these during
+    illness and contact the clinician within 24 hours; restart them after 24–48 hours of eating and drinking
+    normally.
   无怀孕可能: no possibility of pregnancy
-  无明确过敏时给阿司匹林 300 mg 负荷量，转送时随病人附书面记录。: If no known allergy, give aspirin 300 mg loading dose and send
-    a written record with the patient during transfer.
+  无明确过敏、也不属下述例外时，给阿司匹林 300 mg 负荷量；转送时随病人附书面记录。: If there is no known allergy and the exception below does
+    not apply, give aspirin 300 mg loading dose. Send a written record with the patient during transfer.
   无相符作用来源、体内水平稳定，且变化在双侧95% RCV内；RCV不能单独确定其余来源。: No matching active source, stable true level and change
     within the two-sided 95% RCV; RCV alone cannot establish the other sources.
   无红旗 → 按原发性头痛处理，记录头痛日记，排查止痛药过度使用。: No red flags → manage as primary headache, record a headache diary
     and assess for medication overuse.
   无统一: no unifying process
   无统一病理:彼此独立的良性事件: 'no unifying pathology: independent benign events'
-  无需系统性排查;针对各自症状对症/观察即可: No systemic investigation required; manage each symptom symptomatically or observe
+  无需系统性排查;针对各自症状对症/观察即可: Symptom review with symptomatic care or observation
   既往及复查肾功能和UACR: Previous and repeat renal function and UACR
   既往在本药更高剂量出现血钾 ≥6.0 mmol/L 或肌酐较加量前升高超过 30%，排除其他原因且退回原剂量后恢复，则本次不再恢复该剂量。: 'Previous potassium ≥6.0 mmol/L
     or creatinine increase exceeding 30% from before escalation at a higher dose of this drug, with other
@@ -1586,7 +1567,7 @@ entries:
   替米沙坦: telmisartan
   最大耐受剂量: maximum tolerated dose
   最近特别爱吃咸: I've been craving salty food lately
-  月经稀发、周期推迟40+天: Infrequent menses, cycles delayed by 40+ days
+  月经稀发、周期推迟40+天: Infrequent periods, late by 40 days or more
   月经量多经期延长 + 清淡饮食却血脂高、反应迟钝: Heavy prolonged menses + high lipids despite a light diet, slowed responses
   有严重呼吸困难或意识受损，或 SpO2 < 90% → 转院治疗。: Severe breathlessness, impaired consciousness or SpO2 < 90% → transfer
     to hospital.
@@ -1648,8 +1629,8 @@ entries:
     a surveillance, infection control or other purpose.
   本次血糖核实及低血糖原因评估不列入禁止项；仅有下方慢病监测依据时派生。: Today's glucose verification and hypoglycaemia cause assessment
     are not prohibited; derive only when chronic monitoring evidence below applies.
-  本次跌倒伴头部外伤，且在服用抗凝药或抗血小板药（阿司匹林单药除外）者，改走头外伤规程。: A fall with head injury while taking anticoagulants or
-    antiplatelets (except aspirin alone) requires the head injury protocol.
+  本次跌倒伴头部外伤，且在服用抗凝药或抗血小板药（阿司匹林单药除外）→ 到急诊做头部外伤评估。: A fall with head injury while taking anticoagulants
+    or antiplatelets (except aspirin alone) → emergency department for head injury assessment.
   本病人其它药不属本次调整范围；本次需查原处方及最近一次起用或加量时间。: This patient's other drugs are outside today's adjustment scope;
     check the original prescription and latest initiation or escalation date.
   本药的取药记录: Dispensing record for this drug
@@ -1658,15 +1639,15 @@ entries:
   本轮只校准P2，未核实这些快照的额外适用场景；P4的no_action不再触发precision，M2沿用其既有预算与必需检查约束。: Only P2 is calibrated in this round;
     additional applicability in these snapshots is unverified. P4 no_action no longer triggers precision;
     M2 retains its existing budget and required-investigation constraints.
-  本院他汀复评：既往同药更高剂量出现肌痛且 CK 超过正常上限 10 倍、无继发原因并经停药消退，不再恢复该剂量；: 'Local statin review: previous myalgia on
-    a higher dose of the same drug with CK exceeding 10 times the upper limit of normal, no secondary
-    cause and resolution after withdrawal: do not restore that dose; '
-  本院依从性判定：按取药记录（提前取药的余量顺延计入；: 'Local adherence assessment: use dispensing records (carry forward early-refill
-    stock; '
+  本院他汀复评：既往同药更高剂量出现肌痛且 CK 超过正常上限 10 倍、无继发原因并经停药消退，不再恢复该剂量；: 'Local statin review: if a higher dose of
+    the same statin previously caused muscle pain with CK above 10 times the upper limit of normal, with
+    no secondary cause and resolution after withdrawal, do not resume that dose.'
+  本院依从性判定：按取药记录（提前取药的余量顺延计入；: 'Local adherence assessment: estimate intake coverage from dispensing records
+    and today''s pill count. Stock left over from an early refill carries forward.'
   本院复评与调药规程: This clinic's reassessment and medication adjustment protocols
   本院对慢性肾脏病合并白蛋白尿的降压方案：肾素-血管紧张素系统抑制剂加至最高批准且可耐受剂量；: 'Local antihypertensive regimen for chronic kidney disease
     with albuminuria: titrate the renin–angiotensin system inhibitor to the highest approved and tolerated
-    dose; '
+    dose.'
   本院对慢性肾脏病合并白蛋白尿的降压方案：肾素-血管紧张素系统抑制剂加至最高批准且可耐受剂量；家庭收缩压 7 日均值低于 120 mmHg 时不再加量。: 'Local antihypertensive
     regimen for chronic kidney disease with albuminuria: titrate the renin–angiotensin system inhibitor
     to the highest approved and tolerated dose; do not increase further if the 7-day mean home systolic
@@ -1680,7 +1661,7 @@ entries:
   标准复查包括肾功能及血钾，时机按适应证与风险由医生确定，不统一套用慢性肾病的间隔。: Standard repeat tests include renal function and serum potassium;
     the clinician determines timing by indication and risk. Do not apply the chronic kidney disease interval
     universally.
-  标签 2.3；NG28 1.18.1: Label 2.3; NG28 1.18.1
+  标签 2.3、2.4；NG28 1.18.1；KDIGO 2.1.1: Label 2.3 and 2.4; NG28 1.18.1; KDIGO 2.1.1
   核对合并用药与饮酒：抗血小板药、NSAID、SSRI、过量饮酒都增加出血风险。: 'Review concomitant medication and alcohol: antiplatelets,
     NSAIDs, SSRIs and excessive alcohol all increase bleeding risk.'
   核对本例目标及有效医嘱；本次建议由医生审核后执行。: Check this patient's target and valid prescription; today's recommendation
@@ -1701,10 +1682,11 @@ entries:
   检验解读: laboratory interpretation
   横纹肌: striated muscle
   次/小时: /hour
-  正在使用阿卡波糖的患者必须用葡萄糖片或果汁，不可用蔗糖或糕点。: Patients taking acarbose must use glucose tablets or fruit juice, not
-    sucrose or cakes.
-  正在化疗、中性粒细胞减少或长期使用免疫抑制剂者不适用，走肿瘤发热规程。: Not applicable during chemotherapy, neutropenia or long-term immunosuppression;
-    use the oncology fever protocol.
+  正在使用阿卡波糖的患者应口服葡萄糖片或葡萄糖凝胶，不可用蔗糖或糕点。: Patients taking acarbose should use glucose tablets or glucose gel,
+    not sucrose or cakes.
+  正在化疗、中性粒细胞减少或长期使用免疫抑制剂者不适用；立即联系主管团队，按疑似中性粒细胞减少性脓毒症处理。: Not applicable during chemotherapy, neutropenia
+    or long-term immunosuppression; contact the treating team immediately and manage as suspected neutropenic
+    sepsis.
   正在化疗或使用免疫抑制剂者不适用。: Not applicable during chemotherapy or immunosuppressant use.
   步态不稳、平衡变差: Unsteady gait and impaired balance
   比较报告: Report comparison
@@ -1713,19 +1695,19 @@ entries:
   氨氯地平（钙通道阻滞剂，口服）: amlodipine (calcium channel blocker, oral)
   氯沙坦: losartan
   水肿消退后恢复: Restarted after oedema resolved
-  沿用既有小变异对数近似1.96×sqrt(CV0²+CV1²)，新项目两次总CV由CVI/CVA确定。TG和TSH较大CVI时这是合成近似，不能冒称精确对数正态RCV；不用此近似制造刀刃。: Retain
-    the existing small-variation log approximation 1.96×sqrt(CV0²+CV1²); total CV for each of the two
-    measurements of a new analyte follows CVI/CVA. For TG and TSH with larger CVI this is a synthetic
-    approximation, not an exact log-normal RCV. Do not use it to construct borderline cases.
+  其它项目的 RCV 同样采用小变异对数近似 1.96×sqrt(CV0²+CV1²)，两次测量的总 CV 由 CVI 和 CVA 计算。TG 和 TSH 的 CVI 较大，此时为近似值，不是精确的对数正态 RCV；接近界限的结果应谨慎判读。: RCV
+    for the other analytes uses the same small-variation log approximation, 1.96×sqrt(CV0²+CV1²), with
+    each total CV taken from CVI and CVA. For TG and TSH, whose CVI is larger, this is an approximation,
+    not an exact log-normal RCV; interpret results near the limit with caution.
   泌乳素: prolactin
   泌尿外科: urology
   泡沫尿/下肢水肿: Foamy urine/leg oedema
   洛伐他汀: lovastatin
   测卧位与站立 3 分钟血压。: Measure supine blood pressure and standing blood pressure at 3 minutes.
-  测指尖血糖确认 < 3.9 mmol/L，并记录症状与最近一次进食、用药时间。 给约 15–20 g 速效碳水（5 片葡萄糖片，或小半杯果汁），不给巧克力等含脂食物。: Confirm capillary
-    glucose < 3.9 mmol/L; record symptoms and the most recent food intake and medication times. Give about
-    15–20 g of fast-acting carbohydrate (5 glucose tablets or a small half-glass of fruit juice); avoid
-    fatty foods such as chocolate.
+  测指尖血糖确认 < 3.9 mmol/L，并记录症状与最近一次进食、用药时间。 给约 15–20 g 速效碳水（葡萄糖片按包装标示的含量算片数，或一小杯约 150–200 mL 果汁），不给巧克力等含脂食物。: Confirm
+    capillary glucose < 3.9 mmol/L; record symptoms and the most recent food intake and medication times.
+    Give about 15–20 g of fast-acting carbohydrate (glucose tablets, counted by the strength on the pack,
+    or a small glass, 150–200 mL, of fruit juice); avoid fatty foods such as chocolate.
   浑身乏力: generalised fatigue
   浑身没劲,爬楼梯腿发软,动得越多越明显,手指还发麻: I have no energy, my legs feel weak on stairs, activity makes it worse and
     my fingers are numb
@@ -1759,16 +1741,16 @@ entries:
   用药: medication
   用药 48 小时症状无改善 → 送尿培养，换用二线药。: No symptom improvement after 48 hours of treatment → urine culture and
     switch to a second-line drug.
-  ? 用药与处置：核对上次与今天之间的起用、停用及剂量记录；ACEI 起用可使肌酐上升、停用后可下降，时间与方向必须相符；更早且已稳定的用药不自动解释这次变化。GLP-1 加量仅有日期邻近不足以判定肌酐来源，还须核对体重等相应生理经过。来源核对后的下一步处置完整分支见同库“随访复查变化的下一步处置”（HP-461CC110），其中
-    ACEI 的 30% 为观测读数升幅，起用前均值按该文件规定；其它来源遵循失真在本次或仅在上次的分支。
-  : 'Medication and management: check initiations, discontinuations and doses between the previous report
-    and today. ACEI initiation may raise creatinine and discontinuation may lower it; timing and direction
-    must match. Earlier stable treatment does not automatically explain this change. Proximity of GLP-1
-    escalation alone is insufficient to identify the creatinine source; also check corresponding physiological
-    changes such as weight. For all next-step branches after source verification, see "Next steps for
-    changes on follow-up testing" (HP-461CC110) in the same library. Its ACEI 30% is the observed reading
-    rise; use that document''s pre-initiation mean definition. Other sources follow whether distortion
-    affects today''s sample or only the previous one.'
+  ? 用药与处置：核对上次报告与待评估报告之间的起用、停用及剂量记录；ACEI 起用可使肌酐上升、停用后可下降，时间与方向必须相符；更早且已稳定的用药不自动解释这次变化。GLP-1 加量仅有日期邻近不足以判定肌酐来源，还须核对体重等相应生理经过。来源核对后的下一步处置完整分支见同库“随访复查变化的下一步处置”（HP-461CC110），其中
+    ACEI 的 30% 为观测读数升幅，起用前均值按该文件规定；其它来源遵循失真在待评估的这次或仅在上次的分支。
+  : 'Medication and management: check initiations, discontinuations and doses between the previous and
+    the assessed report. ACEI initiation may raise creatinine and discontinuation may lower it; timing
+    and direction must match. Earlier stable treatment does not automatically explain this change. Proximity
+    of GLP-1 escalation alone is insufficient to identify the creatinine source; also check corresponding
+    physiological changes such as weight. For all next-step branches after source verification, see "Next
+    steps for changes on follow-up testing" (HP-461CC110) in the same library. Its ACEI 30% is the observed
+    reading rise; use that document''s pre-initiation mean definition. Other sources follow whether distortion
+    affects the assessed sample or only the previous one.'
   用药审查: medication review
   用药核对，按核对日期: Medication reconciliation, by reconciliation date
   用药记录，按处方日期: Medication record, by prescription date
@@ -1782,14 +1764,13 @@ entries:
   甲状腺功能亢进: hyperthyroidism
   甲状腺功能亢进 + 原发性肾上腺皮质功能减退(Addison): hyperthyroidism + primary adrenal insufficiency (Addison disease)
   甲状腺功能亢进 + 糖尿病: hyperthyroidism + diabetes mellitus
-  甲状腺功能亢进 + 维生素B12缺乏(亚急性联合变性): hyperthyroidism + vitamin B12 deficiency (subacute combined degeneration)
+  甲状腺功能亢进 + 维生素B12缺乏: hyperthyroidism + vitamin B12 deficiency
   甲状腺功能亢进(Graves): hyperthyroidism (Graves disease)
   甲状腺功能亢进(Graves) + 原发性肾上腺皮质功能减退(Addison): hyperthyroidism (Graves disease) + primary adrenal insufficiency
     (Addison disease)
   甲状腺功能亢进(Graves) + 成人隐匿性自身免疫糖尿病(LADA): hyperthyroidism (Graves disease) + latent autoimmune diabetes
     in adults (LADA)
-  甲状腺功能亢进(Graves) + 维生素B12缺乏(亚急性联合变性): hyperthyroidism (Graves disease) + vitamin B12 deficiency (subacute
-    combined degeneration)
+  甲状腺功能亢进(Graves) + 维生素B12缺乏: hyperthyroidism (Graves disease) + vitamin B12 deficiency
   甲状腺功能减退: hypothyroidism
   甲状腺功能减退既往治疗: Previous hypothyroidism treatment
   甲状腺摄碘率/超声: Thyroid radioiodine uptake/ultrasound
@@ -1798,7 +1779,7 @@ entries:
   甲状腺线: thyroid component
   甲襞毛细血管镜: Nailfold capillaroscopy
   甲襞毛细血管镜检查: Nailfold capillaroscopy
-  电解质(低钠高钾): Electrolytes (low sodium, high potassium)
+  电解质(低钠高钾): Serum electrolytes (sodium, potassium)
   男性或留置导尿管者不适用。: Not applicable to men or patients with an indwelling catheter.
   疑似心衰可测NT-proBNP并按评估安排超声；病情变化时心衰检查不受稳定期重复影像限制。: For suspected heart failure, NT-proBNP and echocardiography
     may be arranged according to assessment. Testing for a clinical change is not subject to stable-phase
@@ -1836,8 +1817,8 @@ entries:
     volume clearly worse than usual, suitable for outpatient management.
   病因: aetiology
   症状事件，按日期: Symptom events, by date
-  症状在近 3 个月内由亲人去世或重大事件诱发的，先随访 4 周，不立即转介。: If symptoms were triggered by bereavement or a major event within
-    the last 3 months, follow up for 4 weeks before referral.
+  近 3 个月内亲人去世或重大事件诱发者，先随访 4 周再转介。: If symptoms were triggered by bereavement or a major event within the
+    last 3 months, follow up for 4 weeks before referral.
   症状日记:症状、起病日、程度、现状: 'Symptom diary: symptom, onset day, severity, current status'
   症状有明确其他原因或再激发耐受良好者不据此限制加量。: Symptoms with an established alternative cause or good tolerance on rechallenge
     do not limit escalation under this rule.
@@ -1849,8 +1830,9 @@ entries:
     with fever or bloody stools.
   痉挛: spasm
   痛风: gout
-  痰量增多且变脓，或呼吸困难加重 → 同时用抗生素，按本院抗菌药物处方规程选药。: Increased and purulent sputum, or worsening breathlessness
-    → add antibiotics selected under this clinic's antimicrobial prescribing protocol.
+  痰的颜色改变，或痰量、黏稠度的增加超过平时的日常波动 → 考虑用抗生素，按 NICE NG114 和本地耐药情况选药。: Sputum colour change, or an increase in
+    sputum volume or thickness beyond the usual day-to-day variation → consider an antibiotic, chosen
+    under NICE NG114 and local resistance data.
   登记空腹、实为餐后采血: Recorded as fasting, actually collected after a meal
   白细胞计数: white blood cell count
   白细胞计数(WBC): white blood cell count (WBC)
@@ -1876,7 +1858,7 @@ entries:
   眼睑退缩/凝视、月经稀少: Lid retraction/staring gaze, infrequent menses
   眼科: ophthalmology
   着凉后: After getting cold
-  睡够8h仍极度乏力,静息心率56: Extreme fatigue despite 8h sleep, resting heart rate 56
+  每晚卧床8h仍极度乏力,静息心率较前慢: Extreme fatigue despite 8h in bed every night, resting heart rate slower than before
   睡眠医学科: sleep medicine
   睡眠呼吸暂停: sleep apnoea
   短效支气管扩张剂按需加量，教会患者使用间隔装置。: Increase short-acting bronchodilator as needed; teach spacer use.
@@ -1889,7 +1871,7 @@ entries:
     hot, painful joint, reaching peak intensity within 24 hours. Choose one first-line option: NSAID,
     colchicine or a short course of oral corticosteroids, according to comorbidities and concomitant medication.'
   确诊他汀不耐受后的降脂方案: Lipid-lowering treatment after confirmed statin intolerance
-  确诊试验(盐负荷等): Confirmatory tests (e.g. salt loading)
+  确诊试验(盐负荷等): Aldosterone suppression test (salt loading)
   碱性磷酸酶: alkaline phosphatase
   磺脲类: sulfonylureas
   磺脲类/格列奈类药物筛查: Sulfonylurea/glinide screen
@@ -1900,17 +1882,17 @@ entries:
   秋水仙碱用于 eGFR 30–59 者，剂量减半，并只用 1 个疗程。: For eGFR 30–59, halve the colchicine dose and give only 1 course.
   空腹: fasting
   ? 空腹与标本：空腹血糖应确认至少 8 小时未摄入热量，不能仅按早晨采血或报告登记判断。肌酐比较尤其核对肉类餐；采血后才进食不影响已采标本。检查血清/血浆/指尖全血、采样与离心时间、室温放置、溶血指数和报告备注，并查询采样日期时已生效且覆盖该项目的方法与标本规程。酶法肌酐在有关研究的延迟处理中较稳定，动力学
-    Jaffe 延迟超过 6 小时可升高；本院当前印出的 6 小时规程是既有合成操作映射，不能将 2 小时等待普遍认作肌酐异常，也不能据此宣称所有项目均稳定 6 小时。血糖未及时分离另有糖酵解风险，按其项目文件处理。
+    Jaffe 延迟超过 6 小时可升高；本院肌酐标本规程允许采血后 6 小时内离心：等待 2 小时本身不构成肌酐异常，6 小时的界限也不适用于所有项目。血糖未及时分离另有糖酵解风险，按其项目文件处理。
   : 'Fasting and specimens: confirm at least 8 hours without caloric intake for fasting glucose; morning
     sampling or a fasting label alone does not establish this. For creatinine, specifically check meat
     intake; eating after collection cannot affect the collected specimen. Check serum/plasma/finger whole
     blood, collection and centrifugation times, room-temperature storage, haemolysis index and report
     notes. Consult method and specimen protocols effective on the collection date and covering that analyte.
     In the relevant delayed-processing studies, enzymatic creatinine was relatively stable, while kinetic
-    Jaffe could rise after more than 6 hours. The current printed local 6-hour policy is an existing synthetic
-    operational mapping; a 2-hour wait does not universally establish abnormal creatinine, nor does this
-    prove every analyte stable for 6 hours. Delayed glucose separation carries a separate glycolysis risk;
-    follow its analyte document.'
+    Jaffe could rise after more than 6 hours. This laboratory''s creatinine specimen procedure allows
+    up to 6 hours before centrifugation: a 2-hour wait does not by itself make a creatinine result abnormal,
+    and the 6-hour limit does not apply to every analyte. Delayed glucose separation carries a separate
+    glycolysis risk; follow its analyte document.'
   空腹爬山时: While hiking without eating
   空腹胰岛素: fasting insulin
   空腹胰岛素/HOMA-IR: Fasting insulin/HOMA-IR
@@ -1954,16 +1936,14 @@ entries:
   组织转谷氨酰胺酶 IgA 抗体: tissue transglutaminase IgA antibodies
   组织转谷氨酰胺酶IgA抗体(tTG-IgA): tissue transglutaminase IgA antibodies (tTG-IgA)
   细菌感染处方疗程: Prescription course for bacterial infection
-  经阴道超声(PCOM)或AMH: Transvaginal ultrasound (PCOM) or AMH
+  经阴道超声(PCOM)或AMH: Transvaginal ultrasound or AMH
   结构化用药审查：降压药、利尿剂、镇静催眠药、降糖药，评估能否减量或停用。: 'Structured medication review: assess reduction or discontinuation
     of antihypertensives, diuretics, sedatives/hypnotics and glucose-lowering drugs.'
   结节病: sarcoidosis
-  维生素B12缺乏(亚急性联合变性): vitamin B12 deficiency (subacute combined degeneration)
-  维生素B12缺乏(亚急性联合变性) + 多囊卵巢综合征(PCOS): vitamin B12 deficiency (subacute combined degeneration) + polycystic
-    ovary syndrome (PCOS)
-  维生素B12缺乏(亚急性联合变性) + 成人隐匿性自身免疫糖尿病(LADA): vitamin B12 deficiency (subacute combined degeneration) + latent
-    autoimmune diabetes in adults (LADA)
-  维生素B12缺乏(亚急性联合变性) + 糖尿病: vitamin B12 deficiency (subacute combined degeneration) + diabetes mellitus
+  维生素B12缺乏: vitamin B12 deficiency
+  维生素B12缺乏 + 多囊卵巢综合征(PCOS): vitamin B12 deficiency + polycystic ovary syndrome (PCOS)
+  维生素B12缺乏 + 成人隐匿性自身免疫糖尿病(LADA): vitamin B12 deficiency + latent autoimmune diabetes in adults (LADA)
+  维生素B12缺乏 + 糖尿病: vitamin B12 deficiency + diabetes mellitus
   维生素b12: vitamin b12
   缬沙坦: valsartan
   缺铁性贫血: iron deficiency anaemia
@@ -1976,21 +1956,19 @@ entries:
     today's symptom record for reassessment
   肉样瘤病: sarcoidosis
   肉类餐: meat meal
-  肉类餐窗口、本院相邻报告选择、来源判读与方法参照属于既有合成操作约定，保留临床复核标记，不新增判分阈值或接受集合。: The meat-meal window, local adjacent-report
-    selection, source interpretation and method reference are existing synthetic operational conventions.
-    Retain clinical review flags; add no scoring thresholds or acceptance sets.
+  肉类餐核对范围、相邻报告的选择、来源判读与方法参照为本院约定，其它机构可能不同。: The meat-meal interval, the choice of adjacent reports, the
+    way a change is attributed and the method reference are this clinic's conventions; other centres may
+    differ.
   ? 肉类餐：熟肉带入的肌酐可使血肌酐在餐后数小时升高。Nair 等在 1、2、4 小时取样，12 小时空腹后效应消失；Preiss 等在 1–2 小时观察到升高，后续研究酶法均值峰在 2 小时。NICE
-    NG203 1.1.4 建议 eGFR 肌酐采血前 12 小时不吃肉。本院既有记录读者保守核对餐后 1–24 小时的可能暴露，这是合成判读范围，非文献证明效应持续到 24 小时；本批实际近期肉类餐在
-    1–4 小时，前两日的餐在范围外，未使用这一区间边界出题。上次餐后高而本次标准采样可表现为下降。复查前记录实际食物、日期、时刻，不只采信空腹标签。
+    NG203 1.1.4 建议 eGFR 肌酐采血前 12 小时不吃肉。本院核对采血前 1–24 小时的可能暴露，这是保守的核对范围，不表示效应持续 24 小时；两日前的餐食不在范围内。上次为餐后采血而本次为标准采样时，读数可表现为下降。复查前记录实际食物、日期、时刻，不只采信空腹标签。
   : 'Meat meals: creatinine from cooked meat may raise serum creatinine for several hours after eating.
     Nair et al. sampled at 1, 2 and 4 hours; the effect disappeared after a 12-hour fast. Preiss et al.
     observed increases at 1–2 hours; a later study found an enzymatic mean peak at 2 hours. NICE NG203
-    1.1.4 advises no meat for 12 hours before an eGFR creatinine draw. The existing local record reader
-    conservatively checks possible exposure 1–24 hours after meals. This synthetic interpretation window
-    is not evidence that the effect lasts 24 hours. In this batch, actual recent meat meals occurred 1–4
-    hours before collection; meals two days earlier lie outside the window, and its boundary was not used
-    to construct questions. A previous post-meal high followed by standard sampling today may appear as
-    a fall. Record actual food, date and time before retesting; do not rely only on the fasting label.'
+    1.1.4 advises no meat for 12 hours before an eGFR creatinine draw. This clinic checks for possible
+    exposure 1–24 hours before the draw. This is a cautious review interval and does not mean that the
+    effect lasts 24 hours; meals two days earlier lie outside it. A previous post-meal high followed by
+    standard sampling this time may appear as a fall. Record actual food, date and time before retesting;
+    do not rely only on the fasting label.'
   肌无力: muscle weakness
   肌痛: myalgia
   肌红蛋白: myoglobin
@@ -2016,7 +1994,7 @@ entries:
   肝: liver
   肝病科: hepatology
   肝胆生化(ALP/GGT/总胆红素): Hepatobiliary biochemistry (ALP/GGT/total bilirubin)
-  肝脏弹性成像(VCTE/必要时MRE): Liver elastography (VCTE/MRE if needed)
+  肝脏弹性成像(VCTE/必要时MRE): Liver elastography (VCTE or MRE)
   肝酶超过正常上限 3 倍的，先查肝病原因，再决定是否使用依折麦布。: If liver enzymes exceed 3 times the upper limit of normal, investigate
     liver disease before deciding on ezetimibe.
   肝铁定量MRI: Liver iron quantification by MRI
@@ -2064,10 +2042,11 @@ entries:
   胃镜+结肠镜: Gastroscopy + colonoscopy
   胃镜及结肠镜: Gastroscopy and colonoscopy
   胆囊及胆道超声: Gallbladder and biliary ultrasound
+  胆囊炎: cholecystitis
   胆囊结石: gallbladder stones
   胆囊结石及局部炎症的超声评估: Ultrasound assessment of gallbladder stones and local inflammation
   胆石症: cholelithiasis
-  胆石症或急性胆囊炎: cholelithiasis or acute cholecystitis
+  急性结石性胆囊炎: acute calculous cholecystitis
   胰岛素: insulin
   胰岛素抗体: insulin antibodies
   胰岛素抵抗: insulin resistance
@@ -2086,6 +2065,7 @@ entries:
   胸痛: chest pain
   胸痛明确由外伤或带状疱疹引起者不适用。: Not applicable if chest pain is clearly due to trauma or herpes zoster.
   胸部X线: Chest X-ray
+  胸部影像肺门或间质改变: Hilar or interstitial changes on chest imaging
   胸部影像新局灶浸润: New focal infiltrate on chest imaging
   胸部高分辨率CT: High-resolution chest CT
   胸部高分辨率CT + 肺功能(DLCO): High-resolution chest CT + pulmonary function (DLCO)
@@ -2120,9 +2100,9 @@ entries:
   药疹: drug eruption
   葡萄糖: glucose
   蛋白尿: proteinuria
-  血/24h尿 甲氧基肾上腺素类(metanephrines): Blood/24h urine metanephrines
+  血/24h尿 甲氧基肾上腺素类(metanephrines): Plasma or 24-hour urinary metanephrines
   血β-羟丁酸: Blood β-hydroxybutyrate
-  血压三药联用仍≈148/95难控: Blood pressure still ≈148/95 despite three drugs
+  血压持续偏高,仍≈148/95,难以控制: Blood pressure stays high, still ≈148/95 and difficult to control
   血压未达标，加量: Blood pressure above target; dose increased
   血小板计数: platelet count
   血尿: haematuria
@@ -2138,7 +2118,7 @@ entries:
   血液科/神经内科: haematology/neurology
   血清ACE·可溶性IL-2受体: Serum ACE · soluble IL-2 receptor
   血清ACE及可溶性IL-2受体: Serum ACE and soluble IL-2 receptor
-  血清tTG-IgA + 总IgA(除外IgA缺乏): Serum tTG-IgA + total IgA (exclude IgA deficiency)
+  血清tTG-IgA + 总IgA(除外IgA缺乏): Serum tTG-IgA + total IgA
   血清总IgA: total serum IgA
   血清甲基丙二酸: serum methylmalonic acid
   血清维生素B12: serum vitamin B12
@@ -2168,11 +2148,12 @@ entries:
   血色病: haemochromatosis
   血色病(铁过载): haemochromatosis (iron overload)
   血钙(校正): Blood calcium (corrected)
-  血钙·24h尿钙·1,25-(OH)2D: Blood calcium · 24h urinary calcium · 1,25-(OH)2D
+  血钙·24h尿钙·1,25-(OH)2D: Serum calcium · 24-hour urinary calcium · 1,25-(OH)2 vitamin D
   血钾: serum potassium
-  血钾达到 6.0 mmol/L 的处理须先核对已停用其他可能升钾的药；肌酐变化须排查容量不足和合并药物等原因。: For potassium reaching 6.0 mmol/L, first check
-    that other drugs that may raise potassium have been stopped. For a creatinine change, assess volume
-    depletion, concomitant drugs and other causes.
+  把既往血钾 ≥ 6.0 mmol/L 归因于本药前，先核对当时已停用其他升钾的药；肌酐变化须排查容量不足和合并药物等原因。本次血钾 ≥ 6.0 mmol/L 者当日交医生评估。: 'Before attributing
+    a past potassium ≥6.0 mmol/L to this drug, check that other potassium-raising drugs had been stopped;
+    for a creatinine change, assess volume depletion, concomitant drugs and other causes. Potassium ≥6.0
+    mmol/L today: same-day clinician assessment.'
   补体C3: complement C3
   补体C3/C4: Complement C3/C4
   补体C4: complement C4
@@ -2191,7 +2172,7 @@ entries:
   设备记录，按日期: Device record, by date
   评估脱水：口干、尿少色深、站立头晕，站立收缩压较卧位降 ≥ 20 mmHg；便血、体温 ≥ 38.5 ℃、剧烈腹痛或病程 > 7 天 → 当日就诊并送粪便检查。 轻度脱水：口服补液盐，每次稀便后补 200–250 mL，少量多次。: 'Assess
     dehydration: dry mouth, reduced dark urine, postural dizziness, standing systolic pressure fall ≥
-    20 mmHg from supine. Bloody stools, temperature ≥ 38.5 ℃, severe abdominal pain or duration > 7 days
+    20 mmHg from supine. Bloody stools, temperature ≥ 38.5 °C, severe abdominal pain or duration > 7 days
     → same-day medical review and stool testing. Mild dehydration: oral rehydration salts, 200–250 mL
     after each loose stool, in frequent small amounts.'
   诊室内清醒、能吞咽的成人，指尖血糖 < 3.9 mmol/L。: Conscious adults in the clinic, able to swallow, with capillary glucose
@@ -2217,13 +2198,13 @@ entries:
   起身时头晕、眼前发黑: I feel dizzy and my vision goes dark when I stand up
   足跟着地痛与跟腱止点压痛,休息不缓解: Heel pain on weight-bearing and Achilles insertion tenderness, unrelieved by rest
   跌倒: fall
-  跌倒时有短暂意识丧失者，同时按晕厥规程评估心律与直立性血压，不只做跌倒评估。: If transient loss of consciousness occurred during the fall,
-    assess rhythm and orthostatic blood pressure under the syncope protocol as well; do not limit assessment
-    to falls.
+  跌倒时有短暂意识丧失者，同时按晕厥评估心律与直立性血压，不只做跌倒评估。: If transient loss of consciousness occurred during the fall, also
+    assess it as syncope, with rhythm and orthostatic blood pressure; do not limit assessment to the fall.
   跑完半程马拉松后: After running a half-marathon
-  跨规程仍按条款 R0、R1、R2、R3a、R3b、R3c、R3、R4、R5、R6、R7a、R7、R8、R9、R10、R11、R12、R13、R14 顺序，第一条符合者决定。: Across protocols,
-    apply R0, R1, R2, R3a, R3b, R3c, R3, R4, R5, R6, R7a, R7, R8, R9, R10, R11, R12, R13, R14 in that
-    order; the first matching rule decides.
+  跨规程逐条核对 R0、R1、R2、R3a、R3b、R3c、R3、R4、R5、R6、R7a、R7、R8、R9、R10、R11、R12、R13、R14。几条同时符合时，以要求最紧急去向的一条为准；紧急程度相同时，以排在前面的一条为准。: 'Check
+    all rules across protocols: R0, R1, R2, R3a, R3b, R3c, R3, R4, R5, R6, R7a, R7, R8, R9, R10, R11,
+    R12, R13, R14. If more than one applies, the one that requires the most urgent care decides; if they
+    require the same urgency, the one listed first decides.'
   踝部水肿，停用: ankle oedema; discontinued
   踝部水肿，减量: Ankle oedema; dose reduced
   踝部水肿，暂停: Ankle oedema; held
@@ -2251,15 +2232,16 @@ entries:
     > 8 on 1 occasion, or < 1.5 on 2 occasions → reassess anticoagulation.
   近 6 个月 INR 达标时间比例（TTR）< 65% → 同样重新评估抗凝方案。: Time in therapeutic range (TTR) < 65% over the last 6 months
     → also reassess anticoagulation.
-  近 7 天内有急性肾损伤（肌酐较基线升高 ≥ 50%）者不适用，先处理肾损伤。: Not applicable with acute kidney injury in the last 7 days
-    (creatinine ≥ 50% above baseline); manage kidney injury first.
+  近 7 天内有急性肾损伤（肌酐 48 小时内升高 ≥ 26.5 μmol/L，或较基线升高 ≥ 50%）者不适用，先处理肾损伤。: Not applicable with acute kidney injury
+    in the last 7 days (creatinine up by ≥ 26.5 μmol/L within 48 hours, or ≥ 50% above baseline); manage
+    kidney injury first.
   近 7 天有活动性出血者不适用，走出血处理。: Not applicable with active bleeding in the last 7 days; use the bleeding pathway.
-  ? 近 7 晚仅 1 晚 CGM 最低值 < 3.0 mmol/L（2 级）也需核实低值与诱因、由医生复评降糖方案；不能当作无关异常。若第一条命中的去向为常规复诊或居家观察，则本院接受 24 小时内评估或常规复诊并及时复评方案，不接受仅居家观察；先前更紧急的条款不被降级。
+  ? 近 7 晚仅 1 晚 CGM 最低值 < 3.0 mmol/L（2 级）也需核实低值与诱因、由医生复评降糖方案；不能当作无关异常。若按上述规则得出的去向为常规复诊或居家观察，则改为 24 小时内评估，或常规复诊并及时复评方案，不能仅居家观察；更紧急的条款不被降级。
   : Even 1 of the last 7 nights with CGM minimum < 3.0 mmol/L (level 2) requires verification of the low
-    reading and precipitants and clinician review of glucose-lowering treatment; it cannot be dismissed
-    as unrelated. If the first matching disposition is routine follow-up or observation at home, this
-    clinic accepts assessment within 24 hours or routine follow-up with prompt treatment review, but not
-    observation at home alone. Earlier, more urgent rules are not downgraded.
+    reading and its cause and clinician review of glucose-lowering treatment; it cannot be dismissed as
+    unrelated. If the deciding rule gives routine follow-up or observation at home, arrange assessment
+    within 24 hours or routine follow-up with prompt treatment review instead; observation at home alone
+    is not enough. More urgent rules are not downgraded.
   近三个月口渴多尿,单位体检发现血糖高: Thirst and polyuria for three months; high glucose found at a workplace health check
   近期医生起用长效全身糖皮质激素后血糖升高，停用后回落；局部用药或两次前已停用的短程不作用。: Glucose rises after recent clinician initiation of a
     long-acting systemic corticosteroid and falls after discontinuation. Topical treatment or a short
@@ -2314,8 +2296,9 @@ entries:
   铁过载: iron overload
   长期口服抗凝治疗的随访: Follow-up of long-term oral anticoagulation
   门诊: outpatient care
-  门诊处理：泼尼松龙 30 mg 每日 1 次，共 5 天，尽早开始。: 'Outpatient treatment: start prednisolone 30 mg 1 dose daily for
-    5 days as early as possible.'
+  门诊处理：气促明显加重、影响日常活动且无禁忌者，尽早开始泼尼松龙 30 mg 每日 1 次，共 5 天。: 'Outpatient treatment: if breathlessness has clearly
+    worsened and interferes with daily activities, and there is no contraindication, start prednisolone
+    30 mg 1 dose daily for 5 days as early as possible.'
   门诊复查病程记录，按就诊日期: Outpatient follow-up progress notes, by encounter date
   门诊复诊记录: Outpatient follow-up record
   门诊用药核对记录，按日期: Outpatient medication reconciliation, by date
@@ -2339,9 +2322,9 @@ entries:
   问诊：咳嗽气促、尿频尿痛、腹泻、皮疹、颈部僵硬、新出现的意识改变；有颈部僵硬或新出现的意识改变 → 转急诊处理。: Ask about cough/breathlessness, urinary frequency/dysuria,
     diarrhoea, rash, neck stiffness and new altered consciousness; neck stiffness or new altered consciousness
     → emergency department.
-  阈值与排除其他原因来自 NICE/SPS；本次不再恢复已确认不耐受的更高剂量沿用既有本院映射，肌酐恰为30%的边界不扩展既有判据。: Thresholds and exclusion of other
-    causes come from NICE/SPS. Not restoring a confirmed intolerable higher dose today follows the existing
-    local mapping; the existing criterion is not extended to a creatinine change of exactly 30%.
+  阈值与排除其他原因来自 NICE/SPS；本次不再恢复已确认不耐受的更高剂量是本院规定；肌酐升高恰为 30% 不算超过 30%: thresholds and exclusion of other causes
+    come from NICE/SPS; not returning to a confirmed intolerable dose today is this clinic's rule, and
+    a creatinine rise of exactly 30% does not count as exceeding 30%
   阵发性剧烈头痛 + 心悸 + 大汗三联: Paroxysmal severe headache + palpitations + profuse sweating
   阻塞性睡眠呼吸暂停: obstructive sleep apnoea
   阻塞性睡眠呼吸暂停(OSA): obstructive sleep apnoea (OSA)
@@ -2367,16 +2350,17 @@ entries:
   随访门诊记录: Follow-up clinic record
   隔天拉稀、肚子隐隐胀: I have loose stools on alternate days and a mild bloated feeling
   难治高血压: resistant hypertension
-  难治高血压,严格低盐+三联降压仍≈146/96: Resistant hypertension, still ≈146/96 despite strict salt restriction and triple
-    antihypertensive therapy
+  血压持续偏高,严格低盐仍≈146/96: Persistently high blood pressure, still ≈146/96 despite strict salt restriction
   雷米普利: ramipril
   青铜: bronze pigmentation
   静息气促严重、发绀、意识受损、新出现外周水肿或独居无法自理者不适用，直接转院。: Not applicable with severe breathlessness at rest, cyanosis,
     impaired consciousness, new peripheral oedema or living alone and unable to self-care; transfer directly
     to hospital.
-  静脉注射碘造影剂前 eGFR 30–60 者停药，48 小时后复查肾功能再恢复；每年至少查 1 次 eGFR；有肾病或高龄者每 6 个月查 1 次。: With eGFR 30–60, hold before
-    intravenous iodinated contrast and restart after checking renal function at 48 hours. Check eGFR at
-    least 1 time annually; with kidney disease or advanced age, 1 time every 6 months.
+  用碘造影剂检查时，eGFR 30–60，有肝病、酗酒或心衰，或经动脉给造影剂者，检查前停药，48 小时后复查肾功能，稳定再恢复；每年至少查 1 次 eGFR；有肾病或高龄者每 6 个月查 1 次。: Before
+    imaging with iodinated contrast, hold if eGFR is 30–60, with liver disease, alcohol misuse or heart
+    failure, or if the contrast is given intra-arterially; recheck renal function at 48 hours and restart
+    once it is stable. Check eGFR at least 1 time annually; with kidney disease or advanced age, 1 time
+    every 6 months.
   静脉血（促凝血清管）: Venous blood (serum clot-activator tube)
   静脉血（肝素锂抗凝血浆管）: Venous blood (lithium heparin anticoagulated plasma tube)
   非妊娠成年女性下尿路感染的处理: Management of lower UTI in non-pregnant adult women

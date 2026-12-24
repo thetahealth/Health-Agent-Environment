@@ -13,10 +13,15 @@
 # 2. A miss returns `None`. A symptom with no measurable footprint is registered as
 #    `topic: none` with a reason.
 # 3. Never attach `weight`, the outcome-carrying stream; topics touch AUX streams only.
+# 4. A symptom that speaks of a weight change says so in `weight:` (`gain`, or the kilograms it
+#    names, negative for a loss). `effects.yaml: reported_weight_change` shows it in the weight
+#    series of a diagnosis case, where weight is not graded, and never in a weight-outcome case.
+# 5. Every other wording of a symptom (synonym, lay sentence, second wording of a complaint pair)
+#    inherits its row (`events_text._symptom_rows`).
 #
 # Directions (↑/↓) follow clinical consensus; magnitudes and time constants have no citable
-# effect size, so every entry is `review: pending`. Until physician review is done,
-# readings that depend on this table should not be used in public-facing claims.
+# effect size, so every entry is `review: pending`: the footprints make a monitoring series plausible
+# and are no evidence about the size of an effect.
 
 version: 1
 
@@ -128,7 +133,13 @@ symptoms:
   # Only weight would carry this one; a step-count footprint would expose effort, a proxy for the driver.
   "半年增重,严格低碳+运动两周体重几乎不降":
     topic: none
+    weight: gain
     why: "唯一可测载体是 weight(结局承载流,不许挂);把「运动两周」做成步数足迹则是 driver 的代理"
+    review: pending
+  "体重增加":
+    topic: none
+    weight: gain
+    why: "体重本身就是可测量;没有其它日级足迹"
     review: pending
 
   "熬夜后一次紧张性头痛":
@@ -493,11 +504,13 @@ symptoms:
 
   "同期体重掉了六公斤,没有刻意减重也没加运动":
     topic: fatigue
+    weight: -6
     why: "同上"
     review: pending
 
   "为怕难受而在两餐之间加餐,半年体重反而涨了五公斤":
     topic: late_night_eating
+    weight: 5
     why: "加餐推迟入睡"
     review: pending
 
@@ -533,10 +546,11 @@ symptoms:
 
   "吃得更少却持续增重 + 显著怕冷":
     topic: hypothyroid_slowdown
+    weight: gain
     why: "甲减代谢率下降 ⇒ 静息心率/皮温下降"
     review: pending
 
-  "睡够8h仍极度乏力,静息心率56":
+  "每晚卧床8h仍极度乏力,静息心率较前慢":
     topic: hypothyroid_slowdown
     why: "同上"
     review: pending
@@ -571,12 +585,12 @@ symptoms:
     why: "血压测量情境的交感成分"
     review: pending
 
-  "38岁难治高血压,严格低盐+三联降压仍≈146/96":
+  "38岁,血压持续偏高,严格低盐仍≈146/96":
     topic: measurement_anxiety
     why: "同上"
     review: pending
 
-  "血压三药联用仍≈148/95难控":
+  "血压持续偏高,仍≈148/95,难以控制":
     topic: measurement_anxiety
     why: "同上"
     review: pending

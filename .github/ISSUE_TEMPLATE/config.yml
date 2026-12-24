@@ -5,8 +5,8 @@ contact_links:
     about: >-
       Suspected credential leak, data that may not be synthetic, or third-party text we
       had no right to redistribute. Private thread — do not open a public issue.
-  - name: Clinical objection to a case
+  - name: What the data claims
     url: https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/ETHICS.md
     about: >-
-      This is evaluation data, not medical advice. Clinical objections are welcome as a
-      normal issue — read ETHICS.md first for what the data does and does not claim.
+      This is evaluation data, not medical advice. ETHICS.md says what it does and does not
+      claim. Clinical objections are welcome: use the form for a board question, or a blank issue.

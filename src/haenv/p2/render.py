@@ -143,12 +143,15 @@ BB_KINDS = ("bb", "bb2")
 
 
 def soc_constraints(plan: dict) -> dict:
-    """Class constraints imposed by the existing head-injury premises."""
+    """Class constraints imposed by the head-injury premises and by a documented slow resting pulse (a beta-blocker is not
+    started beside one, and it would explain the pulse)."""
     spec = R.table()["tiers"][plan["tier"]]
     if spec["rule"] == "R0a_head_anticoag":
         return {"require_classes": ["oac"]}
     if spec.get("context") == "head":
         return {"forbid_classes": ["oac"]}
+    if spec.get("context") == "rate":
+        return {"forbid_classes": ["beta_blocker"]}
     return {}
 
 

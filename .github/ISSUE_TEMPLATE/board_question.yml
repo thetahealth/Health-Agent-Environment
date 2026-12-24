@@ -1,0 +1,32 @@
+name: A board question looks wrong
+description: A record, a protocol or an expected answer contradicts itself or a medical source
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `haenv bench question q017` prints a question as a model gets it, and `haenv bench show RUN q017` says what was
+        expected. The patients are synthetic, but what their records say about diseases, tests and drugs should hold.
+
+        The published set stays as it is, so that scores on it stay comparable. Corrections go into the next one.
+
+  - type: input
+    id: question
+    attributes:
+      label: Question
+      placeholder: "q017"
+    validations:
+      required: true
+
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Quote the passage of the record, the protocol or the expected answer.
+    validations:
+      required: true
+
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: The guideline, drug label or study that says otherwise, with the passage. Leave it empty when the question contradicts itself.

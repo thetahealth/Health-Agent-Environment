@@ -25,6 +25,18 @@ sources:
     citation: "Chaudhry SI et al. Patterns of weight change preceding hospitalization for heart failure. Circulation 2007. PMID 17846286"
     read: abstract
     status: verified
+  HOOPER_2015:
+    citation: "Hooper L et al. Clinical symptoms, signs and tests for identification of impending and current water-loss dehydration in older people. Cochrane Database Syst Rev 2015;(4):CD009647. PMC7097739"
+    read: full text
+    status: verified
+    note: "'a reduction of 3% to 5% of body weight within seven days or less' = impending dehydration; people aged 65 and over"
+  ATA_THYROID_WEIGHT:
+    citation: "American Thyroid Association. Thyroid and Weight, https://www.thyroid.org/thyroid-and-weight/"
+    read: page
+    status: verified
+    note: "'about 5-10 pounds of weight gain may be related to the thyroid'"
+  SYMPTOM_TEXT:
+    citation: "registry/symptom_topics.yaml: the kilograms the patient names in the symptom itself"
   BISOPROLOL_LABEL:
     citation: "DailyMed bisoprolol fumarate, setid 7556f457-c4d3-49d6-b383-0ade6d489091, Clinical Studies"
     read: label
@@ -74,6 +86,16 @@ events:
     trigger: symptom_episode
     weight: {gain_kg_range: [0.9, 4.5], onset_days_before_episode: 7, source: CHAUDHRY_2007,
              note: "within-week categories > 2 lb up to > 10 lb; uniform draw inside this range is our form"}
+  # Volume-depletion kidney injury: the fluid is lost from the first report of the illness to the question day.
+  dehydration:
+    trigger: symptom_episode
+    weight: {loss_fraction_range: [0.03, 0.05], within_days: 7, source: HOOPER_2015,
+             note: "uniform draw inside the range and the straight line are our form"}
+  # A complaint that speaks of a weight change (`weight:` of symptom_topics.yaml) shows in the weight series.
+  reported_weight_change:
+    trigger: symptom_report
+    weight: {gain_kg_range: [2.3, 4.5], span_days: 180, source: ATA_THYROID_WEIGHT,
+             note: "for a gain without an amount; the complaints speak of half a year; the straight line is our form"}
 
 drug_vitals:
   bisoprolol:

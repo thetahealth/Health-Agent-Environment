@@ -185,7 +185,7 @@ def build(n: int, seed: str, families: tuple[str, ...], mix: dict | None = None)
     ]
     body = {"job_id": JOB_ID, "pack": PS.header(n, seed), "task_type": "joint_dx", "multiround": False,
             "include_baseline": False, "models": [], "sample_cases": 5, "report": "eval-rl-pairs.md",
-            "gated": False, "probe_id": "rl.vigilance", "plugins": {"judges": ["haenv.rl"]},
+            "gated": False, "side_questions": False, "probe_id": "rl.vigilance", "plugins": {"judges": ["haenv.rl"]},
             "_provenance": {"generator": "tools/generation/rl_gen_job.py",
                             "source_job": "benchmarks/inputs/ddx-workup.job.yaml",
                             "source_sha16": hashlib.sha256(SRC.read_bytes()).hexdigest()[:16],

@@ -9,7 +9,6 @@ import os as _os
 from pathlib import Path as _Path
 
 __all__ = ["job", "build", "evaluate", "report", "cli", "kernel_path"]
-__version__ = "1.6.0"
 
 # Opt-in scratch redirect: HAENV_SCRATCH_TMP sets TMPDIR once, process-wide, unless TMPDIR
 # is already set. There is no default path, so importing the package creates no directories.
@@ -48,6 +47,13 @@ from haenv.locations import module_source_root as _module_source_root
 
 
 ROOT = data_root()
+
+
+def __getattr__(name: str) -> str:
+    if name == "__version__":                       # the installed version; `pyproject.toml` is its only source
+        from importlib.metadata import version
+        return version("haenv")
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def kernel_path(cfg: dict | None = None) -> _Path | None:

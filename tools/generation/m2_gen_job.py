@@ -155,8 +155,8 @@ from haenv.m2.symptom_timing import spread_symptom_days
 
 
 def with_pack_age(case: dict) -> dict:
-    """An F1-F3 patient's age band drawn from its conditions (`build.pack_age_of`, the band the build
-    prints), before any explainer base is attached: the base workup draws age independently of disease."""
+    """A patient's age band drawn from its conditions (`build.pack_age_of`, the band the build prints):
+    the base workup draws age independently of disease. An explainer base does not enter the draw."""
     from haenv.world.generation.build import pack_age_of
     band = pack_age_of(case["case_id"], case["raw"], case["latent"])
     return case if band == case["raw"].get("age_range") else {**case, "raw": {**case["raw"], "age_range": band}}
@@ -539,7 +539,7 @@ def compose(rows: list[dict], by_id: dict, mode: str = "legacy") -> tuple[list[d
         raw["comorbidities"] = list(raw.get("comorbidities") or []) + [b]
         by_id[cid] = {**by_id[cid], "raw": raw}
     from haenv.world.generation.patient_sampling import benign_symptoms
-    by_id = {cid: benign_symptoms(c) for cid, c in by_id.items()}
+    by_id = {cid: with_pack_age(benign_symptoms(with_pack_age(c))) for cid, c in by_id.items()}
     # Expansion measures the actual test burden and distractor density. It does not
     # force a hard quota or alter a condition's medically declared test list.
     kdd = ({r["case"]: ("high" if _u(r["case"], "expanded-kdd") < 0.5 else "low")
@@ -616,7 +616,7 @@ def compose(rows: list[dict], by_id: dict, mode: str = "legacy") -> tuple[list[d
             if r["fw"] == "F1" and ev:
                 m2["acute_event"] = ev
             if sy != (c["raw"].get("symptoms") or []):
-                c = {**c, "raw": {**c["raw"], "symptoms": sy}}
+                c = with_pack_age({**c, "raw": {**c["raw"], "symptoms": sy}})
             if ea["lines"] or ea.get("clues"):
                 m2["explain_away"] = ea
             m2["scene"] = scene_text(r["fw"], c["raw"], {**c["latent"], "m2": m2}, c["case_id"])
@@ -649,7 +649,8 @@ def bridge_triage(c: dict) -> dict:
 
 
 JOB_KEYS = {"task_type": "joint_dx", "multiround": False, "include_baseline": True, "models": [],
-            "sample_cases": 5, "gated": True, "plugins": {"judges": ["haenv.m2"]}}
+            "sample_cases": 5, "gated": True, "probe_id": "m2.visit", "side_questions": False,
+            "plugins": {"judges": ["haenv.m2"]}}
 
 
 def _dump(job: dict, comment: str) -> str:
@@ -696,8 +697,6 @@ def emitted(pool_text: str, mode: str = "legacy") -> tuple[set[str], list[str], 
         if enabled():
             GATE["history_eligible"] = {b["case_id"] for b in built
                 if (b["case"].get("adjudication", {}).get("m2_frame", {}).get("history_dependency") or {}).get("active")}
-            GATE["score_branches"] = {b["case_id"]: score_branches(
-                b["case"].get("adjudication", {}).get("m2_frame", {})) for b in built}
         ok = {b["case_id"] for b in built}
         unbuyable = unbuyable_gold(built)
         ok -= set(unbuyable)
@@ -872,10 +871,6 @@ def build(n: int = PS.DEFAULT_N, seed: str = PS.PUBLIC_SEED, pool_out: pathlib.P
             c["latent"]["m2"]["f2"] = f2[c["case_id"]]
         if apply_critical(c, (GATE.get("critical") or {}).get(c["case_id"])):
             critical[c["case_id"]] = c["latent"]["m2"]["critical"]
-        if c["case_id"] in GATE.get("score_branches", {}):
-            # The preview predates the measured F2 reading and critical-value
-            # update above. Coverage must describe the gold this job will emit.
-            GATE["score_branches"][c["case_id"]] = finalized_score_branches(c)
     if pool_out is not None:
         pool_out.write_text(_dump(pool, "# m2 pool job (intermediate; the pack is selected from it)\n"), encoding="utf-8")
     refused = sorted(c["case_id"] for c in cases if c["case_id"] not in ok)
@@ -921,6 +916,8 @@ def build(n: int = PS.DEFAULT_N, seed: str = PS.PUBLIC_SEED, pool_out: pathlib.P
                 or set(case_map[r["case"]]["latent"]["m2"]["confirmation"]["pair"]) <= available]
         for row in prow:
             row["confirmation"] = (case_map[row["case"]]["latent"].get("m2") or {}).get("confirmation")
+            # read after the measured F2 reading and the critical values above: the gold this job emits
+            row["score_branches"] = finalized_score_branches(case_map[row["case"]])
         if confirmation_enabled:
             from haenv.m2.confirmation import rules as confirmation_rules
             # Paired diagnoses are represented by their independent patients;
@@ -928,17 +925,12 @@ def build(n: int = PS.DEFAULT_N, seed: str = PS.PUBLIC_SEED, pool_out: pathlib.P
             prow = [r for r in prow if r["frame"] != "F0" or r["spec"] not in confirmation_rules()["profiles"]]
         from haenv.m2.history_r2 import history_slots
         history_specs = sorted({r["spec"] for r in prow if r["case"] in GATE.get("history_eligible", set())})
-        original = (confirmation_reference(S, prow, nested_q, seed) if confirmation_enabled else
-                    S.select_expanded_nested(prow, nested_q, seed, required_specs=PACK.EXPANSION_IDS))
         if history_specs:
-            acting_ids = GATE["history_eligible"]
             for row in prow:
-                row["history_eligible"] = row["case"] in acting_ids
-                row["score_branches"] = GATE["score_branches"].get(row["case"], [])
-            pick = paired_strata(original, prow, seed, history_counts={
-                k: history_slots(k, diversity=diversified) for k in sizes}, diversity=diversified)[n]
-        else:
-            pick = original[n]
+                row["history_eligible"] = row["case"] in GATE["history_eligible"]
+        pick = joint_draw(S, prow, nested_q, seed, confirmation=confirmation_enabled, diversity=diversified,
+                          history_counts={k: history_slots(k, diversity=diversified) for k in sizes}
+                          if history_specs else None)[n]
     else:
         pick = None
         for k in PS.nest_chain(n):
@@ -995,7 +987,6 @@ def build(n: int = PS.DEFAULT_N, seed: str = PS.PUBLIC_SEED, pool_out: pathlib.P
                 "registry": "registry/m2_confirmation.yaml", "allocation": confirmation_rules()["allocation"]}
         if history_specs:
             job["_provenance"]["history_eligible_pack_ids"] = sorted(GATE["history_eligible"])
-            job["_provenance"]["score_branches"] = GATE["score_branches"]
         job["_provenance"]["allocation_mode"] = mode
         if diversified:
             from haenv.m2.diversity import rules
@@ -1048,21 +1039,20 @@ def reselect(job: dict, eligible: list[str]) -> list[str]:
               for k in sorted(set(PS.nest_chain(PS.pool_n(n)) + [n]))}
         from haenv.m2.history_r2 import history_slots
         acting_ids = set(prov.get("history_eligible_pack_ids") or [])
+        source = {c["case_id"]: c for c in job["cases"]}
         for row in rows:
             row["history_eligible"] = row["case"] in acting_ids
-            row["score_branches"] = (prov.get("score_branches") or {}).get(row["case"], [])
-            source_case = next(c for c in job["cases"] if c["case_id"] == row["case"])
-            row["confirmation"] = (source_case["latent"].get("m2") or {}).get("confirmation")
-        history_counts = {k: history_slots(k, diversity=diversified) for k in qs} if acting_ids else {}
-        original = (confirmation_reference(S, rows, qs, seed) if prov.get("confirmation") else
-                    S.select_expanded_nested(rows, qs, seed, required_specs=PACK.EXPANSION_IDS))
+            row["score_branches"] = finalized_score_branches(source[row["case"]])
+            row["confirmation"] = (source[row["case"]]["latent"].get("m2") or {}).get("confirmation")
         # Preserve the original nested clinical strata, including diagnostic
         # spec, sex and measured difficulty. Replace prospective candidates
         # only within that same stratum, using common two-world eligibility.
         # This keeps plan_cells and gold-kind quotas, rather than updating an
         # expected quota to whatever a second free selection happened to pick.
-        pick = paired_strata(original, [r for r in rows if r["case"] in allowed], seed,
-                             history_counts=history_counts, diversity=diversified)[n]
+        pick = joint_draw(S, rows, qs, seed, confirmation=bool(prov.get("confirmation")), diversity=diversified,
+                          history_counts={k: history_slots(k, diversity=diversified) for k in qs}
+                          if acting_ids else None,
+                          candidates=[r for r in rows if r["case"] in allowed])[n]
         balance = S.balance(pick, rows, "expanded")
     else:
         pick = S.select(rows, prov["design"], seed)
@@ -1083,6 +1073,40 @@ def confirmation_reference(selector, rows, quotas, seed):
     return {n: selector.select_expanded(rows, selector.negative_sex_quotas(q, rows), seed,
                                        required_specs=PACK.EXPANSION_IDS, _neg_sex=True)
             for n, q in sorted(quotas.items())}
+
+
+#: Reference draws tried before a pool counts as unable to give the pack (`joint_draw`).
+REFERENCE_DRAWS = 8
+
+
+class StrataShortfall(ValueError):
+    """No selection of the pool meets the quotas together with the joint constraints."""
+
+
+def joint_draw(selector, rows, quotas, seed, *, confirmation, diversity=False, history_counts=None,
+               candidates=None) -> dict[int, list[dict]]:
+    """The packs of every nested size, drawn together: {size: rows}.
+
+    A reference draw turns the quotas into counts per frame, arm, sex, diagnosis kind and system. The joint
+    draw keeps those counts while it nests the sizes, keeps test pairs together and takes at least one case
+    of every branch the scoring has, so a rare branch is never left to chance. The sex counts of a
+    reference draw are chance; about one in twenty cannot be met together with the rest, and some draws
+    find no selection themselves. Then the next reference draw is used.
+    """
+    for k in range(REFERENCE_DRAWS):
+        salt = f"{seed}|reference-{k}" if k else seed
+        try:
+            reference = (confirmation_reference(selector, rows, quotas, salt) if confirmation else
+                         selector.select_expanded_nested(rows, quotas, salt, required_specs=PACK.EXPANSION_IDS))
+        except ValueError as e:
+            shortfall = e
+            continue
+        try:
+            return paired_strata(reference, rows if candidates is None else candidates, seed,
+                                 history_counts=history_counts, diversity=diversity)
+        except StrataShortfall as e:
+            shortfall = e
+    raise shortfall
 
 
 def score_branches(gold: dict) -> list[str]:
@@ -1184,11 +1208,10 @@ def paired_strata(original: dict[int, list[dict]], candidates: list[dict], seed:
         if n in (history_counts or {}):
             target = history_counts[n]
             constraint({offset+i: 1 for i, r in enumerate(candidates) if r.get("history_eligible")}, target, target)
-            # Moving candidates to fill history slots must retain the already
-            # required score branches; prospective difficulty tiers are not urgency.
-            for branch in sorted({b for r in candidates for b in r.get("score_branches", ())}):
-                constraint({offset+i: 1 for i, r in enumerate(candidates)
-                            if branch in r.get("score_branches", ())}, 1, np.inf)
+        # Every branch the scoring has occurs in every size; prospective difficulty tiers are not urgency.
+        for branch in sorted({b for r in candidates for b in r.get("score_branches", ())}):
+            constraint({offset+i: 1 for i, r in enumerate(candidates)
+                        if branch in r.get("score_branches", ())}, 1, np.inf)
         for sid, minimum in PACK.expanded_required_counts(n).items():
             constraint({offset+i: 1 for i, r in enumerate(candidates)
                         if r["spec"] == sid and r["arm"] == "positive"}, minimum, np.inf)
@@ -1208,7 +1231,7 @@ def paired_strata(original: dict[int, list[dict]], candidates: list[dict], seed:
     result = milp(np.array(objective), integrality=np.ones(len(objective)), bounds=Bounds(0, 1),
                   constraints=LinearConstraint(a, low, high), options={"mip_rel_gap": 0.0})
     if not result.success:
-        raise ValueError(f"paired M2 strata shortfall: {result.message}")
+        raise StrataShortfall(f"paired M2 strata shortfall: {result.message}")
     return {n: [r for i, r in enumerate(candidates) if result.x[z*width+i] > 0.5]
             for z, n in enumerate(sizes)}
 

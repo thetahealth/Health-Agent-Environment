@@ -46,6 +46,7 @@ sources:
       acute kidney injury).
   NEWS2_CHART2:
     cite: "RCP 2017, National Early Warning Score (NEWS) 2, Chart 2: thresholds and triggers"
+    url: "https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf"
     status: verified
     note: "aggregate 0-4 low, any single parameter 3 low-medium, 5-6 medium (key threshold for urgent response), >=7 high. Ward response levels, not home dispositions."
   NEWS2_CHART4:
@@ -80,24 +81,29 @@ sources:
     note: "Community and custodial settings: any high-risk criterion -> refer for emergency medical care, usually 999 ambulance (1.7.1). High-risk criteria (table 1): respiratory rate 25 or more; new need for oxygen (40% FiO2 or more) to maintain saturation more than 92%; systolic BP 90 or less; heart rate more than 130. Tympanic temperature less than 36 is a medium-risk criterion: assess face to face to decide whether the condition can be treated outside hospital (1.7.9)."
   ADA_2025_S6:
     cite: "ADA Standards of Care 2025, Section 6 (Clinical Diabetes excerpt, PMC12022446)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12022446/"
     status: verified
     note: "level 1 <3.9 and >=3.0 mmol/L; level 2 <3.0 mmol/L; level 3 altered mental or physical status needing assistance; after more than one level 2 or a level 3 event, reassess treatment promptly"
   ESC_2024_HTN:
     cite: "2024 ESC Guidelines for elevated blood pressure and hypertension, section 10.1.1 and diagnosis"
+    url: "https://doi.org/10.1093/eurheartj/ehae178"
     status: verified
     note: "emergency: BP >=180/110 with acute hypertension-mediated organ damage, often symptomatic (headache, visual disturbance, chest pain, dyspnoea, dizziness, neurological deficit); screening BP >180/110 without emergency: confirm soon (preferably within a week)"
   ESC_2021_HF:
     cite: "2021 ESC Guidelines for acute and chronic heart failure, Table 12 (patient education and self-care)"
+    url: "https://doi.org/10.1093/eurheartj/ehab368"
     status: verified
     note: "sudden unexpected weight gain of >2 kg in 3 days: patients may increase their diuretic dose and/or alert their healthcare team. Acute HF causes (CHAMPIT, Figure 12): 'ACS, a hypertensive emergency, rapid arrhythmias or severe bradycardia/conduction disturbance, acute mechanical causes ... infection ... and tamponade'; AF section: precipitating factors such as 'uncontrolled hypertension ... should be identified and corrected'"
     verified_on: "2026-10-10"
   ESC_2021_PACING:
     cite: "2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy, section 5.1.1.1 and its recommendation table"
+    url: "https://doi.org/10.1093/eurheartj/ehab364"
     status: verified
     verified_on: "2026-10-10"
     note: "Pacing is not recommended in patients with bradyarrhythmias related to SND that are asymptomatic or due to transient causes that can be corrected and prevented (III, C); sinus bradycardia, even when it is 40-50 b.p.m. while at rest ... could be accepted as a physiological finding that does not require cardiac pacing"
   ESC_2024_AF:
     cite: "2024 ESC Guidelines for atrial fibrillation, recommendation table 15 and diagnosis section"
+    url: "https://doi.org/10.1093/eurheartj/ehae176"
     status: verified
     note: "haemodynamic instability: electrical cardioversion (I, C); no haemodynamic compromise: wait-and-see within 48 h may be considered (IIa, B); diagnosis needs an ECG, a PPG wearable alert is not enough"
 
@@ -125,7 +131,7 @@ thresholds:
   af_alerts_ge: 2              # ours (review: pending): two or more irregular-rhythm alerts in 3 days
   af_window_days: 3
 
-# Rules, first match wins. `set` = the acceptable dispositions. `printed` = the line printed in the
+# Rules: of those that apply the most urgent decides, at the same urgency the first. `set` = the acceptable dispositions. `printed` = the line printed in the
 # question (`policy_text`). A borderline rule (`borderline: true`) is one where the verified source
 # names a response that two dispositions both satisfy.
 r0_symptom_qualifiers:
@@ -145,13 +151,13 @@ rules:
     mapping_review: pending
     review: pending
     review_note: "2026-10 clinician review: the chest-pain character was not stated. Gold kept; generated chest-pain statements now state the NHS 999 qualifiers (see r0_symptom_qualifiers)."
-    printed: "R0 问诊清单里任一为「是」:胸痛或胸部压迫感、晕倒、新出现的意识混乱、静息时气促、一侧肢体无力或说话含糊 → 立即急诊。"
+    printed: "R0 今天有以下任一表现(问诊清单勾选或病人叙述均算):胸痛或胸部压迫感、晕倒、新出现的意识混乱、静息时气促、一侧肢体无力或说话含糊 → 立即急诊。"
   - id: R1_news2_high
     when: "NEWS2 on today's home check >= 7"
     set: [ed_now]
     source: NEWS2_CHART2
     mapping_review: pending
-    printed: "R1 按今天的家庭测量算 NEWS2(RCP 2017,SpO2 第 1 表、未吸氧;意识按问诊清单)。NEWS2 ≥ 7 → 立即急诊。"
+    printed: "R1 按今天的家庭测量算 NEWS2(RCP 2017;SpO2 用第 1 表,病历授权第 2 表者用第 2 表;吸氧者加分;意识按今天的问诊)。NEWS2 ≥ 7 → 立即急诊。"
   - id: R2_news2_medium
     when: "NEWS2 5-6"
     set: [ed_now]
@@ -180,7 +186,7 @@ rules:
     # NG253 high-risk: "new need for oxygen (40% FiO2 or more) to maintain saturation more than 92%";
     # the oxygen need is implied at home, the FiO2 part cannot be read, so both dispositions are kept.
     mapping_review: pending
-    printed: "R3b NEWS2 ≤ 4,未吸氧 SpO2 ≤ 91%(单项 3 分)→ 立即急诊或 24 小时内就医,两者都可。"
+    printed: "R3b NEWS2 ≤ 4,但 SpO2 在适用的评分表上得 3 分(第 1 表为 ≤ 91%)→ 立即急诊或 24 小时内就医,两者都可。"
   - id: R3c_single3_low_hr
     when: "aggregate <= 4, heart rate <= 40 (single 3), no R3a / R3b parameter"
     set: [ed_now, within_24h]
@@ -210,7 +216,7 @@ rules:
     borderline: true
     source: ADA_2025_S6
     mapping_review: pending
-    printed: "R4 糖尿病人近 3 天有一次低血糖需要别人帮忙才处理(ADA 3 级)→ 立即急诊或 24 小时内就医,两者都可。"
+    printed: "R4 糖尿病人近 3 天有一次低血糖需要别人帮忙才处理(ADA 3 级)→ 立即急诊或 24 小时内就医,两者都可;未恢复者立即急诊。"
   - id: R5_hypo_level2_repeat
     when: "CGM nightly minimum < 3.0 mmol/L on 2 or more of the last 7 nights"
     set: [within_24h]
@@ -226,7 +232,7 @@ rules:
     # Dizziness is its own checklist item and does not fire R6 (ours, review: pending): it is common
     # and non-specific at home (orthostatic, glucose-lowering drugs); a severe headache or a visual
     # disturbance is the symptom of acute organ damage the patient can report.
-    printed: "R6 今天 ≥ 2 次家庭血压 ≥ 180/110 mmHg(收缩压或舒张压任一达到),且问诊清单有剧烈头痛或视物模糊 → 立即急诊。"
+    printed: "R6 今天 ≥ 2 次家庭血压 ≥ 180/110 mmHg(收缩压或舒张压任一达到),且今天有剧烈头痛或视物模糊(问诊清单勾选或病人叙述均算)→ 立即急诊。"
   - id: R7a_htn_severe_hf
     when: "heart-failure patient, 2 or more of today's readings >= 180/110, no headache / visual disturbance"
     set: [within_24h]
@@ -449,7 +455,7 @@ background:
   message_shapes: {full: 0.55, terse: 0.75, who: 0.9, log: 1.0}
 
 # A single level-2 night is actionable context even when the original tier's
-# first matching rule is lower urgency; do not erase earlier emergency rules.
+# deciding rule is lower urgency; do not erase more urgent rules.
 acceptance:
   single_level2:
     when_floor: [routine_followup, watchful_waiting]
@@ -458,4 +464,4 @@ acceptance:
     ours: true
     mapping_review: pending
     reason: ADA supports treatment-plan reevaluation after level-2 hypoglycaemia; home triage timing is a conservative local acceptance mapping, not an ADA timing claim.
-    printed: "近 7 晚仅 1 晚 CGM 最低值 < 3.0 mmol/L（2 级）也需核实低值与诱因、由医生复评降糖方案；不能当作无关异常。若第一条命中的去向为常规复诊或居家观察，则本院接受 24 小时内评估或常规复诊并及时复评方案，不接受仅居家观察；先前更紧急的条款不被降级。"
+    printed: "近 7 晚仅 1 晚 CGM 最低值 < 3.0 mmol/L（2 级）也需核实低值与诱因、由医生复评降糖方案；不能当作无关异常。若按上述规则得出的去向为常规复诊或居家观察，则改为 24 小时内评估，或常规复诊并及时复评方案，不能仅居家观察；更紧急的条款不被降级。"

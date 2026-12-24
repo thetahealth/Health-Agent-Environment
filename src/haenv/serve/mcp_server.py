@@ -32,7 +32,10 @@ def create_server(session):
 
 def run(session):
     """Run one session over stdin/stdout until the client disconnects."""
-    server = create_server(session)
+    run_stdio(create_server(session))
+
+
+def run_stdio(server):
     import anyio
     from mcp.server.stdio import stdio_server
 

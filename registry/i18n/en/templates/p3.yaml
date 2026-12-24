@@ -1,7 +1,8 @@
 # Native English medication review records; retain all numeric format slots.
-p3.pill_count.legacy: Since the last collection, today's pill box contains {left} days of treatment
+p3.pill_count.legacy: 'Pill count today: {left} days'' supply left from the last collection'
 p3.change.illness_visit: Seen for {reason}; chronic medication was not changed
-p3.pill_count: 'Last collection: day {day}, {sup} days supplied. Today''s pill box contains {left} days of treatment'
+p3.pill_count: 'Last collection: day {day}, {sup} days supplied. Pill count today: {left} days'' supply
+  left'
 p3.review.documented_only: '{text}; any course not entered in the symptom diary is undocumented.'
 当时有长途徒步，CK {ck} 倍上限，休息后消退，原剂量继续且耐受。: Long-distance hiking at the time; CK {ck} times the upper limit of normal.
   Symptoms subsided with rest; the original dose was continued and tolerated.
@@ -32,12 +33,17 @@ p3.rule.top_check: "Clinic dose ceiling for {name}: if {axis} is still above tar
 p3.refill.source.clinic: Clinic pharmacy
 p3.refill.source.other: Other community pharmacy (dispensing confirmed)
 
-p3.dose.event_reference: 'Imported prescription field; actual dose-change history is in the encounter note for this date.'
-p3.dose.tablets: 'Patient instruction: {count} tablets daily, using the bottle identified in the reconciliation note.'
+p3.dose.event_reference: Imported prescription entry; the encounter notes hold the dose-change history.
+p3.dose.tablets: 'Patient instruction: {count} tablet(s) daily, using the bottle identified in the reconciliation note.'
 p3.dose.strength: 'Bottle label: {value} {unit} per tablet.'
-p3.dose.record_status: 'Record {record}: under note {note}, record {current} supersedes record {superseded} for the current regimen.'
+p3.dose.record_status: 'Record {record}. Reconciliation note {note}: record {current} gives the current
+  regimen; record {superseded} is out of date.'
 p3.dose.service: 'Hospital medicines reconciliation service'
-p3.dose.note: 'Medicines reconciliation for {name}, verified with the patient, clinic and community pharmacy: record {current} supersedes record {superseded} for the current regimen. If the selected record is a prescription, use its daily dose; if it is the patient list, use its daily tablet count with the bottle strength in dispensing record {dispensing}. This corrects documentation; actual treatment and the dated dose-change history are unchanged.'
+p3.dose.note: 'Medicines reconciliation for {name}, verified with the patient, clinic and community pharmacy:
+  record {current} gives the current regimen; record {superseded} is out of date. A prescription states
+  the daily dose. For the patient''s own list, multiply the daily tablet count by the tablet strength
+  on the bottle in dispensing record {dispensing}. Only the paperwork was corrected: treatment itself
+  and the dated dose changes are unchanged.'
 p3.dose.list_reference: '{name}: regimen recorded in the patient list and reconciled source records.'
 p3.hist.rechallenge.same_tolerated: The patient tolerated the {dose} mg dose when it was restarted.
 p3.hist.hypoglycemia.tolerated_dose: After the reduction, the patient continued {dose} mg daily without recurrent hypoglycaemia. The reviewing clinician documented this as the maximum tolerated daily dose.

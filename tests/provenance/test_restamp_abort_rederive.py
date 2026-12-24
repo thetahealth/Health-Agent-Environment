@@ -104,7 +104,7 @@ def test_live_gated_path_uses_the_same_predicate(monkeypatch):
         adjudication = {"ddx": {"diagnosis": "X"}}
 
     patch_bound(monkeypatch, "build_instance", lambda raw, T: (types.SimpleNamespace(), _VP()))
-    monkeypatch.setattr(_g, "run_gated", lambda raw, T, solver, trace=None: (_Out(), _Tr()))
+    monkeypatch.setattr(_g, "run_gated", lambda raw, T, solver, trace=None, **_kw: (_Out(), _Tr()))
     monkeypatch.setattr(_CTX, "resp_path", None)
     patch_bound(monkeypatch, "iron_law_precheck", lambda raw, sp, vp, solver: (lambda: (None, [])))
     row = EV._row_gated("C1", "m1", object(), 84, _Solver(), ctx=_CTX)

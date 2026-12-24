@@ -1,4 +1,4 @@
-"""Common request accounting with durable unmodified completion and cost receipts.
+"""Common request accounting with durable completion and cost receipts.
 
 No client is constructed and no network is used until an explicit dispatch
 callback is supplied. This module does not set sampling/effort or repair output.
@@ -8,6 +8,7 @@ from __future__ import annotations
 import fcntl
 import hashlib
 import json
+import os
 from contextlib import contextmanager
 from pathlib import Path
 import threading
@@ -18,6 +19,25 @@ from haenv.runtime.budget import BudgetExceeded, _amount
 
 #: The in-flight marker of the request this thread is sending (set only around `dispatch`).
 _INFLIGHT = threading.local()
+
+
+def redact_response_keys(value):
+    """Remove credential echoes before keeping endpoint data in a run artifact."""
+    names = os.environ.get("HAENV_REDACT_RESPONSE_KEYS", "")
+    keys = sorted({key for name in names.split(",") if name and (key := os.environ.get(name))},
+                  key=len, reverse=True)
+
+    def scrub(obj):
+        if isinstance(obj, str):
+            for key in keys:
+                obj = obj.replace(key, "[redacted]")
+        elif isinstance(obj, dict):
+            return {scrub(k): scrub(v) for k, v in obj.items()}
+        elif isinstance(obj, list):
+            return [scrub(v) for v in obj]
+        return obj
+
+    return scrub(value) if keys else value
 
 
 def begin_inflight(path: Path, **fields) -> dict:
@@ -95,7 +115,7 @@ def note_generation(generation_id) -> None:
     marker = getattr(_INFLIGHT, "marker", None)
     if marker is None or not isinstance(generation_id, str) or marker.get("generation_id"):
         return
-    marker["generation_id"] = generation_id
+    marker["generation_id"] = redact_response_keys(generation_id)
     try:
         AccountedCompletion._persist(marker["path"], {k: v for k, v in marker.items() if k != "path"})
     except OSError:
@@ -184,6 +204,59 @@ class UnknownCostAttemptFailure(RuntimeError):
     """
 
 
+class StreamCut(ConnectionError):
+    """A streamed reply that ended without a finish_reason: the connection broke, the model did not stop."""
+
+    stream_cut = True
+
+
+class ReplyWithheld(RuntimeError):
+    """The provider's content filter stopped the reply: the text that arrived is not the model's whole answer."""
+
+
+class ProviderRefusal(RuntimeError):
+    """The endpoint answered HTTP 200 and sent its error in place of a completion."""
+
+    status, retry_after = 200, None
+
+    def __init__(self, error: dict):
+        code, message = error.get("code"), " ".join(_redact(str(error.get("message") or "no message")).split())
+        super().__init__(f"{message[:200]}{'' if code is None else f' (code {code})'}")
+        self.rate_limited = is_rate_limited({
+            "error_code": code, "error_message": message,
+            "error_metadata_head": json.dumps(error.get("metadata") or {}, ensure_ascii=False)})
+
+
+def provider_error(body) -> dict | None:
+    """The error in an HTTP 200 body or in one frame of a stream, as `{"code", "message", ...}`, or None.
+
+    OpenAI-compatible endpoints send `error`; MiniMax sends `base_resp` with a status code other than 0.
+    """
+    if not isinstance(body, dict):
+        return None
+    if error := body.get("error"):
+        return error if isinstance(error, dict) else {"message": str(error)}
+    status = body.get("base_resp")
+    if isinstance(status, dict) and status.get("status_code"):
+        return {"code": status["status_code"], "message": status.get("status_msg")}
+    return None
+
+
+def reply_failure(reply) -> StreamCut | ProviderRefusal | ReplyWithheld | None:
+    """Why a reply holds no answer when the model is not the cause, or None."""
+    choice = (reply.get("choices") or [{}])[0] if isinstance(reply, dict) else {}
+    finish = choice.get("finish_reason")
+    if finish in (None, "error") and (error := provider_error(reply) or provider_error(choice)):
+        return ProviderRefusal(error)
+    if finish == "content_filter":
+        return ReplyWithheld("the provider's content filter stopped the reply")
+    if finish is None and choice and "_reasoning_chars" in reply:          # a stream, put together by `_read_sse`
+        text = (choice.get("message") or {}).get("content") or ""
+        return StreamCut(f"the stream ended without a finish_reason after {len(text)} answer characters "
+                         f"and {reply['_reasoning_chars']} of reasoning")
+    return None
+
+
 class ReceiptSequenceMismatch(BudgetExceeded):
     """This request id already belongs to a different request of the same cell.
 
@@ -257,6 +330,12 @@ HTTP_ERROR_UNBILLED = {
         "https://ai.google.dev/gemini-api/docs/billing"], "read_on": "2026-10-06",
         "rule": "If your request fails with a 400 or 500 error, you won't be charged for the tokens used."},
 }
+#: A model priced by `config.models.<m>.price` pays for tokens, and a request turned away with one of these statuses has
+#: none. After 408 and the other 5xx the server may have worked on the request, so those attempts stay at their bound.
+DECLARED_PRICE_UNBILLED = {
+    "statuses": frozenset({*range(400, 500), 503} - {408}), "read_on": "2026-12-23",
+    "sources": ["https://www.rfc-editor.org/rfc/rfc9110#section-15.5", "https://www.rfc-editor.org/rfc/rfc9110#section-15.6.4"],
+    "rule": "a 4xx status except 408, and 503 (Service Unavailable), turn the request away before any token is generated"}
 ERROR_BODY_CHARS = 500
 #: Cost receipts priced from a tariff rather than invoiced: a published tariff
 #: (`native_accounting`) or a price declared in the configuration (`solver_accounting`).
@@ -301,8 +380,8 @@ def wire_evidence(error: BaseException) -> dict:
             out["error_message"] = _redact(str(parsed.get("message")))[:200]
             meta = json.dumps(parsed.get("metadata") or {}, ensure_ascii=False)
             out["error_metadata_head"] = _redact(meta)[:300]
-        elif parsed is not None:
-            out["error_message"] = _redact(str(parsed))[:200]
+        elif said := parsed or _flat_message(body):
+            out["error_message"] = _redact(str(said))[:200]
         try:
             out["retry_after"] = (error.headers or {}).get("Retry-After")
         except Exception:  # noqa: BLE001
@@ -319,21 +398,39 @@ def _error_object(body):
     return error if isinstance(error, dict) or isinstance(error, str) else None
 
 
+def _flat_message(body) -> str | None:
+    """The message of an error body that has no `error` object (`{"message": ...}`, `{"detail": ...}`)."""
+    try:
+        value = json.loads(body or "")
+    except ValueError:
+        return None
+    return (value.get("message") or value.get("detail")) if isinstance(value, dict) else None
+
+
+def _failed_text(error_class: str, evidence: dict) -> str:
+    """What a failed attempt says: `HTTP 400: <the endpoint's message>`, or the error's class."""
+    status, said = evidence.get("http_status"), " ".join(str(evidence.get("error_message") or "").split())
+    if error_class == "HTTPError" and status:
+        return f"HTTP {status}{': ' + said if said else ''}"
+    return f"{error_class}{f' HTTP {status}' if status else ''}"
+
+
 def is_rate_limited(evidence: dict) -> bool:
     """HTTP 429, or an error body saying the (upstream) provider rate-limited the request."""
-    if evidence.get("http_status") == 429 or evidence.get("error_code") == 429:
+    if evidence.get("http_status") == 429 or str(evidence.get("error_code")) == "429":
         return True
-    raw = str(evidence.get("error_metadata_head") or "").lower()
-    return "rate-limited" in raw or "rate limited" in raw
+    said = " ".join(str(evidence.get(k) or "") for k in ("error_code", "error_message", "error_metadata_head")).lower()
+    return any(words in said for words in ("rate limit", "rate-limit", "rate_limit", "too many requests"))
 
 
-def unbilled_rejection(backend: str, evidence: dict) -> dict | None:
+def unbilled_rejection(backend: str, evidence: dict, *, declared: bool = False) -> dict | None:
     """The documented $0 basis for a rejected attempt, or None (cost stays unknown).
 
     All must hold: an HTTP status >= 400, a parseable error body, no response body started and
-    no byte received, and a backend rule in `HTTP_ERROR_UNBILLED` covering that status.
+    no byte received, and a backend rule in `HTTP_ERROR_UNBILLED` covering that status. A model
+    with a declared price (`declared`) has one rule instead, which needs no parseable body.
     """
-    rule = HTTP_ERROR_UNBILLED.get(backend)
+    rule = DECLARED_PRICE_UNBILLED if declared else HTTP_ERROR_UNBILLED.get(backend)
     status = evidence.get("http_status")
     if rule is None or type(status) is not int or status < 400:
         return None
@@ -341,7 +438,7 @@ def unbilled_rejection(backend: str, evidence: dict) -> dict | None:
         return None
     if evidence.get("response_started") is not False or evidence.get("bytes_received") != 0:
         return None
-    if evidence.get("error_body_is_error_object") is not True:
+    if not declared and evidence.get("error_body_is_error_object") is not True:
         return None
     return {"kind": "http_error_before_generation", "actual_usd": "0", "backend": backend,
             "http_status": status, "error_message": evidence.get("error_message"),
@@ -489,7 +586,7 @@ class AccountedCompletion:
                                                              "relay_quota_exhausted_usage_unchanged"):
             return None
         status = saved.get("http_status")
-        return RejectedBeforeGeneration(f"HTTP {status} before generation; settled at $0 (replayed)",
+        return RejectedBeforeGeneration(f"{_failed_text('HTTPError', saved)}; settled at $0 (replayed)",
                                         status=status, rate_limited=is_rate_limited(saved),
                                         replayed=True, quota_exhausted=is_quota_exhausted(saved))
 
@@ -594,7 +691,7 @@ class AccountedCompletion:
                 try:
                     begin_inflight(inflight, request_id=identity["request_id"], backend=self.backend,
                                    started_at=started_at, transport_route=route, **meta)
-                    response = dispatch(prompt)
+                    response = redact_response_keys(dispatch(prompt))
                     from haenv.runtime.transport import served_of
                     # `cell` (case, solver) joins the receipt to its grid cell; `served` is who the
                     # response says served it. Neither is part of the request identity.
@@ -617,11 +714,11 @@ class AccountedCompletion:
                 marker = end_inflight()
                 # Exception class, timing and transport evidence; the message itself is never
                 # stored (it can carry keys/URLs), the error body only redacted and truncated.
-                evidence = wire_evidence(error)
+                evidence = redact_response_keys(wire_evidence(error))
                 if evidence.get("generation_id") is None and (marker or {}).get("generation_id"):
                     evidence["generation_id"] = marker["generation_id"]
                 exhausted = is_quota_exhausted(evidence)
-                zero = unbilled_rejection(self.backend, evidence)
+                zero = unbilled_rejection(self.backend, evidence, declared=getattr(self.prices, "declared", False))
                 if zero is None and exhausted and usage_before is not None:
                     zero = self._unchanged_usage_rejection(key, usage_before, evidence, meta)
                 # A response that started and then failed to parse (non-streaming: keep-alive
@@ -658,14 +755,12 @@ class AccountedCompletion:
                         f"HTTP {zero['http_status']} before generation ({self.backend}); "
                         f"{zero['rule']} [{', '.join(zero['sources'])}, read {zero['rule_read_on']}]"))
                     raise RejectedBeforeGeneration(
-                        f"HTTP {zero['http_status']} before generation; settled at $0",
+                        f"{_failed_text('HTTPError', evidence)}; settled at $0",
                         status=zero["http_status"], rate_limited=limited,
                         retry_after=evidence.get("retry_after"), quota_exhausted=exhausted) from None
                 self.ledger.record_unknown(request_id, reason="dispatch_failed_no_receipt")
                 failure = UnknownCostAttemptFailure(
-                    f"{type(error).__name__}"
-                    f"{' HTTP ' + str(evidence['http_status']) if evidence.get('http_status') else ''}"
-                    "; attempt failed, cost counted at its bound")
+                    f"{_failed_text(type(error).__name__, evidence)}; cost unknown, counted at its bound")
                 failure.rate_limited, failure.retry_after = limited, evidence.get("retry_after")
                 failure.quota_exhausted, failure.status = exhausted, evidence.get("http_status")
                 failure.stream_cut = cut

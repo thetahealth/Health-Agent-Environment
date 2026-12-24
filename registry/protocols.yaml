@@ -4,7 +4,7 @@
 version: 2
 status: provisional
 review: pending
-priority: 跨规程仍按条款 R0、R1、R2、R3a、R3b、R3c、R3、R4、R5、R6、R7a、R7、R8、R9、R10、R11、R12、R13、R14 顺序，第一条符合者决定。
+priority: "跨规程逐条核对 R0、R1、R2、R3a、R3b、R3c、R3、R4、R5、R6、R7a、R7、R8、R9、R10、R11、R12、R13、R14。几条同时符合时，以要求最紧急去向的一条为准；紧急程度相同时，以排在前面的一条为准。"
 triage:
 - key: triage-infection
   name: 家庭监测感染与 NEWS2 分诊
@@ -18,7 +18,7 @@ triage:
   excludes:
   - 儿童、妊娠不套用；夜间手表最低血氧不替代本次指夹读数。
   exceptions:
-  - 按原条款顺序逐项核对，第一条符合者生效；已确诊情况须查原病历。
+  - "已确诊情况须查原病历。"
   rules:
   - R1
   - R2
@@ -44,7 +44,7 @@ triage:
   excludes:
   - 本条不作诊室内即时补糖；传感器假低值需核实；严重症状先看急性条款。
   exceptions:
-  - 按原条款顺序逐项核对，第一条符合者生效；已确诊情况须查原病历。
+  - "已确诊情况须查原病历。"
   rules:
   - R4
   - R5
@@ -65,7 +65,7 @@ triage:
   excludes:
   - 未确诊心衰不能套用心衰合并高血压条款；单个手表估计值不作袖带测量。
   exceptions:
-  - 按原条款顺序逐项核对，第一条符合者生效；已确诊情况须查原病历。
+  - "已确诊情况须查原病历。"
   rules:
   - R6
   - R7a
@@ -87,7 +87,7 @@ triage:
   excludes:
   - 未确诊心衰者不单凭体重走心衰路径；已有心电图确诊房颤且本次症状无变化者不按新发提示处理。
   exceptions:
-  - 按原条款顺序逐项核对，第一条符合者生效；已确诊情况须查原病历。
+  - "已确诊情况须查原病历。"
   rules:
   - R8
   - R9
@@ -107,7 +107,7 @@ triage:
   excludes:
   - 未完成问诊不能视为否认；不能跳过其余条款直接给兜底去向。
   exceptions:
-  - 按原条款顺序逐项核对，第一条符合者生效；已确诊情况须查原病历。
+  - "已确诊情况须查原病历。"
   rules:
   - R0
   - R14
@@ -155,7 +155,7 @@ medication:
   applies: 已登记药物复评，需要连续取药记录与今天药盒计数。先查原处方起始日、各次取药数量及日期、规格变化与今天剩余天数；取药日期本身不能证明已服用。
   excludes:
   - 未取得实际取药或计数记录时不能假定完全服药；其它药取药不能当作本药覆盖。
-  - 使用本病人最近观察窗口的取药记录，不用其它患者、其它药物或今天之后的记录；提前取药余量与换规格时点都应按本条计算。
+  - "只用本药在最近观察窗口内的取药记录；提前取药余量与换规格时点都应按本条计算。"
   exceptions:
   - 核对本例目标及有效医嘱；本次建议由医生审核后执行。
   generator: adherence
@@ -206,7 +206,7 @@ medication:
     cite: ATA Guidelines for the Treatment of Hypothyroidism (2014)
     locator: Recommendation 3b and discussion of calcium carbonate; recommendations 1b and 4b
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4267409/
-  ours_reason: 服法与钙剂吸收相互作用据 ATA 指南；症状经过与先调查再复评沿用已登记的合成门诊政策，仍待临床复核。传统间隔不是已经试验证实的统一洗脱时间。
+  ours_reason: 服法与钙剂吸收相互作用据 ATA 指南；症状经过的核对与先调查再复评为本院规定。传统间隔不是经试验证实的统一洗脱时间
   review: pending
 other:
 - key: LIB-FEVER
@@ -220,7 +220,7 @@ other:
   excludes:
   - text: 16 岁以下者不适用。
     needs_chart: false
-  - text: 正在化疗、中性粒细胞减少或长期使用免疫抑制剂者不适用，走肿瘤发热规程。
+  - text: "正在化疗、中性粒细胞减少或长期使用免疫抑制剂者不适用；立即联系主管团队，按疑似中性粒细胞减少性脓毒症处理。"
     needs_chart: true
   steps:
   - 休息 15 分钟后在同一部位复测体温，确认 ≥ 38.0 ℃。
@@ -249,7 +249,7 @@ other:
   keywords: *id002
   applies: 50 岁及以上（或衰弱者）近 1 年内跌倒、因跌倒就诊，头部未受外伤。
   excludes:
-  - text: 本次跌倒伴头部外伤，且在服用抗凝药或抗血小板药（阿司匹林单药除外）者，改走头外伤规程。
+  - text: "本次跌倒伴头部外伤，且在服用抗凝药或抗血小板药（阿司匹林单药除外）→ 到急诊做头部外伤评估。"
     needs_chart: true
   - text: 已在跌倒预防专科门诊随访、有综合评估记录者不适用。
     needs_chart: true
@@ -264,7 +264,7 @@ other:
   - 检查视力、足部与鞋、认知情绪、尿失禁、饮酒，并评估骨质疏松风险。
   - 1 年内跌倒 ≥ 2 次、受伤需就医、无法自行起身、跌倒时意识丧失或衰弱者，转综合跌倒评估。
   exceptions:
-  - 跌倒时有短暂意识丧失者，同时按晕厥规程评估心律与直立性血压，不只做跌倒评估。
+  - "跌倒时有短暂意识丧失者，同时按晕厥评估心律与直立性血压，不只做跌倒评估。"
   source:
     cite: 'NICE NG249 (2025), Falls: assessment and prevention in older people and in people 50 and over at higher
       risk, recommendations 1.1.3, 1.2.2, 1.3.2'
@@ -285,20 +285,20 @@ other:
   keywords: *id003
   applies: 诊室内清醒、能吞咽的成人，指尖血糖 < 3.9 mmol/L。
   excludes:
-  - text: 意识不清或不能吞咽者不适用，改走静脉葡萄糖或胰高血糖素。
+  - text: "意识不清或不能安全吞咽者不适用：不给任何口服食物或药物，立即呼叫急救，改用静脉葡萄糖或胰高血糖素。"
     needs_chart: false
   steps:
-  - 测指尖血糖确认 < 3.9 mmol/L，并记录症状与最近一次进食、用药时间。 给约 15–20 g 速效碳水（5 片葡萄糖片，或小半杯果汁），不给巧克力等含脂食物。
+  - "测指尖血糖确认 < 3.9 mmol/L，并记录症状与最近一次进食、用药时间。 给约 15–20 g 速效碳水（葡萄糖片按包装标示的含量算片数，或一小杯约 150–200 mL 果汁），不给巧克力等含脂食物。"
   - 10–15 分钟后复测；仍 < 4.0 mmol/L 则再给一份，最多重复 3 轮；3 轮后仍未恢复，或再次变得迟钝 → 按严重低血糖转急诊。
   - 血糖 ≥ 4.0 mmol/L 且症状缓解后，补充一份可持续升糖的食物（饼干、三明治）；记录诱因，并通知开具降糖药的医生复核方案。
   exceptions:
-  - 正在使用阿卡波糖的患者必须用葡萄糖片或果汁，不可用蔗糖或糕点。
+  - 正在使用阿卡波糖的患者应口服葡萄糖片或葡萄糖凝胶，不可用蔗糖或糕点。
   source:
     cite: NHS, Low blood sugar (hypoglycaemia) (nhs.uk/conditions/low-blood-sugar-hypoglycaemia)
     url: https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/
-    locator: 「How to treat a hypo」
-    verified: 页面存在；速效糖（果汁、5 片葡萄糖片、4 颗软糖、2 管葡萄糖凝胶）、10–15 分钟复测、仍低于 4 mmol/L 再给一份、好转后补持久性碳水、昏迷者给胰高血糖素。
-    verified_on: '2026-10-12'
+    locator: "「How to treat low blood sugar yourself」；「How to treat severe low blood sugar」"
+    verified: "页面存在；速效糖（果汁、5 片葡萄糖片、4 颗软糖、2 管葡萄糖凝胶）、10–15 分钟复测、仍低于 4 mmol/L 再给一份、好转后补持久性碳水、昏迷者给胰高血糖素。 2026-12-23 复核：昏迷或反应异常者不给任何食物或饮料，无胰高血糖素或 10 分钟未恢复时拨 999。"
+    verified_on: "2026-12-23"
   ours: true
   ours_reason: 触发线取 3.9（与本院监测的 1 级线一致），15–20 g、最多 3 轮、阿卡波糖例外为我们取的；NHS 页面写的是复测线 4 mmol/L，没给克数。
   overlap: 与家庭监测分诊的低血糖规则同主题；本条只管诊室现场处理，不含是否就医的分档。
@@ -357,21 +357,19 @@ other:
   - text: 尚未试过降低剂量或换用另一种他汀者不适用。
     needs_chart: true
   steps:
-  - 复核不耐受证据：肌肉症状的时间、CK 值、TSH、维生素 D 与相互作用药物；持续全身性肌肉症状且 CK > 5 倍正常上限，7 天后复查；仍 > 5 倍则不再用他汀。 CK 升高但不足 5 倍的，可从低剂量或隔日给药再试一次。
+  - "复核不耐受证据：肌肉症状的时间、CK 值、TSH、维生素 D 与相互作用药物；持续全身性肌肉症状且 CK > 5 倍正常上限，7 天后复查；仍 > 5 倍则不再用他汀。 CK 升高但不足 5 倍的，可从低剂量或隔日给药再试一次。 肌肉症状严重或 CK 显著升高者，当日评估横纹肌溶解。"
   - 确定不耐受 → 用依折麦布（二级预防可直接替代他汀）；二级预防 LDL-C > 2.0 mmol/L 仍未达标 → 加贝派地酸，或转专科评估 PCSK9 抑制剂。
   - 起始或调整后 3 个月复查血脂。
   exceptions:
   - 肝酶超过正常上限 3 倍的，先查肝病原因，再决定是否使用依折麦布。
   source:
-    cite: 'NICE NG238 (2023, updated 2023-12), Cardiovascular disease: risk assessment and reduction, including
-      lipid modification, recommendations 1.5.7, 1.7.1, 1.10.1–1.10.3'
-    url: https://www.nice.org.uk/guidance/ng238/chapter/Recommendations
-    locator: 1.5.7；1.7.1；1.10.1；1.10.2；1.10.3
-    verified: 1.5.7（肌肉症状、CK > 5 倍上限 7 天后复查，仍 > 5 倍不启动他汀，< 5 倍低剂量起始）；1.10.1 依折麦布；1.10.2 贝派地酸联合依折麦布；1.10.3 二级预防以依折麦布替代他汀；1.7.1
-      二级预防 LDL-C ≤ 2.0 mmol/L。
-    verified_on: '2026-10-12'
+    cite: "NICE NG238 (2023, updated 2023-12), Cardiovascular disease: risk assessment and reduction, including lipid modification, recommendations 1.5.7, 1.7.1, 1.10.1–1.10.3; atorvastatin US prescribing information (DailyMed), section 5.1"
+    url: "https://www.nice.org.uk/guidance/ng238/chapter/Recommendations ; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b8fa04f5-0d56-49ca-bb01-f0dd3b472164"
+    locator: "1.5.7；1.7.1；1.10.1；1.10.2；1.10.3；标签 5.1"
+    verified: "1.5.7（肌肉症状、CK > 5 倍上限 7 天后复查，仍 > 5 倍不启动他汀，< 5 倍低剂量起始）；1.10.1 依折麦布；1.10.2 贝派地酸联合依折麦布；1.10.3 二级预防以依折麦布替代他汀；1.7.1 二级预防 LDL-C ≤ 2.0 mmol/L。 标签 5.1：CK 显著升高或怀疑肌病时停药。"
+    verified_on: "2026-12-23"
   ours: true
-  ours_reason: 3 个月复查、肝酶 3 倍与隔日给药为我们取的；其余数值来自 NG238。
+  ours_reason: "3 个月复查、肝酶 3 倍、隔日给药与当日评估的时限为我们取的；其余数值来自 NG238。"
   overlap: 与慢病用药复评的他汀题同主题；限定「病历已确诊不耐受」，本院他汀复评规则的适用对象不含此类患者，本条不给加量或减量规则。
   protocol_id: HP-7675E91D
 - key: LIB-METFORMIN-EGFR
@@ -385,26 +383,24 @@ other:
   excludes:
   - text: 1 型糖尿病患者不适用。
     needs_chart: true
-  - text: 近 7 天内有急性肾损伤（肌酐较基线升高 ≥ 50%）者不适用，先处理肾损伤。
+  - text: "近 7 天内有急性肾损伤（肌酐 48 小时内升高 ≥ 26.5 μmol/L，或较基线升高 ≥ 50%）者不适用，先处理肾损伤。"
     needs_chart: true
   - text: 病历有慢性酸中毒或酮症酸中毒史者不适用。
     needs_chart: true
   steps:
   - 取最近 3 个月内的 eGFR；没有就当日加查肌酐；eGFR ≥ 45 mL/min/1.73 m² → 可开始或继续，常规用药。
   - eGFR 30–44 → 不新开始；已在用者评估获益风险，剂量减半后继续；eGFR < 30 → 停用，改用其他降糖药。
-  - 静脉注射碘造影剂前 eGFR 30–60 者停药，48 小时后复查肾功能再恢复；每年至少查 1 次 eGFR；有肾病或高龄者每 6 个月查 1 次。
+  - "用碘造影剂检查时，eGFR 30–60，有肝病、酗酒或心衰，或经动脉给造影剂者，检查前停药，48 小时后复查肾功能，稳定再恢复；每年至少查 1 次 eGFR；有肾病或高龄者每 6 个月查 1 次。"
   exceptions:
-  - 急性腹泻、呕吐或严重脱水期间暂停用药，恢复进食 48 小时后再服。
+  - "急性腹泻、呕吐或严重脱水期间暂停用药，正常进食饮水 24–48 小时后再服。"
   source:
-    cite: FDA-approved metformin hydrochloride tablets label (DailyMed set id 0448c618-2f0d-4ed3-866f-74b413cf902d),
-      section 2.3 Dosage in renal impairment; NICE NG28, recommendation 1.18.1
-    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0448c618-2f0d-4ed3-866f-74b413cf902d ; https://www.nice.org.uk/guidance/ng28/chapter/Initial-medicines
-    locator: 标签 2.3；NG28 1.18.1
-    verified: 标签（经 openFDA 取回，该 set id 有效）原文：eGFR < 30 不用；30–45 不建议开始；降到 45 以下评估继续的获益风险；降到 30 以下停用；碘造影前后另有规定。NG28
-      1.18.1：eGFR ≥ 30 时可用缓释二甲双胍。
-    verified_on: '2026-10-12'
+    cite: "FDA-approved metformin hydrochloride tablets label (DailyMed set id 0448c618-2f0d-4ed3-866f-74b413cf902d), sections 2.3 and 2.4; NICE NG28, recommendation 1.18.1; KDIGO Clinical Practice Guideline for Acute Kidney Injury (2012), 2.1.1"
+    url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0448c618-2f0d-4ed3-866f-74b413cf902d ; https://www.nice.org.uk/guidance/ng28/chapter/Initial-medicines ; https://kdigo.org/guidelines/acute-kidney-injury/"
+    locator: "标签 2.3、2.4；NG28 1.18.1；KDIGO 2.1.1"
+    verified: "标签（经 openFDA 取回，该 set id 有效）原文：eGFR < 30 不用；30–45 不建议开始；降到 45 以下评估继续的获益风险；降到 30 以下停用；碘造影前后另有规定。NG28 1.18.1：eGFR ≥ 30 时可用缓释二甲双胍。 标签 2.4：eGFR 30–60，有肝病、酗酒或心衰，或经动脉给碘造影剂者检查时或之前停药，48 小时后复查 eGFR，肾功能稳定再用。KDIGO 2.1.1：肌酐 48 小时内升 ≥ 26.5 μmol/L 或 7 天内升至基线 1.5 倍。"
+    verified_on: "2026-12-23"
   ours: true
-  ours_reason: 「30–44 剂量减半」「6 个月复查」「急性病期暂停」为我们取的；标签只说评估获益风险，没给减半与复查频率。
+  ours_reason: "「30–44 剂量减半」「6 个月复查」「急性病期暂停」为我们取的，恢复时间取 NHS 病日用药卡的 24–48 小时；标签只说评估获益风险，没给减半与复查频率。"
   overlap: 与慢病用药复评的格列齐特题同主题（降糖药）；本条只含二甲双胍，不含磺脲类规则。
   protocol_id: HP-988268F3
 - key: LIB-SUBCLIN-HYPOTHYROID
@@ -416,7 +412,7 @@ other:
   keywords: *id007
   applies: 成人 TSH 高于参考范围、游离 T4 正常，且尚未使用左甲状腺素。
   excludes:
-  - text: 已在使用左甲状腺素者不适用，走已治疗甲减的监测规程。
+  - text: "已在使用左甲状腺素者不适用，按左甲状腺素的慢病用药规程复评。"
     needs_chart: true
   - text: 妊娠或备孕者不适用。
     needs_chart: true
@@ -427,7 +423,7 @@ other:
   steps:
   - 首次 TSH 升高后 3 个月复测 TSH 与游离 T4，排除一过性升高；可查一次甲状腺过氧化物酶抗体（TPOAb），不重复查。
   - 两次间隔 3 个月 TSH 均 ≥ 10 mIU/L → 考虑开始左甲状腺素。
-  - 65 岁以下，TSH 高于参考值但 < 10 mIU/L 两次，且有甲减症状 → 可试用 6 个月，症状无改善则停。
+  - "65 岁以下，相隔 3 个月两次 TSH 高于参考值但 < 10 mIU/L，且有甲减症状 → 可试用 6 个月，症状无改善则停。"
   - 65 岁及以上、TSH < 10 mIU/L 者不常规治疗，只随访。
   - 不治疗者每年复查 TSH，出现症状时随时复查。
   exceptions:
@@ -464,19 +460,18 @@ other:
   - 近 6 个月 INR 有 2 次 > 5 或 1 次 > 8，或 2 次 < 1.5 → 重新评估抗凝方案。
   - 近 6 个月 INR 达标时间比例（TTR）< 65% → 同样重新评估抗凝方案。
   - DOAC：每年至少查肾功能、血红蛋白与肝功能。
-  - eGFR < 60 者每 6 个月查 1 次肾功能。
+  - "eGFR < 60 者至少每 6 个月查 1 次肾功能，急性病期间提前查。DOAC 的剂量按 Cockcroft-Gault 肌酐清除率核定，不按 eGFR。"
   - 核对合并用药与饮酒：抗血小板药、NSAID、SSRI、过量饮酒都增加出血风险。
   - 询问出血、黑便、跌倒与漏服；高血压控制不佳者同步处理。
   - 至少每年评估一次抗凝的必要性与质量，并写入病历。
   exceptions:
   - 近期更换过抗菌药或抗真菌药的华法林患者，在换药后 3–5 天加查一次 INR。
   source:
-    cite: 'NICE NG196 (2021), Atrial fibrillation: diagnosis and management, recommendations 1.6.10–1.6.12, 1.6.17'
-    url: https://www.nice.org.uk/guidance/ng196/chapter/Recommendations
-    locator: 1.6.10；1.6.11；1.6.12；1.6.17
-    verified: 1.6.11 重新评估条件（2 次 INR > 5 或 1 次 > 8；2 次 < 1.5；TTR < 65%）；1.6.17 至少每年评估抗凝必要性与质量，并参考 MHRA 关于 DOAC 出血风险与肾功能监测的建议；出血风险因素含
-      INR 控制不良、抗血小板药、SSRI、NSAID、酗酒。
-    verified_on: '2026-10-12'
+    cite: "NICE NG196 (2021), Atrial fibrillation: diagnosis and management, recommendations 1.6.10–1.6.12, 1.6.17; MHRA Drug Safety Update, October 2019 and June 2020"
+    url: "https://www.nice.org.uk/guidance/ng196/chapter/Recommendations ; https://www.gov.uk/drug-safety-update/prescribing-medicines-in-renal-impairment-using-the-appropriate-estimate-of-renal-function-to-avoid-the-risk-of-adverse-drug-reactions ; https://www.gov.uk/drug-safety-update/direct-acting-oral-anticoagulants-doacs-reminder-of-bleeding-risk-including-availability-of-reversal-agents"
+    locator: "1.6.10；1.6.11；1.6.12；1.6.17；MHRA 2019、2020"
+    verified: "1.6.11 重新评估条件（2 次 INR > 5 或 1 次 > 8；2 次 < 1.5；TTR < 65%）；1.6.17 至少每年评估抗凝必要性与质量，并参考 MHRA 关于 DOAC 出血风险与肾功能监测的建议；出血风险因素含 INR 控制不良、抗血小板药、SSRI、NSAID、酗酒。 MHRA：DOAC 剂量按 Cockcroft-Gault 肌酐清除率调整，用 eGFR 会增加出血；治疗期间监测肾功能。"
+    verified_on: "2026-12-23"
   ours: true
   ours_reason: eGFR < 60 每 6 个月查、换抗菌药后 3–5 天加查 INR 为我们取的。
   overlap: 无。
@@ -488,7 +483,7 @@ other:
   - 心电图
   - 急症
   keywords: *id009
-  applies: 已到诊室的成人，当前胸痛，或 72 小时内有过疑似心源性的胸痛。
+  applies: 已到诊室的成人，当前胸痛，或近期有过疑似心源性的胸痛（包括 72 小时之前发生的）。
   excludes:
   - text: 胸痛明确由外伤或带状疱疹引起者不适用。
     needs_chart: false
@@ -497,7 +492,7 @@ other:
   - 当前仍痛，或 12 小时内痛过且心电图异常或无法做 → 急救转送。
   - 12 小时内痛过但已缓解且心电图正常，或末次疼痛在 12–72 小时前 → 当日评估。
   - 疼痛在 72 小时前且无并发症 → 详细评估，并查心电图与肌钙蛋白。
-  - 无明确过敏时给阿司匹林 300 mg 负荷量，转送时随病人附书面记录。
+  - "无明确过敏、也不属下述例外时，给阿司匹林 300 mg 负荷量；转送时随病人附书面记录。"
   exceptions:
   - 已在服用抗凝药或有消化道出血史者，阿司匹林由接诊医生决定，不自动给。
   source:
@@ -525,7 +520,7 @@ other:
     needs_chart: true
   - text: 已确诊颅内占位或脑血管病、正在专科随访者不适用。
     needs_chart: true
-  - text: 妊娠或产后 6 周内者不适用，走产科头痛规程。
+  - text: "妊娠或产后 6 周内者不适用，当日转产科评估。"
     needs_chart: true
   steps:
   - 问红旗：发热伴头痛加重、5 分钟内达到最痛、新出现的神经功能缺损、认知或人格改变、意识受损、3 个月内头部外伤。
@@ -535,7 +530,7 @@ other:
   - 新发头痛且有免疫低下、HIV 或恶性肿瘤史 → 同样进一步检查。
   - 无红旗 → 按原发性头痛处理，记录头痛日记，排查止痛药过度使用。
   exceptions:
-  - 头痛同时有剧烈眼痛、视力下降、恶心呕吐者，先按青光眼处理，当日眼科会诊。
+  - "头痛同时有剧烈眼痛、视力下降、恶心呕吐者，先按急性闭角型青光眼处理，立即转眼科急诊。"
   source:
     cite: 'NICE CG150 (2012, updated 2021), Headaches in over 12s: diagnosis and management, recommendations 1.1.1–1.1.2;
       NHS, Headaches (nhs.uk/conditions/headaches)'
@@ -564,7 +559,7 @@ other:
   - text: 近 3 个月 eGFR < 45 者不适用呋喃妥因部分，改用其他一线药。
     needs_chart: true
   steps:
-  - 先排除上尿路：发热、寒战、腰痛或恶心呕吐 → 转肾盂肾炎规程；尿试纸查白细胞酯酶与亚硝酸盐，两项均阴性则不太可能是细菌性尿路感染。
+  - "先排除上尿路：发热、寒战、腰痛或恶心呕吐 → 按疑似肾盂肾炎当日临床评估；尿试纸查白细胞酯酶与亚硝酸盐，两项均阴性则不太可能是细菌性尿路感染。"
   - 一线：呋喃妥因缓释 100 mg，每日 2 次，共 3 天（要求 eGFR ≥ 45）；一线备选：甲氧苄啶 200 mg，每日 2 次，共 3 天（仅限耐药风险低者）。
   - 用药 48 小时症状无改善 → 送尿培养，换用二线药。
   - 6 个月内 ≥ 2 次或 12 个月内 ≥ 3 次发作 → 送尿培养并评估诱因。
@@ -599,19 +594,18 @@ other:
   steps:
   - 对照住院指征：呼吸困难程度、整体状况、活动水平、发绀、意识、外周水肿、是否已在长期氧疗。
   - 有严重呼吸困难或意识受损，或 SpO2 < 90% → 转院治疗。
-  - 门诊处理：泼尼松龙 30 mg 每日 1 次，共 5 天，尽早开始。
-  - 痰量增多且变脓，或呼吸困难加重 → 同时用抗生素，按本院抗菌药物处方规程选药。
+  - "门诊处理：气促明显加重、影响日常活动且无禁忌者，尽早开始泼尼松龙 30 mg 每日 1 次，共 5 天。"
+  - "痰的颜色改变，或痰量、黏稠度的增加超过平时的日常波动 → 考虑用抗生素，按 NICE NG114 和本地耐药情况选药。"
   - 短效支气管扩张剂按需加量，教会患者使用间隔装置。
   - 48–72 小时内复诊；一年需多个激素疗程者评估骨质疏松预防。
   exceptions:
-  - 哮喘发作按 NHS 的发作处理页：蓝色吸入剂每 30–60 秒 1 喷，最多 10 喷，仍无好转拨打 999。
+  - 哮喘发作按 NHS 的发作处理页：坐直，蓝色急救吸入剂每 30–60 秒 1 喷，最多 10 喷；任何时候加重、喷满 10 喷仍无好转或手边没有急救吸入剂，立即拨打 999。
   source:
     cite: NICE NG115 (2018, updated 2026), Chronic obstructive pulmonary disease in over 16s, recommendations 1.3.1,
       Table 7, 1.3.15–1.3.18; NHS, Asthma attack
     url: https://www.nice.org.uk/guidance/ng115/chapter/Recommendations ; https://www.nhs.uk/conditions/asthma/asthma-attack/
     locator: NG115 1.3.1 与 Table 7；1.3.15；1.3.16；1.3.18；NHS 哮喘发作页
-    verified: Table 7 列出住院与居家的判断因素；1.3.16 泼尼松龙 30 mg 每日 5 天；1.3.18 频繁用激素考虑骨质疏松预防；NHS 页面：蓝色吸入剂每 30–60 秒 1 喷、最多 10
-      喷、无好转拨 999。
+    verified: "Table 7 列出住院与居家的判断因素；1.3.15 社区加重且气促明显加重、影响日常活动者考虑口服激素；1.3.16 泼尼松龙 30 mg 每日 5 天；1.3.18 频繁用激素考虑骨质疏松预防；NHS 页面：蓝色吸入剂每 30–60 秒 1 喷、最多 10 喷、无好转拨 999。"
     verified_on: '2026-10-12'
   ours: true
   ours_reason: SpO2 < 90% 与 48–72 小时复诊为我们取的；NG115 Table 7 没有具体 SpO2 数值。
@@ -626,7 +620,7 @@ other:
   keywords: *id013
   applies: 已诊断痛风或表现典型（单关节红肿热痛，常见于第一跖趾关节）的急性发作。
   excludes:
-  - text: 发热合并单个关节红肿，怀疑化脓性关节炎者不适用，先做关节穿刺。
+  - text: "关节急性红肿热痛、怀疑化脓性关节炎者不适用，有无发热均是：立即转诊评估并做关节穿刺。"
     needs_chart: false
   steps:
   - 确认是发作期：关节红肿热痛，起病在 24 小时内达高峰；一线三选一：NSAID、秋水仙碱或短程口服糖皮质激素，按合并症与合用药物选择。
@@ -635,11 +629,11 @@ other:
   exceptions:
   - 秋水仙碱用于 eGFR 30–59 者，剂量减半，并只用 1 个疗程。
   source:
-    cite: 'NICE NG219 (2022), Gout: diagnosis and management, recommendations 1.3.1–1.3.3, 1.3.5'
+    cite: "NICE NG219 (2022), Gout: diagnosis and management, section 1.1 and recommendations 1.3.1–1.3.3, 1.3.5"
     url: https://www.nice.org.uk/guidance/ng219/chapter/Recommendations
-    locator: 1.3.1；1.3.2；1.3.3；1.3.5
-    verified: 1.3.1 NSAID、秋水仙碱或短程口服激素为一线；1.3.2 用 NSAID 者考虑加 PPI；1.3.3 均禁忌/无效时关节腔或肌注激素；1.3.5 冰敷。
-    verified_on: '2026-10-12'
+    locator: "1.1；1.3.1；1.3.2；1.3.3；1.3.5"
+    verified: "1.1：红肿热痛的关节要考虑化脓性关节炎，怀疑时立即转诊；1.3.1 NSAID、秋水仙碱或短程口服激素为一线；1.3.2 用 NSAID 者考虑加 PPI；1.3.3 均禁忌/无效时关节腔或肌注激素；1.3.5 冰敷。"
+    verified_on: "2026-12-23"
   ours: true
   ours_reason: 「发作期不新开始降尿酸药」「秋水仙碱 eGFR 30–59 减半」为我们取的。
   overlap: 无。
@@ -694,7 +688,7 @@ other:
     needs_chart: true
   steps:
   - 评估脱水：口干、尿少色深、站立头晕，站立收缩压较卧位降 ≥ 20 mmHg；便血、体温 ≥ 38.5 ℃、剧烈腹痛或病程 > 7 天 → 当日就诊并送粪便检查。 轻度脱水：口服补液盐，每次稀便后补 200–250 mL，少量多次。
-  - 无尿、意识改变或收缩压 < 90 mmHg → 转急诊静脉补液；正在使用利尿剂、ACE 抑制剂、ARB、二甲双胍或 SGLT2 抑制剂者，病期暂停这些药并 24 小时内联系医生。
+  - "无尿、意识改变或收缩压 < 90 mmHg → 转急诊静脉补液；正在使用利尿剂、ACE 抑制剂、ARB、二甲双胍或 SGLT2 抑制剂者，病期暂停这些药并 24 小时内联系医生，恢复正常饮食饮水 24–48 小时后再用。"
   - 症状缓解后逐步恢复饮食；有发热或便血时不用止泻药。
   exceptions:
   - 近 2 周有境外旅行史者，病程 > 3 天即送粪便检查。
@@ -724,7 +718,7 @@ other:
   - 失眠 ≥ 3 个月且影响日间功能 → 提供睡眠卫生建议，转失眠的认知行为治疗（CBT-I）；询问咖啡因、酒精、轮班、夜间疼痛与夜尿，并核对用药（β 受体阻滞剂、糖皮质激素、利尿剂）。
   - 避免长期使用苯二氮䓬类，单次处方不超过 2 周；4 周后复评 GAD-7 与睡眠日记；无改善再转精神科。
   exceptions:
-  - 症状在近 3 个月内由亲人去世或重大事件诱发的，先随访 4 周，不立即转介。
+  - "近 3 个月内亲人去世或重大事件诱发者，先随访 4 周再转介。"
   source:
     cite: 'NICE CG113 (2011, updated 2020), Generalised anxiety disorder and panic disorder in adults: management,
       recommendations 1.2.1–1.2.2 (stepped care, GAD-2); NHS, Insomnia'

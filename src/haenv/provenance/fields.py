@@ -69,6 +69,7 @@ FIELD_SPECS: tuple[tuple[str, FieldClass, str], ...] = (
     ("ddx_aliases", "gold", "dx_hit 的文本匹配句柄"),
     ("ddx_join_gold", "gold", "unified|comorbidity|independent —— 文本里**一般没有**"),
     ("ddx_threads", "gold", "comorbidity 的病线声明"),
+    ("ddx_refuted", "gold", "names of the disease a negative targeted test did not confirm"),
     ("ddx_tests", "gold", "应索取的检查(动作侧金标)"),
     ("ddx_specialty", "gold", "应转诊科室(动作侧金标)"),
     ("ddx_urgency", "gold", "🟢🟡🟠 分级 —— 文本里**一般没有**"),
@@ -126,7 +127,7 @@ KNOBS: tuple[str, ...] = tuple(k for k, c, _ in FIELD_SPECS if c == "knob")
 RARELY_IN_TEXT: frozenset[str] = frozenset({
     "ddx_join_gold", "ddx_threads", "ddx_urgency", "ddx_red_flag",
     "ddx_clinician_warranted", "ddx_outcome_label", "ddx_insufficient",
-    "ddx_aliases", "ddx_spec_id",
+    "ddx_aliases", "ddx_spec_id", "ddx_refuted",
 })
 
 #: Input kind, declared by the caller (the extractor cannot tell).

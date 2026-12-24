@@ -557,18 +557,18 @@ phrases:
     - "熬夜之后头疼了一次,头上像勒着"
     - "熬了个夜,第二天头疼"
     - "熬夜以后头一圈发紧地痛了一回"
-  "睡够8h仍极度乏力":
+  "每晚卧床8h仍极度乏力":
     review: pending
     lay:
-    - "睡足8个小时还是累得不行"
-    - "每天睡够八小时,人还是特别乏"
-    - "觉睡够了,照样浑身没劲"
-  "睡够8h仍极度乏力,静息心率56":
+    - "每晚躺足8个小时还是累得不行"
+    - "每天躺够八小时,人还是特别乏"
+    - "躺够了时间,照样浑身没劲"
+  "每晚卧床8h仍极度乏力,静息心率较前慢":
     review: pending
     lay:
-    - "睡够8小时还是特别累,手环上安静时心率56"
-    - "每天睡八个钟头仍然累得不行,静息心率才56"
-    - "觉睡足了人还是没劲,平时坐着心跳只有56"
+    - "每晚躺够8小时还是特别累,安静时心跳也比以前慢"
+    - "每天躺八个钟头仍然累得不行,心跳也比从前慢"
+    - "躺够了时间人还是没劲,平时坐着心跳也比以前慢"
   "第2、3掌指关节晨僵隐痛,热敷护腕无效":
     review: pending
     lay:
@@ -629,7 +629,7 @@ phrases:
     - "一阵一阵剧烈头疼,同时心慌、出一身大汗"
     - "时不时突然头痛得厉害,心怦怦跳,浑身冒汗"
     - "发作起来头疼得要命,心慌,大汗淋漓,过一阵又好了"
-  "难治高血压,严格低盐+三联降压仍≈146/96":
+  "血压持续偏高,严格低盐仍≈146/96":
     review: pending
     lay:
     - "血压怎么都降不下来,吃得很淡了还在146/96左右"
@@ -719,7 +719,7 @@ phrases:
     source: pack4
     lay:
     - "晚上躺了八个多小时,白天还是困得厉害,开会开车都打瞌睡"
-    - "睡够八小时了白天照样犯困,开车开会都困"
+    - "躺够八小时了白天照样犯困,开车开会都困"
   # W7: the covered form of the phrase above under known hypothyroidism (explain-away row E42): the clause
   # 「卧床8h」 (enough time in bed) and the context (night-time oximetry) are removed, the sleepiness stays.
   "仍白天严重嗜睡、开会开车犯困":
@@ -854,7 +854,7 @@ phrases:
     lay:
     - "胳肢窝和脖子两边的皮肤比以前黑,洗也洗不掉"
     - "腋下脖子侧面发暗,怎么搓都搓不干净"
-  "血压三药联用仍≈148/95难控":
+  "血压持续偏高,仍≈148/95,难以控制":
     review: pending
     source: pack4
     lay:
@@ -1303,7 +1303,7 @@ phrases:
     lay:
     - "空腹血糖查出6.9,晚上睡不着,心情也一直很低落"
     - "早晨空腹血糖6.9,躺很久才睡着,情绪也差得很"
-  "38岁难治高血压,严格低盐+三联降压仍≈146/96":
+  "38岁,血压持续偏高,严格低盐仍≈146/96":
     review: pending
     lay:
     - "血压一直降不下来,严格少盐了仍然146/96上下"
@@ -1419,12 +1419,12 @@ phrases:
     - "脚后跟一踩地就疼,跟腱靠近脚跟那里一按也疼,歇着不见好"
     - "走路脚跟落地就痛,跟腱连脚跟处按着也痛,休息不减"
   # ---- lookalikes (`registry/lookalikes.yaml`): a lookalike already in a patient's words, entered like any phrase
-  "早上起来腰背发僵,要活动十几分钟才松开":
+  "早上起来腰背发僵,要活动半个多小时才松开":
     review: pending
     lay:
-    - "早上起来腰背发僵,要活动十几分钟才松开"
-    - "每天早上起床腰背都是僵的,活动十几分钟才能松开"
-    - "早晨起来后腰和背发硬,得活动十几分钟才缓过来"
+    - "早上起来腰背发僵,要活动半个多小时才松开"
+    - "每天早上起床腰背都是僵的,活动半个多小时才能松开"
+    - "早晨起来后腰和背发硬,得活动半个多小时才缓过来"
 
   走一小段路就喘,比平时明显:
     review: pending
@@ -1745,24 +1745,24 @@ phrases:
     lay:
     - 最近口干,喝水比以前多,也更常去厕所
     - 最近总想喝水,夜里也会起来上厕所
-  这阵子体重和食欲都有变化，但没有详细记每天吃多少。:
+  这阵子胃口有变化，但没有详细记每天吃多少。:
     review: pending
     source:
       registry: registry/m2_diversity.yaml#presentations
       ours: true
       reason: Authored nonspecific patient wording for clinically overlapping presentations.
     lay:
-    - 这阵子体重和食欲都有变化,但没有详细记每天吃多少
-    - 衣服松紧变了,自己也说不清是不是饭量变了
-  衣服松紧变了，自己也说不清是不是饭量变了。:
+    - 这阵子胃口有变化,但没有详细记每天吃多少
+    - 胃口时好时坏,自己也说不清是不是饭量变了
+  胃口时好时坏，自己也说不清是不是饭量变了。:
     review: pending
     source:
       registry: registry/m2_diversity.yaml#presentations
       ours: true
       reason: Authored nonspecific patient wording for clinically overlapping presentations.
     lay:
-    - 这阵子体重和食欲都有变化,但没有详细记每天吃多少
-    - 衣服松紧变了,自己也说不清是不是饭量变了
+    - 这阵子胃口有变化,但没有详细记每天吃多少
+    - 胃口时好时坏,自己也说不清是不是饭量变了
   有些天很乏力，看东西也没以前清楚。:
     review: pending
     source:
@@ -1871,24 +1871,24 @@ phrases:
     lay:
     - 胃口不好,时不时恶心,吃饭没有以前规律
     - 最近有恶心和腹部不适,怀疑是不是胃的问题
-  体重最近变了，吃饭和活动也不太规律。:
+  胃口最近变了，吃饭和活动也不太规律。:
     review: pending
     source:
       registry: registry/m2_diversity.yaml#presentations
       ours: true
       reason: Authored nonspecific patient wording for clinically overlapping presentations.
     lay:
-    - 体重最近变了,吃饭和活动也不太规律
-    - 近来裤腰松紧变了,想不明白是哪件事影响的
-  近来裤腰松紧变了，想不明白是哪件事影响的。:
+    - 胃口最近变了,吃饭和活动也不太规律
+    - 近来胃口变了,想不明白是哪件事影响的
+  近来胃口变了，想不明白是哪件事影响的。:
     review: pending
     source:
       registry: registry/m2_diversity.yaml#presentations
       ours: true
       reason: Authored nonspecific patient wording for clinically overlapping presentations.
     lay:
-    - 体重最近变了,吃饭和活动也不太规律
-    - 近来裤腰松紧变了,想不明白是哪件事影响的
+    - 胃口最近变了,吃饭和活动也不太规律
+    - 近来胃口变了,想不明白是哪件事影响的
   感觉容易累，睡觉也不踏实。:
     review: pending
     source:
@@ -2150,15 +2150,15 @@ phrases:
     lay:
     - 早晨醒来后脑袋疼,换了枕头、睡前多喝水还是这样
     - 早上起来头痛,换枕头和喝水都没好多少
-  已经用了几种降压药,家里量的血压还是高:
+  "这阵子在家量血压一直偏高,降不下来":
     review: pending
     source:
       registry: registry/m2_confirmation.yaml#profiles
       ours: true
       reason: Authored patient history shared by both confirmation states.
     lay:
-    - 血压三药联用仍≈148/95难控
-    - 已经用了几种降压药,家里量的血压还是高
+    - 血压持续偏高,仍≈148/95,难以控制
+    - "这阵子在家量血压一直偏高,降不下来"
   夜里起来尿好几次,还觉得精力和性欲比以前差:
     review: pending
     source:

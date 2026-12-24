@@ -54,6 +54,10 @@ class QueryAdapter:
     def lab_label(self, block: dict, section: str) -> str:
         return section
 
+    def printed(self, row: dict) -> dict:
+        """A record row or test result as the patient's record prints it."""
+        return row
+
     def extra_specs(self, store) -> list:
         return []
 

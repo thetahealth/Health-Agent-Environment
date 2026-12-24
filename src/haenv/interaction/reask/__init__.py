@@ -138,7 +138,7 @@ class Batch:
         self.traces = {(r["case"], r["solver"]): r for r in read_rows(self.path / "query_trace.jsonl")}
         self.responses = {(r["case"], r["solver"]): r for r in read_rows(self.path / "responses.jsonl")}
         self.evals = {(r["case"], r["solver"]): r for r in read_rows(self.path / "eval.jsonl")}
-        self._bought, self._receipts, self._cases = None, None, None
+        self._bought, self._receipts, self._cases, self._rows_name_findings = None, None, None, None
         self._payload_times, self._settings_receipts = None, None
 
     def world_identity(self, question):
@@ -261,10 +261,29 @@ class Batch:
                         "forced": forced, "original_tool_choice": choice}
         raise ValueError(f"{question}/{model}: rebuilt final request does not match stored fingerprint")
 
+    def every_result(self, question, model):
+        """A store with what each item on the menu returns, which tells the finding a returned row
+        reports. None for a batch recorded before 1.8, whose rows name the finding themselves (an
+        archive without its cases is from then)."""
+        if self._rows_name_findings is None:
+            with (self.path / "query_trace.jsonl").open(encoding="utf-8") as fh:
+                self._rows_name_findings = (not (self.path / "cases.jsonl").is_file()
+                                            or any('"finding_id"' in line for line in fh))
+        return None if self._rows_name_findings else self._purchase(question, model)[0]
+
     def environment_items(self, question, model, targets):
         """Use the environment's own purchase path for results absent from the archive."""
+        from haenv.interaction.query.gated import _purchase_result
+        store, trace = self._purchase(question, model, targets)
+        gc = {"budget": trace.budget, "unavailable_results": trace.unavailable_results}
+        return [{"name": PURCHASE, "arguments": {"target": target},
+                 "content": _purchase_result(receipt, store, gc), "src": "env_purchase"}
+                for target, receipt in zip(targets, trace.calls, strict=True)]
+
+    def _purchase(self, question, model, targets=None):
+        """Buy `targets` (default: the whole menu) without a budget; the store that then holds them, and the run."""
         from haenv.interaction import gated
-        from haenv.interaction.query.gated import _order_addresses, _purchase_result
+        from haenv.interaction.query.gated import _order_addresses
         from haenv.interaction.query.tools import RecordStore
         from haenv.m2 import hooks
         from haenv.m2.query import ADAPTER
@@ -284,9 +303,10 @@ class Batch:
                 self.n += 1
                 out = ConstantDdxSolver().solve(payload)
                 if self.n == 1:
-                    menu = _order_addresses(self.gated_context.get("menu", []))
+                    items = self.gated_context.get("menu", [])
+                    menu = _order_addresses(items)
                     queries = []
-                    for target in targets:
+                    for target in [str(i["target"]) for i in items] if targets is None else targets:
                         item = menu.get(target)
                         queries.append({"kind": str(item["kind"]), "target": str(item["target"])} if item else
                                        {"kind": "test", "target": target})
@@ -305,11 +325,7 @@ class Batch:
         _, trace = gated.run_gated(raw, T, Buyer(), budget=1e9, trace=Trace())
         lean, _ = gated.withhold_signals(self.payloads[question][0])
         lean.longitudinal_data.update(observations)
-        store = RecordStore(lean, T, ADAPTER, max_points=self.store(question, model).max_points)
-        gc = {"budget": trace.budget, "unavailable_results": trace.unavailable_results}
-        return [{"name": PURCHASE, "arguments": {"target": target},
-                 "content": _purchase_result(receipt, store, gc), "src": "env_purchase"}
-                for target, receipt in zip(targets, trace.calls, strict=True)]
+        return RecordStore(lean, T, ADAPTER, max_points=self.store(question, model).max_points), trace
 
 
 def build_unit(batch, question, model, repeat, source_items, *, arms=tuple(ARMS),
@@ -323,7 +339,7 @@ def build_unit(batch, question, model, repeat, source_items, *, arms=tuple(ARMS)
     check = batch.prefix_check(question, model)
     prefix, _, _ = final_split(trace)
     _, verifier = batch.payloads[question]
-    lookups = ADAPTER.key_lookups(verifier, None)
+    lookups = ADAPTER.key_lookups(verifier, batch.every_result(question, model))
     if not lookups:
         raise ValueError(f"{question}: no diagnosis evidence list")
     rows = list(returned_rows({"messages": prefix}))
