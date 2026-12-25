@@ -63,7 +63,7 @@ haenv bench compare my-model board:gpt-6.2-sol
 
 Most medical AI benchmarks are static text files graded by an LLM rubric: once published, items can leak into training sets and stop telling models apart, and a score does not say *why* an agent failed. **HAEnv** treats clinical evaluation as a **knowledge-graph-backed, state-first software environment**:
 
-| Capability | Static medical QA / rubric benchmarks | HAEnv (`v2.0.0`) |
+| Capability | Static medical QA / rubric benchmarks | HAEnv (`v2.0.1`) |
 |---|---|---|
 | **Clinical substrate** | Unstructured vignettes or frozen MCQ banks | **Declarative clinical knowledge & diagnostic graphs** (conditions and the findings they show, look-alike diagnoses, diseases hidden behind another one, drugs, biological variation, and executable guideline criteria) |
 | **Ground truth** | Post-hoc annotation or LLM rubric | **State-first & code-derived**: latent truth is fixed before rendering; gold decisions and safety gates are computed deterministically. An LLM grades only free text |
@@ -582,7 +582,7 @@ suitable for clinical decisions.
   author = {{Theta Health}},
   year   = {2026},
   url    = {https://github.com/thetahealth/Health-Agent-Environment},
-  version = {2.0.0}
+  version = {2.0.1}
 }
 ```
 

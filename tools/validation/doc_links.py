@@ -1,8 +1,9 @@
-"""Which links in the Markdown documents do not resolve inside this tree.
+"""Which links in the Markdown documents do not resolve inside this tree, and which cited pages are gone.
 
-    python tools/validation/doc_links.py            # print broken links, exit 1 if any
+    python tools/validation/doc_links.py             # print broken links, exit 1 if any
+    python tools/validation/doc_links.py --outside   # ask other sites for the pages we cite, exit 1 if any is gone
 
-Two kinds of link are checked:
+Without an option two kinds of link are checked:
 
 * **local links** -- `[text](path)` relative to the document, in every Markdown
   file of the tree;
@@ -14,6 +15,11 @@ Two kinds of link are checked:
 
 The same scan serves `tests/release/test_link_targets.py` (which ships, so the public tree checks
 itself) and the maintainers' release gate; there is one way to read a link here.
+
+`--outside` needs the network, so no test runs it: `weekly.yml` does. It asks for every page on another site
+that the current documents and the sources of the clinical graph name. Only a page that its site calls gone, or
+whose site no longer exists, counts: many publishers turn programs away, which says nothing about the page. When
+most sites give no answer the check fails as well, because it has checked nothing.
 
 SYNTHETIC, evaluation use only, not medical advice.
 """
@@ -31,10 +37,17 @@ else:
 from tools._bootstrap import bootstrap as _tool_bootstrap, repository_root as _repository_root
 _tool_bootstrap(__file__)
 
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import pathlib
 import re
+import socket
 import subprocess
 import sys
+import time
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = _repository_root(__file__)
 REPO = "thetahealth/Health-Agent-Environment"
@@ -52,9 +65,22 @@ _SKIP_DIRS = {".git", ".venv", "node_modules", "results", "reports", "_scratch",
 # inline-span pattern run first pairs two of them and shifts every pairing after it.
 _FENCE = re.compile(r"^```.*?^```", re.M | re.S)
 _CODE_SPAN = re.compile(r"`[^`\n]*`")
-_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)[^)]*\)")
+_LINK = re.compile(r"\[[^\]]*\]\(((?:[^()\s]|\([^()\s]*\))+)[^)]*\)")   # a DOI may hold a pair of parentheses
 _IMG = re.compile(r'<img src="([^"]+)"')
 _HREF = re.compile(r'<a href="([^"]+)"')
+
+
+#: Where the clinical graph names its sources.
+_SOURCE = re.compile(r"^\s*(?:- )?url: ['\"]?(\S+?)['\"]?$", re.M)
+PAUSE = 0.3                     # seconds between two requests to one site
+AGAIN = 20                      # seconds before a page that seemed gone is asked for once more
+GONE, THERE, UNCLEAR = "gone", "there", "unclear"
+
+
+def _links(text: str) -> list[str]:
+    """Every link target of a Markdown text, without its code."""
+    text = _CODE_SPAN.sub(" ", _FENCE.sub(" ", text))
+    return [raw.strip() for raw in _LINK.findall(text) + _IMG.findall(text) + _HREF.findall(text)]
 
 
 def _repo_url(repo: str) -> re.Pattern:
@@ -81,10 +107,7 @@ def scan(root: pathlib.Path = ROOT, files: list[str] | None = None,
     broken, archived, total = [], 0, 0
     for rel in (markdown_files(root) if files is None else files):
         md = root / rel
-        text = md.read_text(encoding="utf-8", errors="ignore")
-        text = _CODE_SPAN.sub(" ", _FENCE.sub(" ", text))
-        for raw in _LINK.findall(text) + _IMG.findall(text) + _HREF.findall(text):
-            raw = raw.strip()
+        for raw in _links(md.read_text(encoding="utf-8", errors="ignore")):
             m = url.match(raw)
             if m:
                 target, resolved = m.group(1).rstrip("/"), root / m.group(1)
@@ -105,7 +128,79 @@ def scan(root: pathlib.Path = ROOT, files: list[str] | None = None,
     return {"broken": broken, "archived": archived, "total": total}
 
 
+def outside(root: pathlib.Path = ROOT, repo: str = REPO) -> dict[str, set[str]]:
+    """Every page on another site that the current documents and the clinical graph name, with the files that name it."""
+    ours, found = _repo_url(repo), defaultdict(set)
+    for rel in markdown_files(root):
+        if not rel.startswith(ARCHIVE):
+            for raw in _links((root / rel).read_text(encoding="utf-8", errors="ignore")):
+                if raw.startswith(("http:", "https:")) and not ours.match(raw):
+                    found[raw.split("#")[0]].add(rel)
+    for path in sorted((root / "graph").glob("*.yaml")):
+        for url in _SOURCE.findall(path.read_text(encoding="utf-8")):
+            found[url.split("#")[0]].add(path.relative_to(root).as_posix())
+    return dict(found)
+
+
+class _First(HTTPRedirectHandler):
+    """Keep the first answer: doi.org forwards to the publisher only when the DOI exists."""
+
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def ask(url: str) -> str:
+    """What its site says about a page."""
+    first = urlsplit(url).hostname == "doi.org"
+    request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; link-check/1.0)", "Accept": "*/*"})
+    try:
+        with (build_opener(_First) if first else build_opener()).open(request, timeout=20):
+            return THERE
+    except HTTPError as error:
+        return GONE if error.code in (404, 410) else THERE if first and error.code < 400 else UNCLEAR
+    except URLError as error:
+        return GONE if isinstance(error.reason, socket.gaierror) and error.reason.errno == socket.EAI_NONAME else UNCLEAR
+    except (OSError, ValueError):
+        return UNCLEAR
+
+
+def _site(urls: list[str]) -> dict[str, str]:
+    """Ask one site for its pages, one after the other; three unclear answers in a row, and the rest are not asked."""
+    said: dict[str, str] = {}
+    for url in urls:
+        if list(said.values())[-3:] == [UNCLEAR] * 3:
+            said[url] = UNCLEAR
+            continue
+        said[url] = ask(url)
+        time.sleep(PAUSE)
+    return said
+
+
+def gone(urls) -> tuple[list[str], list[str]]:
+    """The pages that are gone, and those whose site did not say."""
+    sites = defaultdict(list)
+    for url in sorted(urls):
+        sites[urlsplit(url).hostname].append(url)
+    with ThreadPoolExecutor(32) as pool:
+        said = {url: answer for site in pool.map(_site, sites.values()) for url, answer in site.items()}
+    if lost := [url for url, answer in said.items() if answer == GONE]:
+        time.sleep(AGAIN)
+        said.update({url: ask(url) for url in lost})
+    return [url for url, answer in said.items() if answer == GONE], [url for url, answer in said.items() if answer == UNCLEAR]
+
+
 def main() -> int:
+    if sys.argv[1:] == ["--outside"]:
+        cited = outside()
+        lost, unclear = gone(cited)
+        for url in lost:
+            print(f"{url} <- {', '.join(sorted(cited[url]))}")
+        sites = Counter(urlsplit(url).hostname for url in unclear)
+        print(f"{len(lost)} of {len(cited)} cited pages are gone; {len(unclear)} could not be asked for"
+              + (": " + ", ".join(f"{site} {n}" for site, n in sites.most_common()) if sites else ""))
+        if unheard := len(unclear) > len(cited) / 2:
+            print("most sites gave no answer: the network of this machine, not the pages")
+        return 1 if lost or unheard else 0
     r = scan()
     for doc, target in r["broken"]:
         print(f"{doc} -> {target}")

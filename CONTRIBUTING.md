@@ -23,9 +23,13 @@ uv run python tools/testing/verify_selftest.py
 uv run python tools/testing/leak_probe_selftest.py
 ```
 
-CI runs these on Python 3.10, 3.12 and 3.14, plus the tests below, a wheel install into a clean environment and
-the five example plugin packages under `examples/`, each with its negative control
-([`examples/README.md`](examples/README.md)).
+CI runs these on Python 3.10, 3.12 and 3.14, plus the tests below, a wheel install into a clean environment with every
+command that the READMEs give to a reader without a clone, and the five example plugin packages under `examples/`, each
+with its negative control ([`examples/README.md`](examples/README.md)).
+
+Every Monday the [weekly workflow](.github/workflows/weekly.yml) repeats the READMEs' commands with the release on PyPI,
+runs the tests with the newest version of every dependency, and asks whether the pages that the documents and the graph
+cite still exist.
 
 The checks above validate product behavior; installing or importing HAEnv does not run them.
 The separate Pages workflow checks the demo in a browser and does not run during package use.

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager, suppress
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import hashlib
 import json
 import lzma
 import os
@@ -11,6 +12,7 @@ import random
 import signal
 import subprocess
 import sys
+import tarfile
 import threading
 import time
 
@@ -437,6 +439,29 @@ def test_a_reply_without_an_answer_is_the_models_result(question_set, call, tmp_
         asked = requests.count("solve")
         call("run", *live_options(url, out), "--set", question_set, "--parts", "triage")
         assert requests.count("solve") == asked
+
+
+@pytest.mark.integration
+def test_a_question_haenv_refuses_is_not_the_models_result(question_set, call, tmp_path):
+    copy = tmp_path / "incomplete-set"
+    copy.mkdir()
+    manifest = data(question_set / "manifest.json")
+    entry = manifest["parts"]["triage"]
+    with tarfile.open(question_set / entry["file"]) as whole, tarfile.open(copy / entry["file"], "w:xz", preset=0) as rest:
+        for member in whole:
+            if not member.name.endswith("message_sources.jsonl"):       # the prompt check needs this file
+                rest.addfile(member, whole.extractfile(member))
+    entry["sha256"] = hashlib.sha256((copy / entry["file"]).read_bytes()).hexdigest()
+    (copy / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    out = tmp_path / "refused"
+    with stub() as (url, requests, _):
+        message = call("run", *live_options(url, out), "--set", copy, "--parts", "triage", "--partial", code=6)
+    assert "solve" not in requests
+    assert "haenv itself refused 1 question (check: iron_law), which counts neither" in message and "1 stopped" in message
+    result = data(out / "result.json")
+    assert [entry["status"] for entry in result["questions"].values()] == ["stopped"]
+    assert not result["scores"] and not result["complete"]
+    assert "triage       stopped" in call("show", out, "--questions")
 
 
 @pytest.mark.integration

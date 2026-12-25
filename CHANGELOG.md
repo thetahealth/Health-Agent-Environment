@@ -9,6 +9,20 @@ aggregation rules and task weights (see `LICENSE-DATA`, ATTRIBUTION).
 
 ## [Unreleased]
 
+## [2.0.1]
+
+The questions, the scoring and the board are those of 1.8.0 and 2.0.0, and scores of the three versions can be compared.
+
+### Added
+
+- Every week an automatic check runs the commands of the READMEs with the release on PyPI, runs the tests with the
+  newest version of every dependency, and asks whether the pages that the documents and the graph cite still exist.
+
+### Fixed
+
+- `haenv bench run` counted a question that haenv's own checks refused as a wrong answer of the model. Such a question
+  is now marked `stopped`, the run stays incomplete and the command says why. The published set never triggered this.
+
 ## [2.0.0]
 
 The package now holds a clinical graph: a map of common adult medicine in which every statement names its public

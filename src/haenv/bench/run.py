@@ -430,6 +430,11 @@ def _next_steps(a: argparse.Namespace, qs: sets.QuestionSet, result: dict, asked
     lines, state = [], {qid: entry["status"] for qid, entry in result["questions"].items()}
     if unpaid:
         return ["The budget stopped the run. Raise --budget-usd and rerun the command to go on."]
+    if refused := [entry["overall"] for entry in result["questions"].values() if entry["status"] == "stopped"]:
+        checks = ", ".join(sorted({overall.removeprefix("ABORT(").rstrip(")") for overall in refused}))
+        lines.append(f"haenv itself refused {len(refused)} question{'s' if len(refused) > 1 else ''} (check: {checks}), which "
+                     "counts neither for nor against the model: the question set does not fit this version of haenv. "
+                     "Run the set with the version it was made with, into a new --out.")
     if missing:
         if not a.partial:
             lines.append("Missing answers: " + ", ".join(sorted(missing)[:5]) + (" …" if len(missing) > 5 else "")

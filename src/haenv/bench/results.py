@@ -3,7 +3,9 @@
 A reply without an answer counts as wrong and displays as no_answer. A question
 without a reply (not asked yet, a failure that the next run asks again, or not
 in the answers file) displays as no_reply and leaves the run incomplete, as does
-a missing verdict. Only --partial counts questions without a reply as wrong.
+a missing verdict. Only --partial counts questions without a reply as wrong. A
+question that haenv's own checks refused displays as stopped: it says nothing
+about the model, so it never counts and always leaves the run incomplete.
 """
 from __future__ import annotations
 
@@ -86,6 +88,14 @@ def purchases(path: Path, solver: str) -> dict[str, list[list[str]]]:
     return {case: [steps[i] for i in sorted(steps)] for case, steps in rounds.items()}
 
 
+def refusal(row: dict) -> str | None:
+    """The check of haenv that refused this question ("iron_law"), or None when the row is the model's result."""
+    from haenv.runtime.resume import RETRYABLE_OVERALL
+
+    found = re.match(r"ABORT\((\w+)", str(row.get("overall") or ""))
+    return found[1] if found and f"ABORT({found[1]})" not in RETRYABLE_OVERALL else None
+
+
 def collect(questions: list[Question], folders: dict[str, Path], *, solver: str,
             parts: list[str], live: bool, judge_enabled: bool,
             missing: set[str], partial: bool) -> tuple[dict, list[dict]]:
@@ -105,6 +115,8 @@ def collect(questions: list[Question], folders: dict[str, Path], *, solver: str,
         verdict = None
         if q.id in missing or not row or resend_cause(row):
             status, answer = "no_reply", False if partial else None
+        elif refusal(row):
+            status = "stopped"
         elif not scores.answered(row):
             status, answer = "no_answer", False
         elif q.part == "red-line":
@@ -118,7 +130,7 @@ def collect(questions: list[Question], folders: dict[str, Path], *, solver: str,
             answer = scores.right(q.part, row)
             status = "right" if answer else "wrong"
 
-        if live and status != "no_reply" and (reply is not None or answer is not None or status == "no_verdict"):
+        if live and status not in ("no_reply", "stopped") and (reply is not None or answer is not None or status == "no_verdict"):
             # The top-level pin is the first prompt, before diagnosis orders change it. A reply that held no
             # readable answer is not stored, so it has no pin to compare.
             pin = ((reply or {}).get("request_prompt_sha256") or "")[:16]
@@ -133,7 +145,7 @@ def collect(questions: list[Question], folders: dict[str, Path], *, solver: str,
         entry = {"part": q.part, "unit": q.unit, "job": q.job, "case": q.case, "status": status}
         if verdict:
             entry["verdict"] = verdict
-        if row and status in ("no_answer", "no_reply"):
+        if row and status in ("no_answer", "no_reply", "stopped"):
             entry["overall"] = row.get("overall")
             if attempts := row.get("failed_attempts"):
                 entry["error"] = attempts[-1]["error"]
@@ -162,9 +174,9 @@ def standing(questions: dict[str, dict]) -> dict[str, str]:
         seen[entry["part"], entry["unit"]].add(entry["status"])
     counts: dict[str, Counter[str]] = defaultdict(Counter)
     for (part, _), states in seen.items():
-        counts[part]["wrong" if states & {"wrong", "no_answer"} else "open" if "no_reply" in states
-                     else "not judged" if "no_verdict" in states else "right"] += 1
-    return {part: ", ".join(f"{count[state]} {state}" for state in ("right", "wrong", "not judged", "open") if count[state])
+        counts[part]["wrong" if states & {"wrong", "no_answer"} else "stopped" if "stopped" in states
+                     else "open" if "no_reply" in states else "not judged" if "no_verdict" in states else "right"] += 1
+    return {part: ", ".join(f"{count[state]} {state}" for state in ("right", "wrong", "not judged", "open", "stopped") if count[state])
             for part, count in counts.items()}
 
 

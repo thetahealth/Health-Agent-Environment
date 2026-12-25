@@ -157,10 +157,11 @@ haenv bench board my-model                       # the board with your run in it
 ```
 
 `show --questions` marks every question: `right` or `wrong`; `no_answer`, a reply without a readable answer, which
-counts as wrong; `no_reply`, still to be asked; `no_verdict`, a red-line reply the judge has not read yet.
+counts as wrong; `no_reply`, still to be asked; `no_verdict`, a red-line reply the judge has not read yet; `stopped`,
+refused by haenv's own checks because the question set does not fit the installed version, which never counts.
 
-`run` and `score` exit with 0 when everything they asked for has a result, with 6 when questions are still open or
-unjudged, and with 2 when something is wrong with the command, the endpoint or the files.
+`run` and `score` exit with 0 when everything they asked for has a result, with 6 when questions are still open,
+unjudged or stopped, and with 2 when something is wrong with the command, the endpoint or the files.
 
 A run is comparable to the board when all 300 questions were asked with the published prompts and the board's judge
 read the red-line replies. Otherwise the summary says what is different. A file of answers does not show how the agent

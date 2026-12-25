@@ -61,6 +61,7 @@
   "tests/scoring/test_judge_registry.py",
   "tests/scoring/semantic/test_judge_speed.py",
   "tests/release/test_link_targets.py",
+  "tests/release/test_readme_commands.py",
   "tests/resources/test_lipid_reconcile.py",
   "tests/scoring/test_llm_judge_plugin.py",
   "tests/scoring/test_multi_mounting.py",

@@ -104,6 +104,9 @@ jobs:
           echo "new files under site-packages: $N (must be 0)"
           test "$N" -eq 0
 
+      - name: Every command the READMEs give to a reader without a clone
+        run: PATH=/tmp/cleanvenv/bin:$PATH python tools/validation/readme_commands.py README.md README.zh-CN.md
+
   tests:
     # The unit tests and the world-layer contract tests under tests/, with the
     # repository's dependency groups installed. Offline, zero model calls.
