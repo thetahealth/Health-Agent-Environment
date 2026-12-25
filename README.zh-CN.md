@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.svg">
     <img src="https://raw.githubusercontent.com/thetahealth/Health-Agent-Environment/main/docs/figures/readme_banner_light.png" alt="Health Agent Environment (HAEnv) —— 面向健康 agent 的合成病人、题目与临床图谱" width="100%">
   </picture>
 </p>

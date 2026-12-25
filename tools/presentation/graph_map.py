@@ -225,12 +225,12 @@ def _make_room(x: np.ndarray, r: np.ndarray, index: dict, lines: list, radius: f
 class Letters:
     """Text as outlines of Inter, shaped with HarfBuzz; a letter is stored once and used many times."""
 
-    def __init__(self, fonts: Path):
+    def __init__(self, fonts: Path, weights=((400, "Regular"), (600, "SemiBold"))):
         import uharfbuzz as hb
         from fontTools.ttLib import TTFont
 
         self.hb, self.fonts, self.used = hb, {}, {}
-        for weight, name in ((400, "Regular"), (600, "SemiBold")):
+        for weight, name in weights:
             path = fonts / f"Inter-{name}.ttf"
             table = TTFont(path)
             self.fonts[weight] = (hb.Font(hb.Face(hb.Blob.from_file_path(str(path)))), table.getGlyphSet(), table.getGlyphOrder(),
@@ -251,19 +251,19 @@ class Letters:
     def width(self, text: str, size: float, weight: int = 400) -> float:
         return self._shape(text, weight)[1] * size / self.fonts[weight][3]
 
-    def draw(self, x: float, y: float, text: str, size: float, weight: int, colour: str, middle: bool = False) -> str:
+    def draw(self, x: float, y: float, text: str, size: float, weight: int, colour: str, middle: bool = False, spacing: float = 0) -> str:
         from fontTools.pens.svgPathPen import SVGPathPen
 
         letters, width = self._shape(text, weight)
         scale, uses = size / self.fonts[weight][3], []
-        for name, at in letters:
+        for number, (name, at) in enumerate(letters):
             if (weight, name) not in self.used:
                 pen = SVGPathPen(self.fonts[weight][1], ntos=lambda value: str(round(value)))
                 self.fonts[weight][1][name].draw(pen)
                 self.used[(weight, name)] = (f"{'r' if weight == 400 else 's'}{len(self.used)}", pen.getCommands())
             key, outline = self.used[(weight, name)]
             if outline:
-                at = round(at - (width / 2 if middle else 0))
+                at = round(at + number * spacing / scale - (width / 2 if middle else 0))
                 uses.append(f'<use href="#{key}"' + (f' x="{at}"' if at else "") + "/>")
         return (f'<g transform="translate({x:.1f} {y:.1f})scale({scale:.5f} -{scale:.5f})" fill="{colour}">{"".join(uses)}</g>')
 
