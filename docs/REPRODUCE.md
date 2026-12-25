@@ -278,7 +278,7 @@ python tools/evaluation/board_readout.py --out <out> --m2-stub-rows <stub rows o
 ```
 
 The readout the command writes equals the bundled one in every value (only its `inputs` paths differ). The
-demo's `board.json` is rebuilt from it byte for byte with the same batches and items:
+archived `web/demo/board.json` is rebuilt from it byte for byte with the same batches and items:
 
 ```bash
 python web/demo/export_board.py --readout <out>/readout.json --results <bundle>/results \
@@ -333,7 +333,7 @@ The readout holds:
   50 items were run on a byte copy of the batch. The board reads the 100 items of a pack as one pack: the rows
   of the two parts are pooled by item, and pack ①'s random-menu stub is run on the same 100 items.
   `tools/evaluation/board_readout.py` reads the two parts as one pack (command above) and writes every model pair's
-  separability (`all_pairs`, the matrix the demo page shows); `web/demo/export_board.py` builds `board.json` from
+  separability (`all_pairs`); `web/demo/export_board.py` builds `board.json` from
   that readout, taking the two parts as `--batch <pack>=<partA>+<partB>` with the same `--items` option.
 
 ## 3. The step that costs money

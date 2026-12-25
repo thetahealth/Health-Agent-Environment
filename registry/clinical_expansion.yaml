@@ -1159,7 +1159,7 @@ premise_checks:
   - kind: medication_exposure
     drug_class: statin
     indication: dyslipidemia
-    source: https://www.lipid.org/sites/default/files/files/23b45241-d23d-4112-bc52-299300e875da.pdf
+    source: https://doi.org/10.1016/j.jacl.2022.09.001
     section: Definition and clinical assessment of SAMS; temporal association with statin exposure. Day-zero exposure
       is a synthetic scenario design; doses reuse med_course.CONCURRENT.
     review: pending

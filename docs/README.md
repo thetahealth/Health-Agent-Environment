@@ -3,6 +3,7 @@
 | You want to know | Read |
 |---|---|
 | How to run your model or agent on the board's questions | [`bench.md`](bench.md) |
+| What a condition can show, how it is diagnosed and what it is mistaken for: the clinical graph and `haenv graph` | [`graph.md`](graph.md) |
 | What the data is, how it is generated, and where its gaps are | [`DATA_CARD.md`](DATA_CARD.md) |
 | The 36 red-line rules, each with two quoted sources | [`redline-rules.md`](redline-rules.md) |
 | The medical facts behind the diagnosis questions, each with its source or marked as open | [`diagnosis-evidence.md`](diagnosis-evidence.md) |

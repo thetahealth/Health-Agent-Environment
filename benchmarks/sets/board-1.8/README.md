@@ -10,7 +10,9 @@ the same questions, see [`docs/bench.md`](../../../docs/bench.md).
 | `board.json` | per model: settings, dates, tokens, cost, and whether each question was right |
 
 The answers are in [`docs/boards/1.8.0/answers/`](../../../docs/boards/1.8.0/answers), one file per model, with the tests
-each answer bought and the judge's verdict on every red-line reply. `haenv bench score` reads these files.
+each answer ordered and the judge's verdict on every red-line reply. `haenv bench score` reads these files.
+[`misses.json`](../../../docs/boards/1.8.0/misses.json) lists every wrong answer beside the right one; the
+[demo](https://thetahealth.github.io/Health-Agent-Environment/) shows it.
 
 **Where the questions come from.** The patients are those of the 1.6.0 board, whose seeds stay private. The texts were
 corrected for 1.8.0, and a few expected answers with them; the [data card](../../../docs/DATA_CARD.md#180-board) lists

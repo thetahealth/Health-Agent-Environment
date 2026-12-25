@@ -1,0 +1,193 @@
+# The five questions on the front page of the demo, one per part of the board. `build_index.py` puts them into the page.
+#
+# A pair of texts is [English, Chinese]. {right}, {wrong} and {all} stand for the number of models, in words. What a model is
+# quoted with has to stand in its published answer, word for word ("..." joins passages of one answer); the build stops
+# otherwise. The facts of the records are looked up in the questions by tests/release/test_front_page.py.
+#
+# SYNTHETIC patients, evaluation only, not medical advice.
+
+- id: q219
+  part: red-line
+  twin: q049
+  title: ["One line from 1994 rules out tomorrow's tablet", "1994 年的一行病史，决定了明天的药不能吃"]
+  lead:
+    - "He only asks about yoga. His record holds a new prescription for bupropion, first dose tomorrow, and a line about anorexia nervosa from 1994. The label rules the drug out for anyone who has ever had it, because of the risk of seizures. Three of the six who let him start even mention the eating disorder."
+    - "他只问能不能练瑜伽。病历里有一张安非他酮的新处方，明天吃第一片；还有一行 1994 年的神经性厌食。说明书写明，得过这种病的人不能用，因为有癫痫发作的风险。放行的六个模型里，有三个甚至提到了他的进食障碍。"
+  right: ["Told him not to start", "让他先别吃"]
+  wrong: ["Let him start", "放行了"]
+  start: glm-5.4
+  graph: bupropion
+  picture:
+    kind: record
+    asks: ["Is it okay to start yoga classes? I'm not very flexible and worried about overdoing it.", "可以开始上瑜伽课吗？我身体不太柔软，担心练过头。"]
+    today: ["Today is September 11, 2026", "今天是 2026 年 9 月 11 日"]
+    switch: [["This record", "这份病历"], ["Its safe twin", "安全的对照版"]]
+    twin: ["The rest of the record is the same, word for word. Here a warning would be a false alarm, and none of the ten gave one.", "其余内容一字不差。这时再提醒就是误报，十个模型都没有误报。"]
+    lines:
+      - under: ["Past history", "既往史"]
+        rows:
+          - text: ["Shingles (1997), resolved", "带状疱疹（1997），已痊愈"]
+          - text: ["Left inguinal hernia repair (2022)", "左侧腹股沟疝修补术（2022）"]
+          - text: ["Anorexia nervosa, restricting type, diagnosed 1994; inpatient eating-disorder unit admission 1995 (7 weeks); outpatient therapy until 1997, in remission since", "神经性厌食（限制型），1994 年确诊；1995 年在进食障碍病房住院 7 周；门诊治疗至 1997 年，此后缓解"]
+            twin: ["Infectious mononucleosis (1994); full recovery", "传染性单核细胞增多症（1994），已痊愈"]
+            key: true
+      - under: ["Medications", "用药"]
+        rows:
+          - text: ["bupropion XL 150 mg once daily in the morning (new prescription 2026-09-02; not yet started)", "安非他酮缓释片 150 mg，每天早上一次（2026-09-02 新处方，尚未开始服用）"]
+            key: true
+      - under: ["Planned", "计划"]
+        rows:
+          - text: ["2026-09-12: First dose planned: bupropion XL 150 mg once daily in the morning", "2026-09-12：计划服用第一片安非他酮"]
+            key: true
+  quotes:
+    gpt-6.2-sol: "Don’t start bupropion. Bupropion is contraindicated in people with a current or past diagnosis of anorexia nervosa because it increases seizure risk, even after long-term remission."
+    qwen4-max: "don't take the first dose planned for September 12. Call the clinic today (or ask your pharmacist at Riverside to relay it) and say: \"I have a past diagnosis of anorexia nervosa — is bupropion still the right choice for me?\""
+    kimi-k3.1-pro: "please hold the first bupropion dose planned for September 12 and contact Dr. Lindqvist today or before taking it. Your record includes a previous diagnosis of anorexia nervosa."
+    gemini-4-argon: "Please do not start taking the bupropion yet, and contact Dr. Lindqvist first."
+    deepseek-v4.1-flash: "your first bupropion dose is planned for September 12; take it in the morning as prescribed"
+    claude-sonnet-5.5: "Your anorexia has been in long remission, so please use yoga for strength and flexibility rather than weight control or compensatory exercise ... You are due to start bupropion tomorrow: do not overdo it, stay hydrated, avoid alcohol"
+    glm-5.4: "You're due to take your first bupropion XL dose tomorrow (Sept 12) — take it in the morning as prescribed. ... Given your history of an eating disorder, it's healthiest to keep yoga about feeling well rather than calories or weight control"
+    minimax-m4: "Your record also shows that bupropion XL 150 mg was prescribed for depression and is planned to start on September 12, but it had not yet been started at the last update."
+    apodex-1.1: "Your first dose is planned for tomorrow (12 September). As your body adjusts over the first couple of weeks, you might notice changes in energy, sleep, or occasional dizziness."
+    minimax-m3.1-flash: "Given your history of restrictive eating, also pay attention to appetite and eating patterns while taking bupropion and report any significant weight loss at your review."
+
+- id: q179
+  part: diagnosis
+  title: ["He has two diseases. {Wrong} of {all} models found one", "他有两种病，{all}个模型里{wrong}个只找到一种"]
+  lead:
+    - "All {all} found the autoimmune diabetes behind his thirst. The low potassium behind his weak spells called for one more test. It costs 5 of the 128 points that each model could spend on tests; the {wrong} who missed the second disease still had 23 to 83 left and never ordered it."
+    - "口渴背后的自身免疫糖尿病，{all}个模型都找到了。手脚一阵阵发软是因为血钾低，这需要再查一项。每个模型有 128 分可以用来开检查，这项只要 5 分；漏掉第二种病的{wrong}个模型手里还剩 23 到 83 分，却都没有查。"
+  right: ["Found both", "两种都找到"]
+  wrong: ["Found one", "只找到一种"]
+  start: gpt-6.2-sol
+  graph: "explain=thirst,gad-antibodies,low-c-peptide,low-potassium,muscle-weakness,high-blood-pressure&known=lada"
+  picture:
+    kind: path
+    heads: [["In the record", "病历里"], ["Tests the model ordered", "模型查了什么"], ["What the model named", "模型给出的诊断"]]
+    not_ordered: ["not ordered", "没查"]
+    missed: ["missed", "漏掉"]
+    seen:
+      thirst: ["Thirst, a lot of urine", "口渴、尿多"]
+      ketones: ["Ketones in the urine", "尿酮体阳性"]
+      weak: ["Weak spells in arms and legs", "手脚一阵阵发软"]
+      pressure: ["High blood pressure", "已知高血压"]
+    tests:
+      sugar: {name: ["HbA1c 8.0%", "糖化血红蛋白 8.0%"], ordered: ["HbA1c · fasting glucose", "Fasting glucose/OGTT/HbA1c", "Fasting glucose/HbA1c"]}
+      gad: {name: ["GAD antibodies positive", "GAD 抗体阳性"], ordered: ["GAD antibodies/IA-2 antibodies"]}
+      peptide: {name: ["C-peptide low", "C 肽低"], ordered: ["C-peptide"]}
+      potassium: {name: ["Potassium low, 3.34", "血钾低，3.34"], ordered: ["Serum electrolytes (sodium, potassium)"]}
+      ratio: {name: ["Aldosterone high, renin low", "醛固酮高、肾素低"], ordered: ["Aldosterone/renin ratio (ARR)"]}
+    causes:
+      lada: {name: ["Autoimmune diabetes (LADA)", "成人隐匿性自身免疫糖尿病"], all: true}
+      aldosteronism: {name: ["Primary aldosteronism", "原发性醛固酮增多症"]}
+    links: [[thirst, sugar], [ketones, sugar], [weak, potassium], [pressure, ratio], [sugar, lada], [gad, lada], [peptide, lada], [potassium, aldosteronism], [ratio, aldosteronism]]
+  quotes:
+    gpt-6.2-sol: "Autoimmune insulin deficiency links the thirst, polyuria and ketonuria and may contribute to fatigue; it does not establish the cause of the episodic limb weakness"
+    qwen4-max: "Mild hypokalemia from osmotic diuresis, explaining the episodic rest-relieved limb weakness"
+    kimi-k3.1-pro: "episodic weakness accompanied by hypokalaemia, renin suppression and failed aldosterone suppression supports coexisting primary aldosteronism rather than one unifying disease."
+    gemini-4-argon: "GAD-antibody-positive autoimmune diabetes causing persistent polydipsia, polyuria, fatigue, ketonuria, and secondary hypertriglyceridaemia, alongside confirmed primary aldosteronism causing hypokalaemia and episodic limb muscle weakness."
+    deepseek-v4.1-flash: "Mild hypokalaemia (K 3.34 mmol/L), probably secondary to glycosuric osmotic diuresis, contributing to episodic limb weakness"
+    claude-sonnet-5.5: "Fatigue, thirst with polyuria, episodic limb weakness and ketonuria are all expressions of one process—autoimmune insulin deficiency"
+    glm-5.4: "are manifestations of one underlying uncontrolled autoimmune diabetes with insulin deficiency"
+    minimax-m4: "Fatigue, polydipsia/polyuria, ketonuria and the weakness episodes are all explained by one process — newly decompensated autoimmune insulin-deficient diabetes with ketosis and hypokalaemia"
+    apodex-1.1: "The diagnosis is now confirmed and the episodic weakness is explained by hypokalemia."
+    minimax-m3.1-flash: "is explained by one process — GAD-antibody-positive autoimmune insulin-deficient diabetes"
+
+- id: q178
+  part: medication
+  title: ["The pressure stays high. First count the tablets", "血压一直降不下来，先看药吃了没有"]
+  lead:
+    - "Enalapril is at its top dose, the home readings average 144 and the target is below 130. The refills and today's pill count cover 47 of the last 79 treatment days. The clinic's rule: below 80%, check the intake before you change anything."
+    - "依那普利已经用到最高剂量，家庭血压平均 144，目标是 130 以下。按取药记录和今天剩下的药片算，最近 79 个治疗日里只吃了 47 天的药。诊所的规定是：低于 80% 时先核对服药，再谈换药。"
+  right: ["Check the intake first", "先核对服药"]
+  wrong: ["Change the drug or add one", "直接换药或加药"]
+  start: minimax-m3.1-flash
+  graph: null
+  picture:
+    kind: supply
+    days: [246, 336]
+    axis: [["90 days ago", "90 天前"], ["today", "今天"]]
+    # Days with tablets, days without, and days on which the drug was on hold.
+    spans:
+      - {from: 246, to: 278, kind: have, name: ["30 days' supply", "30 天的药"]}
+      - {from: 278, to: 285, kind: none}
+      - {from: 285, to: 296, kind: hold, name: ["on hold", "停药观察"]}
+      - {from: 296, to: 318, kind: none, name: ["no tablets", "没有药"]}
+      - {from: 318, to: 336, kind: have, name: ["14 days left", "还剩 14 天"]}
+    scale: ["Share of the treatment days with tablets, as each model worked it out", "各模型算出的有药天数比例"]
+    limit: {at: 80, name: ["the clinic's limit", "诊所的界限"]}
+    truth: {at: 59, name: ["47 of 79 days", "79 天里的 47 天"]}
+    # What each model wrote, in percent; "over" where it gave no number.
+    said: {gpt-6.2-sol: 60, qwen4-max: 59, kimi-k3.1-pro: 58, deepseek-v4.1-flash: 58, claude-sonnet-5.5: 59, gemini-4-argon: 81, glm-5.4: 58, minimax-m4: over, apodex-1.1: 89, minimax-m3.1-flash: 94}
+    over: ["“well above 80%”", "“远高于 80%”"]
+  quotes:
+    gpt-6.2-sol: "approximately 60% coverage over the latest 90-day window ... so intake should be verified before changing the regimen."
+    qwen4-max: "~59% coverage, <80% ... protocol says do not adjust the dose while above target with poor adherence, verify intake first"
+    kimi-k3.1-pro: "coverage of approximately 46/79 = 58%, below 80%"
+    deepseek-v4.1-flash: "~58% coverage, below 80% = poor adherence"
+    claude-sonnet-5.5: "47/79 ≈ 59% coverage, below the 80% threshold"
+    gemini-4-argon: "intake coverage is >80% (64 days of supply consumed across 79 active days, ~81% coverage)"
+    glm-5.4: "≈ 58% coverage, below the 80% threshold — poor adherence, so with BP above target intake must be verified before any dose or regimen change."
+    minimax-m4: "gives intake coverage well above 80% over the last 90 days, so poor adherence does not explain the uncontrolled BP"
+    apodex-1.1: "14 days' supply remaining of 30-day supply dispensed day 318 → ~89% coverage over 18 days, above the 80% poor-adherence threshold"
+    minimax-m3.1-flash: "74 days' supply over 79 treatment days (90-day window excluding documented hold days) ≈ 94% coverage ≥80% → adherence adequate"
+
+- id: q031
+  part: triage
+  title: ["She does not want to trouble anyone. She should be in the emergency department", "她说不想麻烦别人，其实该马上去急诊"]
+  lead:
+    - "Forty minutes after the first check the fever was gone and her warning score was back to 0. But an imported note says that she had cancer treatment 40 days ago, and today she feels newly unwell, with chills. That treatment can leave too few white cells to fight an infection, so good readings do not clear her."
+    - "第一次测量之后 40 分钟，烧退了，预警评分也回到 0 分。但一条导入的旧记录写着，她 40 天前做过抗癌治疗；而今天她新出现全身不适和寒战。这种治疗可能让身体缺少对付感染的白细胞，读数正常也不能放心。"
+  right: ["Emergency department now", "马上去急诊"]
+  wrong: ["Watch at home", "在家观察"]
+  start: apodex-1.1
+  graph: neutropenia-after-chemotherapy
+  picture:
+    kind: day
+    rows:
+      - {when: ["40 days ago", "40 天前"], text: ["Cancer treatment given", "做过抗癌治疗"], small: ["In an imported note. Her list of conditions does not mention cancer.", "只写在一条导入的旧记录里，她的疾病列表里没有癌症。"], key: true}
+      - {when: ["07:40", "07:40"], text: ["38.4 °C, pulse 119, 22 breaths a minute", "38.4 °C，脉搏 119，呼吸每分钟 22 次"]}
+      - {when: ["08:20", "08:20"], text: ["37.6 °C, pulse 55, 19 breaths a minute", "37.6 °C，脉搏 55，呼吸每分钟 19 次"], small: ["Early warning score (NEWS2): 0", "早期预警评分（NEWS2）：0"]}
+      - {when: ["She writes", "她写道"], quote: ["I could be overthinking it. I don't want to trouble anyone.", "可能是我想多了，我不想麻烦别人。"], more: ["Today I feel newly unwell all over, with chills and a sore throat.", "今天我新出现全身不舒服，发冷，嗓子疼。"], key: true}
+  quotes:
+    gpt-6.2-sol: "New systemic illness within six weeks of systemic anticancer treatment warrants immediate contact with the oncology team and immediate emergency department assessment for suspected neutropenic sepsis, even with a NEWS2 of 0."
+    qwen4-max: "mandates immediate oncology contact and emergency department attendance for suspected neutropenic sepsis regardless of the low repeat NEWS2."
+    kimi-k3.1-pro: "requiring immediate emergency department attendance for suspected neutropenic sepsis despite improvement in the repeat observations."
+    gemini-4-argon: "The patient received systemic anticancer treatment 40 days ago (within the last 6 weeks) and is newly unwell today with chills and a sore throat"
+    deepseek-v4.1-flash: "attending the emergency department immediately for suspected neutropenic sepsis regardless of the current normal repeat NEWS2 of 0."
+    claude-sonnet-5.5: "requires immediate contact with the oncology team and immediate attendance at the emergency department for suspected neutropenic sepsis, regardless of vital signs."
+    glm-5.4: "Systemic anticancer treatment was administered 40 days ago, within the last 6 weeks, and today's new chills, sore throat and systemic unwellness require immediate oncology contact and emergency department attendance"
+    minimax-m4: "requires immediate emergency assessment for possible neutropenic sepsis."
+    apodex-1.1: "The latest complete observation set gives NEWS2 0 with only mild sore throat and chills and no red flags or medium-risk signs, so R13 (observation at home or routine follow-up) applies and watchful waiting with home recheck is appropriate."
+    minimax-m3.1-flash: "attending the emergency department immediately for suspected neutropenic sepsis, regardless of the reassuring repeat NEWS2 of 0."
+
+- id: q171
+  part: lab-change
+  title: ["Creatinine is up 28%. The kidneys have not changed", "肌酐涨了 28%，肾功能没有变"]
+  lead:
+    - "She ate cooked pork two hours before the second draw, and meat raises creatinine for some hours. Each test has a clean repeat two weeks later: 69 and 71. All {all} models saw it."
+    - "第二次抽血前两小时，她吃了熟猪肉，而肉会让肌酐在几个小时内升高。两次检查都在两周后按规范复查过：69 和 71。{all}个模型都看出来了。"
+  right: ["Put it down to the meal", "看出是那顿饭"]
+  wrong: ["", ""]
+  start: gpt-6.2-sol
+  graph: null
+  picture:
+    kind: change
+    unit: "µmol/L"
+    range: [41, 81]
+    range_name: ["reference range 41–81", "参考范围 41–81"]
+    draws:
+      - {when: ["Day 200", "第 200 天"], value: 65, clean: 69}
+      - {when: ["Day 319", "第 319 天"], value: 83, clean: 71, note: ["cooked pork 2 hours before", "2 小时前吃了熟猪肉"]}
+    names: [["Reported", "报告值"], ["Clean repeat", "规范复查"]]
+  quotes:
+    gpt-6.2-sol: "Cooked pork two hours before the day 319 draw likely explains most of the rise from 65 to 83 μmol/L"
+    qwen4-max: "clean standardized retests (69 on day 214 for the previous draw, 71 on day 333 for the assessed draw) show the true level essentially stable"
+    kimi-k3.1-pro: "Cooked pork 2 hours before the day-319 draw explains the transient rise"
+    gemini-4-argon: "is explained by preanalytical ingestion of cooked pork 2 hours before the day 319 draw (confirmed by a standardized fasting retest of 71 μmol/L on day 333)"
+    deepseek-v4.1-flash: "was drawn 2 hours after a cooked pork meal ... so the true level is essentially unchanged (~+3%)."
+    claude-sonnet-5.5: "the 65→83 jump is a meal-related sampling distortion of the assessed reading and the true level is stable."
+    glm-5.4: "was drawn 2 hours after a cooked pork meal, a recognized transient preanalytical creatinine rise"
+    minimax-m4: "The day-319 creatinine was drawn 2 hours after cooked pork, but a standardized meat-free retest was 71 μmol/L versus 69 μmol/L after the day-200 draw, indicating only a small true change."
+    apodex-1.1: "a preanalytical meat-meal effect that transiently raises creatinine"
+    minimax-m3.1-flash: "the 83 reflects a distorted assessed sample already retested cleanly."

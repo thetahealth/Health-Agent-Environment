@@ -8,13 +8,14 @@ abstract: >-
   An end-to-end pipeline for evaluating health agents: author cases with hidden
   control variables, run many models against them, and produce a report. The
   judging core is separable and versioned, so a score can be traced back to the
-  exact criteria that produced it.
+  exact criteria that produced it. It includes the question set of its published
+  board and a clinical graph in which every statement names its source.
 type: software
 authors:
   - name: Theta Health
     website: https://github.com/thetahealth
-version: 1.8.0
-date-released: 2026-12-24
+version: 2.0.0
+date-released: 2026-12-25
 license: MIT
 repository-code: https://github.com/thetahealth/Health-Agent-Environment
 url: https://github.com/thetahealth/Health-Agent-Environment

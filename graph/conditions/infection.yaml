@@ -1,0 +1,210 @@
+# Infections
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+hiv-infection:
+  name: HIV infection
+  zh: HIV 感染
+  find_by: [艾滋病, 艾滋病毒, human immunodeficiency virus infection, HIV disease, 人类免疫缺陷病毒感染, 艾滋病毒感染, 艾滋病病毒感染]
+  shows:
+    reactive-hiv-screen: ['medlineplus-hiv-screening-test § What do the results mean?']
+    sore-throat: [nhs-hiv § Symptoms of HIV infection]
+    fever: [nhs-hiv § Symptoms of HIV infection]
+    swollen-lymph-nodes: [nhs-hiv § Symptoms of HIV infection]
+    muscle-pain: [nhs-hiv § Symptoms of HIV infection]
+    fatigue: [nhs-hiv § Symptoms of HIV infection]
+    rash: [nhs-hiv § Symptoms of HIV infection]
+  diagnosed_by:
+  - text: A reactive antigen/antibody screen and a positive second test that tells HIV-1 from HIV-2 antibodies.
+    zh: 抗原抗体初筛阳性，并且能区分 HIV-1 与 HIV-2 抗体的第二项检测也呈阳性。
+    needs: [reactive-hiv-screen, hiv-antibody-differentiation]
+    source: [cdc-hiv-testing-2018 § Step 2]
+  - text: In early infection antibodies may not show yet; HIV-1 RNA then makes the diagnosis.
+    zh: 感染早期抗体可能还查不到，这时靠 HIV-1 RNA 确诊。
+    needs: [reactive-hiv-screen, hiv-rna]
+    source: ['cdc-hiv-testing-2018 § Step 3, reactive HIV-1 NAT']
+  not_proof:
+  - text: A reactive screen with a negative second test and no HIV-1 RNA is a false alarm, unless there was a recent exposure, HIV medicine was being taken or HIV-2 is suspected.
+    zh: 初筛阳性，但第二项检测阴性且查不到 HIV-1 RNA，属于假阳性；近期有暴露、正在用抗 HIV 药物或怀疑 HIV-2 的除外。
+    about: [reactive-hiv-screen]
+    source: ['cdc-hiv-testing-2018 § Step 3, negative HIV-1 NAT and nonreactive differentiation']
+  - text: A negative test in the first weeks after a possible exposure does not rule it out; another test may be needed a few weeks later.
+    zh: 可能接触病毒后最初几周内检测，阴性不能排除，几周后可能要复查。
+    about: [hiv-antigen-antibody-screen]
+    source: [nhs-hiv § HIV test results]
+  - text: Feeling well does not rule it out; there may be no symptoms for years.
+    zh: 没有不适不能排除；可能多年没有症状。
+    source: [nhs-hiv § Symptoms of HIV infection]
+hepatitis-b:
+  name: Hepatitis B
+  zh: 乙型肝炎病毒感染
+  find_by: [乙肝, 乙型病毒性肝炎, 乙型肝炎, 病毒性乙型肝炎]
+  shows:
+    hepatitis-b-surface-antigen: ['cdc-hepatitis-b-2023 § HBV Screening Tests, HBsAg, and Table 1']
+    jaundice: [nhs-hepatitis-b § Symptoms of hepatitis B]
+    fatigue: [nhs-hepatitis-b § Symptoms of hepatitis B]
+    dark-urine: ['niddk-hepatitis-b § What are the symptoms of hepatitis B?']
+    upper-abdominal-pain: [nhs-hepatitis-b § Symptoms of hepatitis B]
+    nausea: [nhs-hepatitis-b § Symptoms of hepatitis B]
+    fever: [nhs-hepatitis-b § Symptoms of hepatitis B]
+    poor-appetite: ['niddk-hepatitis-b § What are the symptoms of hepatitis B?']
+  also_check:
+    hepatitis-b-dna: [niddk-hepatitis-b § Blood tests]
+    liver-elastography: [niddk-hepatitis-b § Additional tests]
+    liver-ultrasound: [niddk-hepatitis-b § Additional tests]
+  diagnosed_by:
+  - text: Surface antigen and total core antibody positive, surface antibody negative - current infection.
+    zh: 表面抗原和总核心抗体阳性，表面抗体阴性：现症感染。
+    needs: [hepatitis-b-surface-antigen]
+    source: ['cdc-hepatitis-b-2023 § HBV Screening Tests, HBsAg, and Table 1']
+  - text: 'Surface antigen negative with surface antibody and core antibody positive: a past infection that has resolved. The virus can still become active again when immunity
+      is weakened.'
+    zh: 表面抗原阴性，表面抗体和核心抗体阳性：既往感染，现已恢复；免疫力受抑制时病毒仍可能重新活动。
+    needs: [hepatitis-b-panel]
+    source: [niddk-hepatitis-b § Reactivated hepatitis B]
+  not_proof:
+  - text: After a dose of the vaccine, surface antigen can be found in the blood for a short time; 18 days have been reported.
+    zh: 接种疫苗后，短时间内也可能查到表面抗原（有报道可达 18 天）。
+    about: [hepatitis-b-surface-antigen]
+    source: [cdc-hepatitis-b-2023 § Conducting Universal Screening for HBV Infection]
+  - text: Core antibody alone, without surface antigen or surface antibody, does not say by itself whether the infection is past, still present or only a false alarm.
+    zh: 只有核心抗体阳性，而表面抗原和表面抗体都阴性时，单凭这一结果分不清是既往感染、仍有感染还是假阳性。
+    about: [hepatitis-b-panel]
+    source: ['cdc-hepatitis-b-2023 § Table 1, isolated core antibody positive']
+  - text: Feeling well does not rule it out; many people with it do not know that they are infected.
+    zh: 没有不适不能排除；很多感染者并不知道自己被感染。
+    source: ['niddk-hepatitis-b § Should I be screened for hepatitis B?']
+hepatitis-c:
+  name: Hepatitis C
+  zh: 丙型肝炎病毒感染
+  find_by: [丙肝, 丙型病毒性肝炎, 丙型肝炎, 病毒性丙型肝炎]
+  shows:
+    hepatitis-c-rna: ['cdc-hepatitis-c-testing § Interpretation of Results, HCV RNA detected']
+    fatigue: [nhs-hepatitis-c § Symptoms of hepatitis C infection]
+    fever: [nhs-hepatitis-c § Symptoms of hepatitis C infection]
+    abdominal-pain: [nhs-hepatitis-c § Symptoms of hepatitis C infection]
+    poor-appetite: [nhs-hepatitis-c § Symptoms of hepatitis C infection]
+    nausea: [nhs-hepatitis-c § Symptoms of hepatitis C infection]
+    jaundice: [nhs-hepatitis-c § Symptoms of hepatitis C infection]
+  tests:
+    hepatitis-c-antibody: ['medlineplus-hepatitis-panel § What is hepatitis testing?']
+  also_check:
+    liver-elastography: [niddk-hepatitis-c § Additional tests]
+    hepatitis-b-panel: [niddk-hepatitis-c § Additional tests]
+    hiv-antigen-antibody-screen: [niddk-hepatitis-c § Additional tests]
+  diagnosed_by:
+  - text: Hepatitis C virus RNA in the blood.
+    zh: 血中查到丙肝病毒 RNA。
+    needs: [hepatitis-c-rna]
+    source: ['cdc-hepatitis-c-testing § Interpretation of Results, HCV RNA detected']
+  not_proof:
+  - text: Antibodies without RNA usually mean a cleared infection or a false positive, not a current one.
+    zh: 抗体阳性而 RNA 阴性，通常说明感染已清除或是假阳性，不是现症感染。
+    about: [hepatitis-c-antibody, hepatitis-c-rna-test]
+    source: ['cdc-hepatitis-c-testing § Interpretation of Results, antibody reactive / RNA not detected']
+  - text: Feeling well does not rule it out; most people with it have no symptoms.
+    zh: 没有不适不能排除；大多数感染者没有症状。
+    source: [nhs-hepatitis-c § Symptoms of hepatitis C infection]
+  - text: A negative test soon after the infection can be wrong; a second test may be needed 6 months later.
+    zh: 感染后不久检测，阴性结果可能不准，可能要在 6 个月后复查。
+    source: [nhs-hepatitis-c § Getting tested for hepatitis C]
+glandular-fever:
+  name: Epstein–Barr virus infection
+  zh: EB 病毒感染
+  also: [EBV infection]
+  find_by: [glandular fever, infectious mononucleosis, 传染性单核细胞增多症, EBV infectious mononucleosis, Epstein-Barr virus infectious mononucleosis]
+  shows:
+    fever: [nhs-glandular-fever § Symptoms of glandular fever]
+    swollen-lymph-nodes: [nhs-glandular-fever § Symptoms of glandular fever]
+    sore-throat: [nhs-glandular-fever § Symptoms of glandular fever]
+    fatigue: [nhs-glandular-fever § Symptoms of glandular fever]
+    rash: [nhs-glandular-fever § Symptoms of glandular fever]
+  diagnosed_by:
+  - text: IgM antibodies to the viral capsid without antibodies to the nuclear antigen point to a new infection.
+    zh: EB 病毒衣壳抗原的 IgM 抗体阳性，而核抗原抗体阴性，提示新近感染。
+    needs: [ebv-antibody-panel]
+    source: ['cdc-ebv-testing § How to interpret tests, Primary (new or recent) infection']
+  not_proof:
+  - text: Capsid IgG on its own does not say when the infection happened.
+    zh: 单独的衣壳抗原 IgG 不能说明感染时间。
+    about: [ebv-antibody-panel]
+    source: ['cdc-ebv-testing § Different types of tests, VCA IgG']
+  - text: Capsid IgG together with nuclear-antigen antibodies points to an old infection, not a new one.
+    zh: 衣壳抗原 IgG 与核抗原抗体同时阳性，提示是以前的感染，不是新感染。
+    about: [ebv-antibody-panel]
+    source: ['cdc-ebv-testing § How to interpret tests, Past infection']
+syphilis:
+  name: Syphilis
+  zh: 梅毒
+  find_by: [梅毒螺旋体感染]
+  shows:
+    painless-genital-sore: [nhs-syphilis § Symptoms of syphilis]
+    rash-on-palms-and-soles: [nhs-syphilis § Symptoms of syphilis]
+    swollen-lymph-nodes: [nhs-syphilis § Symptoms of syphilis]
+    fever: [nhs-syphilis § Symptoms of syphilis]
+  tests:
+    sore-swab-for-syphilis: [nhs-syphilis § What happens during a syphilis test]
+  diagnosed_by:
+  - text: Two reactive blood tests, one treponemal and one non-treponemal (such as RPR), in someone who was never treated.
+    zh: 从未治疗过的人，梅毒螺旋体血清学试验和非梅毒螺旋体血清学试验（如 RPR）都呈反应性。
+    needs: [treponemal-antibody-test, rapid-plasma-reagin]
+    source: [cdc-sexually-transmitted-infections-2021 § Treponemal Tests and Reverse Sequence Algorithm, 'medlineplus-syphilis-tests § What are syphilis tests?']
+  not_proof:
+  - text: Treponemal antibodies usually stay for life, also after a cure.
+    zh: 螺旋体抗体通常终身存在，治愈后也一样。
+    about: [treponemal-antibody-test]
+    source: [cdc-sexually-transmitted-infections-2021 § Treponemal Tests and Reverse Sequence Algorithm]
+  - text: A reactive treponemal screen is likely false when the RPR and a second treponemal test are both negative and the risk is low.
+    zh: 螺旋体试验初筛阳性，但 RPR 和第二种螺旋体试验都阴性、感染风险又低时，多半是假阳性。
+    about: [treponemal-antibody-test]
+    source: [cdc-sexually-transmitted-infections-2021 § Treponemal Tests and Reverse Sequence Algorithm]
+  - text: 'One kind of blood test alone is not enough: it can miss syphilis in its first stage, and it can be positive without syphilis or after a cure.'
+    zh: 只做一种血液检查不够：早期可能查不出来，没有梅毒或已经治愈的人也可能呈阳性。
+    about: [treponemal-antibody-test, rapid-plasma-reagin]
+    source: ['cdc-sexually-transmitted-infections-2021 § Syphilis, Diagnostic Considerations']
+  - text: Symptoms that go away do not mean that it is cured; without treatment the infection stays.
+    zh: 症状消失不等于治好了；不治疗，感染一直在。
+    about: [painless-genital-sore, rash-on-palms-and-soles]
+    source: [nhs-syphilis § Symptoms of syphilis]
+bacterial-sinusitis:
+  name: Acute bacterial rhinosinusitis
+  zh: 急性细菌性鼻窦炎
+  find_by: [鼻窦炎, ABRS, acute bacterial sinusitis, 急性细菌性鼻-鼻窦炎]
+  shows:
+    facial-pain: [nhs-sinusitis § Symptoms of sinusitis]
+    blocked-nose: [nhs-sinusitis § Symptoms of sinusitis]
+    fever: [nhs-sinusitis § Symptoms of sinusitis]
+    headache: [nhs-sinusitis § Symptoms of sinusitis]
+    cough: [nhs-sinusitis § Symptoms of sinusitis]
+  guidelines_differ: [acute-bacterial-rhinosinusitis-persistent-two-features]
+acute-rheumatic-fever:
+  name: Acute rheumatic fever
+  zh: 急性风湿热
+  find_by: [风湿热, rheumatic fever]
+  shows:
+    fever: [nhs-rheumatic-fever § Symptoms of rheumatic fever]
+    joint-pain: [nhs-rheumatic-fever § Symptoms of rheumatic fever]
+    breathlessness: [nhs-rheumatic-fever § Symptoms of rheumatic fever]
+    fast-heart-rate: [nhs-rheumatic-fever § Symptoms of rheumatic fever]
+    jerky-movements: [nhs-rheumatic-fever § Symptoms of rheumatic fever]
+  guidelines_differ: [acute-rheumatic-fever-temperature-low-risk]
+long-covid:
+  name: Long COVID
+  zh: 长新冠
+  find_by: [新冠后遗症, 新冠后综合征, Post COVID-19 condition, Post-acute sequelae of SARS-CoV-2 infection, PASC, Long-haul COVID, 新冠病毒感染后综合征]
+  shows:
+    fatigue: [nhs-long-covid § Symptoms of long COVID, nice-ng188 § 5 Clinical course of post-COVID-19 syndrome]
+    breathlessness: [nhs-long-covid § Symptoms of long COVID, nice-ng188 § 5 Clinical course of post-COVID-19 syndrome]
+    joint-pain: [nhs-long-covid § Symptoms of long COVID]
+    muscle-pain: [nhs-long-covid § Symptoms of long COVID]
+    poor-memory: [nhs-long-covid § Symptoms of long COVID]
+    palpitations: [nhs-long-covid § Symptoms of long COVID]
+    headache: [nhs-long-covid § Symptoms of long COVID]
+    dizziness: [nhs-long-covid § Symptoms of long COVID]
+    poor-sleep: [nhs-long-covid § Symptoms of long COVID]
+    cough: [nhs-long-covid § Symptoms of long COVID]
+    hair-loss: [nhs-long-covid § Symptoms of long COVID]
+  diagnosed_by:
+  - text: Symptoms after COVID-19 that last or keep coming back. The World Health Organization asks that they are usually there 3 months after the infection began, last at
+      least 2 months and have no other explanation; the US National Academies ask for illness present for at least 3 months.
+    zh: 新冠感染后持续或反复出现的症状。世界卫生组织：通常在感染后 3 个月时存在，持续至少 2 个月，并且没有其他解释；美国国家科学院：病情存在至少 3 个月。
+    source: ['nasem-long-covid-2024 § 2024 NASEM Long COVID Definition, official publication highlights, p. 2']
+  guidelines_differ: [long-covid-symptom-persistence-who-nasem]

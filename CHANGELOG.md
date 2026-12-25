@@ -9,6 +9,40 @@ aggregation rules and task weights (see `LICENSE-DATA`, ATTRIBUTION).
 
 ## [Unreleased]
 
+## [2.0.0]
+
+The package now holds a clinical graph: a map of common adult medicine in which every statement names its public
+source. The benchmark is that of 1.8.0: its questions, its scoring and the board are unchanged, and scores of the two
+versions can be compared.
+
+### Added
+
+- The clinical graph (`graph/`, in English and Chinese): 128 conditions with what they can show, how they are diagnosed,
+  what is not proof and what they are mistaken for; 314 symptoms, signs and results; 195 tests; 55 medicines with 160 rules for
+  using them safely; and 81 questions that two guidelines answer differently. Its 1,673 statements come from 489
+  guidelines, reference pages, papers and labels. AI models wrote it and checked it against these sources; no clinician
+  has signed it off. [`docs/graph.md`](docs/graph.md) says how it was made and what it leaves out.
+- Ask the graph from a terminal with `haenv graph show`, `search`, `compare`, `explain` and `path`, from Python with
+  `haenv.graph`, or let an agent ask it with `haenv graph mcp`. `explain` takes the findings of a patient and the
+  conditions already known, and says which findings are still unexplained and what could account for them.
+  `haenv graph export` writes JSON, GraphML, CSV or a folder for Obsidian.
+- [Click through the graph](https://thetahealth.github.io/Health-Agent-Environment/graph.html) in the browser: one file
+  that makes no request.
+- List every question that a model on the board got wrong, with the right answer and what the model said
+  (`docs/boards/1.8.0/misses.json`).
+
+### Changed
+
+- The [demo](https://thetahealth.github.io/Health-Agent-Environment/) opens with five questions of the board and the
+  answers of its ten models, word for word, and a leaderboard whose marks open the question behind them. The patient
+  generator is a page of its own.
+- The README opens with the graph.
+
+### Fixed
+
+- Return an error message when a model calls a tool by a name in another language. Such a call used to stop the
+  conversation of an English diagnosis question.
+
 ## [1.8.0]
 
 Benchmark your own model or agent on the questions behind the board. The question set ships with the package,

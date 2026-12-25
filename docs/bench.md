@@ -7,7 +7,7 @@ board with the result of every model on every question. What the board's models 
 
 | Part | Questions | What is scored |
 |---|---:|---|
-| `diagnosis` ① | 50 | the diagnosis, after reading the record and buying tests within a budget |
+| `diagnosis` ① | 50 | the diagnosis, after reading the record and ordering tests within a budget |
 | `triage` ② | 50 | where the patient should go now |
 | `medication` ③ | 50 | what to do with one drug at a follow-up visit |
 | `lab-change` ④ | 50 | why a result differs from the last one, and the next step |
@@ -110,7 +110,7 @@ with questions(answers="my-agent.jsonl") as todo:       # finished questions are
 
 - `q.tools` are OpenAI-style tool definitions. `q.call(name, arguments)` runs one of them and returns a dict; send it to
   the model as JSON.
-- `q.answer(...)` takes the final reply as text or as a dict. Tests bought in the diagnosis part are saved with it.
+- `q.answer(...)` takes the final reply as text or as a dict. Tests ordered in the diagnosis part are saved with it.
 - `q.id` and `q.part` are for your logs. Do not show the model `q.part`: it says what the question is after.
 - `questions(limit=2)` is a short trial of all five parts; score it with `haenv bench score my-agent.jsonl --limit 2`.
   `parts=["triage"]` and `--parts triage` choose parts. `shard=(0, 4)` gives the first of four processes its share, and
@@ -135,8 +135,8 @@ haenv bench score my-agent.jsonl
 
 ## Score answers you already have
 
-`haenv bench score` reads one JSON object per line. `purchases` lists the tests the answer bought in the diagnosis
-part, one list per round:
+`haenv bench score` reads one JSON object per line. `purchases` lists the tests ordered in the diagnosis part,
+one list per round, refused orders included:
 
 ```json
 {"id": "q017", "answer": "{\"disposition\": \"within_24h\", ...}"}

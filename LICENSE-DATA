@@ -21,6 +21,8 @@ Covered by this file (CC BY 4.0):
                              results
   registry/**                clinical vocabularies, findings, rules, scoring
                              profiles
+  graph/**                   the clinical graph: conditions, findings, tests,
+                             medicines and the addresses of their sources
   docs/**                    documentation, boards, and the answers of the
                              models on them
   artifacts/**               generated cases, model responses, per-cell

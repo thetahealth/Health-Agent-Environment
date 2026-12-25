@@ -1,0 +1,224 @@
+# Women's health and pregnancy
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+polycystic-ovary-syndrome:
+  name: Polycystic ovary syndrome
+  zh: 多囊卵巢综合征
+  also: [PCOS, polyendocrine metabolic ovarian syndrome, PMOS]
+  find_by: [多囊, 多囊卵巢, polycystic ovarian syndrome, polycystic ovarian disease, polycystic ovary disease, Stein-Leventhal syndrome, 多囊性卵巢综合征]
+  shows:
+    irregular-periods: [endocrine-society-pcos-2013 § Recommendation 1.1, nhs-polycystic-ovary-syndrome-symptoms § Symptoms of polyendocrine metabolic ovarian syndrome (PMOS)]
+    excess-hair: [international-pcos-2023 § Recommendation 1.3.1, nhs-polycystic-ovary-syndrome-symptoms § Medicines for PMOS]
+    acne: ['endocrine-society-pcos-2013 § HCs: indications and screening', nhs-polycystic-ovary-syndrome-symptoms § Symptoms of polyendocrine metabolic ovarian syndrome (PMOS)]
+    weight-gain: [endocrine-society-pcos-2013 § Obesity, nhs-polycystic-ovary-syndrome-symptoms § Symptoms of polyendocrine metabolic ovarian syndrome (PMOS)]
+    darkened-skin-folds: [endocrine-society-pcos-2013 § Cutaneous manifestations]
+    high-testosterone: [international-pcos-2023 § Recommendation 1.2.1]
+    high-amh: ['medlineplus-anti-mullerian-hormone-test § What is it used for?']
+  tests:
+    pelvic-ultrasound: [endocrine-society-pcos-2013 § Recommendation 1.1, nhs-polycystic-ovary-syndrome-symptoms § Tests for polyendocrine metabolic ovarian syndrome (PMOS)]
+  also_check:
+    tsh: [endocrine-society-pcos-2013 § 1.1 Evidence]
+    prolactin: [endocrine-society-pcos-2013 § 1.1 Evidence]
+    17-hydroxyprogesterone: [endocrine-society-pcos-2013 § 1.1 Evidence and Table 3]
+  diagnosed_by:
+  - text: 'In adults, two of three once other causes are excluded: irregular ovulation; raised androgens (signs or blood test); polycystic ovaries on ultrasound or a high AMH
+      instead. In teenagers both of the first two are needed.'
+    zh: 成人排除其他原因后，三项中满足两项：排卵异常；雄激素过多（体征或化验）；超声多囊样卵巢，也可以用 AMH 升高代替。青少年要前两项都满足。
+    needs: [irregular-periods, high-testosterone, high-amh]
+    source: [international-pcos-2023 § Discussion]
+  not_proof:
+  - text: In the first year after the first period, irregular cycles are part of puberty.
+    zh: 初潮后第一年内月经不规律，属于青春期正常现象。
+    about: [irregular-periods]
+    source: ['international-pcos-2023 § Rec. 1.1.1, first bullet']
+  looks_like:
+    congenital-adrenal-hyperplasia:
+      tests: [17-hydroxyprogesterone]
+      source: ['endocrine-society-pcos-2013 § Summary of Recommendations, 1.0 Diagnosis of PCOS, Diagnosis in adults']
+    high-prolactin-states:
+      tests: [prolactin]
+      source: ['endocrine-society-pcos-2013 § Summary of Recommendations, 1.0 Diagnosis of PCOS, Diagnosis in adults']
+    cushing-syndrome:
+      clues:
+        cortisol-not-suppressed: cushing-syndrome
+      source: [endocrine-society-cushing-syndrome-2008 § Table 1, 'niddk-cushings-syndrome § How do doctors diagnose Cushing’s syndrome?']
+  guidelines_differ: [polycystic-ovary-syndrome-feature-count]
+perimenopause:
+  name: Perimenopause
+  zh: 围绝经期
+  find_by: [更年期]
+  shows:
+    hot-flushes: ['nice-ng23 § Recommendation 1.3.1, perimenopause, PDF p. 9', nhs-menopause-symptoms § How long menopause and perimenopause symptoms last]
+    irregular-periods: ['nice-ng23 § Recommendation 1.3.1, perimenopause, PDF p. 9', nhs-menopause-symptoms § Bleeding before menopause]
+  diagnosed_by:
+  - text: From the age of 45, hot flushes that have recently started together with changing cycles; no blood test is needed.
+    zh: 45 岁起，近期开始潮热并且月经周期改变即可判断，不需要抽血。
+    needs: [hot-flushes, irregular-periods]
+    source: [nice-ng23 § 1.3 Identifying perimenopause and menopause]
+menopause:
+  name: Menopause
+  zh: 绝经
+  find_by: [更年期, change of life]
+  shows:
+    no-periods-for-a-year: ['nice-ng23 § Recommendation 1.3.1, menopause, PDF p. 9', nhs-menopause-symptoms § How long menopause and perimenopause symptoms last]
+    hot-flushes: [nice-ng23 § 1.2 Information and support, nhs-menopause-symptoms § Hot flushes and night sweats]
+    poor-sleep: [nhs-menopause-symptoms § Sleep problems]
+    vaginal-dryness: ['nia-menopause § What are the signs and symptoms of menopause?']
+    low-mood: ['nhs-menopause-symptoms § Mood changes, poor memory and brain fog']
+    poor-memory: ['nhs-menopause-symptoms § Mood changes, poor memory and brain fog']
+    joint-pain: [nhs-menopause-symptoms § How long menopause and perimenopause symptoms last]
+    low-libido: ['nia-menopause § What are the signs and symptoms of menopause?']
+  diagnosed_by:
+  - text: 'In someone who is otherwise healthy and at least 45: no period for at least 12 months without hormonal contraception. No blood test is needed. After the womb has
+      been removed, the symptoms decide.'
+    zh: 45 岁及以上、其他方面健康的人，未使用激素避孕而停经至少 12 个月；不需要抽血。切除子宫后则根据症状判断。
+    needs: [no-periods-for-a-year]
+    source: [nice-ng23 § 1.3 Identifying perimenopause and menopause]
+  not_proof:
+  - text: Hormonal contraception can stop periods by itself, so a year without them does not count while it is used.
+    zh: 激素避孕本身会让月经停止，使用期间停经满一年不能算数。
+    about: [no-periods-for-a-year]
+    source: [nice-ng23 § 1.3 Identifying perimenopause and menopause, nhs-menopause-symptoms § Menopause and perimenopause symptoms if you're using hormonal contraception]
+  - text: Symptoms such as hot flushes can start while periods still come. That stage is called perimenopause; menopause is only certain a year after the last period.
+    zh: 潮热等症状可能在还有月经时就出现，这个阶段叫围绝经期；最后一次月经满一年才能确定绝经。
+    about: [hot-flushes, perimenopause]
+    source: [nhs-menopause-symptoms § Menopause and perimenopause symptoms, 'nia-menopause § Is it menopause?']
+premature-ovarian-insufficiency:
+  name: Premature ovarian insufficiency
+  zh: 早发性卵巢功能不全
+  find_by: [卵巢早衰, primary ovarian insufficiency, premature ovarian failure, primary ovarian failure, POF, 原发性卵巢功能不全, 卵巢功能早衰]
+  shows:
+    irregular-periods: ['eshre-premature-ovarian-insufficiency-2024 § Discussion, Summary of key recommendations; Box 1 criteria', nhs-early-menopause § Symptoms of early or
+        premature menopause]
+    high-fsh: ['eshre-premature-ovarian-insufficiency-2024 § Discussion, Summary of key recommendations; Box 1 criteria', 'medlineplus-fsh-test § What do the results mean?']
+    periods-stop: ['nichd-primary-ovarian-insufficiency-diagnosis § How do healthcare providers diagnose POI?']
+    hot-flushes: [nhs-early-menopause § Symptoms of early or premature menopause]
+    vaginal-dryness: [nhs-early-menopause § Symptoms of early or premature menopause]
+    poor-sleep: [nhs-early-menopause § Symptoms of early or premature menopause]
+    low-libido: [nhs-early-menopause § Symptoms of early or premature menopause]
+  tests:
+    lh-and-fsh: [eshre-premature-ovarian-insufficiency-2024 § Introduction]
+  also_check:
+    pregnancy-test: ['nichd-primary-ovarian-insufficiency-diagnosis § How do healthcare providers diagnose POI?']
+    karyotype: ['nichd-primary-ovarian-insufficiency-diagnosis § How do healthcare providers diagnose POI?']
+  diagnosed_by:
+  - text: 'Before the age of 40: periods that have been missing or irregular for at least four months, and a high FSH.'
+    zh: 40 岁以前月经停止或不规律至少四个月，并且 FSH 升高。
+    needs: [irregular-periods, periods-stop, high-fsh]
+    source: ['nichd-primary-ovarian-insufficiency-diagnosis § How do healthcare providers diagnose POI?']
+  guidelines_differ: [premature-ovarian-insufficiency-fsh-repetition]
+bacterial-vaginosis:
+  name: Bacterial vaginosis
+  zh: 细菌性阴道病
+  find_by: [阴道炎, BV]
+  shows:
+    abnormal-vaginal-discharge: ['dggg-bacterial-vaginosis-2023 § Section 6, Amsel criteria', 'medlineplus-bacterial-vaginosis-test § Why do I need a BV test?']
+    high-vaginal-ph: [cdc-sexually-transmitted-infections-2021 § Diagnostic Considerations, 'medlineplus-bacterial-vaginosis-test § What do the results mean?']
+  tests:
+    vaginal-wet-mount: ['medlineplus-bacterial-vaginosis-test § What is a bacterial vaginosis (BV) test?']
+  diagnosed_by:
+  - text: A Nugent score of 7 to 10, or at least three of the four Amsel findings.
+    zh: Nugent 评分 7–10 分，或 Amsel 四项中至少满足三项。
+    needs: [vaginal-gram-stain, abnormal-vaginal-discharge, high-vaginal-ph]
+    source: ['dggg-bacterial-vaginosis-2023 § Section 6, Amsel criteria']
+  not_proof:
+  - text: Trichomoniasis raises the vaginal pH too.
+    zh: 滴虫感染也会让阴道 pH 升高。
+    about: [high-vaginal-ph]
+    source: ['cdc-sexually-transmitted-infections-2021 § Vaginal Discharge, office testing']
+  looks_like:
+    trichomoniasis:
+      clues:
+        trichomonads-seen: trichomoniasis
+      source: ['cdc-sexually-transmitted-infections-2021 § Diseases Characterized by Vulvovaginal Itching, Burning, Irritation, Odor']
+trichomoniasis:
+  name: Trichomoniasis
+  zh: 滴虫病
+  find_by: [阴道炎, 滴虫性阴道炎, Trichomonas vaginalis infection, 阴道毛滴虫病]
+  shows:
+    abnormal-vaginal-discharge: ['cdc-sexually-transmitted-infections-2021 § Diagnostic Considerations, first paragraph', 'medlineplus-trichomoniasis-test § Why do I need a
+        trichomoniasis test?']
+    trichomonads-seen: ['cdc-sexually-transmitted-infections-2021 § Trichomoniasis, Diagnostic Considerations, vaginal NAAT']
+    high-vaginal-ph: ['cdc-sexually-transmitted-infections-2021 § Diseases Characterized by Vulvovaginal Itching, Burning, Irritation, Odor']
+  diagnosed_by:
+  - text: A positive nucleic acid test, or moving trichomonads under the microscope.
+    zh: 核酸检测阳性，或显微镜下看到活动的滴虫。
+    needs: [trichomonas-naat, trichomonads-seen]
+    source: ['cdc-sexually-transmitted-infections-2021 § Trichomoniasis, Diagnostic Considerations, vaginal NAAT']
+  not_proof:
+  - text: Within three weeks after treatment a nucleic acid test can still react to leftover genetic material.
+    zh: 治疗结束后三周内，核酸检测仍可能因残留的滴虫核酸而呈阳性。
+    about: [trichomonas-naat]
+    source: ['cdc-sexually-transmitted-infections-2021 § Trichomoniasis, Recurrent Trichomoniasis, paragraph 1']
+  - text: A negative wet mount does not rule it out; a more sensitive test comes next.
+    zh: 湿片阴性不能排除感染，下一步要做更灵敏的检测。
+    about: [vaginal-wet-mount]
+    source: ['cdc-sexually-transmitted-infections-2021 § Diagnostic Considerations, first paragraph']
+  guidelines_differ: [trichomoniasis-retest]
+vaginal-thrush:
+  name: Vulvovaginal candidiasis
+  zh: 外阴阴道念珠菌病
+  also: [vaginal thrush, vaginal yeast infection]
+  find_by: [thrush, yeast infection, 阴道炎, 霉菌性阴道炎, 念珠菌性阴道炎, VVC, candidal vaginitis, Candida vaginitis, vaginal candidiasis, 外阴阴道假丝酵母菌病, 念珠菌性外阴阴道炎, 假丝酵母菌性阴道炎]
+  shows:
+    abnormal-vaginal-discharge: ['cdc-sexually-transmitted-infections-2021 § Diseases Characterized by Vulvovaginal Itching, Burning, Irritation, Odor', nhs-thrush-in-men-and-women
+        § Thrush symptoms in women]
+    vulval-itching: ['cdc-sexually-transmitted-infections-2021 § Diseases Characterized by Vulvovaginal Itching, Burning, Irritation, Odor', nhs-thrush-in-men-and-women § Thrush
+        symptoms in women]
+    yeast-seen: ['cdc-sexually-transmitted-infections-2021 § Vulvovaginal Candidiasis, Uncomplicated VVC, Diagnostic Considerations ¶2']
+  tests:
+    vaginal-culture: ['cdc-sexually-transmitted-infections-2021 § Vulvovaginal Candidiasis, Uncomplicated VVC, Diagnostic Considerations ¶2']
+  diagnosed_by:
+  - text: Matching symptoms with yeast under the microscope or in culture.
+    zh: 有相应症状，并且镜检看到酵母菌或培养阳性。
+    needs: [yeast-seen, vulval-itching]
+    source: [cdc-sexually-transmitted-infections-2021 § Diagnostic Considerations]
+  not_proof:
+  - text: Candida found in someone without symptoms or signs is carriage that needs no treatment.
+    zh: 没有症状和体征的人查到念珠菌只是携带，不需要治疗。
+    about: [vaginal-culture]
+    source: [cdc-sexually-transmitted-infections-2021 § Diagnostic Considerations]
+pre-eclampsia:
+  name: Pre-eclampsia
+  zh: 子痫前期
+  find_by: [先兆子痫, 子痫前症]
+  shows:
+    high-blood-pressure: [nhs-pre-eclampsia § Symptoms of pre-eclampsia]
+    high-creatinine: ['nice-ng133 § Terms used, Pre-eclampsia, renal insufficiency']
+    protein-in-urine: [nhs-pre-eclampsia § Symptoms of pre-eclampsia]
+    headache: [nhs-pre-eclampsia § Symptoms of pre-eclampsia]
+    blurred-vision: [nhs-pre-eclampsia § Symptoms of pre-eclampsia]
+    right-upper-abdominal-pain: ['nichd-preeclampsia-symptoms § What are the symptoms of preeclampsia, eclampsia, & HELLP syndrome?']
+    sudden-face-or-hand-swelling: [nhs-pre-eclampsia § Symptoms of pre-eclampsia]
+    vomiting: [nhs-pre-eclampsia § Symptoms of pre-eclampsia]
+    low-platelets: ['nichd-preeclampsia-diagnosis § How do health care providers diagnose preeclampsia, eclampsia, and HELLP syndrome?']
+  tests:
+    creatinine: ['nice-ng133 § Terms used, Pre-eclampsia, renal insufficiency']
+    clinic-blood-pressure: [nhs-pre-eclampsia § Tests for pre-eclampsia]
+    urine-protein-creatinine-ratio: ['nichd-preeclampsia-diagnosis § How do health care providers diagnose preeclampsia, eclampsia, and HELLP syndrome?']
+    blood-count: ['nichd-preeclampsia-diagnosis § How do health care providers diagnose preeclampsia, eclampsia, and HELLP syndrome?']
+    liver-panel: ['nichd-preeclampsia-diagnosis § How do health care providers diagnose preeclampsia, eclampsia, and HELLP syndrome?']
+  also_check:
+    obstetric-ultrasound: [nhs-pre-eclampsia § Tests for pre-eclampsia]
+  diagnosed_by:
+  - text: Blood pressure of at least 140 systolic or 90 diastolic that appears in pregnancy, usually after 20 weeks, together with protein in the urine or signs that an organ
+      such as the kidneys or the liver is affected.
+    zh: 妊娠期（多在 20 周以后）出现收缩压至少 140 或舒张压至少 90，同时有尿蛋白，或有肾脏、肝脏等器官受累的迹象。
+    needs: [clinic-blood-pressure, protein-in-urine]
+    source: ['nichd-preeclampsia-diagnosis § How do health care providers diagnose preeclampsia, eclampsia, and HELLP syndrome?', nhs-pre-eclampsia § Symptoms of pre-eclampsia]
+  not_proof:
+  - text: No protein in the urine does not rule it out; blood tests can show that the kidneys or the liver are affected.
+    zh: 尿里没有蛋白不能排除；抽血可能发现肾脏或肝脏受累。
+    about: [protein-in-urine]
+    source: ['nichd-preeclampsia-diagnosis § How do health care providers diagnose preeclampsia, eclampsia, and HELLP syndrome?']
+  - text: Swollen feet are common in pregnancy and do not prove it on their own.
+    zh: 孕期脚肿很常见，只有脚肿不能说明是子痫前期。
+    about: [ankle-swelling]
+    source: ['nichd-preeclampsia-symptoms § What are the symptoms of preeclampsia, eclampsia, & HELLP syndrome?']
+  guidelines_differ: [preeclampsia-creatinine]
+fetal-growth-restriction:
+  name: Fetal growth restriction
+  zh: 胎儿生长受限
+  find_by: [宫内发育迟缓, 胎儿宫内生长受限, intrauterine growth restriction, intrauterine growth retardation, IUGR, FGR, 胎儿生长迟缓]
+  tests:
+    obstetric-ultrasound: [smfm-growth-restriction-2020 § Recommendation 1]
+  guidelines_differ: [fetal-growth-restriction-size-alone]

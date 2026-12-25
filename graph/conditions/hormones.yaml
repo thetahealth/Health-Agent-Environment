@@ -1,0 +1,483 @@
+# Hormones
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+hypothyroidism:
+  name: Hypothyroidism
+  zh: 甲状腺功能减退症
+  also: [underactive thyroid]
+  find_by: [Hashimoto thyroiditis, 桥本甲状腺炎, 甲减, low thyroid function, 甲状腺功能低下, 甲低, 甲状腺机能减退症]
+  shows:
+    fatigue: [lancet-hypothyroidism-2017 § Abstract, 'medlineplus-tsh-test § Why do I need a TSH test?']
+    cold-intolerance: [lancet-hypothyroidism-2017 § Abstract, 'medlineplus-tsh-test § Why do I need a TSH test?']
+    weight-gain: [lancet-hypothyroidism-2017 § Abstract, 'medlineplus-tsh-test § Why do I need a TSH test?']
+    hoarse-voice: [lancet-hypothyroidism-2017 § Abstract, nhs-underactive-thyroid § Symptoms of an underactive thyroid]
+    constipation: [lancet-hypothyroidism-2017 § Abstract, 'medlineplus-tsh-test § Why do I need a TSH test?']
+    low-mood: [lancet-hypothyroidism-2017 § Table 1, 'medlineplus-tsh-test § Why do I need a TSH test?']
+    poor-memory: [lancet-hypothyroidism-2017 § Table 1, nhs-underactive-thyroid § Symptoms of an underactive thyroid]
+    dry-skin: [lancet-hypothyroidism-2017 § Abstract, 'medlineplus-tsh-test § Why do I need a TSH test?']
+    muscle-weakness: [lancet-hypothyroidism-2017 § Table 1]
+    muscle-cramps: [lancet-hypothyroidism-2017 § Table 1]
+    irregular-periods: [lancet-hypothyroidism-2017 § Table 1, 'medlineplus-tsh-test § Why do I need a TSH test?']
+    high-tsh: [lancet-hypothyroidism-2004 § Abstract, 'medlineplus-tsh-test § What is a TSH Test?']
+    low-free-t4: [lancet-hypothyroidism-2004 § Abstract, niddk-diagnostic-tests-thyroid § T4 tests]
+    tpo-antibodies: ['lancet-hypothyroidism-2017 § Causes, Primary hypothyroidism']
+    high-ldl-cholesterol: ['lancet-hypothyroidism-2017 § Clinical presentation and implications, Signs and symptoms']
+    heavy-periods: [nhs-underactive-thyroid § Symptoms of an underactive thyroid]
+  also_check:
+    tpo-antibody-test: [lancet-hypothyroidism-2017 § Diagnosis, 'medlineplus-thyroid-antibodies § What is it used for?']
+  diagnosed_by:
+  - text: TSH above its reference range with free T4 below its own. This is the common form, which starts in the thyroid itself.
+    zh: TSH 高于参考范围，游离 T4 低于参考范围。这是最常见的类型，问题出在甲状腺本身。
+    needs: [high-tsh, low-free-t4]
+    source: [lancet-hypothyroidism-2017 § Causes]
+  not_proof:
+  - text: Untreated overt hypothyroidism can push HbA1c up without diabetes.
+    zh: 即使没有糖尿病，未治疗的临床甲减也可能让 HbA1c 升高。
+    about: [high-hba1c, type-2-diabetes]
+    source: [niddk-a1c-test § A1C results and what the numbers mean, 'thyroid-hba1c-2010 § Abstract, conclusions']
+  looks_like:
+    subclinical-hypothyroidism:
+      clues:
+        low-free-t4: hypothyroidism
+      text: TSH is raised in both; free T4 stays normal in the subclinical form.
+      zh: 两者 TSH 都升高；亚临床者游离 T4 正常。
+      source: [lancet-hypothyroidism-2017 § Introduction]
+    chronic-fatigue-syndrome:
+      clues:
+        high-tsh: hypothyroidism
+      source: [nice-ng206 § Suspecting ME/CFS]
+  includes: [overt primary hypothyroidism]
+subclinical-hypothyroidism:
+  name: Subclinical hypothyroidism
+  zh: 亚临床甲状腺功能减退
+  find_by: [亚临床甲减, 亚甲减, latent hypothyroidism, compensated hypothyroidism, subclinical thyroid failure, 亚临床甲状腺功能低下, 亚临床甲低]
+  shows:
+    high-tsh: [eta-subclinical-hypothyroidism-2013 § Figure 1]
+  tests:
+    free-t4: [eta-subclinical-hypothyroidism-2013 § Figure 1]
+  diagnosed_by:
+  - text: Raised TSH with a normal free T4, still there when the panel is repeated.
+    zh: TSH 升高而游离 T4 正常，复查后仍然如此。
+    needs: [high-tsh]
+    source: [eta-subclinical-hypothyroidism-2013 § Figure 1]
+  not_proof:
+  - text: A single raised TSH during recovery from an illness can return to normal without treatment.
+    zh: 疾病恢复期单次 TSH 升高，可以不经治疗自行恢复正常。
+    about: [high-tsh]
+    source: ['eta-subclinical-hypothyroidism-2013 § Investigation of Raised Serum TSH, p. 217']
+  guidelines_differ: [mild-subclinical-hypothyroidism]
+graves-disease:
+  name: Graves disease
+  zh: 格雷夫斯病
+  also: [Basedow disease]
+  find_by: [毒性弥漫性甲状腺肿, 弥漫性毒性甲状腺肿, Graves病, Basedow病]
+  shows:
+    weight-loss: [thyroid-autoimmunity-2017 § Section Graves' Disease, niddk-graves-disease § Hyperthyroidism]
+    palpitations: [thyroid-autoimmunity-2017 § Section Graves' Disease, 'niddk-hyperthyroidism § What are the symptoms of hyperthyroidism?']
+    tremor: [niddk-graves-disease § Hyperthyroidism]
+    heat-intolerance: [thyroid-autoimmunity-2017 § Section Graves' Disease, niddk-graves-disease § Hyperthyroidism]
+    sweating: [thyroid-autoimmunity-2017 § Section Graves' Disease, niddk-graves-disease § Hyperthyroidism]
+    irritability: [thyroid-autoimmunity-2017 § Section Graves' Disease, niddk-graves-disease § Hyperthyroidism]
+    fatigue: [niddk-graves-disease § Hyperthyroidism]
+    low-tsh: ['tsh-receptor-antibody-2012 § Abstract, results', niddk-diagnostic-tests-thyroid § TSH test]
+    high-free-t4: ['tsh-receptor-antibody-2012 § Abstract, results', niddk-diagnostic-tests-thyroid § T4 tests]
+    tsh-receptor-antibodies: ['tsh-receptor-antibody-2012 § Abstract, results', 'medlineplus-thyroid-antibodies § What is it used for?']
+    tpo-antibodies: [thyroid-autoimmunity-2017 § Section Thyroid Peroxidase, 'medlineplus-thyroid-antibodies § What do the results mean?']
+    enlarged-thyroid: [niddk-graves-disease § Hyperthyroidism]
+  tests:
+    thyroid-uptake-scan: ['niddk-graves-disease § How do doctors diagnose Graves’ disease?', subacute-thyroiditis-trab-2025 § Differential diagnosis of SAT and GD]
+    thyroid-ultrasound: ['niddk-graves-disease § How do doctors diagnose Graves’ disease?', subacute-thyroiditis-trab-2025 § Differential diagnosis of SAT and GD]
+  diagnosed_by:
+  - text: Low TSH and a high free T4 or T3, with TSH-receptor antibodies.
+    zh: TSH 降低、游离 T4 或 T3 升高，并且 TSH 受体抗体阳性。
+    needs: [low-tsh, high-free-t4, tsh-receptor-antibodies]
+    source: ['tsh-receptor-antibody-2012 § Abstract, results']
+  looks_like:
+    subacute-thyroiditis:
+      clues:
+        tsh-receptor-antibodies: graves-disease
+      source: [nice-ng145 § Tests for people with confirmed thyrotoxicosis, 'medlineplus-thyroid-antibodies § What is it used for?']
+hyperthyroidism:
+  name: Hyperthyroidism
+  zh: 甲状腺功能亢进
+  also: [overactive thyroid]
+  find_by: [甲亢, thyroid hyperfunction, 甲状腺机能亢进症]
+  shows:
+    low-tsh: ['ata-hyperthyroidism-2016 § B2, Biochemical evaluation, p. 1348', 'medlineplus-tsh-test § What is a TSH Test?']
+    high-free-t4: ['ata-hyperthyroidism-2016 § B2, Biochemical evaluation, p. 1348']
+    weight-loss: ['medlineplus-tsh-test § Why do I need a TSH test?']
+    palpitations: [nhs-overactive-thyroid-symptoms § Common signs]
+    tremor: ['niddk-hyperthyroidism § What are the symptoms of hyperthyroidism?']
+    heat-intolerance: [nhs-overactive-thyroid-symptoms § Common symptoms]
+    sweating: [nhs-overactive-thyroid-symptoms § Common signs]
+    enlarged-thyroid: [nhs-overactive-thyroid-symptoms § Common signs]
+    irritability: [nhs-overactive-thyroid-symptoms § Common symptoms]
+  tests:
+    free-t3: [nice-ng145 § 1.2.8]
+  also_check:
+    tsh-receptor-antibody-test: [nice-ng145 § 1.6.1]
+    thyroid-uptake-scan: [nice-ng145 § 1.6.1]
+  diagnosed_by:
+  - text: Low TSH with a raised free T4 or T3 shows too much thyroid hormone. TSH-receptor antibodies and, when the cause is still unclear, a thyroid scan help to tell an overactive
+      gland from an inflamed one that only leaks stored hormone.
+    zh: TSH 降低，同时游离 T4 或 T3 升高，说明甲状腺激素过多。再查 TSH 受体抗体，原因仍不明确时做甲状腺核素显像，帮助区分是腺体功能亢进，还是发炎的腺体漏出储存的激素。
+    needs: [low-tsh, high-free-t4]
+    source: ['medlineplus-tsh-test § What is a TSH Test?', nice-ng145 § Tests for people with confirmed thyrotoxicosis]
+  not_proof:
+  - text: An acute illness can change the thyroid results, so testing waits unless the thyroid itself is suspected of causing the illness.
+    zh: 急性病会影响甲状腺检查结果；除非怀疑病由甲状腺引起，否则应等病好再查。
+    about: [tsh, free-t4, free-t3]
+    source: [nice-ng145 § 1.2.6]
+  looks_like:
+    anxiety-disorder:
+      clues:
+        low-tsh: hyperthyroidism
+      text: Unexplained anxiety is a reason to test the thyroid.
+      zh: 原因不明的焦虑，应考虑查甲状腺功能。
+      source: [nice-ng145 § Indications for tests for thyroid dysfunction]
+subclinical-hyperthyroidism:
+  name: Subclinical hyperthyroidism
+  zh: 亚临床甲状腺功能亢进
+  find_by: [亚临床甲亢, latent hyperthyroidism, 隐性甲亢]
+  shows:
+    low-tsh: ['eta-subclinical-hyperthyroidism-2015 § First Level of Investigation, recommendation 4']
+  tests:
+    free-t4: ['eta-subclinical-hyperthyroidism-2015 § First Level of Investigation, recommendation 4']
+  diagnosed_by:
+  - text: Low TSH with normal free T4 and T3, the same about three months later.
+    zh: TSH 降低而游离 T4、T3 正常，约三个月后复查仍然如此。
+    needs: [low-tsh]
+    source: ['eta-subclinical-hyperthyroidism-2015 § First Level of Investigation, recommendation 4']
+  not_proof:
+  - text: Severe illness can lower TSH for a while without any thyroid disease, so the test is repeated later.
+    zh: 严重疾病会在没有甲状腺病的情况下暂时压低 TSH，所以要过一段时间再复查。
+    about: [low-tsh]
+    source: [eta-subclinical-hyperthyroidism-2015 § Table 1, 'medlineplus-tsh-test § Is there anything else I need to know about a TSH test?']
+cushing-syndrome:
+  name: Cushing syndrome
+  zh: 库欣综合征
+  find_by: [hypercortisolism, 皮质醇增多症, hyperadrenocorticism, Cushing综合征]
+  shows:
+    weight-around-the-trunk: [cushing-diabetes-2011 § Abstract, nhs-cushings-syndrome § Symptoms of Cushing’s syndrome]
+    purple-stretch-marks: [endocrine-society-cushing-syndrome-2008 § Table 1, 'niddk-cushings-syndrome § What are the symptoms of Cushing’s syndrome?']
+    easy-bruising: [endocrine-society-cushing-syndrome-2008 § Table 1, 'niddk-cushings-syndrome § What are the symptoms of Cushing’s syndrome?']
+    muscle-weakness: [cushing-diabetes-2011 § Abstract, 'niddk-cushings-syndrome § What are the symptoms of Cushing’s syndrome?']
+    high-glucose: ['cushing-outcomes-2026 § Results, Comorbidities', 'niddk-cushings-syndrome § Who is more likely to have Cushing’s syndrome?']
+    low-potassium: ['cushing-outcomes-2026 § Results, Comorbidities']
+    high-blood-pressure: [endocrine-society-cushing-syndrome-2008 § Table 1, 'niddk-cushings-syndrome § What are the complications of Cushing’s syndrome?']
+    fatigue: [endocrine-society-cushing-syndrome-2008 § Table 1, 'niddk-cushings-syndrome § How do doctors diagnose Cushing’s syndrome?']
+    irregular-periods: ['endocrine-society-cushing-syndrome-2008 § 1.0 Definition, pathophysiology, and etiology of hypercortisolism', 'niddk-cushings-syndrome § What are the
+        symptoms of Cushing’s syndrome?']
+    excess-hair: [endocrine-society-cushing-syndrome-2008 § Table 1, 'niddk-cushings-syndrome § What are the symptoms of Cushing’s syndrome?']
+    acne: [endocrine-society-cushing-syndrome-2008 § Table 1]
+    cortisol-not-suppressed: [endocrine-society-cushing-syndrome-2008 § Initial testing, niddk-cushings-syndrome § Low-dose dexamethasone suppression test (LDDST)]
+    high-urinary-cortisol: [endocrine-society-cushing-syndrome-2008 § Initial testing, niddk-cushings-syndrome § 24-hour urinary free-cortisol test]
+    high-midnight-cortisol: [endocrine-society-cushing-syndrome-2008 § Initial testing, niddk-cushings-syndrome § Late-night salivary cortisol test]
+  diagnosed_by:
+  - text: Steroid medicines are ruled out as the cause first. Then at least two different first-line tests are abnormal, such as 24-hour urinary free cortisol, late-night salivary
+      cortisol and the 1 mg dexamethasone suppression test, and no other illness explains the raised cortisol.
+    zh: 先排除糖皮质激素类药物所致。之后至少有两项不同的一线检查异常，例如 24 小时尿游离皮质醇、深夜唾液皮质醇、1 mg 地塞米松抑制试验，并且没有其他疾病能解释皮质醇升高。
+    needs: [high-urinary-cortisol, high-midnight-cortisol, cortisol-not-suppressed]
+    source: [endocrine-society-cushing-syndrome-2008 § Subsequent evaluation, 'niddk-cushings-syndrome § How do doctors diagnose Cushing’s syndrome?']
+  not_proof:
+  - text: A random serum cortisol is not a test for Cushing syndrome.
+    zh: 随机血皮质醇不能用来检查库欣综合征。
+    about: [morning-cortisol]
+    source: [endocrine-society-cushing-syndrome-2008 § Recommendation 3.5]
+  - text: A pituitary or adrenal lesion on imaging does not prove cortisol excess; imaging looks for the cause afterwards.
+    zh: 影像上看到垂体或肾上腺病灶，不能证明皮质醇过多；影像是确诊之后找病因用的。
+    about: [adrenal-ct, pituitary-mri]
+    source: [endocrine-society-cushing-syndrome-2008 § Initial testing, 'niddk-cushings-syndrome § How do doctors find the cause of Cushing’s syndrome?']
+  looks_like:
+    metabolic-syndrome:
+      clues:
+        easy-bruising: cushing-syndrome
+        purple-stretch-marks: cushing-syndrome
+      text: Weak thigh and shoulder muscles also point to Cushing syndrome.
+      zh: 大腿和肩部肌肉无力也提示库欣综合征。
+      source: ['niddk-cushings-syndrome § How do doctors diagnose Cushing’s syndrome?']
+    pseudo-cushing:
+      text: Depression, heavy drinking, severe obesity and badly controlled diabetes can make the same tests abnormal.
+      zh: 抑郁、大量饮酒、重度肥胖和控制不佳的糖尿病，也会让这些检查出现异常。
+      source: ['endocrine-society-cushing-syndrome-2008 § 1.0 Definition, pathophysiology, and etiology of hypercortisolism', 'medlineplus-cortisol-test § Is there anything
+          else I need to know about a cortisol test?']
+primary-aldosteronism:
+  name: Primary aldosteronism
+  zh: 原发性醛固酮增多症
+  also: [Conn syndrome, primary hyperaldosteronism]
+  find_by: [原醛, 原醛症, Conn综合征]
+  shows:
+    resistant-hypertension: ['aha-resistant-hypertension-2018 § Secondary Hypertension: Diagnosis and Management, Primary Aldosteronism', 'medlineplus-aldosterone-test § Why
+        do I need an aldosterone test?']
+    muscle-weakness: [aldosteronism-sleep-apnoea-2026 § 2.2 Clinical manifestations and diagnostic process of PA, 'medlineplus-aldosterone-test § Why do I need an aldosterone
+        test?']
+    low-potassium: ['endocrine-society-primary-aldosteronism-2025 § Question 3, background', 'medlineplus-aldosterone-test § Why do I need an aldosterone test?']
+    high-sodium: ['aldosteronism-sodium-1994 § Abstract, results', 'medlineplus-aldosterone-test § Why do I need an aldosterone test?']
+    high-aldosterone: ['endocrine-society-primary-aldosteronism-2025 § Recommendation 3, technical remarks', 'medlineplus-aldosterone-test § What do the results mean?']
+    low-renin: ['endocrine-society-primary-aldosteronism-2025 § Recommendation 3, technical remarks']
+  tests:
+    salt-loading-test: ['endocrine-society-primary-aldosteronism-2025 § Abstract, results']
+  also_check:
+    adrenal-ct: ['aha-resistant-hypertension-2018 § Evaluation of RH, Noninvasive Imaging']
+  diagnosed_by:
+  - text: Aldosterone that is too high for a low renin, read together as a ratio, points to it. When doubt remains, aldosterone that stays high in a suppression test, such
+      as salt loading, confirms it.
+    zh: 肾素降低而醛固酮相对过高（看两者的比值）时提示本病；仍有疑问时做盐负荷等抑制试验，醛固酮仍然偏高即可确诊。
+    needs: [high-aldosterone, low-renin]
+    source: ['aha-resistant-hypertension-2018 § Secondary Hypertension: Diagnosis and Management, Primary Aldosteronism']
+  looks_like:
+    renal-artery-stenosis:
+      clues:
+        low-renin: primary-aldosteronism
+      source: [aha-resistant-hypertension-2018 § Renal Parenchymal Disease]
+  goes_with:
+    obstructive-sleep-apnoea: [primary-aldosteronism-2017 § Table 2]
+addison-disease:
+  name: Addison disease
+  zh: 艾迪生病（原发性肾上腺皮质功能减退）
+  also: [primary adrenal insufficiency]
+  find_by: [艾迪生病, 肾上腺功能减退, 肾上腺皮质功能减退, primary adrenocortical insufficiency, chronic primary adrenal insufficiency, 阿狄森病, Addison病, 原发性肾上腺皮质功能不全]
+  shows:
+    fatigue: [endocrine-society-adrenal-insufficiency-2016 § General Introduction, 'medlineplus-cortisol-test § Why do I need a cortisol test?']
+    weight-loss: [endocrine-society-adrenal-insufficiency-2016 § General Introduction, 'medlineplus-cortisol-test § Why do I need a cortisol test?']
+    dizziness-on-standing: [endocrine-society-adrenal-insufficiency-2016 § Table 1, nhs-addisons-disease § Symptoms of Addison's disease]
+    skin-darkening: [endocrine-society-adrenal-insufficiency-2016 § General Introduction, nhs-addisons-disease § Symptoms of Addison's disease]
+    salt-craving: [endocrine-society-adrenal-insufficiency-2016 § General Introduction, nhs-addisons-disease § Symptoms of Addison's disease]
+    nausea: [endocrine-society-adrenal-insufficiency-2016 § Conclusions, nhs-addisons-disease § Symptoms of Addison's disease]
+    low-sodium: [endocrine-society-adrenal-insufficiency-2016 § General Introduction]
+    high-potassium: [endocrine-society-adrenal-insufficiency-2016 § General Introduction]
+    low-morning-cortisol: [endocrine-society-adrenal-insufficiency-2016 § 2.0 Optimal diagnostic tests]
+    high-acth: [endocrine-society-adrenal-insufficiency-2016 § 2.0 Optimal diagnostic tests]
+  tests:
+    morning-cortisol: [endocrine-society-adrenal-insufficiency-2016 § 2.0 Optimal diagnostic tests]
+  diagnosed_by:
+  - text: Cortisol that stays below the limit in the ACTH (cosyntropin) stimulation test, with a plasma ACTH more than twice the upper limit.
+    zh: ACTH 兴奋试验中皮质醇达不到界值，并且血浆 ACTH 高于正常上限的两倍。
+    needs: [cortisol-low-after-acth, high-acth]
+    source: [endocrine-society-adrenal-insufficiency-2016 § 2.0 Optimal diagnostic tests]
+  looks_like:
+    secondary-adrenal-insufficiency:
+      clues:
+        high-acth: addison-disease
+      source: [endocrine-society-adrenal-insufficiency-2016 § Diagnosis of primary adrenal insufficiency, 'medlineplus-cortisol-test § What do the results mean?']
+  goes_with:
+    hypothyroidism: [endocrine-society-adrenal-insufficiency-2016 § Table 2]
+pheochromocytoma:
+  name: Pheochromocytoma or paraganglioma
+  zh: 嗜铬细胞瘤或副神经节瘤
+  also: [PPGL]
+  includes: [phaeochromocytoma, paraganglioma]
+  find_by: [嗜铬细胞瘤, pheochromocytoma and paraganglioma, 嗜铬细胞瘤和副神经节瘤]
+  shows:
+    headache-in-spells: [nhs-phaeochromocytoma § Symptoms of a phaeochromocytoma]
+    palpitations: [japan-pheochromocytoma-2026 § Abstract, nhs-phaeochromocytoma § Symptoms of a phaeochromocytoma]
+    sweating: [japan-pheochromocytoma-2026, nhs-phaeochromocytoma § Symptoms of a phaeochromocytoma]
+    high-blood-pressure: [japan-pheochromocytoma-2026 § Introduction, nhs-phaeochromocytoma § Symptoms of a phaeochromocytoma]
+    high-metanephrines: ['japan-pheochromocytoma-2026 § Chapter I: Pheochromocytoma/paraganglioma, I-2 Endocrine investigations']
+    weight-loss: [japan-pheochromocytoma-2026 § A. Frequency, 'medlineplus-catecholamine-tests § Why do I need a catecholamine test?']
+    pale-skin: [nhs-phaeochromocytoma § Symptoms of a phaeochromocytoma]
+  tests:
+    adrenal-ct: ['japan-pheochromocytoma-2026 § Chapter I: Pheochromocytoma/paraganglioma, I-3 Imaging diagnosis, Evidence', nhs-phaeochromocytoma § Diagnosing a phaeochromocytoma]
+  diagnosed_by:
+  - text: Clearly raised metanephrines in blood or in a 24-hour urine, and then imaging that finds the tumour. A raised result below three times the upper limit leaves the
+      question open.
+    zh: 血或 24 小时尿的甲氧基肾上腺素类明显升高，再由影像找到肿瘤；升高但不到上限三倍时还不能下结论。
+    needs: [high-metanephrines]
+    source: [korean-pheochromocytoma-2021 § Abstract]
+  looks_like:
+    panic-disorder:
+      clues:
+        high-metanephrines: pheochromocytoma
+      source: [pheochromocytoma-anxiety-2018 § Abstract]
+acromegaly:
+  name: Acromegaly
+  zh: 肢端肥大症
+  find_by: [垂体瘤]
+  shows:
+    enlarged-hands-and-feet: ['niddk-acromegaly § What are the symptoms of acromegaly?', 'acromegaly-consensus-2024 § Diagnostic assessment, Effect of diagnostic delay']
+    changed-facial-features: ['niddk-acromegaly § What are the symptoms of acromegaly?', 'acromegaly-consensus-2024 § Diagnostic assessment, Clinical examination']
+    joint-pain: ['niddk-acromegaly § What are the symptoms of acromegaly?', 'acromegaly-complications-2026 § Other comorbidities, Arthropathy']
+    headache: ['niddk-acromegaly § What are the symptoms of acromegaly?', 'acromegaly-complications-2026 § Treatment impacts on acromegaly complications, Surgery']
+    sweating: ['niddk-acromegaly § What are the symptoms of acromegaly?']
+    high-glucose: ['acromegaly-complications-2026 § Endocrine and metabolic disorders, Diabetes mellitus']
+    high-blood-pressure: ['niddk-acromegaly § What are the complications of acromegaly?', 'acromegaly-consensus-2024 § Diagnostic assessment, Clinical examination']
+    high-igf-1: [niddk-acromegaly § Blood tests, 'acromegaly-consensus-2024 § Diagnostic assessment, IGF-I and GH assays']
+    growth-hormone-not-suppressed: [niddk-acromegaly § Blood tests, acromegaly-consensus-2024 § Introduction]
+  also_check:
+    pituitary-mri: [niddk-acromegaly § Imaging tests, 'acromegaly-consensus-2024 § Diagnostic assessment, Imaging']
+  diagnosed_by:
+  - text: In someone with typical features, an IGF-1 above 1.3 times the upper limit for the age confirms it. When the result is unclear the test can be repeated, and growth
+      hormone that does not fall low enough after a glucose drink supports the diagnosis.
+    zh: 有典型表现的人，IGF-1 超过同龄上限的 1.3 倍即可确诊；结果不明确时可以复查，口服葡萄糖后生长激素降不到应有的低水平则支持诊断。
+    needs: [high-igf-1, growth-hormone-not-suppressed]
+    source: [niddk-acromegaly § Blood tests, acromegaly-consensus-2024 § Abstract]
+  goes_with:
+    type-2-diabetes: ['niddk-acromegaly § What are the complications of acromegaly?', 'acromegaly-complications-2026 § Other comorbidities, Quality of life']
+    obstructive-sleep-apnoea: ['niddk-acromegaly § What are the complications of acromegaly?', 'acromegaly-consensus-2024 § Follow up, Clinical assessment']
+primary-hyperparathyroidism:
+  name: Primary hyperparathyroidism
+  zh: 原发性甲状旁腺功能亢进症
+  find_by: [甲旁亢, 原发性甲旁亢, PHPT]
+  shows:
+    fatigue: ['niddk-primary-hyperparathyroidism § What are the symptoms of primary hyperparathyroidism?', nice-ng132 § Indications for serum calcium measurement]
+    low-mood: ['niddk-primary-hyperparathyroidism § What are the symptoms of primary hyperparathyroidism?', nice-ng132 § Indications for serum calcium measurement]
+    poor-memory: [niddk-primary-hyperparathyroidism § Other complications, italian-hyperparathyroidism-2024 § PHPT Clinical Aspects]
+    bone-pain: ['niddk-primary-hyperparathyroidism § What are the symptoms of primary hyperparathyroidism?']
+    kidney-stones: [niddk-primary-hyperparathyroidism § Kidney imaging tests]
+    constipation: ['niddk-primary-hyperparathyroidism § What are the symptoms of primary hyperparathyroidism?', nice-ng132 § Measuring albumin-adjusted serum calcium]
+    passing-a-lot-of-urine: ['niddk-primary-hyperparathyroidism § What are the symptoms of primary hyperparathyroidism?', nice-ng132 § Measuring albumin-adjusted serum calcium]
+    thirst: ['niddk-primary-hyperparathyroidism § What are the symptoms of primary hyperparathyroidism?', nice-ng132 § Measuring albumin-adjusted serum calcium]
+    high-calcium: ['niddk-primary-hyperparathyroidism § What is primary hyperparathyroidism?', italian-hyperparathyroidism-2024 § PHPT Diagnosis]
+    high-pth: ['niddk-primary-hyperparathyroidism § What is primary hyperparathyroidism?', italian-hyperparathyroidism-2024 § PHPT Diagnosis]
+  also_check:
+    vitamin-d: [niddk-primary-hyperparathyroidism § Vitamin D blood test, italian-hyperparathyroidism-2024 § PHPT Diagnosis]
+  diagnosed_by:
+  - text: Raised albumin-adjusted calcium with a PTH that is raised or too high for that calcium, found twice at least two weeks apart.
+    zh: 白蛋白校正后的血钙升高，而 PTH 升高或相对于血钙过高，至少隔两周的两次检查都如此。
+    needs: [high-calcium, high-pth]
+    source: ['niddk-primary-hyperparathyroidism § How do doctors diagnose primary hyperparathyroidism?', italian-hyperparathyroidism-2024 § PHPT Diagnosis]
+  looks_like:
+    cancer-hypercalcaemia:
+      clues:
+        high-pth: primary-hyperparathyroidism
+      source: ['niddk-primary-hyperparathyroidism § How do doctors diagnose primary hyperparathyroidism?', nice-ng132 § Measuring parathyroid hormone]
+    vitamin-d-toxicity:
+      clues:
+        high-pth: primary-hyperparathyroidism
+        high-vitamin-d: vitamin-d-toxicity
+      source: [hypercalcaemia-review-2022 § Etiology]
+    familial-hypocalciuric-hypercalcaemia:
+      clues:
+        low-urine-calcium: familial-hypocalciuric-hypercalcaemia
+      text: A disease-causing gene variant confirms the familial form; a negative gene test does not rule it out.
+      zh: 查到致病基因变异可以确诊家族性低尿钙高钙血症；基因检测阴性不能排除。
+      source: ['niddk-primary-hyperparathyroidism § How do doctors diagnose primary hyperparathyroidism?', 'italian-hyperparathyroidism-2024 § INTRODUCTION, PHPT Diagnosis']
+normocalcaemic-hyperparathyroidism:
+  name: Normocalcaemic primary hyperparathyroidism
+  zh: 血钙正常型原发性甲状旁腺功能亢进症
+  find_by: [正常血钙型原发性甲旁亢]
+  shows:
+    high-pth: ['hyperparathyroidism-workshop-2022 § Summary of Recommendations, §1.3', 'niddk-primary-hyperparathyroidism § How do doctors diagnose primary hyperparathyroidism?']
+  tests:
+    calcium: ['hyperparathyroidism-workshop-2022 § Summary of Recommendations, §1.3']
+  diagnosed_by:
+  - text: PTH stays raised while adjusted and ionised calcium stay normal, on at least two occasions over 3 to 6 months, and no secondary cause is found.
+    zh: 3–6 个月内至少两次检查 PTH 都升高，而校正钙和离子钙都正常，并且查不到继发原因。
+    needs: [high-pth]
+    source: ['hyperparathyroidism-workshop-2022 § Summary of Recommendations, §1.3']
+  not_proof:
+  - text: In chronic kidney disease a high PTH with normal calcium can be a response to the kidney disease.
+    zh: 慢性肾脏病患者 PTH 高而血钙正常，可能是肾脏病引起的继发反应。
+    about: [high-pth]
+    source: ['ese-parathyroid-2022 § Q3, Table 1, Renal insufficiency']
+  looks_like:
+    secondary-hyperparathyroidism:
+      clues:
+        low-egfr: secondary-hyperparathyroidism
+      source: ['italian-hyperparathyroidism-2024 § INTRODUCTION, PHPT Definition and Epidemiology']
+familial-hypocalciuric-hypercalcaemia:
+  name: Familial hypocalciuric hypercalcaemia
+  zh: 家族性低尿钙性高钙血症
+  also: [FHH]
+  find_by: [familial benign hypercalcemia, 家族性良性高钙血症]
+  shows:
+    high-calcium: ['hyperparathyroidism-workshop-2022 § Summary of Recommendations, §§1.1–1.2.1']
+    low-urine-calcium: ['hyperparathyroidism-workshop-2022 § Summary of Recommendations, §§1.1–1.2.1']
+    high-pth: ['hyperparathyroidism-workshop-2022 § Summary of Recommendations, §§1.1–1.2.1']
+  tests:
+    urine-calcium-24h: ['hyperparathyroidism-workshop-2022 § Summary of Recommendations, §§1.1–1.2.1', 'niddk-primary-hyperparathyroidism § How do doctors diagnose primary
+        hyperparathyroidism?']
+  diagnosed_by:
+  - text: High calcium with PTH that is not suppressed and little calcium in the urine; a disease-causing variant in one of its genes confirms it. It is usually inherited;
+      a negative gene test does not rule it out.
+    zh: 血钙高而 PTH 未被抑制，尿钙低；查到相关基因的致病变异即可确诊。本病通常为遗传所致；基因检测阴性不能排除。
+    needs: [high-calcium, high-pth, low-urine-calcium, gene-test-casr]
+    source: ['ese-parathyroid-2022 § Primary hyperparathyroidism, Q1, Genetic testing']
+  not_proof:
+  - text: A thiazide diuretic lowers urine calcium; the calcium-to-creatinine clearance ratio is measured again after the doctor has stopped the drug for at least a week.
+    zh: 噻嗪类利尿剂会降低尿钙；由医生停药至少一周后，再重新测钙/肌酐清除率比值。
+    about: [low-urine-calcium]
+    source: [ese-parathyroid-2022 § Urine calcium excretion]
+hypoparathyroidism:
+  name: Hypoparathyroidism
+  zh: 甲状旁腺功能减退症
+  find_by: [甲旁减, parathyroid insufficiency, 甲状旁腺功能低下]
+  shows:
+    low-calcium: ['hypoparathyroidism-workshop-2022 § Summary of Recommendations, §1.1', 'medlineplus-parathyroid-hormone-test § What do the results mean?']
+    low-pth: ['medlineplus-parathyroid-hormone-test § What do the results mean?']
+  also_check:
+    magnesium: ['medlineplus-magnesium-blood-test § What do the results mean?', hypoparathyroidism-workshop-2022 § Table 1. Etiology of hypoparathyroidism]
+  diagnosed_by:
+  - text: Low ionised or albumin-adjusted calcium with a PTH that is low, or still in its normal range when it should have risen, on two samples at least two weeks apart. Magnesium
+      is measured as well, because too little of it can switch the glands off.
+    zh: 离子钙或白蛋白校正钙降低，而 PTH 降低，或本应升高却仍在正常范围内，间隔至少两周的两次检查都如此。同时要查血镁，因为血镁过低会抑制甲状旁腺。
+    needs: [low-calcium, low-pth]
+    source: ['hypoparathyroidism-workshop-2022 § Summary of Recommendations, §1.1']
+  - text: After thyroid surgery it is called permanent only when it lasts more than 12 months.
+    zh: 甲状腺手术后出现的，要持续超过 12 个月才算永久性。
+    source: ['hypoparathyroidism-workshop-2022 § Summary of Recommendations, §1.3']
+  not_proof:
+  - text: Very low magnesium can switch PTH off, and this is reversible; calcium and PTH are measured again once magnesium is normal.
+    zh: 血镁很低会抑制 PTH，这种情况可以恢复；血镁恢复正常后要重新测血钙和 PTH。
+    about: [low-magnesium, low-pth]
+    source: ['hypoparathyroidism-workshop-2022 § Etiology, Functional HypoPT']
+prolactinoma:
+  name: Prolactinoma
+  zh: 泌乳素瘤
+  find_by: [垂体瘤, 催乳素瘤, prolactin-secreting pituitary adenoma, 泌乳素腺瘤, 垂体泌乳素瘤]
+  shows:
+    high-prolactin: ['medlineplus-prolactin-levels § What is a prolactin test?']
+    irregular-periods: ['niddk-prolactinoma § What are the symptoms of having a prolactinoma?']
+    milky-breast-discharge: ['niddk-prolactinoma § What are the symptoms of having a prolactinoma?']
+    low-libido: ['niddk-prolactinoma § What are the symptoms of having a prolactinoma?']
+    erection-problems: ['niddk-prolactinoma § What are the symptoms of having a prolactinoma?']
+    pituitary-tumour-on-scan: ['niddk-prolactinoma § How do doctors diagnose prolactinomas?']
+  tests:
+    prolactin: ['medlineplus-prolactin-levels § What is it used for?']
+    pituitary-mri: ['niddk-prolactinoma § How do doctors diagnose prolactinomas?']
+  also_check:
+    vision-test: ['niddk-prolactinoma § How do doctors diagnose prolactinomas?']
+    tsh: [medlineplus-prolactinoma § Exams and Tests]
+  diagnosed_by:
+  - text: A high prolactin in the blood, and a pituitary tumour on the scan that follows.
+    zh: 血泌乳素升高，随后的影像检查见到垂体瘤。
+    needs: [high-prolactin, pituitary-tumour-on-scan]
+    source: ['niddk-prolactinoma § How do doctors diagnose prolactinomas?']
+  not_proof:
+  - text: Macroprolactin, a larger form of the hormone, can raise the measured prolactin; it is looked for when nothing else explains the result.
+    zh: 巨泌乳素是一种分子更大的泌乳素，会让测得的数值升高；找不到其他解释时要查。
+    about: [high-prolactin, macroprolactin-screen]
+    source: [macroprolactin-screening-2021 § Introduction]
+  - text: One mildly raised prolactin can be a passing rise, so it is repeated first.
+    zh: 单次轻度升高可能只是暂时的，要先复查。
+    about: [high-prolactin]
+    source: ['medlineplus-prolactin-levels § What do the results mean?']
+  - text: Some medicines, an underactive thyroid, kidney disease and other tumours near the pituitary gland raise prolactin too.
+    zh: 某些药物、甲状腺功能减退、肾脏疾病和垂体附近的其他肿瘤也会使泌乳素升高。
+    about: [hypothyroidism, chronic-kidney-disease]
+    source: ['niddk-prolactinoma § What else can cause prolactin levels to rise?']
+male-hypogonadism:
+  name: Male hypogonadism
+  zh: 男性性腺功能减退症
+  also: [testosterone deficiency]
+  find_by: [androgen deficiency in men, testosterone deficiency syndrome, 男性性腺机能减退症, 男性雄激素缺乏症]
+  shows:
+    low-libido: ['italian-male-hypogonadism-2022 § Definitions, Clinical presentation', 'medlineplus-shbg-blood-test § Why do I need an SHBG blood test?']
+    low-testosterone: ['endocrine-society-testosterone-2018 § Recommendation 1.1, first technical remark']
+  tests:
+    shbg: [italian-male-hypogonadism-2022 § Diagnosis, 'medlineplus-shbg-blood-test § What is it used for?']
+  diagnosed_by:
+  - text: Symptoms plus clearly low testosterone on two fasting early-morning samples.
+    zh: 有症状，并且两次空腹清晨抽血的睾酮都明显偏低。
+    needs: [low-testosterone]
+    source: ['endocrine-society-testosterone-2018 § Recommendation 1.1, first technical remark']
+  - text: Once low testosterone is confirmed, high LH and FSH point to the testes; low or normal ones point to the pituitary or the hypothalamus.
+    zh: 确认睾酮偏低之后，LH、FSH 升高提示问题在睾丸；偏低或正常提示问题在垂体或下丘脑。
+    needs: [lh-and-fsh]
+    source: ['endocrine-society-testosterone-2018 § Definitions, recommendation 1.3 and Figure 1']
+  not_proof:
+  - text: Obesity lowers the binding protein SHBG, so total testosterone can read low while free testosterone is normal.
+    zh: 肥胖会降低结合蛋白 SHBG，总睾酮偏低而游离睾酮可以正常。
+    about: [low-testosterone, low-shbg]
+    source: ['endocrine-society-testosterone-2018 § Recommendation 1.1 technical remarks and Evidence on SHBG, Table 2', 'medlineplus-shbg-blood-test § What do the results
+        mean?']
+  guidelines_differ: [low-testosterone]

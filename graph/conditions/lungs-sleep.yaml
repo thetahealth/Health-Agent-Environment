@@ -1,0 +1,338 @@
+# Lungs and sleep
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+pulmonary-embolism:
+  name: Pulmonary embolism
+  zh: 肺栓塞
+  find_by: [肺动脉栓塞]
+  shows:
+    breathlessness: ['nhlbi-pulmonary-embolism § What are the symptoms?', nice-ng158 § Signs or symptoms of PE]
+    chest-pain-on-breathing-in: ['nhlbi-pulmonary-embolism § What are the symptoms?']
+    cough: ['nhlbi-pulmonary-embolism § What are the symptoms?']
+    clot-on-ct-pulmonary-angiogram: ['nhlbi-pulmonary-embolism § How is pulmonary embolism diagnosed?', nice-ng158 § PE likely (Wells score more than 4 points)]
+    coughing-up-blood: [nhs-pulmonary-embolism § Symptoms of a pulmonary embolism]
+    fast-heart-rate: ['nhs-pulmonary-embolism § Immediate action required: Call 999 or go to A&E if:']
+    fainting: ['nhs-pulmonary-embolism § Immediate action required: Call 999 or go to A&E if:']
+  tests:
+    wells-score: [nice-ng158 § 1.1.17]
+    d-dimer: [nice-ng158 § 1.1.21]
+    vq-lung-scan: [nice-ng158 § 1.1.18]
+  also_check:
+    chest-x-ray: [nice-ng158 § 1.1.15]
+    leg-vein-ultrasound: [nice-ng158 § 1.1.20]
+  diagnosed_by:
+  - text: A clot seen on CT pulmonary angiography.
+    zh: 肺动脉 CT 血管成像看到血栓。
+    needs: [clot-on-ct-pulmonary-angiogram]
+    source: ['nhlbi-pulmonary-embolism § How is pulmonary embolism diagnosed?', nice-ng158 § PE likely (Wells score more than 4 points)]
+  not_proof:
+  - text: A high D-dimer is not proof of a clot; pregnancy, recent surgery, heart disease, rheumatoid arthritis, older age and not being able to move can raise it too.
+    zh: D-二聚体升高不等于有血栓；妊娠、近期手术、心脏病、类风湿关节炎、年龄大和长期不能活动也会使它升高。
+    about: [d-dimer]
+    source: ['medlineplus-d-dimer-test § What do the results mean?']
+  looks_like:
+    community-acquired-pneumonia:
+      clues:
+        clot-on-ct-pulmonary-angiogram: pulmonary-embolism
+      source: [pulmonary-embolism-misdiagnosis-2024 § 4. Discussion]
+  goes_with:
+    deep-vein-thrombosis: ['nhlbi-pulmonary-embolism § What is pulmonary embolism?', nice-ng158 § Signs or symptoms of PE]
+copd:
+  name: Chronic obstructive pulmonary disease
+  zh: 慢性阻塞性肺疾病
+  also: [COPD]
+  find_by: [慢阻肺, chronic obstructive lung disease, chronic obstructive airway disease, 慢性阻塞性肺病]
+  shows:
+    persistent-cough: [global-initiative-chronic-obstructive-2023 § New Definition of COPD, 'nhlbi-copd-diagnosis § How will your healthcare provider find out whether you have
+        COPD?']
+    phlegm: [global-initiative-chronic-obstructive-2023 § New Definition of COPD, 'nhlbi-copd-diagnosis § How will your healthcare provider find out whether you have COPD?']
+    breathlessness: [global-initiative-chronic-obstructive-2023 § New Definition of COPD, 'nhlbi-copd-diagnosis § How will your healthcare provider find out whether you have
+        COPD?']
+    wheeze: [global-initiative-chronic-obstructive-2023 § Clinical Presentation, 'nhlbi-copd-diagnosis § How will your healthcare provider find out whether you have COPD?']
+    airflow-obstruction-after-bronchodilator: ['global-initiative-chronic-obstructive-2023 § Diagnosis: Forced Spirometry']
+  also_check:
+    chest-x-ray: ['global-initiative-chronic-obstructive-2023 § Assessment, Imaging', nhlbi-copd-diagnosis § Chest X-ray]
+  diagnosed_by:
+  - text: FEV1/FVC below 0.7 after a bronchodilator, in someone with matching symptoms.
+    zh: 有相应症状，并且使用支气管舒张剂后 FEV1/FVC 低于 0.7。
+    needs: [airflow-obstruction-after-bronchodilator]
+    source: ['global-initiative-chronic-obstructive-2023 § Diagnosis: Forced Spirometry']
+  not_proof:
+  - text: The ratio alone does not separate COPD from asthma.
+    zh: 单凭这个比值分不开慢阻肺和哮喘。
+    about: [airflow-obstruction-after-bronchodilator]
+    source: ['global-initiative-chronic-obstructive-2023 § Diagnosis: Forced Spirometry']
+  - text: A cough in the first second spoils the FEV1 of that blow.
+    zh: 第一秒内咳嗽会使那次吹气的 FEV1 作废。
+    about: [spirometry]
+    source: [ats-ers-spirometry-2019 § Table 7 and Within-Maneuver Evaluation]
+  looks_like:
+    asthma:
+      text: Obstruction that disappears completely after a bronchodilator is not COPD; obstruction that stays can be either.
+      zh: 用支气管扩张剂后气流阻塞完全消失的，不是慢阻肺；仍有阻塞的，两种病都可能。
+      source: [nice-ng115 § Reversibility testing]
+    heart-failure:
+      clues:
+        airflow-obstruction-after-bronchodilator: copd
+        high-nt-probnp: heart-failure
+      source: ['global-initiative-chronic-obstructive-2023 § Exacerbations of COPD, Differential Diagnosis']
+asthma:
+  name: Asthma
+  zh: 支气管哮喘
+  find_by: [哮喘, bronchial asthma, 气喘病, 支气管气喘]
+  shows:
+    wheeze: [nhs-asthma § Symptoms of asthma]
+    cough: [nhs-asthma § Symptoms of asthma]
+    breathlessness: [nhs-asthma § Symptoms of asthma]
+    chest-tightness: [nhs-asthma § Symptoms of asthma]
+    reversible-airflow-obstruction: [nice-ng245 § 1.2.2]
+    variable-peak-flow: [nice-ng245 § 1.2.3]
+    high-eosinophils: [nice-ng245 § 1.2.1]
+    high-exhaled-nitric-oxide: [nice-ng245 § 1.2.1]
+    overreactive-airways: [nice-ng245 § 1.2.4]
+  tests:
+    exhaled-nitric-oxide: [nhlbi-asthma-diagnosis § Other diagnostic tests]
+    airway-challenge-test: [nice-ng245 § 1.2.4]
+  diagnosed_by:
+  - text: 'A history that fits asthma and at least one test that supports it: high eosinophils, high exhaled nitric oxide, airflow that improves after a bronchodilator, a peak
+      flow that varies a lot, or overreactive airways on a challenge test.'
+    zh: 病史符合哮喘，并且至少有一项检查支持：嗜酸性粒细胞升高、呼出气一氧化氮升高、用支气管扩张剂后气流明显改善、呼气峰流量波动大，或激发试验显示气道高反应性。
+    needs: [high-eosinophils, high-exhaled-nitric-oxide, reversible-airflow-obstruction, variable-peak-flow, overreactive-airways]
+    source: [nice-ng245 § 1.1.2, nice-ng245 § 1.2.1, nice-ng245 § 1.2.2, nice-ng245 § 1.2.3, nice-ng245 § 1.2.4]
+  not_proof:
+  - text: A normal chest examination does not rule out asthma.
+    zh: 胸部检查正常不能排除哮喘。
+    source: [nice-ng245 § 1.1.4]
+  - text: Spirometry and exhaled nitric oxide are more likely to be normal once an inhaled steroid has been started.
+    zh: 开始吸入激素后，肺功能和呼出气一氧化氮更容易显示正常。
+    about: [spirometry, exhaled-nitric-oxide]
+    source: [nice-ng245 § 1.1.7]
+  - text: High eosinophils are not specific to asthma; they also occur in other allergic diseases.
+    zh: 嗜酸性粒细胞升高并非哮喘独有，其他过敏性疾病也会出现。
+    about: [high-eosinophils]
+    source: [nice-ng245 § Eosinophil count]
+  guidelines_differ: [asthma-feno-adult]
+prism:
+  name: Preserved ratio impaired spirometry
+  zh: 保留比值的肺功能受损
+  also: [PRISm]
+  find_by: [保留比值受损肺功能]
+  shows:
+    low-fev1-with-normal-ratio: ['gold-copd-2027 § Chapter 1, p. 15, Pre-COPD and PRISm']
+  diagnosed_by:
+  - text: After a bronchodilator, FEV1 is below 80% of predicted while FEV1/FVC is 0.70 or more.
+    zh: 使用支气管舒张剂后，FEV1 低于预计值的 80%，而 FEV1/FVC ≥0.70。
+    needs: [low-fev1-with-normal-ratio]
+    source: ['gold-copd-2027 § Chapter 1, p. 15, Pre-COPD and PRISm']
+restrictive-lung-pattern:
+  name: Restrictive ventilatory impairment
+  zh: 限制性通气功能障碍
+  find_by: [restrictive ventilatory defect, restrictive lung function impairment]
+  shows:
+    low-fvc-with-normal-ratio: ['ers-ats-lung-function-2022 § Spirometry, Restrictive ventilatory impairments']
+    low-total-lung-capacity: ['ers-ats-lung-function-2022 § Lung volumes, Restrictive ventilatory impairment and Figure 10']
+  tests:
+    spirometry: ['ers-ats-lung-function-2022 § Spirometry, Restrictive ventilatory impairments']
+  diagnosed_by:
+  - text: Total lung capacity below the lower limit of normal; spirometry can only suggest it.
+    zh: 肺总量低于正常下限；肺量计检查只能提示，不能确诊。
+    needs: [low-total-lung-capacity]
+    source: ['ers-ats-lung-function-2022 § Lung volumes, Restrictive ventilatory impairment and Figure 10']
+  not_proof:
+  - text: Trapped air lowers FVC as well, although total lung capacity is not reduced.
+    zh: 气体潴留也会让 FVC 下降，但肺总量并不降低。
+    about: [low-fvc-with-normal-ratio]
+    source: ['ers-ats-lung-function-2022 § Spirometry, Non-specific pattern; Lung volumes, Figure 10']
+alpha-1-antitrypsin-deficiency:
+  name: Alpha-1 antitrypsin deficiency
+  zh: α1-抗胰蛋白酶缺乏症
+  find_by: [AATD, AAT deficiency, A1AT deficiency]
+  shows:
+    low-alpha-1-antitrypsin: ['ers-alpha-1-antitrypsin-2017 § Introduction, variants associated with severe plasma deficiency', medlineplus-genetics-alpha-1-antitrypsin § Causes]
+    breathlessness: [medlineplus-alpha-1-antitrypsin-deficiency § Symptoms]
+    wheeze: [medlineplus-alpha-1-antitrypsin-deficiency § Symptoms]
+    cough: [medlineplus-alpha-1-antitrypsin-deficiency § Symptoms]
+  also_check:
+    spirometry: [medlineplus-alpha-1-antitrypsin-deficiency § Exams and Tests]
+    chest-x-ray: [medlineplus-alpha-1-antitrypsin-deficiency § Exams and Tests]
+    chest-ct: [medlineplus-alpha-1-antitrypsin-deficiency § Exams and Tests]
+  diagnosed_by:
+  - text: A serum level below 11 µmol/L with the ZZ genotype shows the severe form.
+    zh: 血清浓度低于 11 µmol/L 并且基因型为 ZZ，属于重度缺乏。
+    needs: [low-alpha-1-antitrypsin, serpina1-genotype]
+    source: ['ers-alpha-1-antitrypsin-2017 § Introduction, variants associated with severe plasma deficiency']
+  not_proof:
+  - text: Inflammation raises the level and can hide a deficiency; it is measured when the person is stable, together with CRP.
+    zh: 炎症会让浓度升高，从而掩盖缺乏；要在病情稳定时测，并同时查 CRP。
+    about: [low-alpha-1-antitrypsin, high-crp]
+    source: ['copd-foundation-alpha-1-antitrypsin-2016 § Question 1, Recommendation 1g rationale']
+  - text: The MZ genotype, with one Z copy and one normal copy, is a carrier state, not the severe deficiency.
+    zh: MZ 基因型（一个 Z、一个正常拷贝）是携带状态，不是重度缺乏。
+    about: [serpina1-genotype]
+    source: [medlineplus-genetics-alpha-1-antitrypsin § Inheritance]
+community-acquired-pneumonia:
+  name: Community-acquired pneumonia
+  zh: 社区获得性肺炎
+  find_by: [pneumonia, 肺炎, CAP, 社区肺炎, 社区性肺炎]
+  shows:
+    cough: [nhs-pneumonia § Urgent advice, nice-ng250]
+    fever: [nhs-pneumonia § Urgent advice, nice-ng250]
+    phlegm: [nhs-pneumonia § Urgent advice, nice-ng250]
+    breathlessness: [nhs-pneumonia § Urgent advice, nice-ng250 § Severe community-acquired pneumonia in children and young people]
+    chest-pain-on-breathing-in: [nhs-pneumonia § Urgent advice]
+    new-shadow-on-chest-x-ray: ['ers-escmid-lower-respiratory-2011 § Definitions, Definite community-acquired pneumonia']
+    high-crp: ['ers-escmid-rapid-tests-2026 § Biomarkers, Summary statements']
+    high-white-cell-count: ['pneumonia-biomarkers-2020 § Abstract, results']
+  tests:
+    crp: ['ers-escmid-rapid-tests-2026 § Biomarkers, Summary statements']
+  also_check:
+    blood-count: [nhs-pneumonia § Treatment for pneumonia]
+  diagnosed_by:
+  - text: Matching symptoms with a new shadow on the chest X-ray that fits an infection. Outside hospital it is often diagnosed without an X-ray.
+    zh: 症状相符，且胸片有符合感染的新发阴影；在院外常常不拍片也能诊断。
+    needs: [cough, new-shadow-on-chest-x-ray]
+    source: [nice-ng250 § Community-acquired pneumonia, nhlbi-pneumonia-diagnosis § Diagnostic tests and procedures]
+  not_proof:
+  - text: A CRP just above the laboratory limit is not enough to show pneumonia.
+    zh: CRP 只比实验室上限高一点，不足以说明是肺炎。
+    about: [high-crp]
+    source: ['pneumonia-biomarkers-2020 § Abstract, results']
+  looks_like:
+    acute-bronchitis:
+      clues:
+        new-shadow-on-chest-x-ray: community-acquired-pneumonia
+      source: [ats-idsa-pneumonia-2019 § Question 5]
+sarcoidosis:
+  name: Sarcoidosis
+  zh: 结节病
+  find_by: [类肉瘤病, 肉样瘤病]
+  shows:
+    persistent-cough: [sarcoidosis-overview-2021 § Abstract, nhs-sarcoidosis § Lung symptoms]
+    breathlessness: [sarcoidosis-overview-2021 § 2.2. Lungs, nhs-sarcoidosis § Lung symptoms]
+    tender-red-lumps-on-shins: [sarcoidosis-overview-2021 § Abstract, nhs-sarcoidosis § Skin symptoms]
+    red-painful-eye: [nhs-sarcoidosis § Other symptoms]
+    high-calcium: ['ats-sarcoidosis-2020 § Question 6, Summary of evidence']
+    high-urine-calcium: [sarcoidosis-calcium-2019 § Epidemiology]
+    high-calcitriol: ['ats-sarcoidosis-2020 § Question 6, Summary of evidence']
+    high-ace: [pulmonary-sarcoidosis-differential-2021 § 6.6. Serological Biomarkers]
+    lymph-nodes-or-nodules-on-chest-ct: [sarcoidosis-overview-2021 § Abstract]
+    granulomas-on-biopsy: ['sarcoidosis-overview-2021 § Section on diagnosis, opening paragraph']
+  also_check:
+    calcium: [ats-sarcoidosis-2020 § Recommendations]
+    tb-blood-test: ['sarcoidosis-overview-2021 § 5. Differential Diagnosis, 5.1. Infectious Granulomatosis']
+  diagnosed_by:
+  - text: Non-necrotising granulomas in tissue, a clinical picture that fits, and no other cause such as tuberculosis. In a few very typical forms, such as Löfgren syndrome,
+      a biopsy may not be needed.
+    zh: 组织中有非坏死性肉芽肿，临床表现相符，并且排除了结核等其他原因。少数非常典型的类型（如 Löfgren 综合征）可以不做活检。
+    needs: [granulomas-on-biopsy, lymph-nodes-or-nodules-on-chest-ct, tb-blood-test]
+    source: [sarcoidosis-overview-2021 § Abstract]
+  not_proof:
+  - text: A raised angiotensin-converting enzyme supports the diagnosis but does not make it.
+    zh: 血管紧张素转换酶升高只能佐证，不能确诊。
+    about: [high-ace]
+    source: [sarcoidosis-cohort-2023 § Discussion]
+  looks_like:
+    tuberculosis:
+      tests: [mycobacterial-culture]
+      text: Both form granulomas, so tuberculosis is looked for with stains and culture.
+      zh: 两者都形成肉芽肿，所以还要用染色和培养查找结核菌。
+      source: ['sarcoidosis-overview-2021 § 5. Differential Diagnosis, 5.1. Infectious Granulomatosis']
+    lymphoma:
+      text: Granulomas can form in people with lymphoma too, so they do not settle it by themselves.
+      zh: 淋巴瘤患者也可以出现肉芽肿，单凭肉芽肿不能区分。
+      source: [sarcoidosis-overview-2021 § 5. Differential Diagnosis]
+    primary-hyperparathyroidism:
+      clues:
+        high-pth: primary-hyperparathyroidism
+      text: Both can raise calcium; when sarcoidosis does it, PTH is low or low-normal.
+      zh: 两者都可以使血钙升高；结节病引起时 PTH 降低或处于正常低值。
+      source: [sarcoidosis-overview-2021 § 2.4. Musculoskeletal Manifestations]
+tuberculosis:
+  name: Tuberculosis
+  zh: 结核病
+  find_by: [肺结核, 结核, TB]
+  shows:
+    persistent-cough: ['medlineplus-tuberculosis-screening § Why do I need a TB screening test?']
+    weight-loss: ['medlineplus-tuberculosis-screening § Why do I need a TB screening test?']
+    fever: ['medlineplus-tuberculosis-screening § Why do I need a TB screening test?']
+    positive-tb-test: ['medlineplus-tuberculosis-screening § What do the results mean?']
+    night-sweats: [nhs-tuberculosis § Symptoms of tuberculosis (TB)]
+    fatigue: [nhs-tuberculosis § Symptoms of tuberculosis (TB)]
+    poor-appetite: [nhs-tuberculosis § Symptoms of tuberculosis (TB)]
+    phlegm: [nhs-tuberculosis § Symptoms of tuberculosis (TB)]
+    coughing-up-blood: [nhs-tuberculosis § Symptoms of tuberculosis (TB)]
+  tests:
+    tb-skin-test: [nice-ng33 § Recommendation 1.2.3.1 (Diagnosing latent TB in all age groups, 'medlineplus-tuberculosis-screening § What is a tuberculosis (TB) screening test?']
+    tb-blood-test: ['medlineplus-tuberculosis-screening § What is a tuberculosis (TB) screening test?']
+    chest-x-ray: [nhs-tuberculosis § Tests to check for tuberculosis (TB)]
+  diagnosed_by:
+  - text: 'Active tuberculosis is confirmed by finding the bacterium in sputum or in a sample of the affected part of the body: by growing it, or faster with a molecular test.'
+    zh: 在痰液或病变部位的标本中查到结核分枝杆菌，可以确诊活动性结核：可以做培养，也可以用更快的核酸检测。
+    needs: [mycobacterial-culture, tb-molecular-test]
+    source: ['medlineplus-acid-fast-bacillus-afb-tests § What are acid-fast bacillus (AFB) tests?']
+  not_proof:
+  - text: A positive skin or blood test points to infection with the bacterium, not to active disease, and the skin test can be falsely positive after a BCG vaccination; more
+      tests have to find out whether the disease is active.
+    zh: 皮试或血液检测阳性提示感染了结核菌，不说明是活动性结核；接种过卡介苗的人皮试可以出现假阳性；是否活动还要做进一步检查。
+    about: [positive-tb-test]
+    source: ['medlineplus-tuberculosis-screening § What do the results mean?']
+  - text: Feeling well does not rule out the infection; latent tuberculosis causes no symptoms.
+    zh: 没有不适不能排除感染；潜伏性结核没有症状。
+    source: [nhs-tuberculosis § Symptoms of tuberculosis (TB)]
+  guidelines_differ: [mantoux-recent-migrants]
+obstructive-sleep-apnoea:
+  name: Obstructive sleep apnoea
+  zh: 阻塞性睡眠呼吸暂停
+  also: [OSA]
+  find_by: [睡眠呼吸暂停, 睡眠呼吸暂停综合征, OSAHS, obstructive sleep apnoea syndrome, 阻塞性睡眠呼吸暂停综合征, 阻塞性睡眠呼吸暂停低通气综合征]
+  shows:
+    sleepiness: ['nhs-sleep-apnoea § Important: Driving and sleep apnoea']
+    morning-headache: [nhs-sleep-apnoea § Symptoms of sleep apnoea]
+    snoring: [nhs-sleep-apnoea § Symptoms of sleep apnoea]
+    nocturia: [nhlbi-sleep-apnea-symptoms § Sleep Apnea Symptoms]
+    resistant-hypertension: ['resistant-hypertension-causes-2011 § Abstract, results']
+    many-breathing-pauses-in-sleep: ['aasm-sleep-apnoea-testing-2017 § Abstract, good practice statements', nhs-sleep-apnoea § Symptoms of sleep apnoea]
+  diagnosed_by:
+  - text: 'On a sleep study, breathing that stops or becomes shallow because the airway is blocked: at least five times an hour with symptoms, or at least fifteen times an
+      hour with or without them.'
+    zh: 睡眠监测发现因气道阻塞而呼吸暂停或变浅：每小时至少 5 次并有症状，或每小时至少 15 次，不论有无症状。
+    needs: [many-breathing-pauses-in-sleep]
+    source: ['aasm-sleep-apnoea-testing-2017 § Abstract, good practice statements']
+  not_proof:
+  - text: In heart failure, pauses that come from the brain's control of breathing are central sleep apnoea, not obstructive.
+    zh: 心衰时，由大脑呼吸控制异常引起的暂停属于中枢性睡眠呼吸暂停，不是阻塞性的。
+    about: [many-breathing-pauses-in-sleep]
+    source: [nhlbi-sleep-apnea-causes § Causes]
+  - text: A home test that is negative, unclear or technically poor does not rule it out; a full sleep study is next.
+    zh: 家用检测阴性、结果不清或质量不好都不能排除，下一步做完整的睡眠监测。
+    about: [sleep-study]
+    source: [aasm-sleep-apnoea-testing-2017 § BENEFITS VERSUS HARMS]
+  looks_like:
+    central-sleep-apnoea:
+      tests: [sleep-study]
+      source: [aasm-sleep-apnoea-testing-2017 § PATIENTS WITH COMORBID HEART FAILURE, 'nhlbi-sleep-apnea-causes § What causes sleep apnea?']
+obesity-hypoventilation-syndrome:
+  name: Obesity hypoventilation syndrome
+  zh: 肥胖低通气综合征
+  find_by: [OHS, Pickwickian syndrome, pickwick syndrome, 肥胖通气不足综合征, Pickwick综合征]
+  shows:
+    high-carbon-dioxide-when-awake: ['ats-obesity-hypoventilation-2019 § Introduction, definition and role of polysomnography']
+  tests:
+    serum-bicarbonate: ['ats-obesity-hypoventilation-2019 § Table 1, Recommendation 1B']
+    sleep-study: ['ats-obesity-hypoventilation-2019 § Introduction, definition and role of polysomnography', 'nhlbi-obesity-hypoventilation-syndrome § How is it diagnosed?']
+  diagnosed_by:
+  - text: Obesity with an arterial carbon dioxide of 45 mmHg or more while awake that nothing else explains, and disturbed breathing during sleep.
+    zh: 肥胖，清醒时动脉血二氧化碳分压 ≥45 mmHg 而没有其他原因可以解释，并且有睡眠呼吸障碍。
+    needs: [high-carbon-dioxide-when-awake]
+    source: [ats-obesity-hypoventilation-2019 § Introduction]
+  not_proof:
+  - text: Loop diuretics can raise bicarbonate on their own; an arterial blood gas taken while awake shows whether carbon dioxide is high.
+    zh: 袢利尿剂本身可以使碳酸氢盐升高；清醒时的动脉血气才能看出二氧化碳是否升高。
+    about: [serum-bicarbonate, high-carbon-dioxide-when-awake]
+    source: ['ats-obesity-hypoventilation-2019 § Question 1, Background']
+  looks_like:
+    obstructive-sleep-apnoea:
+      clues:
+        high-carbon-dioxide-when-awake: obesity-hypoventilation-syndrome
+      text: Most people with obesity hypoventilation syndrome have sleep apnoea as well.
+      zh: 多数肥胖低通气综合征患者同时有睡眠呼吸暂停。
+      source: [ats-obesity-hypoventilation-2019 § Introduction, 'nhlbi-obesity-hypoventilation-syndrome § How is it diagnosed?']

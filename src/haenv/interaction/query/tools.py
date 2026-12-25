@@ -339,7 +339,9 @@ def call_tool(specs: dict[str, ToolSpec], name: str, args) -> tuple[dict, str | 
     the model sees (and the trace counts), never an exception."""
     s = specs.get(str(name))
     if s is None:
-        return {"error": _rt('runtime.interaction.query.tools.call_tool.1', s0=name), "tools": sorted(specs)}, "unknown_tool"
+        # The name is the model's own word, in any language: like the exception below, it goes into the text as it is.
+        unknown = LookupError(name)
+        return {"error": _rt('runtime.interaction.query.tools.call_tool.1', s0=unknown), "tools": sorted(specs)}, "unknown_tool"
     if isinstance(args, str):
         try:
             args = json.loads(args or "{}")

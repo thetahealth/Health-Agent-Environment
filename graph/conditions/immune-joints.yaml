@@ -1,0 +1,319 @@
+# Immune system, joints and skin
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+rheumatoid-arthritis:
+  name: Rheumatoid arthritis
+  zh: 类风湿关节炎
+  find_by: [arthritis, 关节炎, 类风湿, 类风湿性关节炎]
+  shows:
+    joint-pain: [nhs-rheumatoid-arthritis-symptoms § Symptoms - Rheumatoid arthritis, nice-ng100 § 1.10 Timing and referral for surgery]
+    hot-swollen-joint: ['nhs-rheumatoid-arthritis-symptoms § Swelling, warmth and redness']
+    morning-joint-stiffness: [nhs-rheumatoid-arthritis-symptoms § Stiffness, rheumatoid-arthritis-incidence-2013 § Discussion]
+    fatigue: [nhs-rheumatoid-arthritis-symptoms § Additional symptoms, nice-ng100 § 1.7 The multidisciplinary team]
+    weight-loss: [nhs-rheumatoid-arthritis-symptoms § Additional symptoms]
+    anti-ccp-antibodies: ['medlineplus-ccp-antibody-test § What is a CCP antibody test?', nice-ng100 § 1.2 Treat-to-target strategy]
+    high-crp: ['rheumatoid-arthritis-incidence-2013 § Patients and methods, Application of classification criteria']
+    high-esr: ['rheumatoid-arthritis-incidence-2013 § Patients and methods, Application of classification criteria']
+  tests:
+    esr: ['medlineplus-ccp-antibody-test § Is there anything else I need to know about a CCP antibody test?']
+  diagnosed_by:
+  - text: The 2010 ACR/EULAR classification starts from at least one joint with definite swelling (synovitis) that nothing else explains better, then scores which and how many
+      joints are affected, anti-CCP or rheumatoid factor, CRP or ESR, and six weeks or more of symptoms. The diagnosis itself stays a clinical judgement.
+    zh: 2010 年 ACR/EULAR 分类标准：先要有至少一个明确肿胀的关节（滑膜炎）且没有更合理的解释，再按受累关节的部位和数量、抗 CCP 或类风湿因子、CRP 或血沉、症状是否满六周计分；诊断本身仍由临床判断。
+    needs: [hot-swollen-joint, anti-ccp-antibodies, high-crp]
+    source: [rheumatoid-criteria-review-2013 § Abstract]
+systemic-sclerosis:
+  name: Systemic sclerosis
+  zh: 系统性硬化症
+  also: [systemic scleroderma]
+  includes: [limited cutaneous systemic sclerosis]
+  find_by: [scleroderma, 硬皮病, SSc, progressive systemic sclerosis, 系统性硬皮病, 全身性硬化症, 进行性系统性硬化症]
+  shows:
+    white-fingers-in-the-cold: [nhs-scleroderma § Systemic sclerosis]
+    tight-finger-skin: [nhs-scleroderma § Systemic sclerosis]
+    heartburn: [systemic-sclerosis-oesophagus-2021 § Clinical Manifestations, nhs-scleroderma § Systemic sclerosis]
+    antinuclear-antibodies: ['acr-eular-systemic-sclerosis-2013 § Table 2, scleroderma specific antibodies']
+    abnormal-nailfold-capillaries: [raynaud-capillaroscopy-2024 § Methods]
+    weak-oesophagus: [systemic-sclerosis-oesophagus-2021 § Clinical Examination and Diagnosis]
+  tests:
+    antinuclear-antibody-test: ['acr-eular-systemic-sclerosis-2013 § Table 2, scleroderma specific antibodies', 'medlineplus-antinuclear-antibody-test § What is it used for?']
+  also_check:
+    oesophageal-manometry: [systemic-sclerosis-oesophagus-2021 § Abstract]
+    chest-ct: [bsr-systemic-sclerosis-2024 § Interstitial lung disease (lung fibrosis)]
+  diagnosed_by:
+  - text: A score of 9 or more on the 2013 ACR/EULAR classification criteria (among them Raynaud 3, thickened skin between the knuckles and the middle finger joints 4 or puffy
+      fingers 2, abnormal nailfold capillaries 2, one of three scleroderma antibodies 3). The diagnosis itself stays a clinical judgement.
+    zh: 2013 年 ACR/EULAR 分类标准得分 ≥9（例如雷诺现象 3 分，掌指关节与近端指间关节之间皮肤硬化 4 分或手指肿胀 2 分，甲襞毛细血管异常 2 分，三种硬皮病相关抗体之一阳性 3 分）；诊断本身仍由临床判断。
+    needs: [white-fingers-in-the-cold, tight-finger-skin, abnormal-nailfold-capillaries]
+    source: ['bsr-systemic-sclerosis-2024 § What is the best approach to early diagnosis and classification?']
+  not_proof:
+  - text: Long-standing diabetes can also thicken and stiffen the skin of the hands.
+    zh: 长期糖尿病也会让手部皮肤增厚变硬。
+    about: [tight-finger-skin]
+    source: [acr-eular-systemic-sclerosis-2013 § Table 1]
+  looks_like:
+    primary-raynaud:
+      clues:
+        abnormal-nailfold-capillaries: systemic-sclerosis
+      source: [raynaud-capillaroscopy-2024 § Background]
+axial-spondyloarthritis:
+  name: Axial spondyloarthritis
+  zh: 中轴型脊柱关节炎
+  includes: [ankylosing spondylitis]
+  find_by: [强直性脊柱炎, 强直, axSpA, axial SpA, axial spondyloarthropathy, 中轴脊柱关节炎, 中轴性脊柱关节炎, 轴性脊柱关节炎]
+  shows:
+    back-pain-at-night: [nice-ng65 § Referral for suspected axial spondyloarthritis]
+    back-pain-better-with-movement: [nice-ng65 § Recommendation 1.1.5]
+    buttock-pain: [nice-ng65 § Referral for suspected axial spondyloarthritis]
+    heel-pain: [nhs-ankylosing-spondylitis § Symptoms of ankylosing spondylitis]
+    red-painful-eye: [nice-ng65 § Referral for suspected acute anterior uveitis]
+    hla-b27: [nice-ng65 § Recommendation 1.2.8, nhs-ankylosing-spondylitis § Causes of ankylosing spondylitis]
+    high-esr: ['nonradiographic-spondyloarthritis-2016 § Results, text to Table 4']
+    inflamed-sacroiliac-joints-on-mri: [dish-mri-2025 § Background]
+  tests:
+    pelvic-x-ray: [nice-ng65 § Initial investigation using X‑ray]
+  diagnosed_by:
+  - text: 'The ASAS classification: back pain for three months or more that began before the age of 45, and one of two pictures: sacroiliac joints inflamed on MRI or clearly
+      changed on X-ray, plus at least one typical feature; or HLA-B27 plus at least two. The diagnosis itself stays a clinical judgement.'
+    zh: ASAS 分类标准：45 岁前起病、持续三个月以上的腰背痛，并符合以下之一：MRI 见骶髂关节炎或 X 线见明确改变，另有至少一项典型特征；或 HLA-B27 阳性，另有至少两项典型特征。诊断本身仍由临床判断。
+    needs: [inflamed-sacroiliac-joints-on-mri, hla-b27]
+    source: [asas-axial-spondyloarthritis-2009 § Abstract]
+  not_proof:
+  - text: HLA-B27 is found in about 8% of Europeans, most of them healthy; it does not make the diagnosis by itself.
+    zh: 约 8% 的欧洲人带有 HLA-B27，多数人健康；单凭它不能诊断。
+    about: [hla-b27]
+    source: [nice-ng65 § 1.1 Recognition and referral in non-specialist care settings]
+  - text: A normal CRP or a normal pelvic X-ray does not rule it out.
+    zh: CRP 正常或骨盆 X 线正常都不能排除。
+    about: [crp, pelvic-x-ray]
+    source: [nice-ng65 § Diagnostic criteria for suspected spondyloarthritis]
+  looks_like:
+    mechanical-back-pain:
+      clues:
+        back-pain-better-with-movement: axial-spondyloarthritis
+        inflamed-sacroiliac-joints-on-mri: axial-spondyloarthritis
+      source: [nice-ng65 § Recommendations]
+    diffuse-idiopathic-skeletal-hyperostosis:
+      text: The usual criteria for diffuse idiopathic skeletal hyperostosis ask for sacroiliac joints without erosions or fusion inside the joint.
+      zh: 弥漫性特发性骨肥厚常用的诊断标准要求骶髂关节没有骨侵蚀，关节内也没有融合。
+      source: [comparison-radiological-characteristics-between-2023 § Introduction]
+lupus:
+  name: Systemic lupus erythematosus
+  zh: 系统性红斑狼疮
+  also: [SLE]
+  find_by: [红斑狼疮, 狼疮, systemic lupus, 全身性红斑狼疮]
+  shows:
+    joint-pain: ['eular-acr-lupus-2019 § RESULTS, Phase 1. Criteria generation., Phase 1d. Patient survey', nhs-lupus § Symptoms of lupus]
+    fatigue: ['eular-acr-lupus-2019 § RESULTS, Phase 1. Criteria generation., Phase 1d. Patient survey', nhs-lupus § Symptoms of lupus]
+    butterfly-rash: [eular-acr-lupus-2019 § Table 1]
+    fever: ['eular-acr-lupus-2019 § RESULTS, Phase 1. Criteria generation., Phase 1d. Patient survey', nhs-lupus § Symptoms of lupus]
+    hair-loss: [eular-acr-lupus-2019 § Table 1, nhs-lupus § Symptoms of lupus]
+    mouth-ulcers: [eular-acr-lupus-2019 § Table 1, nhs-lupus § Symptoms of lupus]
+    antinuclear-antibodies: [eular-acr-lupus-2019 § Table 1, 'medlineplus-antinuclear-antibody-test § What do the results mean?']
+    anti-dsdna-antibodies: [eular-acr-lupus-2019 § Table 1]
+    low-complement: [eular-acr-lupus-2019 § Table 1, 'medlineplus-complement-blood-test § What do the results mean?']
+  diagnosed_by:
+  - text: The 2019 EULAR/ACR classification asks for antinuclear antibodies at 1:80 or above, or an equivalent positive test, and at least 10 points with at least one clinical
+      feature; anti-dsDNA and a low C3 or C4 add points. The diagnosis itself stays a clinical judgement.
+    zh: 2019 年 EULAR/ACR 分类标准：抗核抗体滴度 ≥1:80（或同等的阳性结果），计分至少 10 分，并且至少有一项临床表现；抗 dsDNA 抗体阳性、C3 或 C4 降低可以加分。诊断本身仍由临床判断。
+    needs: [antinuclear-antibodies, anti-dsdna-antibodies, low-complement]
+    source: [sle-classification-criteria-science-based-2022 § The 2019 EULAR/ACR SLE classification criteria]
+  looks_like:
+    undifferentiated-connective-tissue-disease:
+      clues:
+        anti-dsdna-antibodies: lupus
+      source: [undifferentiated-connective-tissue-2025 § Abstract]
+gout:
+  name: Gout
+  zh: 痛风
+  find_by: [arthritis]
+  shows:
+    hot-swollen-joint: ['medlineplus-uric-acid-test § Why do I need a uric acid test?']
+    urate-crystals-in-joint-fluid: ['three-e-gout-2014 § Results, Recommendation 1: diagnosis']
+    high-uric-acid: ['three-e-gout-2014 § Results, Recommendation 1: diagnosis', 'medlineplus-uric-acid-test § What do the results mean?']
+    joint-pain: [nhs-gout § Symptoms of gout]
+  tests:
+    uric-acid: ['three-e-gout-2014 § Results, Recommendation 1: diagnosis', 'medlineplus-uric-acid-test § What is it used for?']
+    joint-ultrasound: [nice-ng219 § 1.1.9]
+  diagnosed_by:
+  - text: Monosodium urate crystals in fluid from the joint.
+    zh: 关节液中查到单钠尿酸盐结晶。
+    needs: [urate-crystals-in-joint-fluid]
+    source: ['three-e-gout-2014 § Results, Recommendation 1: diagnosis']
+  not_proof:
+  - text: A high uric acid alone is not gout.
+    zh: 单纯尿酸高不等于痛风。
+    about: [high-uric-acid]
+    source: ['three-e-gout-2014 § Results, Recommendation 1: diagnosis', 'medlineplus-uric-acid-test § What do the results mean?']
+  - text: Uric acid can read normal during an attack. If gout is still suspected, it is measured again at least two weeks after the attack has settled.
+    zh: 发作期间血尿酸可能不高。仍怀疑痛风时，应在发作平息至少两周后复查。
+    about: [uric-acid]
+    source: [nice-ng219 § 1.1.7]
+  looks_like:
+    pseudogout:
+      clues:
+        urate-crystals-in-joint-fluid: gout
+        calcium-pyrophosphate-crystals: pseudogout
+      source: ['three-e-gout-2014 § Results, Recommendation 1: diagnosis']
+pseudogout:
+  name: Calcium pyrophosphate arthritis
+  zh: 焦磷酸钙晶体性关节炎
+  includes: [pseudogout]
+  find_by: [CPPD disease, 假性痛风]
+  shows:
+    hot-swollen-joint: [nice-ng219 § Symptoms and signs]
+    calcium-pyrophosphate-crystals: ['eular-cppd-2011 § Abstract and Table 1, proposition 6']
+  diagnosed_by:
+  - text: Calcium pyrophosphate crystals in the fluid of the inflamed joint.
+    zh: 发炎关节的关节液中查到焦磷酸钙结晶。
+    needs: [calcium-pyrophosphate-crystals, hot-swollen-joint]
+    source: ['cppd-review-2023 § Diagnosis, Imaging Techniques, Ultrasound']
+  not_proof:
+  - text: Crystals found without joint symptoms are deposits, not arthritis.
+    zh: 没有关节症状时查到结晶，只是沉积，不是关节炎。
+    about: [calcium-pyrophosphate-crystals]
+    source: ['eular-cppd-2011 § Terminology, clinical presentations associated with CPPD']
+  - text: Crystals do not rule out an infected joint; the two can occur together.
+    zh: 查到结晶不能排除关节感染，两者可以同时存在。
+    about: [calcium-pyrophosphate-crystals]
+    source: ['cppd-review-2023 § Clinical Phenotypes of CPPD, Acute CPPD Arthritis/Pseudogout']
+hereditary-angioedema:
+  name: Hereditary angioedema
+  zh: 遗传性血管性水肿
+  also: [HAE]
+  find_by: [C1 inhibitor deficiency, hereditary angioneurotic edema, 遗传性血管神经性水肿]
+  shows:
+    angioedema:
+      text: without hives
+      zh: 不伴荨麻疹
+      source: [wao-hereditary-angioedema-2025 § Abstract]
+    low-c4: [wao-hereditary-angioedema-2025 § Table 1]
+    low-c1-inhibitor-activity: ['wao-hereditary-angioedema-2025 § Diagnosis, HAE-C1-INH types 1 and 2; Statement 1']
+  diagnosed_by:
+  - text: 'For types 1 and 2, in someone with a fitting history: low C1 inhibitor activity on two tests, usually with a low C4. The amount of C1 inhibitor is low in type 1
+      and normal or raised in type 2.'
+    zh: 1 型和 2 型：病史相符，两次检测 C1 抑制物活性都降低，通常 C4 也低；C1 抑制物的含量在 1 型降低，在 2 型正常或升高。
+    needs: [low-c1-inhibitor-activity, low-c4]
+    source: [wao-hereditary-angioedema-2025 § Table 1]
+  not_proof:
+  - text: The C1 inhibitor activity test depends on careful handling of the sample; a result that does not fit is repeated.
+    zh: C1 抑制物活性检测很依赖标本处理；结果与病情不符时要重做。
+    about: [low-c1-inhibitor-activity]
+    source: ['wao-hereditary-angioedema-2025 § Diagnosis, Statement 2']
+selective-iga-deficiency:
+  name: Selective IgA deficiency
+  zh: 选择性 IgA 缺乏症
+  find_by: [selective immunoglobulin A deficiency, SIgAD, 选择性IgA缺陷症, 选择性免疫球蛋白A缺乏症]
+  shows:
+    very-low-iga: [iga-deficiency-coeliac-2026 § Introduction]
+  tests:
+    immunoglobulins: [iga-deficiency-coeliac-2026 § Introduction]
+  diagnosed_by:
+  - text: 'In someone with frequent infections, autoimmune features or an affected relative: after the age of four, IgA below 0.07 g/L with normal IgG and IgM on at least two
+      tests, normal vaccine responses, no T-cell defect and no other cause.'
+    zh: 反复感染、有自身免疫表现或亲属中有同样疾病的人，4 岁以后至少两次检测 IgA 低于 0.07 g/L，IgG、IgM 正常，疫苗应答正常，没有 T 细胞缺陷，也没有其他原因。
+    needs: [very-low-iga]
+    source: ['esid-definitions-2019 § P. 45, Selective IgA deficiency']
+  not_proof:
+  - text: When IgG is low as well, think of protein loss through the gut or another cause.
+    zh: 如果 IgG 也低，要考虑肠道丢失蛋白等其他原因。
+    about: [immunoglobulins]
+    source: ['lymphangiectasia-protocol-2025 § Clinical and biological features, Immunological assessment', 'medlineplus-immunoglobulins-blood-test § What do the results mean?']
+  goes_with:
+    coeliac-disease: [iga-deficiency-coeliac-2026 § Abstract]
+chronic-urticaria:
+  name: Chronic urticaria
+  zh: 慢性荨麻疹
+  also: [chronic hives]
+  includes: [cold urticaria]
+  shows:
+    hives: ['urticaria-guideline-2026 § Definition, Definition']
+    angioedema: [urticaria-guideline-2026 § Definition]
+  also_check:
+    cold-provocation-test: [urticaria-guideline-2026 § Section 4.3 and Table 8]
+  diagnosed_by:
+  - text: Hives, deep swelling or both, daily or on and off, for more than six weeks; without a definite trigger it is called spontaneous.
+    zh: 风团、血管性水肿或两者每天出现或时有时无，超过六周；没有明确诱因的称为自发性。
+    needs: [hives]
+    source: ['urticaria-guideline-2026 § Definition, Definition']
+  not_proof:
+  - text: When cold urticaria is suspected, an antihistamine taken before the ice test can hide the reaction.
+    zh: 怀疑寒冷性荨麻疹时，冰块试验前吃过抗组胺药，可能会掩盖皮肤反应。
+    about: [cold-provocation-test]
+    source: ['inducible-urticaria-2016 § General recommendations for diagnostic testing, medication preparation']
+  looks_like:
+    urticarial-vasculitis:
+      text: In vasculitis single weals usually last longer than 24 hours, and a skin biopsy can confirm it.
+      zh: 荨麻疹性血管炎的单个风团通常持续超过 24 小时，皮肤活检可以证实。
+      source: [urticarial-vasculitis-2021 § Cutaneous findings]
+statin-muscle-symptoms:
+  name: Statin-associated muscle symptoms
+  zh: 他汀相关肌肉症状
+  find_by: [statin-related muscle symptoms, SAMS]
+  shows:
+    muscle-pain: [eas-statin-muscle-2015 § Assessment and diagnosis of statin-associated muscle symptoms]
+    muscle-weakness: [eas-statin-muscle-2015 § Assessment and diagnosis of statin-associated muscle symptoms]
+    high-creatine-kinase: [eas-statin-muscle-2015 § Abstract]
+  tests:
+    creatine-kinase: [eas-statin-muscle-2015 § Assessment and diagnosis of statin-associated muscle symptoms]
+  also_check:
+    creatinine: [eas-statin-muscle-2015 § Patients with muscle symptoms and elevated serum creatine kinase levels]
+    tsh: [eas-statin-muscle-2015 § Risk factors]
+  diagnosed_by:
+  - text: There is no single test. It is likely when pain in the large muscles on both sides starts soon after a statin is begun or increased, eases when it is stopped and
+      comes back when it is taken again.
+    zh: 没有单独的确诊检查。开始用他汀或增加剂量后不久出现两侧大肌群疼痛，停药后减轻，再用又出现，就很可能是他汀引起的。
+    needs: [muscle-pain]
+    source: [eas-statin-muscle-2015 § Assessment and diagnosis of statin-associated muscle symptoms]
+  not_proof:
+  - text: No blood test proves it; creatine kinase is often normal.
+    zh: 没有哪项化验能证实，肌酸激酶常常正常。
+    about: [high-creatine-kinase]
+    source: [eas-statin-muscle-2015 § Assessment and diagnosis of statin-associated muscle symptoms, 'medlineplus-creatine-kinase § What do the results mean?']
+  looks_like:
+    hypothyroidism:
+      clues:
+        high-tsh: hypothyroidism
+      source: [eas-statin-muscle-2015 § Management of statin-associated muscle symptoms]
+knee-osteoarthritis:
+  name: Knee osteoarthritis
+  zh: 膝骨关节炎
+  find_by: [arthritis, 关节炎, osteoarthritis, 骨关节炎, 膝关节炎, Knee OA, KOA, gonarthrosis, degenerative arthritis of the knee, 膝关节骨性关节炎, 退行性膝关节炎, 膝骨关节病]
+  shows:
+    joint-pain: [nhs-osteoarthritis § Symptoms of osteoarthritis, nice-ng226 § 1.6 Referral for joint replacement]
+    joint-grating: [nhs-osteoarthritis-symptoms § Osteoarthritis of the knee]
+    swollen-joint: [nhs-osteoarthritis § Causes of osteoarthritis]
+  diagnosed_by:
+  - text: 'From the age of 45: joint pain with activity, and morning stiffness that is absent or lasts no longer than 30 minutes. An X-ray is usually only needed when something
+      does not fit.'
+    zh: 45 岁起，活动时关节疼痛，并且没有晨僵或晨僵不超过 30 分钟；通常只有表现不典型时才需要拍片。
+    needs: [joint-pain, morning-joint-stiffness]
+    source: [nhs-osteoarthritis § Diagnosing osteoarthritis, nice-ng226 § 1.1 Diagnosis]
+  looks_like:
+    rheumatoid-arthritis:
+      text: Morning stiffness that lasts long points to rheumatoid arthritis.
+      zh: 晨僵时间长提示类风湿关节炎。
+      source: [nhs-osteoarthritis § Diagnosing osteoarthritis]
+  guidelines_differ: [knee-osteoarthritis-clinical-age]
+sarcopenia:
+  name: Sarcopenia
+  zh: 肌少症
+  find_by: [肌肉减少症, 骨骼肌减少症, 肌肉衰减综合征]
+  shows:
+    muscle-weakness: [ewgsop-sarcopenia-2019 § Table 3]
+    low-muscle-mass: ['ewgsop-sarcopenia-2019 § Table 3, low muscle quantity, women']
+  tests:
+    handgrip-strength: [ewgsop-sarcopenia-2019 § Table 3]
+    chair-stand-test: [ewgsop-sarcopenia-2019 § Table 3]
+    dxa-scan: ['ewgsop-sarcopenia-2019 § Table 3, low muscle quantity, women']
+    bioimpedance: ['ewgsop-sarcopenia-2019 § Table 3, low muscle quantity, women']
+  guidelines_differ: [sarcopenia-low-handgrip-men, sarcopenia-low-handgrip-women, sarcopenia-chair-stand-diagnostic-role, sarcopenia-low-muscle-mass-women-dxa, sarcopenia-low-muscle-mass-women-bia]
+psoriasis:
+  name: Plaque psoriasis
+  zh: 斑块状银屑病
+  find_by: [银屑病, 牛皮癣, psoriasis vulgaris, chronic plaque psoriasis, Plaque-type psoriasis, 慢性斑块状银屑病, 斑块型银屑病]
+  shows:
+    scaly-skin-patches: [nhs-psoriasis § Symptoms of psoriasis]
+    itchy-skin: [nhs-psoriasis § Symptoms of psoriasis]
+    dry-skin: [nhs-psoriasis § Symptoms of psoriasis]
+    pitted-nails: [nhs-psoriasis § Symptoms of psoriasis]
+  guidelines_differ: [plaque-psoriasis-mild-severity]

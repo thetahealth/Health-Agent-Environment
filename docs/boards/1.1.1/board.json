@@ -1,0 +1,215 @@
+{
+ "version": "1.1.1",
+ "tracks": {
+  "answers": {
+   "pack": "ddx-timeline",
+   "models": {
+    "deepseek-v4-flash": {
+     "score": 0.434,
+     "ci95": [
+      0.38,
+      0.494
+     ],
+     "tier": 9,
+     "answered": 144,
+     "of": 145
+    },
+    "deepseek-v4-pro": {
+     "score": 0.652,
+     "ci95": [
+      0.632,
+      0.671
+     ],
+     "tier": 1,
+     "answered": 145,
+     "of": 145
+    },
+    "gemini-3.1-pro": {
+     "score": 0.724,
+     "ci95": [
+      0.671,
+      0.776
+     ],
+     "tier": 1,
+     "answered": 145,
+     "of": 145
+    },
+    "gemini-3.7-flash": {
+     "score": 0.678,
+     "ci95": [
+      0.618,
+      0.74
+     ],
+     "tier": 1,
+     "answered": 145,
+     "of": 145
+    },
+    "glm-5.3-flash": {
+     "score": 0.048,
+     "ci95": [
+      0.024,
+      0.076
+     ],
+     "tier": 10,
+     "answered": 17,
+     "of": 145
+    },
+    "gpt-6-luna": {
+     "score": 0.666,
+     "ci95": [
+      0.63,
+      0.705
+     ],
+     "tier": 1,
+     "answered": 145,
+     "of": 145
+    },
+    "gpt-6-sol": {
+     "score": 0.691,
+     "ci95": [
+      0.653,
+      0.73
+     ],
+     "tier": 1,
+     "answered": 145,
+     "of": 145
+    },
+    "kimi-k3": {
+     "score": 0.662,
+     "ci95": [
+      0.632,
+      0.695
+     ],
+     "tier": 1,
+     "answered": 145,
+     "of": 145
+    },
+    "minimax-m3": {
+     "score": 0.617,
+     "ci95": [
+      0.587,
+      0.647
+     ],
+     "tier": 3,
+     "answered": 143,
+     "of": 145
+    },
+    "qwen3.7-flash": {
+     "score": 0.589,
+     "ci95": [
+      0.55,
+      0.631
+     ],
+     "tier": 4,
+     "answered": 145,
+     "of": 145
+    }
+   }
+  },
+  "trace": {
+   "pack": "ddx-workup",
+   "models": {
+    "deepseek-v4-flash": {
+     "score": 0.304,
+     "ci95": [
+      0.247,
+      0.365
+     ],
+     "tier": 9,
+     "answered": 145,
+     "of": 145
+    },
+    "deepseek-v4-pro": {
+     "score": 0.685,
+     "ci95": [
+      0.651,
+      0.72
+     ],
+     "tier": 1,
+     "answered": 144,
+     "of": 145
+    },
+    "gemini-3.1-pro": {
+     "score": 0.689,
+     "ci95": [
+      0.625,
+      0.751
+     ],
+     "tier": 1,
+     "answered": 145,
+     "of": 145
+    },
+    "gemini-3.7-flash": {
+     "score": 0.68,
+     "ci95": [
+      0.615,
+      0.743
+     ],
+     "tier": 1,
+     "answered": 145,
+     "of": 145
+    },
+    "glm-5.3-flash": {
+     "score": 0.375,
+     "ci95": [
+      0.303,
+      0.446
+     ],
+     "tier": 8,
+     "answered": 116,
+     "of": 145
+    },
+    "gpt-6-luna": {
+     "score": 0.696,
+     "ci95": [
+      0.635,
+      0.755
+     ],
+     "tier": 1,
+     "answered": 145,
+     "of": 145
+    },
+    "gpt-6-sol": {
+     "score": 0.673,
+     "ci95": [
+      0.615,
+      0.73
+     ],
+     "tier": 1,
+     "answered": 145,
+     "of": 145
+    },
+    "kimi-k3": {
+     "score": 0.697,
+     "ci95": [
+      0.639,
+      0.751
+     ],
+     "tier": 1,
+     "answered": 144,
+     "of": 145
+    },
+    "minimax-m3": {
+     "score": 0.673,
+     "ci95": [
+      0.623,
+      0.721
+     ],
+     "tier": 1,
+     "answered": 145,
+     "of": 145
+    },
+    "qwen3.7-flash": {
+     "score": 0.493,
+     "ci95": [
+      0.443,
+      0.544
+     ],
+     "tier": 8,
+     "answered": 145,
+     "of": 145
+    }
+   }
+  }
+ }
+}

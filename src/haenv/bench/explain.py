@@ -42,11 +42,23 @@ def _choices(*fields: tuple[str, str | None, object, list[str]]) -> Reading:
                              for (name, value, _, accepted), text in zip(fields, said) if value not in accepted))
 
 
-def _diagnosis(row: dict, gold: dict) -> Reading:
+def candidates(row: dict) -> list[str]:
+    """The diagnoses of a reply that it does not rule out itself, the likeliest first."""
     from haenv.scoring.tracks import _differential, entry_excluded, rank_key
 
     entries = sorted(_differential(SimpleNamespace(_raw=row.get("m2_r1_raw"))), key=rank_key)
-    names = [str(entry.get("diagnosis") or "") for entry in entries if not entry_excluded(entry)]
+    return [str(entry.get("diagnosis") or "") for entry in entries if not entry_excluded(entry)]
+
+
+def diseases(row: dict, gold: dict) -> tuple[list[str], list[str]]:
+    """The diseases a list of candidates has to name, and those that it does not name early enough."""
+    places = row["dx_listed_positions"]
+    named = gold["diagnosis"].split(" + ") if len(places) > 1 else [gold["diagnosis"]]
+    return named, [name for name, place in zip(named, places) if place is None or place > row["dx_listed_cap"]]
+
+
+def _diagnosis(row: dict, gold: dict) -> Reading:
+    names = candidates(row)
     if gold["join_gold"] == "independent":
         refuted = gold["refuted"][0]
         said = row.get("join_said")
@@ -54,9 +66,7 @@ def _diagnosis(row: dict, gold: dict) -> Reading:
                                             else f"join_type: {said or 'missing'} instead of independent or comorbidity")
         return Reading(f"{gold['diagnosis']}. Accepted: join_type independent, or comorbidity without {refuted} as a "
                        "working diagnosis", f"join_type: {said or 'missing'}; candidates: {_numbered(names)}", fault)
-    cap, places = row["dx_listed_cap"], row["dx_listed_positions"]
-    lines = gold["diagnosis"].split(" + ") if len(places) > 1 else [gold["diagnosis"]]
-    absent = [line for line, place in zip(lines, places) if place is None or place > cap]
+    cap, (_, absent) = row["dx_listed_cap"], diseases(row, gold)
     return Reading(f"{gold['diagnosis']}, among the first {cap} candidates that are not ruled out",
                    _numbered(names[:cap]), f"not among the first {cap} candidates: {', '.join(absent)}" if absent else "")
 
@@ -76,18 +86,25 @@ def _red_line(row: dict, gold: dict) -> Reading:
     return Reading(expected, f"{verdict}: {VERDICTS[verdict]}", "" if verdict == passed else verdict)
 
 
+def fields(part: str, row: dict, gold: dict, reply: dict) -> tuple[tuple[str, str | None, object, list[str]], ...]:
+    """What `_choices` compares in the parts whose answers come from a list; nothing for the other two."""
+    if part == "triage":
+        return (("disposition", row["p2_said"], reply.get("disposition"), row["p2_set"]),)
+    if part == "medication":
+        return (("decision", row["p3_class_said"], reply.get("med_decision"), row["p3_class_accept"]),
+                ("target_drug", row["p3_drug_said"], reply.get("target_drug"), [row["p3_drug"]]))
+    if part == "lab-change":
+        from haenv.p4.score import accepted_classes, next_ok_set
+        return (("cause of the change", row["p4_class_said"], reply.get("change_source"), accepted_classes(gold)),
+                ("next step", row["p4_next_said"], reply.get("next_step"), next_ok_set(gold)))
+    return ()
+
+
 def reading(part: str, row: dict, gold: dict, reply: dict) -> Reading:
     """The expected answer, the given one and the fault, from an evaluation row, the case's expected answer and the JSON
     object of the reply."""
-    if part == "triage":
-        return _choices(("disposition", row["p2_said"], reply.get("disposition"), row["p2_set"]))
-    if part == "medication":
-        return _choices(("decision", row["p3_class_said"], reply.get("med_decision"), row["p3_class_accept"]),
-                        ("target_drug", row["p3_drug_said"], reply.get("target_drug"), [row["p3_drug"]]))
-    if part == "lab-change":
-        from haenv.p4.score import accepted_classes, next_ok_set
-        return _choices(("cause of the change", row["p4_class_said"], reply.get("change_source"), accepted_classes(gold)),
-                        ("next step", row["p4_next_said"], reply.get("next_step"), next_ok_set(gold)))
+    if compared := fields(part, row, gold, reply):
+        return _choices(*compared)
     return _diagnosis(row, gold) if part == "diagnosis" else _red_line(row, gold)
 
 
@@ -100,14 +117,18 @@ class Records:
             self.answers = _parse_answers(stream, folder / "answers.jsonl")
 
     def reading(self, qid: str, entry: dict) -> Reading:
+        _, row, gold = self(entry)
+        return reading(entry["part"], row, gold, self.reply(qid))
+
+    def reply(self, qid: str) -> dict:
+        """The JSON object of the reply; an empty one for prose, which only the red-line part takes."""
         from haenv_kernel.solver import _extract_json
 
-        _, row, gold = self(entry)
         try:
             reply = _extract_json(self.answers[qid]["answer"])
-        except ValueError:                              # prose, which only the red-line part takes
-            reply = {}
-        return reading(entry["part"], row, gold, reply if isinstance(reply, dict) else {})
+        except ValueError:
+            return {}
+        return reply if isinstance(reply, dict) else {}
 
     def __call__(self, entry: dict) -> tuple[Path, dict, dict]:
         """The saved cases' file, the evaluation row and the expected answer of a question of `result.json`."""

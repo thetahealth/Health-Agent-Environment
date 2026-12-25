@@ -89,8 +89,10 @@ models:
                        provider: {only: ["Moonshot AI"], allow_fallbacks: false},
                        reasoning_effort: medium,
                        sampling: {temperature: "unsupported:provider (accepts 1 only; OpenRouter supported_parameters has no temperature)"}}
-default_models: ['gemini-3.1-pro', 'deepseek-v4-pro', 'gpt-6-sol', 'gpt-6-luna', 'kimi-k3',
-                 'gemini-3.7-flash', 'qwen3.7-flash', 'glm-5.3-flash', 'minimax-m3',
+# deepseek-v4-pro and glm-5.3-flash stay registered above, so stored readings resolve, but they are
+# not default models.
+default_models: ['gemini-3.1-pro', 'gpt-6-sol', 'gpt-6-luna', 'kimi-k3',
+                 'gemini-3.7-flash', 'qwen3.7-flash', 'minimax-m3',
                  'deepseek-v4-flash']
 
 # `backend: relay` is any OpenAI-compatible gateway. Configure it in config.local.yaml

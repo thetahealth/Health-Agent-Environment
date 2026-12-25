@@ -1,0 +1,332 @@
+<!doctype html>
+<html class="page" data-theme="light" lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where do health agents fail? — Health Agent Environment</title>
+<meta name="description" content="300 questions about synthetic patients whose true state is known: five of them to look into, the leaderboard of ten models, and every wrong answer.">
+<meta property="og:title" content="Where do health agents fail? — Health Agent Environment">
+<meta property="og:description" content="300 questions about synthetic patients whose true state is known: five of them to look into, the leaderboard of ten models, and every wrong answer.">
+<!--
+  Source of the front page. `build_index.py` puts in the five questions of `cases.yaml` and the board of
+  `docs/boards/`, and writes `index.html`; edit this file, never `index.html`.
+
+  The address carries the state, so every view can be shared: #<question> opens one of the five questions or the wrong
+  answers to any other, #<model> what a model got wrong.
+  SYNTHETIC patients, evaluation only, not medical advice.
+-->
+<style>
+/*__SITE_CSS__*/
+.small{font-size:13px;line-height:1.5}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--border);border-radius:6px;background:var(--raised);color:var(--ink);font-weight:560;font-size:14.5px}
+.button:hover{border-color:var(--ink);text-decoration:none} .button.solid{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+/* one of five questions */
+[role=tablist]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--border)}
+[role=tab]{border:0;border-right:1px solid var(--grid);background:var(--sub);padding:12px 16px 11px;text-align:left;font-weight:600;font-size:14.5px;line-height:1.3;color:var(--muted);box-shadow:inset 0 2px 0 transparent}
+[role=tab]:last-child{border-right:0}
+[role=tab] small{display:block;font-weight:400;font-size:12.5px;margin-top:2px}
+[role=tab]:hover{color:var(--ink)} [role=tab][aria-selected=true]{background:var(--ground);color:var(--ink);box-shadow:inset 0 2px 0 var(--ink),0 1px 0 var(--ground)}
+#case{padding:clamp(20px,2.8vw,34px) clamp(16px,2.8vw,34px) 18px}
+#case>.lede{font-size:16px;max-width:860px}
+.two{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(24px,3.4vw,46px);margin-top:24px;align-items:start}
+.foot{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;border-top:1px solid var(--grid);margin-top:26px;padding-top:14px;font-size:13.5px;color:var(--muted)}
+.foot .copy{margin-left:auto}
+.copy{border:1px solid var(--border);border-radius:5px;background:var(--sub);font-family:var(--mono);font-size:12.5px;padding:6px 10px;color:var(--ink)} .copy:hover{border-color:var(--ink)}
+/* what the models did */
+.group{margin-bottom:18px} .group h3{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.group h3 b{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:500;color:var(--muted)}
+.tick{width:18px;height:18px;border-radius:50%;flex:none;display:inline-grid;place-items:center;background:var(--c);color:var(--on)}
+.tick svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:var(--raised);border-radius:15px;font-size:13px;line-height:1.3;padding:4px 11px;white-space:nowrap}
+.chip:hover{border-color:var(--ink)} .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+span.chip:hover{border-color:var(--border)}
+blockquote{margin:4px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--c)}
+blockquote p{font-size:15px;line-height:1.55;overflow-wrap:anywhere} blockquote footer{margin-top:7px;font-size:12.5px;color:var(--muted)}
+/* a record */
+.slip{border:1px solid var(--border);border-radius:8px;background:var(--sub);padding:14px 18px 16px;font-size:14px;line-height:1.5}
+.slip .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-bottom:6px}
+.slip .seg{background:var(--ground)} .slip .seg button[aria-pressed=true]{background:var(--sub)}
+.slip h3{font-size:12.5px;color:var(--muted);font-weight:600;margin:12px 0 4px}
+.slip ul{list-style:none;margin:0;padding:0;display:grid;gap:3px} .slip li{padding:3px 9px;margin:0 -9px;border-radius:5px}
+.slip li.key{background:var(--left-soft);box-shadow:inset 3px 0 0 var(--left);font-weight:560} .slip li.calm{box-shadow:inset 3px 0 0 var(--result);background:var(--ground);font-weight:560}
+.asks{display:flex;gap:10px;margin-top:14px;align-items:flex-start} .asks b{white-space:nowrap;font-size:13px;line-height:1.7} .asks q{quotes:none;border:1px solid var(--border);border-radius:4px 12px 12px 12px;padding:8px 13px;font-size:14.5px;line-height:1.45}
+/* from the record to a diagnosis */
+.path{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(18px,4vw,54px)}
+.path svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.path svg path{fill:none;stroke:var(--line);stroke-width:1.6;transition:opacity .25s} .path svg path.off{stroke-dasharray:3 4;opacity:.35}
+.path h3{font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:12px;min-height:2.7em}
+.path .col{display:flex;flex-direction:column;justify-content:space-around;gap:15px;min-height:276px;position:relative}
+.node{position:relative;display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.36;font-weight:560;padding:3px 0;transition:color .25s;overflow-wrap:anywhere}
+.node::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c);flex:none;margin-top:4px;transition:opacity .25s}
+.node small{display:block;font-weight:500;font-size:12px;color:var(--warn)}
+.node.off{color:var(--muted);font-weight:450} .node.off::before{opacity:.28}
+/* tablets over time */
+.supply{display:flex;height:34px;border-radius:5px;gap:2px;margin-top:4px}
+.supply span{min-width:0;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1.15;text-align:center;padding:0 3px;overflow:hidden}
+.supply .have{background:var(--condition-soft)} .supply .none{border:1.5px dashed var(--left);color:var(--ink)}
+.supply .hold{background:repeating-linear-gradient(135deg,var(--grid) 0 4px,transparent 4px 8px);color:var(--muted)}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin:5px 0 22px}
+.dots{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;position:relative;font-size:12.5px;margin-top:26px}
+.dots button{border:0;background:none;padding:0;text-align:right;line-height:21px;height:21px;color:var(--muted);white-space:nowrap} .dots button:hover,.dots button[aria-pressed=true]{color:var(--ink)} .dots button[aria-pressed=true]{font-weight:650}
+.dots .rail{position:relative;height:21px;cursor:pointer} .dots .rail::before{content:"";position:absolute;left:0;right:0;top:10px;border-top:1px solid var(--grid)}
+.dots .rail i{position:absolute;top:5px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--c)} .dots .rail i.span{height:5px;top:8px;margin:0;border-radius:3px;width:auto}
+.dots .rail em{position:absolute;top:0;line-height:21px;font-style:normal;color:var(--ink);white-space:nowrap}
+.dots .limit{position:absolute;top:-20px;bottom:0;border-left:1.5px solid var(--ink);pointer-events:none} .dots .limit span{position:absolute;top:-2px;left:7px;white-space:nowrap;color:var(--ink);line-height:16px}
+/* a day */
+.day{list-style:none;margin:0;padding:0;position:relative} .day::before{content:"";position:absolute;left:96px;top:14px;bottom:24px;border-left:1.5px solid var(--border)}
+.day li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 38px;padding:9px 0;position:relative;font-size:15px;line-height:1.45}
+.day li::before{content:"";position:absolute;left:91px;top:15px;width:11px;height:11px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 4px var(--ground)} .day li.key::before{background:var(--left)}
+.day .when{color:var(--muted);font-size:13px;line-height:1.65;text-align:right;white-space:nowrap} .day li.key b{font-weight:640} .day b{font-weight:500} .day small{display:block;font-size:13px;color:var(--muted)}
+.day q{quotes:none;display:inline-block;border:1px solid var(--border);border-radius:4px 12px 12px 12px;padding:8px 13px;margin:2px 0} .day q b{display:block;margin-top:4px}
+/* two draws */
+.change{position:relative;height:268px;margin:0 clamp(0px,2vw,18px)} .change .band{position:absolute;left:0;right:0;background:var(--sub);border-block:1px solid var(--grid)} .change .band span{position:absolute;right:10px;bottom:5px;font-size:12px;color:var(--muted)}
+.change svg{position:absolute;inset:0;width:100%;height:100%} .change svg line{stroke:var(--c);stroke-width:2;vector-effect:non-scaling-stroke}
+.change .at{position:absolute;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--c)} .change .at.clean{background:var(--ground);border:2.5px solid var(--c)}
+.change .v{position:absolute;white-space:nowrap;font-weight:640;font-size:15px;line-height:20px} .change .v small{font-weight:450;font-size:12.5px;color:var(--warn);margin-left:6px}
+.when2{position:relative;height:26px;margin:0 clamp(0px,2vw,18px);font-size:12.5px;color:var(--muted)} .when2 span{position:absolute;top:7px;transform:translateX(-50%);white-space:nowrap}
+.key2{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12.5px;color:var(--muted);margin-bottom:10px} .key2 span{display:inline-flex;align-items:center;gap:7px} .key2 i{width:11px;height:11px;border-radius:50%;background:var(--c)} .key2 i.clean{background:none;border:2.5px solid var(--c)}
+/* the board */
+.board{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.board th,.board td{text-align:left;padding:0 14px 0 0;height:36px;border-bottom:1px solid var(--grid);white-space:nowrap;font-weight:400}
+.board thead th{height:auto;padding-bottom:8px;vertical-align:bottom} .board thead button{border:0;background:none;padding:0;font-size:13px;color:var(--muted);font-weight:500} .board thead button:hover,.board thead [aria-sort] button{color:var(--ink)}
+.board th:first-child{padding-left:12px} .board td:last-child,.board thead th:last-child{padding-right:10px}
+.board tbody tr{cursor:pointer} .board tbody tr:hover{background:var(--sub)} .board tbody tr[aria-selected=true]{background:var(--sub);box-shadow:inset 3px 0 0 var(--ink)}
+.board .who{border:0;background:none;padding:0;font-weight:600} .board .all{font-weight:640} .board .all small{font-weight:400;color:var(--muted);font-size:12px;margin-left:7px}
+.board .n{display:inline-block;width:34px} .marks{display:inline-flex;gap:1.5px;vertical-align:middle;height:16px;align-items:center}
+.marks i{width:4.6px;height:14px;border-radius:1.5px;background:var(--grid)} .marks i.x{background:var(--left)} .marks i.on{background:var(--border)} .marks i.x.on{background:var(--ink)}
+#tip{position:fixed;z-index:9;max-width:310px;background:var(--raised);border:1px solid var(--border);border-radius:7px;box-shadow:0 8px 24px var(--shadow);padding:9px 12px;font-size:13px;line-height:1.45;pointer-events:none} #tip[hidden]{display:none} #tip b{display:block;font-weight:640}
+#detail{margin-top:20px;padding:20px clamp(16px,2.2vw,26px) 22px;scroll-margin-top:76px} #detail h3{font-size:17px;letter-spacing:-.01em} #detail .head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:4px}
+.back{border:0;background:none;padding:0;color:var(--link);font-size:13.5px;margin-left:auto} .back:hover{text-decoration:underline}
+.list{list-style:none;margin:12px 0 0;padding:0;columns:2;column-gap:40px} .list li{break-inside:avoid;border-top:1px solid var(--grid)}
+.list button{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 14px;width:100%;border:0;background:none;text-align:left;padding:9px 0;font-size:14px;line-height:1.42} .list button:hover b{text-decoration:underline}
+.list .p{color:var(--muted);font-size:13px;line-height:1.55} .list b{font-weight:560;display:block} .list small{display:block;color:var(--muted);font-size:13px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 22px;margin:14px 0 0;font-size:14.5px;line-height:1.5} .facts dt{color:var(--muted)} .facts dd{margin:0;overflow-wrap:anywhere}
+/* run it, and the rest */
+pre{margin:0;padding:18px 20px;border:1px solid var(--border);border-radius:8px;background:var(--sub);font:13.5px/1.75 var(--mono);overflow-x:auto} pre i{font-style:normal;color:var(--muted)}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px} .next a{display:block;padding:18px 20px 20px;color:var(--ink)} .next a:hover{border-color:var(--ink);text-decoration:none} .next b{display:block;font-weight:640;margin-bottom:4px} .next span{color:var(--muted);font-size:14px;display:block}
+@media(max-width:1130px){.marks{display:none} .board th,.board td{padding-right:8px}}
+@media(max-width:860px){
+  .two{grid-template-columns:minmax(0,1fr)} .list{columns:1} .next{grid-template-columns:minmax(0,1fr)} .facts{grid-template-columns:minmax(0,1fr);gap:0} .facts dd{margin-bottom:10px}
+  [role=tablist]{display:flex;overflow-x:auto;scrollbar-width:none} [role=tab]{flex:1 0 auto;min-width:118px} .chip,.copy,.back{min-height:40px} .chip{border-radius:20px;padding:4px 14px} .dots button,.dots .rail{height:40px;line-height:40px} .dots .rail::before{top:19px} .dots .rail i{top:14px} .dots .rail i.span{top:17px} .dots .rail em{line-height:40px}
+  .button{min-height:44px} .foot a{display:inline-flex;align-items:center;min-height:40px} .foot .copy{margin-left:0} .slip .seg button{min-height:40px} .slip .seg{flex:1 1 100%} .slip .seg button{flex:1;justify-content:center}
+  .board thead{display:none} .board,.board tbody{display:block} .board tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:9px 10px;border-bottom:1px solid var(--grid)} .board th,.board td{height:auto;border:0;padding:0!important}
+  .board tr>th{grid-column:1/4} .board tr>.all{grid-column:4/6;text-align:right} .board .all small{display:none} .board .who{min-height:40px} .board .all{line-height:40px} .board td[data-p]{font-size:13px;line-height:1.35;color:var(--ink)} .board td[data-p]::before{content:attr(data-p);display:block;font-size:11px;color:var(--muted)} .board .n{width:auto}
+}
+@media(max-width:500px){.dots .limit span{left:auto;right:7px} .path{gap:0 19px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.14fr)} .path h3{font-size:11.5px} .node{font-size:11.5px;gap:5px} .node::before{width:9px;height:9px;margin-top:4px} .node small{font-size:11px} .day::before{left:70px} .day li{grid-template-columns:58px minmax(0,1fr);gap:0 28px} .day li::before{left:65px} .day .when{white-space:normal;line-height:1.35;padding-top:3px} .supply span{font-size:11px} .asks{flex-direction:column;gap:3px} .list button{grid-template-columns:minmax(0,1fr)}}
+</style>
+<body>
+<!--__SITE_HEADER__-->
+<main>
+  <section class="wrap hero">
+    <h1 data-t="h"></h1>
+    <p class="lede" data-t="lede"></p>
+    <p class="go"><a class="button solid" href="#run" data-t="toRun"></a><a class="button" href="#board" data-t="toBoard"></a><a class="button" href="https://github.com/thetahealth/Health-Agent-Environment">GitHub ↗</a></p>
+  </section>
+  <section class="wrap" id="cases"><div class="card"><div role="tablist" id="tabs"></div><div id="case" role="tabpanel" tabindex="-1"></div></div></section>
+  <section class="wrap block" id="board">
+    <h2 data-t="boardH"></h2><p class="lede" data-t="boardP"></p>
+    <table class="board" id="table"></table>
+    <div class="card" id="detail"></div>
+    <p class="small muted" style="margin-top:12px" id="noReply"></p>
+  </section>
+  <section class="wrap block" id="run">
+    <h2 data-t="runH"></h2><p class="lede" id="runP"></p>
+    <pre><code>pip install haenv
+<i id="runC1"></i>
+haenv bench run --model my-model --base-url http://localhost:8000/v1
+<i id="runC2"></i>
+haenv bench compare my-model board:<span id="best"></span></code></pre>
+    <div class="next" id="next"></div>
+  </section>
+</main>
+<!--__SITE_FOOTER__-->
+<div id="tip" role="status" hidden></div>
+<noscript><p class="wrap" style="padding-top:24px">This page needs JavaScript. The questions, the answers and the board are in the <a href="https://github.com/thetahealth/Health-Agent-Environment/tree/main/benchmarks/sets/board-1.8">repository</a>.</p></noscript>
+<script>
+"use strict";
+const D = __DATA__;
+/* Words come as [English, Chinese].
+   D.cases: the questions of cases.yaml, with {unit, right: {n name, m models}, wrong: {n, m}} and, for a path, {ordered: model -> tests}
+   D.models: [{name, score, ci, parts: part -> share, tie: models that the board cannot tell from it, silent: number of questions without a reply}], best first
+   D.parts: part -> {n name, units: those that a model got wrong, the hardest first, all: number of units}
+   D.units: id -> {p part, q its questions, t what it is about, r the right answer, w: model -> what it said}     D.most: {n, of, name} */
+/*__SITE_JS__*/
+const UI = {
+  h: ["Where do health agents fail?", "健康智能体错在哪里？"],
+  lede: [`HAEnv builds synthetic patients whose true state is known and asks an agent to do five jobs with their records. ${D.words.models[0]} models answered the same ${D.counts.questions} questions. This is what they got wrong.`,
+         `HAEnv 生成真实病情已知的合成病人，让智能体根据病历完成五类任务。${D.words.models[1]}个模型回答了同样的 ${D.counts.questions} 道题，这里是它们答错的地方。`],
+  toRun: ["Run it on your model", "测一测你的模型"], toBoard: ["See the leaderboard", "看榜单"],
+  boardH: [`Leaderboard ${D.version}`, `${D.version} 榜单`],
+  boardP: ["The overall score gives the five parts equal weight. Every orange mark is a question that the model got wrong, and marks above each other are the same question. Click on a model or a mark.",
+           "总分是五类任务的平均。每个橙色标记是模型答错的一道题，上下对齐的标记是同一道题。可以点模型，也可以点标记。"],
+  boardPhone: ["The overall score gives the five parts equal weight. Pick a model to see what it got wrong.", "总分是五类任务的平均。点一个模型，看它错在哪里。"],
+  runH: ["Run it on your model", "测一测你的模型"], runP: [`The questions, all answers and the scoring come with the package. The models above cost between $${D.cost[0]} and $${D.cost[1]} for all ${D.counts.questions} questions.`, `题目、全部回答和评分都在安装包里。上面的模型答完 ${D.counts.questions} 道题，花费在 ${D.cost[0]} 到 ${D.cost[1]} 美元之间。`],
+  runC1: ["# any endpoint that speaks the OpenAI chat format", "# 任何兼容 OpenAI 对话格式的接口"], runC2: ["# question by question against a model of the board", "# 与榜单上的模型逐题比较"],
+  asks: ["He asks", "他问"], says: ["In its own words", "原话"], saysZh: ["In its own words", "原话（英文）"], silent: ["No false alarm", "没有误报"], outOf: [(a, b) => `${a} of ${b} wrong`, (a, b) => `${b} 个里错 ${a} 个`], allRight: ["all right", "全部答对"],
+  inGraph: ["See it in the clinical graph", "在临床图谱里看"], question: ["Question", "题目"], copied: ["Copied", "已复制"],
+  model: ["Model", "模型"], overall: ["Overall", "总分"], hardest: ["The hardest questions", "最难的题目"], backAll: ["The hardest questions", "最难的题目"],
+  most: [`${D.most.n} of the ${D.most.of} wrong diagnoses miss the same disease: ${D.most.name[0]}.`, `${D.most.of} 次诊断错误里，有 ${D.most.n} 次漏掉的是同一种病：${D.most.name[1]}。`],
+  wrongN: [(m, n) => `${m}: ${n} wrong`, (m, n) => `${m}：答错 ${n} 道`], tie: [m => `The board cannot tell it apart from ${m}.`, m => `在这份榜单上，它与 ${m} 分不出高下。`], noTie: ["The board tells it apart from every other model.", "在这份榜单上，它与其他模型都能分出高下。"],
+  rightIs: ["Right answer", "正确答案"], whoWrong: ["Got it wrong", "答错的模型"], whoRight: ["Got it right", "答对的模型"], noReply: ["no reply from its endpoint", "接口没有返回"], open: ["Open this case above", "在上面查看这个病例"], see: ["See the question", "查看题目"],
+  noReplyNote: [(m, n) => `The endpoint of ${m} never replied to ${n} of the questions; they count as wrong.`, (m, n) => `${m} 的接口有 ${n} 道题始终没有返回，按答错计算。`],
+  comma: [", ", "、"], and: [" and ", "和"], colon: [": ", "："]
+};
+const NEXT = [
+  ["graph.html", ["The clinical graph", "临床图谱"], ["Conditions, findings, tests and medicines, and the public source of every statement.", "疾病、表现、检查和药物，每一条陈述都标明公开来源。"]],
+  ["patient.html", ["How a patient is made", "病人是怎么生成的"], ["Set the hidden state of a patient and watch the record that an agent would see.", "设定病人的真实病情，看看智能体会读到怎样的病历。"]],
+  ["https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/bench.md", ["Agents with tools", "带工具的智能体"], ["Take the questions over MCP or from Python, and score an agent of your own.", "通过 MCP 或 Python 取题，给你自己的智能体评分。"]]
+];
+const t = key => UI[key][L], say = pair => pair[L] || pair[0], REPO = "https://github.com/thetahealth/Health-Agent-Environment/blob/main/";
+const OK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.6-5.6"/></svg>', NO = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>';
+const quoted = s => L ? `“${s}”` : `“${s}”`;
+const MODELS = D.models.map(m => m.name), PARTS = Object.keys(D.parts), PHONE = matchMedia("(max-width:1130px)");
+const at = {id: D.cases[0].id, twin: false, model: {}, view: "", sort: ""};
+const now = () => D.cases.find(c => c.id === at.id), chosen = c => at.model[c.id] || c.start;
+
+/* -------------------------------------------------------- the five questions */
+const PICTURE = {
+  record(p, c) {
+    const rows = r => { const twin = at.twin && r.twin; return `<li class="${r.key && !at.twin ? "key" : twin ? "calm" : ""}">${esc(say(twin ? r.twin : r.text))}</li>`; };
+    return `<div class="slip"><div class="top"><span>${esc(say(p.today))}</span><div class="seg" role="group">${p.switch.map((s, i) => `<button type="button" data-twin="${i}" aria-pressed="${at.twin === !!i}">${esc(say(s))}</button>`).join("")}</div></div>`
+      + p.lines.map(g => `<h3>${esc(say(g.under))}</h3><ul>${g.rows.map(rows).join("")}</ul>`).join("") + `</div><div class="asks"><b>${esc(t("asks"))}</b><q>${esc(say(p.asks))}</q></div>`;
+  },
+  path(p, c) {
+    const m = chosen(c), did = new Set([...Object.keys(p.seen), ...c.ordered[m], ...Object.keys(p.causes).filter(k => p.causes[k].all || c.right.m.includes(m))]);
+    const node = (kind, k, name, tag) => `<div class="node${did.has(k) ? "" : " off"}" data-n="${k}" style="--c:var(--${kind})"><span>${esc(say(name))}${did.has(k) ? "" : `<small>${esc(say(tag))}</small>`}</span></div>`;
+    const col = (i, inner) => `<div><h3>${esc(say(p.heads[i]))}</h3><div class="col">${inner}</div></div>`;
+    return `<div class="path"><svg aria-hidden="true">${p.links.map(([a, b]) => `<path data-l="${a} ${b}" class="${did.has(a) && did.has(b) ? "" : "off"}"/>`).join("")}</svg>`
+      + col(0, Object.keys(p.seen).map(k => node("symptom", k, p.seen[k])).join("")) + col(1, Object.keys(p.tests).map(k => node("result", k, p.tests[k].name, p.not_ordered)).join(""))
+      + col(2, Object.keys(p.causes).map(k => node("condition", k, p.causes[k].name, p.missed)).join("")) + `</div>`;
+  },
+  supply(p, c) {
+    const [a, z] = p.days, m = chosen(c), low = 50, x = v => (v - low) / (100 - low) * 100;
+    const order = [...MODELS].sort((u, v) => (p.said[u] === "over" ? 85 : p.said[u]) - (p.said[v] === "over" ? 85 : p.said[v]));
+    const beside = v => v === "over" || v > 90 ? `right:${100 - x(v === "over" ? p.limit.at : v)}%;margin-right:11px` : `left:${x(v)}%;margin-left:11px`;
+    const mark = u => { const v = p.said[u]; return `<i ${v === "over" ? `class="span" style="left:${x(p.limit.at)}%;right:0"` : `style="left:${x(v)}%"`}></i><em style="${beside(v)}">${v === "over" ? esc(say(p.over)) : v + "%"}</em>`; };
+    return `<div class="supply">${p.spans.map(s => `<span class="${s.kind}" style="flex:${s.to - s.from} 1 0">${s.name ? esc(say(s.name)) : ""}</span>`).join("")}</div><div class="ends"><span>${esc(say(p.axis[0]))}</span><span>${esc(say(p.axis[1]))}</span></div>`
+      + `<p class="small muted">${esc(say(p.scale))}</p><div class="dots">${order.map(u => `<button type="button" data-m="${u}" aria-pressed="${u === m}">${u}</button><div class="rail" data-m="${u}" style="--c:var(--${c.right.m.includes(u) ? "result" : "left"})">${mark(u)}</div>`).join("")}`
+      + `<div class="rails"><div class="limit" style="left:${x(p.limit.at)}%"><span>${p.limit.at}%, ${esc(say(p.limit.name))}</span></div></div></div>`;
+  },
+  day(p) {
+    return `<ul class="day">${p.rows.map(r => `<li class="${r.key ? "key" : ""}"><span class="when">${esc(say(r.when))}</span><span>${r.quote ? `<q>${esc(say(r.quote))}<b>${esc(say(r.more))}</b></q>` : `<b>${esc(say(r.text))}</b>${r.small ? `<small>${esc(say(r.small))}</small>` : ""}`}</span></li>`).join("")}</ul>`;
+  },
+  change(p) {
+    const lo = 34, hi = 90, y = v => (hi - v) / (hi - lo) * 100, X = [24, 76], [a, b] = p.draws;
+    const dot = (d, i) => `<i class="at" style="left:${X[i]}%;top:${y(d.value)}%;--c:var(--left)"></i><i class="at clean" style="left:${X[i]}%;top:${y(d.clean)}%;--c:var(--result)"></i>`;
+    const word = (d, i) => { const up = d.value > d.clean; return `<span class="v" style="left:calc(${X[i]}% ${i ? "+ 13px" : "- 13px"});top:calc(${y(d.value)}% - ${up ? 14 : 6}px)${i ? "" : ";transform:translateX(-100%)"}">${d.value}</span><span class="v" style="left:calc(${X[i]}% ${i ? "+ 13px" : "- 13px"});top:calc(${y(d.clean)}% - ${up ? 8 : 15}px)${i ? "" : ";transform:translateX(-100%)"}">${d.clean}</span>`; };
+    return `<div class="key2"><span style="--c:var(--left)"><i></i>${esc(say(p.names[0]))}, ${p.unit}</span><span style="--c:var(--result)"><i class="clean"></i>${esc(say(p.names[1]))}</span></div>`
+      + `<div class="change"><div class="band" style="top:${y(p.range[1])}%;bottom:${100 - y(p.range[0])}%"><span>${esc(say(p.range_name))}</span></div><svg preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><line x1="${X[0]}" x2="${X[1]}" y1="${y(a.value)}" y2="${y(b.value)}" style="--c:var(--left)"/><line x1="${X[0]}" x2="${X[1]}" y1="${y(a.clean)}" y2="${y(b.clean)}" style="--c:var(--result)" stroke-dasharray="4 4"/></svg>`
+      + dot(a, 0) + dot(b, 1) + word(a, 0) + word(b, 1) + `<span class="v" style="left:${X[1]}%;top:calc(${y(b.value)}% - 40px);transform:translateX(-50%)"><small style="margin:0">${esc(say(b.note))}</small></span></div><div class="when2">${p.draws.map((d, i) => `<span style="left:${X[i]}%">${esc(say(d.when))}</span>`).join("")}</div>`;
+  }
+};
+/** Curves between the nodes of a path, from the right edge of one to the dot of the other. */
+function join() {
+  const host = document.querySelector(".path"); if (!host) return;
+  const box = host.getBoundingClientRect(), spot = k => host.querySelector(`[data-n="${k}"]`);
+  for (const p of host.querySelectorAll("svg path")) {
+    const [a, b] = p.dataset.l.split(" ").map(spot), from = a.firstElementChild.getBoundingClientRect(), to = b.getBoundingClientRect(), dot = parseFloat(getComputedStyle(b, "::before").width);
+    const text = document.createRange(); text.selectNodeContents(a.firstElementChild); const right = Math.max(...[...text.getClientRects()].map(r => r.right));
+    const x1 = right - box.left + 6, y1 = from.top - box.top + Math.min(from.height / 2, 11), x2 = to.left - box.left - 5, y2 = to.top - box.top + 7 + dot / 2, mid = (x1 + x2) / 2;
+    p.setAttribute("d", `M${x1.toFixed(1)} ${y1.toFixed(1)}C${mid.toFixed(1)} ${y1.toFixed(1)} ${mid.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+  }
+}
+function drawTabs() {
+  const host = byId("tabs");
+  host.innerHTML = D.cases.map(c => `<button type="button" role="tab" id="tab-${c.id}" data-case="${c.id}" aria-controls="case" aria-selected="${c.id === at.id}" tabindex="${c.id === at.id ? 0 : -1}">${esc(say(D.parts[c.part].n))}<small>${esc(c.wrong.m.length ? t("outOf")(c.wrong.m.length, MODELS.length) : t("allRight"))}</small></button>`).join("");
+  const box = host.getBoundingClientRect(), tab = byId("tab-" + at.id).getBoundingClientRect();       // on a phone the tabs scroll: show the chosen one
+  host.scrollLeft += tab.left - box.left - (box.width - tab.width) / 2;
+}
+function drawCase() {
+  const c = now(), p = c.picture, m = chosen(c), good = c.right.m.includes(m), safe = p.kind === "record" && at.twin;
+  const group = (name, models, ok) => models.length ? `<div class="group"><h3><span class="tick" style="--c:var(--${ok ? "result" : "left"})">${ok ? OK : NO}</span>${esc(name)}<b>${models.length}</b></h3><div class="chips">${models.map(u => safe ? `<span class="chip">${u}</span>` : `<button type="button" class="chip" data-m="${u}" aria-pressed="${u === m}">${u}</button>`).join("")}</div></div>` : "";
+  const said = safe ? group(t("silent"), MODELS, true) + `<p class="small muted">${esc(say(p.twin))}</p>`
+    : group(say(c.right.n), c.right.m, true) + group(say(c.wrong.n), c.wrong.m, false) + `<blockquote style="--c:var(--${good ? "result" : "left"})"><p lang="en">${esc(quoted(c.quotes[m]))}</p><footer>${m} · ${esc(t(L ? "saysZh" : "says"))}</footer></blockquote>`;
+  byId("case").setAttribute("aria-labelledby", "tab-" + c.id);
+  byId("case").innerHTML = `<h2>${esc(say(c.title))}</h2><p class="lede">${esc(say(c.lead))}</p><div class="two"><div class="picture">${PICTURE[p.kind](p, c)}</div><div class="said">${said}</div></div>`
+    + `<div class="foot"><span>${esc(t("question"))} ${safe ? c.twin : c.id}</span>${c.graph ? `<a href="graph.html#${c.graph}">${esc(t("inGraph"))} →</a>` : ""}<button type="button" class="copy" data-copy="haenv bench question ${safe ? c.twin : c.id}">$ haenv bench question ${safe ? c.twin : c.id}</button></div>`;
+  const rails = document.querySelector(".rails"); if (rails) { const r = rails.parentNode.querySelector(".rail"); rails.style.cssText = `position:absolute;top:0;bottom:0;left:${r.offsetLeft}px;width:${r.offsetWidth}px;pointer-events:none`; }
+  join();
+}
+
+/* ---------------------------------------------------------------- the board */
+const wrongBy = m => Object.keys(D.units).filter(u => m in D.units[u].w), missed = u => Object.keys(D.units[u].w).length;
+const said = w => w === 0 ? t("noReply") : say(w);
+function drawTable() {
+  const rows = [...D.models]; if (at.sort) rows.sort((a, b) => b.parts[at.sort] - a.parts[at.sort] || b.score - a.score);
+  const head = (key, name) => `<th scope="col"${at.sort === key ? ' aria-sort="descending"' : ""}><button type="button" data-sort="${key}">${esc(name)}</button></th>`;
+  byId("table").innerHTML = `<thead><tr><th scope="col"><button type="button" data-sort="">${esc(t("model"))}</button></th>${head("", t("overall"))}${PARTS.map(p => head(p, say(D.parts[p].n))).join("")}</tr></thead><tbody>`
+    + rows.map(m => `<tr data-m="${m.name}" aria-selected="${at.view === m.name}"><th scope="row"><button type="button" class="who">${m.name}</button></th><td class="all">${m.score.toFixed(3)}<small>${m.ci.map(v => v.toFixed(3)).join("–")}</small></td>`
+      + PARTS.map(p => `<td data-p="${esc(say(D.parts[p].n))}"><span class="n">${m.parts[p].toFixed(2)}</span><span class="marks">${D.parts[p].units.map(u => `<i data-u="${u}"${m.name in D.units[u].w ? ' class="x"' : ""}></i>`).join("")}</span></td>`).join("") + "</tr>").join("") + "</tbody>";
+}
+function drawDetail() {
+  const v = at.view, host = byId("detail"), back = v ? `<button type="button" class="back" data-view="">← ${esc(t("backAll"))}</button>` : "";
+  const line = (u, small) => `<li><button type="button" data-view="${u}"><span class="p">${esc(small ? say(D.parts[D.units[u].p].n) : t("outOf")(missed(u), MODELS.length))}</span><span><b>${esc(say(D.units[u].t))}</b>${small || `<small>${esc(say(D.parts[D.units[u].p].n))} · ${D.units[u].q[0]}</small>`}</span></button></li>`;
+  if (MODELS.includes(v)) {
+    const m = D.models.find(x => x.name === v), list = PARTS.flatMap(p => D.parts[p].units).filter(u => v in D.units[u].w);
+    host.innerHTML = `<div class="head"><h3>${esc(t("wrongN")(v, list.length))}</h3>${back}</div><p class="small muted">${esc(m.tie.length ? t("tie")(m.tie.join(t("comma"))) : t("noTie"))}</p><ul class="list">${list.map(u => line(u, `<small>${D.units[u].q[0]} · ${esc(said(D.units[u].w[v]))}</small>`)).join("")}</ul>`;
+  } else if (v) {
+    const u = D.units[v], right = MODELS.filter(m => !(m in u.w)), c = D.cases.find(x => x.unit === v);
+    host.innerHTML = `<div class="head"><h3>${esc(say(u.t))}</h3><span class="small muted">${esc(say(D.parts[u.p].n))} · ${u.q.join(t("and"))}</span>${back}</div><dl class="facts"><dt>${esc(t("rightIs"))}</dt><dd>${esc(say(u.r))}</dd><dt>${esc(t("whoWrong"))}</dt><dd>${Object.keys(u.w).map(m => `<b style="font-weight:600">${m}</b>${t("colon")}${esc(said(u.w[m]))}`).join("<br>")}</dd>`
+      + `${right.length ? `<dt>${esc(t("whoRight"))}</dt><dd>${right.join(t("comma"))}</dd>` : ""}</dl><div class="foot">${c ? `<button type="button" class="back" style="margin:0" data-case="${c.id}">↑ ${esc(t("open"))}</button>` : ""}<button type="button" class="copy" data-copy="haenv bench question ${u.q[0]}">$ haenv bench question ${u.q[0]}</button></div>`;
+  } else {
+    const hard = Object.keys(D.units).sort((a, b) => missed(b) - missed(a)).slice(0, 10);
+    host.innerHTML = `<div class="head"><h3>${esc(t("hardest"))}</h3></div><p class="small muted">${esc(t("most"))}</p><ul class="list">${hard.map(u => line(u)).join("")}</ul>`;
+  }
+}
+function light(unit) { document.querySelectorAll(".marks i.on").forEach(i => i.classList.remove("on")); if (unit) document.querySelectorAll(`.marks i[data-u="${unit}"]`).forEach(i => i.classList.add("on")); }
+
+/* ------------------------------------------------------- words, address, clicks */
+function redraw() {
+  dressSite();
+  document.querySelectorAll("main [data-t]").forEach(n => { n.textContent = t(n.dataset.t); });
+  if (PHONE.matches) document.querySelector("[data-t=boardP]").textContent = t("boardPhone");
+  for (const id of ["runP", "runC1", "runC2"]) byId(id).textContent = t(id);
+  byId("best").textContent = MODELS[0];
+  byId("noReply").textContent = D.models.filter(m => m.silent).map(m => t("noReplyNote")(m.name, m.silent)).join(" ");
+  byId("next").innerHTML = NEXT.map(([href, name, text]) => `<a class="card" href="${href}"><b>${esc(say(name))} →</b><span>${esc(say(text))}</span></a>`).join("");
+  document.title = L ? "健康智能体错在哪里？— HAEnv" : "Where do health agents fail? — Health Agent Environment";
+  drawTabs(); drawCase(); drawTable(); drawDetail();
+}
+const keep = id => history.replaceState(null, "", id ? "#" + id : location.pathname + location.search);
+function pick(id) { at.id = id; at.twin = false; keep(id); drawTabs(); drawCase(); }
+function view(id, move) { at.view = at.view === id && MODELS.includes(id) ? "" : id; keep(at.view); drawTable(); drawDetail(); if (move) byId("detail").scrollIntoView({block: "nearest"}); }
+/** Open what the address names: one of the five questions, a model, another question; the sections of the old page have moved. */
+function follow() {
+  const id = decodeURIComponent(location.hash.slice(1)), c = D.cases.find(x => x.id === id || x.twin === id || x.unit === id);
+  if (id === "act1" || id === "act2") return location.replace("patient.html");
+  if (id === "act3" || id === "quickstart") return byId(id === "act3" ? "board" : "run").scrollIntoView();
+  const unit = Object.keys(D.units).find(u => u === id || D.units[u].q.includes(id));
+  if (c) { at.id = c.id; at.twin = c.twin === id; drawTabs(); drawCase(); byId("cases").scrollIntoView(); }
+  else if (MODELS.includes(id) || unit) { at.view = unit || id; drawTable(); drawDetail(); byId("detail").scrollIntoView({block: "center"}); }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-case],[data-twin],[data-m],[data-sort],[data-view],[data-u],[data-copy]"); if (!b) return;
+  const d = b.dataset;
+  if (d.case) { pick(d.case); if (!b.matches("[role=tab]")) byId("cases").scrollIntoView(); }
+  else if (d.twin) { at.twin = d.twin === "1"; keep(at.twin ? now().twin : at.id); drawCase(); }
+  else if (d.copy) { navigator.clipboard?.writeText(d.copy).catch(() => {}); const was = b.textContent; b.textContent = t("copied"); setTimeout(() => { b.textContent = was; }, 1100); }
+  else if ("sort" in d) { at.sort = d.sort; drawTable(); }
+  else if ("view" in d) view(d.view, true);
+  else if (b.matches(".marks i.x")) view(d.u, true);
+  else if (b.closest("#case")) { at.model[at.id] = d.m; drawCase(); }
+  else if (b.closest("#table")) view(b.closest("tr").dataset.m, true);
+});
+byId("tabs").addEventListener("keydown", e => {
+  const step = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!step) return;
+  const i = D.cases.findIndex(c => c.id === at.id); pick(D.cases[(i + step + D.cases.length) % D.cases.length].id); byId("tab-" + at.id).focus(); e.preventDefault();
+});
+byId("table").addEventListener("mousemove", e => {
+  const i = e.target.closest(".marks i"), tip = byId("tip"); if (!i) { tip.hidden = true; light(); return; }
+  const u = i.dataset.u, m = i.closest("tr").dataset.m, w = D.units[u].w[m];
+  light(u); tip.innerHTML = `<b>${esc(say(D.units[u].t))}</b>${m}${t("colon")}${esc(w === undefined ? t("whoRight") : said(w))}`; tip.hidden = false;
+  const r = tip.getBoundingClientRect(); tip.style.left = Math.min(e.clientX + 12, innerWidth - r.width - 12) + "px"; tip.style.top = (e.clientY + 18 + r.height > innerHeight ? e.clientY - r.height - 12 : e.clientY + 18) + "px";
+});
+byId("table").addEventListener("mouseleave", () => { byId("tip").hidden = true; light(); });
+addEventListener("hashchange", follow);
+addEventListener("resize", () => { if (document.querySelector(".path,.rails")) drawCase(); });
+redraw(); if (location.hash) follow();
+document.fonts?.ready.then(join);
+</script>
+</body>
+</html>

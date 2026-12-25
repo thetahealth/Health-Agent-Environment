@@ -51,13 +51,13 @@ TEXTS = {
                 "Scores are the share of correct decisions; a red-line pair counts only when both replies are correct. "
                 "Each interval belongs to one score; to compare two models, use the interval of their difference: "
                 "<code>haenv bench compare board:{a} board:{b}</code>.",
-        "no_reply": " The endpoint of {name} never replied to {n} of its questions; they count as wrong."},
+        "no_reply": " The endpoint of {name} never replied to {n} of the questions; they count as wrong."},
     "README.zh-CN.md": {
         "alt": "{n} 个模型的总分与 95% 配对区间，以及五个题包各自的正确率",
         "head": "| 名次 | 模型 | 总分（95% 区间） | ① | ② | ③ | ④ | ⑤ |",
         "note": "① 诊断 · ② 分诊 · ③ 用药调整 · ④ 化验变化归因 · ⑤ 红线警觉。分数为决策正确的比例；红线题两条回复都正确才算这一对正确。"
                 "每个区间只针对一个分数；要比较两个模型，请看两者分差的区间：<code>haenv bench compare board:{a} board:{b}</code>。",
-        "no_reply": "{name} 有 {n} 道题始终没有得到服务商的答复，按答错计。"},
+        "no_reply": "{name} 的接口有 {n} 道题始终没有返回，按答错计。"},
 }
 #: Page colours follow GitHub's light and dark README surfaces.
 THEMES = {"": dict(page="#ffffff", ink="#1f2328", ink2="#59636e", faint="#818b98", line="#d1d9e0", grid="#e8ecf0", dot="#257de0", band="#cfe2f9"),

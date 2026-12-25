@@ -35,7 +35,7 @@ jobs:
         run: python -m compileall -q src/haenv src/haenv_kernel src/verifier_core
 
       - name: Page data matches production code
-        run: python web/demo/check_page_data.py
+        run: python web/demo/page_data.py --check
 
       - name: Negative-control self-checks (every deliberately broken input must be caught)
         run: |

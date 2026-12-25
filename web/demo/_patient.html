@@ -1,0 +1,436 @@
+<!doctype html>
+<html class="page" data-theme="light" lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build a patient — Health Agent Environment</title>
+<meta name="description" content="Choose how an illness goes and watch the patient's record grow from it, in your browser. An agent reads only what stands before the visit.">
+<meta property="og:title" content="Build a patient — Health Agent Environment">
+<meta property="og:description" content="Choose how an illness goes and watch the patient's record grow from it, in your browser. An agent reads only what stands before the visit.">
+<!--
+  Source of the patient page. `build_patient.py` puts in the generator `gen.mjs` with its constants and random numbers from
+  `data.json`, and writes `patient.html`; edit this file, never `patient.html`.
+
+  Labels of the chart are HTML over the SVG; one that would cover another is left out (`figure`).
+  SYNTHETIC patients, evaluation only, not medical advice.
+-->
+<style>
+/*__SITE_CSS__*/
+:root{--axis:#B8C2CC;--wash:rgba(129,139,152,.09);--seen:var(--condition);--hidden:var(--left)}
+:root[data-theme=dark]{--axis:#484F58;--wash:rgba(145,152,161,.11)}
+.plain:disabled,input:disabled{opacity:.4;cursor:default}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px;border-bottom:1px solid var(--grid)}
+.pair{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.tools .seg button{gap:7px;font-size:13px;height:30px} .tools .plain,.near .plain{font-size:13px}
+.k{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block} .k.seen{background:var(--seen);border-radius:2px} .k.again{border:2px solid var(--seen);width:9px;height:9px} .k.hidden{border:2px solid var(--hidden);width:9px;height:9px}
+.k.gone{width:14px;height:10px;border-radius:2px;border:1px solid var(--border);background:var(--wash)}
+#chart svg{cursor:ew-resize;touch-action:pan-y}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 292px}
+.plot{padding:18px 16px 12px;min-width:0}
+aside{border-left:1px solid var(--grid);padding:20px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.truth{border:1px solid var(--border);border-radius:8px;padding:14px 16px;background:var(--sub);transition:background .25s,border-color .25s}
+.truth h3{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;color:var(--muted);margin-bottom:6px} .lock{width:11px;height:12px;flex:none}
+.truth b{font-weight:650} .truth>b{display:block;font-size:17px;line-height:1.3;letter-spacing:-.01em} .truth p{margin-top:7px;font-size:13px;line-height:1.5;color:var(--muted)} .truth p b{color:var(--ink);font-weight:600}
+.truth>b,.truth p{transition:filter .25s} body.agent .truth>b,body.agent .truth p{filter:blur(6px);user-select:none}
+body:not(.agent) .truth{border-color:var(--hidden);background:var(--left-soft)} body:not(.agent) .truth h3,body:not(.agent) .truth p{color:var(--ink)}
+aside dl{margin:0;display:grid;gap:14px} aside dt{font-size:12.5px;color:var(--muted)} aside dd{margin:0;font-size:21px;font-weight:650;letter-spacing:-.015em;font-variant-numeric:tabular-nums;line-height:1.35} aside dd small{font-size:12.5px;font-weight:400;letter-spacing:0;color:var(--muted);margin-left:6px}
+.cap[hidden],.note[hidden]{display:none!important} .cap{display:flex;flex-wrap:wrap;gap:6px 20px;padding:11px 18px;border-top:1px solid var(--grid);font-size:13px;color:var(--muted)} .cap span{display:inline-flex;align-items:center;gap:7px} .cap>span:last-child{margin-left:auto}
+#legend{display:flex;flex-wrap:wrap;gap:6px 18px}
+.note{padding:10px 18px 12px;border-top:1px solid var(--grid);background:var(--sub);font-size:13px;line-height:1.5;color:var(--muted)}
+/* the chart */
+.figure{position:relative;width:100%} .figure svg{display:block}
+.label{position:absolute;white-space:nowrap;font-size:11.5px;line-height:14px;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
+.label.lane{color:var(--ink);font-weight:600;font-size:12.5px} .label.value{color:var(--ink);font-weight:600}
+.label.visit{background:var(--ink);color:var(--ground);font-weight:600;padding:2px 9px;border-radius:4px;line-height:17px}
+#tip{position:fixed;z-index:9;max-width:280px;background:var(--raised);border:1px solid var(--border);border-radius:7px;box-shadow:0 8px 24px var(--shadow);padding:9px 12px;font-size:13px;line-height:1.5;pointer-events:none} #tip[hidden]{display:none}
+#tip b{display:block;font-weight:600} #tip div{display:flex;justify-content:space-between;gap:16px} #tip div span:first-child{color:var(--muted)} #tip div span:last-child{font-variant-numeric:tabular-nums}
+/* settings */
+details{margin-top:14px} summary{cursor:pointer;list-style:none;padding:12px 18px;font-weight:560;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:9px;user-select:none} summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:6px;height:6px;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:2px} [open]>summary::before{transform:rotate(45deg)} summary:hover{color:var(--ink)}
+#knobs{border-top:1px solid var(--grid);padding:18px 18px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 34px}
+#knobs h3{margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--grid);font-size:13px}
+.knob{display:grid;grid-template-columns:112px minmax(0,1fr) 58px;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);min-height:34px} .knob.pick{grid-template-columns:112px minmax(0,1fr)}
+.knob b{font-weight:560;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.knob select{font:inherit;color:var(--ink);width:100%;min-width:0;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:5px;background:var(--raised)}
+.knob input{width:100%;min-width:0;height:30px;margin:0;accent-color:var(--ink);cursor:pointer;touch-action:pan-y} .knob:has(:disabled){opacity:.45}
+.switches{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 26px;border-top:1px solid var(--grid);padding-top:14px;font-size:13.5px;color:var(--muted)} .switches label{display:inline-flex;align-items:center;gap:9px;cursor:pointer;min-height:28px} .switches input{accent-color:var(--ink);width:16px;height:16px;margin:0}
+/* a patient that the generator refuses */
+.refused{border:1px solid var(--border);border-radius:8px;overflow:hidden} .refused h3{padding:12px 16px;border-bottom:1px solid var(--grid);display:flex;gap:9px;align-items:center;font-size:15px} .refused h3::before{content:"!";width:19px;height:19px;border-radius:50%;background:var(--hidden);color:var(--on);font-size:12.5px;font-weight:700;display:grid;place-items:center;flex:none}
+.refused dl{margin:0;padding:6px 16px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 18px;font-size:13.5px} .refused dt,.refused dd{margin:0;padding:8px 0;color:var(--muted)} .refused dd b{font-weight:600;color:var(--warn)}
+.near{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;min-height:54px;padding:10px 16px;border-top:1px solid var(--grid);background:var(--sub);font-size:13.5px;color:var(--muted)} .near b{color:var(--ink);font-weight:600} .near .plain{margin-left:auto;background:var(--raised)}
+#course{margin-top:16px}
+/* how a case is built */
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.steps>li{border:1px solid var(--border);border-radius:8px;padding:16px 16px 18px;position:relative;min-width:0;font-size:13.5px;line-height:1.5}
+.steps>li:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:7px;height:7px;border:solid var(--muted);border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+.steps h3{display:flex;align-items:center;gap:9px;font-size:15px;margin-bottom:10px} .steps h3 i{width:23px;height:23px;border:1.4px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
+.steps dl{margin:0;display:grid;gap:7px} .steps dt{color:var(--muted);font-size:12.5px} .steps dd{margin:0;font-weight:560} .steps .hid dt{display:flex;gap:6px;align-items:center;color:var(--warn)} .steps div.hid{border-top:1px solid var(--grid);padding-top:9px;margin-top:3px}
+.steps ul{list-style:none;margin:0;padding:0;display:grid;gap:6px} .steps ul li{display:flex;gap:9px} .steps ul li::before{content:"";width:6px;height:10px;margin:3px 1px 0 2px;border:solid var(--result);border-width:0 2px 2px 0;transform:rotate(40deg);flex:none} .steps ul li.out{color:var(--muted)} .steps ul li.out::before{content:"×";border:0;transform:none;width:9px;height:auto;margin:0;color:var(--warn);font-weight:700}
+.steps .jobs{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px} .steps .jobs span{border:1px solid var(--border);border-radius:13px;padding:2px 10px;font-size:12.5px;white-space:nowrap}
+.steps p+p{margin-top:10px} #mini svg{display:block;width:100%;height:96px} #mini{margin-top:12px}
+.rail{margin:0 10%;height:44px;border:2px dotted var(--hidden);border-top:0;border-radius:0 0 9px 9px;position:relative} .rail::after{content:"";position:absolute;right:-6px;top:1px;width:9px;height:9px;border:solid var(--hidden);border-width:2px 0 0 2px;transform:rotate(45deg)}
+.rail span{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);background:var(--ground);border:1.3px solid var(--hidden);border-radius:5px;padding:4px 13px;font-size:13px;font-weight:560;white-space:nowrap;display:inline-flex;gap:8px;align-items:center} .rail b{font-weight:560}
+#details{border:0;margin-top:44px} #details summary{padding-left:0} #details div{display:grid;gap:9px;max-width:860px;font-size:14px;line-height:1.6;color:var(--muted)} #details code{overflow-wrap:anywhere}
+@media(max-width:1060px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))} .steps>li:last-child{grid-column:1/-1} .steps>li:not(:last-child)::after,.rail{display:none}}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)} aside{border-left:0;border-top:1px solid var(--grid)} aside dl{grid-template-columns:repeat(3,minmax(0,1fr))} #knobs{grid-template-columns:minmax(0,1fr)} .cap>span:last-child{margin-left:0}
+  .plain,.knob select,.knob input,.knob,.switches label,summary{min-height:40px} .seg button{min-height:40px}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)} .plot{padding:14px 10px 8px} aside{padding:16px} aside dd small{display:block;margin:0} .tools{padding:12px 10px;gap:10px 12px} .tools .space{display:none} #play{order:1;margin-left:auto} .pair+.pair{order:2} #view{order:3} #view{flex:1 1 100%} #view button{flex:1;justify-content:center} .refused dl{grid-template-columns:minmax(0,1fr)} .refused dd{padding-top:0}}
+</style>
+<body>
+<!--__SITE_HEADER__-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lock" viewBox="0 0 11 12"><rect x="1" y="5" width="9" height="6.5" rx="1.5" fill="var(--hidden)"/><path d="M3 5V3.5a2.5 2.5 0 0 1 5 0V5" fill="none" stroke="var(--hidden)" stroke-width="1.5"/></symbol></svg>
+<main>
+  <section class="wrap hero"><h1 data-t="h"></h1><p class="lede" data-t="lede"></p></section>
+  <section class="wrap" id="build">
+    <div class="card" id="patient">
+      <div class="tools">
+        <div class="pair"><span data-t="patient"></span><div class="seg" id="preset" role="group"></div></div>
+        <div class="pair"><span data-t="outcome"></span><div class="seg" id="outcome" role="group"><button type="button" data-outcome="regain" data-t="regain"></button><button type="button" data-outcome="maintain" data-t="maintain"></button></div></div>
+        <button type="button" class="plain" id="play"></button>
+        <span class="space"></span>
+        <div class="seg" id="view" role="group"><button type="button" data-view="agent"><i class="k seen"></i><span data-t="viewAgent"></span></button><button type="button" data-view="truth"><i class="k hidden"></i><span data-t="viewTruth"></span></button></div>
+      </div>
+      <div class="stage">
+        <div class="plot"><div id="chart"></div></div>
+        <aside>
+          <div class="truth"><h3><svg class="lock" aria-hidden="true"><use href="#lock"/></svg><span data-t="truth"></span></h3><b id="answer"></b><p id="who"></p></div>
+          <div><h3 id="atVisit" style="margin-bottom:12px"></h3><dl id="figures"></dl></div>
+        </aside>
+      </div>
+      <div class="cap"><div id="legend"></div><span data-t="drag"></span></div>
+      <p class="note" id="noise"></p>
+    </div>
+    <details class="card" id="settings"><summary data-t="settings"></summary><div id="knobs"></div></details>
+  </section>
+  <section class="wrap block" id="how"><h2 data-t="howH"></h2><p class="lede" data-t="howP"></p><ol class="steps" id="steps"></ol><div class="rail"><span><svg class="lock" aria-hidden="true"><use href="#lock"/></svg><b data-t="rail"></b></span></div>
+    <details id="details"><summary data-t="detailsH"></summary><div id="detailsP"></div></details></section>
+</main>
+<!--__SITE_FOOTER__-->
+<div id="tip" role="status" hidden></div>
+<noscript><p class="wrap" style="padding-top:24px">This page computes a patient in your browser and needs JavaScript. The questions and records of the board are in the <a href="https://github.com/thetahealth/Health-Agent-Environment/tree/main/benchmarks/sets/board-1.8">repository</a>.</p></noscript>
+<script>
+/*__GEN__*/
+</script>
+<script>
+"use strict";
+/* D.kernel: the constants of the generator     D.personas, D.wnoise: the random numbers of every patient, drawn once */
+const D = __DATA__;
+const G = globalThis.HaenvGen, K = D.kernel;
+/*__SITE_JS__*/
+const UI = {
+  h: ["Build a patient", "造一个病人"],
+  lede: ["Choose how the illness goes, and the record grows from it. The page runs HAEnv's generator for weight and diabetes in your browser. An agent would read only what stands before the visit.",
+         "先定好病情怎么走，病历再从它长出来。这一页在浏览器里运行 HAEnv 生成体重与糖尿病病程的代码。智能体只能读到就诊日之前的内容。"],
+  patient: ["Patient", "病人"], outcome: ["Outcome", "结局"], regain: ["Regains the weight", "体重反弹"], maintain: ["Keeps it off", "维持住"], play: ["Play", "播放"], pause: ["Pause", "暂停"],
+  viewAgent: ["What the agent sees", "智能体看到的"], viewTruth: ["The whole truth", "完整病程"],
+  truth: ["Hidden from the agent", "智能体看不到"], drag: ["Drag the visit in the chart", "可以拖动图里的就诊日"],
+  regains: [w => `Regains the weight from week ${w}`, w => `第 ${w} 周起体重反弹`], keeps: ["Keeps the weight off", "体重一直维持住"], none: ["No patient", "没有病人"],
+  who: [p => `<b>${p.age}-year-old ${p.woman ? "woman" : "man"}</b> with ${p.disease}, on ${p.drug}. ${p.woman ? "Her" : "His"} weight falls from ${p.start} to ${p.nadir} kg` + (p.regain ? `. Then ${p.woman ? "she" : "he"} takes fewer and fewer doses, down to ${p.low}%, and the weight climbs again.` : ` and stays there; ${p.woman ? "she" : "he"} takes at least ${p.low}% of the doses.`),
+        p => `<b>${p.age} 岁${p.woman ? "女性" : "男性"}</b>，${p.disease}，在用${p.drug}。体重从 ${p.start} kg 降到 ${p.nadir} kg` + (p.regain ? `，之后用药越来越少，最低只有 ${p.low}%，体重又升回来。` : `，之后一直维持；实际用药不低于 ${p.low}%。`)],
+  atVisit: [d => `At the visit, day ${d}`, d => `就诊时，第 ${d} 天`], readings: [n => `${n} readings`, n => `${n} 次读数`], day: [d => `day ${d}`, d => `第 ${d} 天`], week: [w => `week ${w}`, w => `第 ${w} 周`],
+  visit: [d => `Visit, day ${d}`, d => `就诊，第 ${d} 天`], turn: [w => `regain starts, week ${w}`, w => `反弹开始，第 ${w} 周`], turnShort: [w => `regain, week ${w}`, w => `反弹，第 ${w} 周`], later: ["not in the record yet", "还没有写进病历"],
+  weight: ["Weight (kg)", "体重（kg）"], dose: [u => `Dose (${u})`, u => `剂量（${u}）`], doses: ["Doses taken", "实际用药比例"], doseTaken: ["Dose", "剂量"], paused: ["paused", "暂停"], lab: [(n, u, d) => `${n} (${u})${d ? `, diagnostic from ${d}` : ""}`, (n, u, d) => `${n}（${u}）${d ? `，诊断界限 ${d}` : ""}`],
+  perWeek: ["mg a week", "mg/周"], perDay: ["mg a day", "mg/天"],
+  seen: ["the agent sees it", "智能体看得到"], again: ["an older weight written down again", "重复抄写的旧读数"], hidden: ["hidden from the agent", "智能体看不到"], gone: ["after the visit", "就诊之后"],
+  noise: [(sd, n, all, rate) => `Readings scatter by about ${sd}% around the true weight, and ${n} of the ${all} weigh-ins repeat an older value. In real records about ${rate}% do.`, (sd, n, all, rate) => `读数在真实体重上下约 ${sd}% 波动；${all} 次称重里有 ${n} 次照抄旧值，真实病历里约有 ${rate}% 是这样。`],
+  noNoise: ["Every reading is exactly the true weight: no scatter, no repeated values.", "每次读数都等于真实体重：没有波动，也没有照抄。"],
+  unseen: ["the agent cannot see this", "智能体看不到这一项"],
+  settings: ["All settings", "全部设置"], person: ["Person", "这个人"], course: ["Illness", "病情"], follow: ["Follow-up", "随访"],
+  case_id: ["Random numbers", "随机数"], sex: ["Sex", "性别"], F: ["Female", "女"], M: ["Male", "男"], age_range: ["Age", "年龄"], disease: ["Condition", "疾病"], drug: ["Medicine", "用药"], set: [n => `Set ${n}`, n => `第 ${n} 组`],
+  start: ["First weight", "起始体重"], nadir: ["Lowest weight", "最低体重"], T: ["Visit", "就诊日"], reversal_week: ["Regain starts", "反弹开始"], regain_slope: ["Regain speed", "反弹速度"], adherence_low: ["Fewest doses", "用药最少时"], measure_per_week: ["Weigh-ins", "称重次数"],
+  aWeek: [n => `${n} a week`, n => `每周 ${n} 次`], layNoise: ["Scatter and repeats of real records", "加上真实病历的波动和重复"],
+  refused: ["The generator refuses this patient", "生成器拒绝这个病人"], course_: ["The course it worked out, and refused", "它算出后拒绝的病程"],
+  rWeekly: ["Change per week", "每周变化"], rRange: ["Weight", "体重"], tWeekly: [(a, b, d, e, r, m) => `<b>${r} kg a week</b> from day ${d} to ${e} (${a} to ${b} kg); the limit is ${m}`, (a, b, d, e, r, m) => `第 ${d} 到 ${e} 天<b>每周变化 ${r} kg</b>（${a} 到 ${b} kg），上限是 ${m}`],
+  tAnchor: [(w, g) => `set to ${w} kg, but the course gives <b>${g} kg</b>`, (w, g) => `设为 ${w} kg，但病程算出来是 <b>${g} kg</b>`], tOrder: ["the lowest weight is <b>above the first</b>", "最低体重<b>高于起始体重</b>"],
+  tOutcome: [(on, v) => on ? `set to regain, but the weight does not stay above <b>${v} kg</b> for 8 weeks` : "set to keep it off, but the course <b>counts as a regain</b>", (on, v) => on ? `设为反弹，但体重没有连续 8 周高于 <b>${v} kg</b>` : "设为维持，但这条病程<b>算作反弹</b>"],
+  tNoOutcome: ["the course is too short to tell", "病程太短，判断不出结局"], tDrug: [(m, d) => `<b>${m}</b> is not a medicine for ${d}`, (m, d) => `<b>${m}</b>不是治疗${d}的药`], tRange: [(v, d, a, b) => `<b>${v} kg</b> on day ${d}; it has to be ${a} to ${b}`, (v, d, a, b) => `第 ${d} 天是 <b>${v} kg</b>，应在 ${a} 到 ${b} 之间`],
+  near: ["The nearest patient it accepts", "最接近的可行设置"], looking: ["looking…", "查找中…"], use: ["Use it", "采用"], nothing: ["changing one setting is not enough", "只改一项设置还不够"], drugs: [(d, l) => `Medicines for ${d}: ${l}`, (d, l) => `可用于${d}：${l}`], declared: [v => `set to ${v} kg`, v => `设为 ${v} kg`], needed: [v => `has to stay above ${v} kg`, v => `需要一直高于 ${v} kg`],
+  recorded: ["In the record", "病历里"], copied: ["repeated", "照抄"], notWeighed: ["not weighed", "没有称"], trueWeight: ["True weight", "真实体重"], withheld: ["The agent cannot see this day", "智能体看不到这一天"],
+  howH: ["How a case is built", "一道题是怎么来的"], howP: ["The illness comes first and the record is grown from it, so the right answer is known before anyone is asked. This is the patient above.", "先有病情，病历再从它长出来，所以提问之前就知道正确答案。下面用的就是上面这个病人。"],
+  s1: ["Decide the illness", "定病情"], s1a: ["Known to the agent", "智能体知道"], s1b: ["Hidden", "智能体不知道"], s2: ["Grow the record", "长出病历"], s2p: ["Months of dated readings, laboratory results and doses, up to the visit.", "就诊之前几个月里带日期的读数、化验和用药。"],
+  s3: ["Check it", "检查"], s3l: [["The course is possible", "Readings and events agree", "The question does not give the answer away", "The whole set is audited"], ["病程说得通", "读数和事件对得上", "题目不泄露答案", "整套题统一审核"]], s3x: ["Faulty cases are thrown out", "不合格的题剔除"],
+  s4: ["Ask the agent", "提问"], s4p: ["It reads the record and gives one decision. The board has five kinds:", "智能体读病历，给出一个决定。榜单有五类："], jobs: [["Diagnosis", "Triage", "Medication", "Lab change", "Red line"], ["诊断", "分诊", "用药", "化验变化", "红线"]],
+  s5: ["Score it", "评分"], s5p: ["Code compares the decision with the hidden state.", "由代码把决定与隐藏的真实病情对照。"], s5q: ["Only the replies to the red-line questions are read by a judge model.", "只有红线题的回答由裁判模型来读。"], rail: ["Code works out the right answer from the hidden state", "正确答案由代码从隐藏的真实病情算出"],
+  detailsH: ["Technical details", "技术细节"],
+  details: [["The page runs <code>web/demo/gen.mjs</code>, a port of the package's generator. Before every release it is compared with the Python code, point by point, on the reference patients of <code>web/demo/data.json</code>.",
+     "The noise changes the record, never the course. Missed weigh-ins, the scatter of the scale and repeated values come from random numbers that belong to the patient, so the same settings always give the same record.",
+     "A regain means that the centred median of seven readings rises by at least 5% of the weight lost, and by at least 0.75 kg, for 8 weeks. The generator refuses a course that breaks a limit of <code>registry/indicators.yaml</code>, misses a declared weight by more than 0.5 kg or does not end as declared, and a medicine without the indication in <code>registry/drug_indications.yaml</code>.",
+     "The questions of the board come from other parts of the generator, built the same way: illness first, then the record, then the checks."],
+    ["页面运行的是 <code>web/demo/gen.mjs</code>，由安装包里的生成器移植而来。每次发布之前，都会用 <code>web/demo/data.json</code> 里的参照病人与 Python 代码逐点比对。",
+     "噪声只改病历，不改病程。漏称、体重秤的波动和重复读数都取自这个病人自己的随机数，同样的设置总会得到同样的病历。",
+     "算作反弹的条件：七次读数的居中中位数回升至少达到所减体重的 5%，且不少于 0.75 kg，并持续 8 周。以下情况生成器会拒绝：病程超出 <code>registry/indicators.yaml</code> 的界限、与设定体重相差超过 0.5 kg、结局与设定不符，或者药物在 <code>registry/drug_indications.yaml</code> 里没有对应的适应证。",
+     "榜单上的题目由生成器的其他部分按同样的方法造出来：先有病情，再有病历，最后检查。"]]
+};
+const NAMES = {T2D: ["type 2 diabetes", "2 型糖尿病"], obesity: ["obesity", "肥胖"], semaglutide: ["semaglutide", "司美格鲁肽"], tirzepatide: ["tirzepatide", "替尔泊肽"], liraglutide: ["liraglutide", "利拉鲁肽"],
+  dulaglutide: ["dulaglutide", "度拉糖肽"], metformin: ["metformin", "二甲双胍"], HbA1c: ["HbA1c", "糖化血红蛋白"], fasting_glucose: ["Fasting glucose", "空腹血糖"], LDL_C: ["LDL cholesterol", "低密度脂蛋白胆固醇"], triglycerides: ["Triglycerides", "甘油三酯"]};
+const t = (key, ...values) => { const v = UI[key][L]; return typeof v === "function" ? v(...values) : v; }, named = key => (NAMES[key] || [key, key])[L];
+const byAll = q => [...document.querySelectorAll(q)], capital = s => s[0].toUpperCase() + s.slice(1), short = v => String(Math.round(v * 100) / 100), last = (points, day) => points.filter(p => p[0] <= day).at(-1);
+
+/* ------------------------------------------------------------- the patient */
+const DISEASES = ["T2D", "obesity"], DRUGS = ["semaglutide", "tirzepatide", "liraglutide", "dulaglutide", "metformin"], AGES = ["35-39", "45-49", "50-54", "55-59", "65-69"];
+const PRESETS = [{case_id: "DEMO-01", sex: "F", age_range: "45-49", start: 92, nadir: 85, T: 140, reversal_week: 26, regain_slope: .2},
+                 {case_id: "DEMO-02", sex: "M", age_range: "50-54", start: 98, nadir: 90, T: 168, reversal_week: 30, regain_slope: .25},
+                 {case_id: "DEMO-03", sex: "F", age_range: "35-39", start: 86, nadir: 79, T: 154, reversal_week: 28, regain_slope: .25}];
+const P = {...PRESETS[0], disease: "T2D", devices: ["smart_scale", "lab_panel"], drug: "semaglutide", dose_mg: 1, dose_steps: [.25, .5, 1], course_end_day: 365, outcome: "regain", driver: "poor_medication_adherence",
+           adherence_low: .55, measure_per_week: 7, hba1c_base: null, cf_rate: null};
+/* A slider -> its lowest and highest value and its step; `adherence_low` is shown in percent. */
+const SLIDERS = {start: [70, 140, 1], nadir: [58, 125, 1], reversal_week: [10, 38, 1], regain_slope: [.15, 1, .05], T: [28, 336, 1], measure_per_week: [1, 7, 1], adherence_low: [20, 95, 5]};
+const COURSE = ["nadir", "start", "T", "reversal_week", "regain_slope", "measure_per_week"], ONLY_REGAIN = ["reversal_week", "regain_slope", "adherence_low"];
+const shown = {start: v => `${v} kg`, nadir: v => `${v} kg`, reversal_week: v => t("week", v), regain_slope: v => (+v).toFixed(2), T: v => t("day", v), measure_per_week: v => t("aWeek", v), adherence_low: v => v + "%"};
+const see = {agent: false, noise: true};
+const unit = drug => t((K.doses_per_week || {})[drug] === 7 ? "perDay" : "perWeek");
+/** What the record holds of the weight: [day, kg, repeats an older value]. */
+const record = () => see.noise ? W.record : W.w.map(p => [p[0], p[1], false]);
+let W = null, touched = "nadir", search = 0, playing = 0;
+
+/** The course of a patient, the readings of the scale, and why the generator would refuse them. */
+function courseOf(Q) {
+  const w = G.weightSeries(Q, K, D.personas[Q.case_id]), seen = G.weightObserved(w, D.wnoise.per[Q.case_id], D.wnoise.consts);
+  return {w, seen, gate: G.emissionGate(Q, w, seen, K, G.indication(Q, K).dose_steps)};
+}
+function world() {
+  const own = D.personas[P.case_id], steps = P.dose_steps = G.indication(P, K).dose_steps, dose = G.doseCourse(own.med, steps, P.T, P.course_end_day, (K.min_titration_days || {})[P.drug] || 28, K.med_course);
+  P.dose_mg = dose.length ? dose.at(-1)[1] : null;
+  const {w, seen, gate} = courseOf(P), labs = {};
+  for (const s of G.signalsFor(P, K)) {
+    const base = own.lab_base?.[P.disease]?.[s]; if (base == null) continue;
+    const spec = G.specFor(s, P, K, base); labs[s] = {spec, points: G.clinicalSeries(s, spec, w, P.course_end_day, P, K, own)};
+  }
+  return {w, seen, gate, labs, dose, steps, doses: G.adherencePts(P), record: G.carryForward(seen, K.carried_forward_rate, own), turn: (G.gold(P).reversal_points || [])[0]};
+}
+
+/* --------------------------------------------------------------- the chart */
+const SVG = "http://www.w3.org/2000/svg";
+function put(parent, tag, at) { const n = document.createElementNS(SVG, tag); for (const k in at) n.setAttribute(k, at[k]); parent.appendChild(n); return n; }
+const scale = (a, b, p, q) => { const f = v => p + (v - a) / (b - a) * (q - p); f.back = v => a + (v - p) / (q - p) * (b - a); return f; };
+function ticks(a, b, n) {
+  const raw = (b - a) / n, size = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * size).find(s => s >= raw), out = [];
+  for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+/** An empty drawing of the width of its place; `label` writes over it and leaves out what would cover another label or not fit into its room. */
+function figure(host, H, about) {
+  host.innerHTML = ""; host.className = "figure"; host.style.height = H + "px";
+  const width = Math.max(260, Math.floor(host.clientWidth)), svg = put(host, "svg", {width, height: H, viewBox: `0 0 ${width} ${H}`, role: "img", "aria-label": about}), taken = [];
+  const label = (x, y, text, kind = "", side = "start", room = Infinity) => {
+    const n = document.createElement("span"); n.className = "label " + kind; n.textContent = text; host.appendChild(n);
+    const w = n.offsetWidth, h = n.offsetHeight, left = Math.max(0, Math.min(width - w, side === "end" ? x - w : side === "middle" ? x - w / 2 : x)), box = [left, y - h / 2, left + w, y + h / 2];
+    if (w > room || taken.some(b => box[2] + 3 > b[0] && box[0] < b[2] + 3 && box[3] - 1 > b[1] && box[1] < b[3] - 1)) { n.remove(); return; }
+    taken.push(box); n.style.left = left + "px"; n.style.top = box[1] + "px";
+  };
+  return {svg, label, width, height: H, narrow: width < 520};
+}
+const line = (svg, x1, y1, x2, y2, stroke, w = 1, more = {}) => put(svg, "line", {x1, y1, x2, y2, stroke, "stroke-width": w, ...more});
+const ring = (svg, cx, cy, color, r, open) => put(svg, "circle", {cx, cy, r, fill: open ? "var(--ground)" : color, stroke: open ? color : "var(--ground)", "stroke-width": open ? 2 : 1.6});
+const trace = (points, x, y) => points.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join("");
+function days(F, x, y, end) {
+  line(F.svg, x(0), y, x(end), y, "var(--axis)");
+  for (const d of ticks(0, end, F.narrow ? 4 : 7)) F.label(x(d), y + 11, d ? String(d) : t("day", 0), "", "middle");
+}
+function draw() {
+  const host = byId("chart"), all = !see.agent, end = P.course_end_day, today = P.T, truth = W.w.meta.truth, small = host.clientWidth < 520;
+  const lanes = [{id: "weight", h: small ? 180 : 214}, ...Object.keys(W.labs).map(id => ({id, h: 58})), {id: "dose", h: 50}, {id: "doses", h: 50}];
+  let y = 6; for (const l of lanes) { l.head = y + 10; l.top = y + 26; y = l.bottom = l.top + l.h; y += 16; }
+  const F = figure(host, y + 14, t("weight")), svg = F.svg, left = small ? 36 : 44, x = scale(0, end, left, F.width - 10), X = x(today), foot = lanes.at(-1).bottom;
+  put(svg, "rect", {x: X, y: lanes[0].top, width: Math.max(0, x(end) - X), height: foot - lanes[0].top, fill: "var(--wash)"});
+  F.label(Math.max(left + 44, Math.min(F.width - 54, X)), 12, t("visit", today), "visit", "middle");
+  for (const l of lanes) {
+    let lo, hi, at, text = v => String(v), name;
+    if (l.id === "weight") { const v = [...truth, ...W.seen].map(p => p[1]); lo = Math.floor(Math.min(...v) - 1); hi = Math.ceil(Math.max(...v) + 1); at = ticks(lo, hi, 4); name = t("weight"); }
+    else if (l.id === "doses") { lo = 0; hi = 1; at = [.5, 1]; text = v => v * 100 + "%"; name = t("doses"); }
+    else if (l.id === "dose") { const top = Math.max(...W.dose.map(d => d[1]), 0); lo = 0; hi = Math.max(top, ...W.steps, 1e-9) * 1.15; at = [0, top]; text = short; name = t("dose", unit(P.drug)); }
+    else {
+      const lab = W.labs[l.id], ref = (K.clinical_ref || {})[l.id] || {}, limit = (ref.diagnostic || {})[P.disease], v = [...lab.points.map(p => p[1]), ref.high, limit].filter(v => v != null);
+      const pad = (Math.max(...v) - Math.min(...v)) * .22 || .5; lo = Math.min(...v) - pad; hi = Math.max(...v) + pad; at = ticks(lo, hi, 2); text = v => hi - lo < 6 ? v.toFixed(1) : String(Math.round(v));
+      name = t("lab", named(l.id), lab.spec.unit, limit); l.limit = limit;
+    }
+    l.y = scale(lo, hi, l.bottom, l.top); F.label(left, l.head, name, "lane");
+    for (const v of at) { line(svg, left, l.y(v), F.width - 10, l.y(v), "var(--grid)"); F.label(left - 7, l.y(v), text(v), "", "end"); }
+    line(svg, left, l.bottom, F.width - 10, l.bottom, "var(--border)");
+    if (l.limit != null) line(svg, left, l.y(l.limit), F.width - 10, l.y(l.limit), "var(--muted)", 1, {opacity: .6});
+  }
+  days(F, x, foot + 2, end);
+
+  const [w, ...rest] = lanes, course = put.bind(null, svg, "path");
+  if (all) course({d: trace(truth, x, w.y), fill: "none", stroke: "var(--hidden)", "stroke-width": 2, "stroke-linejoin": "round"});
+  for (const p of record()) if (all || p[0] <= today)
+    put(svg, "circle", p[2] ? {cx: x(p[0]), cy: w.y(p[1]), r: 3.4, fill: "var(--ground)", stroke: "var(--seen)", "stroke-width": 1.6, "data-again": 1} : {cx: x(p[0]), cy: w.y(p[1]), r: 2.1, fill: "var(--seen)", opacity: p[0] > today ? .38 : .95});
+  if (W.turn && all && W.turn.day <= end) {
+    const cx = x(W.turn.day), cy = w.y(last(truth, W.turn.day)[1]), back = cx > F.width * .66;
+    ring(svg, cx, cy, "var(--hidden)", 5.5, true); F.label(cx + (back ? -11 : 11), Math.min(w.bottom - 9, cy + 17), t(small ? "turnShort" : "turn", W.turn.week), "value", back ? "end" : "start");
+  }
+  if (!all) F.label(X + 12, w.top + 14, t("later"));
+  for (const l of rest) if (W.labs[l.id]) for (const p of W.labs[l.id].points) {
+    if (p[0] <= today) { put(svg, "rect", {x: x(p[0]) - 3.5, y: l.y(p[1]) - 3.5, width: 7, height: 7, rx: 1.5, fill: "var(--seen)"}); F.label(x(p[0]) + 9, l.y(p[1]), p[1].toFixed(1), "value"); }
+    else if (all) ring(svg, x(p[0]), l.y(p[1]), "var(--hidden)", 4.2, true);
+  }
+  const d = rest.find(l => l.id === "dose"), stairs = (points, stop) => { let path = "", was = null; for (const [day, mg] of points) { path += (was === null ? "M" : `L${x(day).toFixed(1)} ${d.y(was).toFixed(1)}L`) + `${x(day).toFixed(1)} ${d.y(mg).toFixed(1)}`; was = mg; } return path + `L${x(stop).toFixed(1)} ${d.y(was).toFixed(1)}`; };
+  const taken = W.dose.filter(q => q[0] <= today);
+  if (all && W.dose.length) course({d: stairs(W.dose, end), fill: "none", stroke: "var(--hidden)", "stroke-width": 1.6, "stroke-dasharray": "2 4", "stroke-linecap": "round"});
+  if (taken.length) {
+    course({d: stairs(taken, today), fill: "none", stroke: "var(--seen)", "stroke-width": 2, "stroke-linejoin": "round"});
+    taken.forEach(([day, mg], i) => { ring(svg, x(day), d.y(mg), "var(--seen)", 3.4); if (!i || mg !== taken[i - 1][1]) F.label(x(day) + 5, d.y(mg) - 10, mg ? short(mg) : t("paused"), "", "start", x(taken[i + 1]?.[0] ?? today) - x(day) - 8); });
+  }
+  const a = rest.find(l => l.id === "doses");
+  if (!all) F.label(X - left > 190 ? left + 8 : X + 12, a.y(.25), t("unseen"));
+  else { const points = W.doses.filter(p => p[0] <= end); course({d: trace(points, x, a.y), fill: "none", stroke: "var(--hidden)", "stroke-width": 1.8, "stroke-linejoin": "round"}); for (const p of points) ring(svg, x(p[0]), a.y(p[1]), "var(--hidden)", 3.8, true); }
+  line(svg, X, w.top - 6, X, foot, "var(--ink)", 1.3, {opacity: .16}); for (const l of lanes) line(svg, X, l.top, X, l.bottom, "var(--ink)", 1.4);
+  scene = {x, top: w.top, foot, pointer: line(svg, 0, w.top, 0, foot, "var(--axis)", 1, {opacity: 0})};
+
+  const again = record().filter(p => p[2]).length, key = (kind, name) => `<span><i class="k ${kind}"></i>${esc(t(name))}</span>`;
+  byId("legend").innerHTML = key("seen", "seen") + (see.noise ? key("again", "again") : "") + (all ? key("hidden", "hidden") : "") + key("gone", "gone");
+  byId("noise").textContent = see.noise ? t("noise", (D.wnoise.consts.sd_frac * 100).toFixed(1), again, W.record.length, (K.carried_forward_rate * 100).toFixed(0)) : t("noNoise");
+}
+let scene = null;                                             // the chart as it is drawn: its scale, its edges, the line at the pointer
+const dayAt = e => Math.round(scene.x.back(e.clientX - byId("chart").getBoundingClientRect().left));
+function drag(e) { const [lo, hi] = SLIDERS.T, day = Math.max(lo, Math.min(hi, dayAt(e))); stop(); hideTip(); if (day !== P.T) change("T", day); }
+function point(e) {
+  const y = e.clientY - byId("chart").getBoundingClientRect().top, d = dayAt(e); if (y < scene.top || y > scene.foot || d < 0 || d > P.course_end_day) return hideTip();
+  const all = !see.agent, rows = [], kg = record().find(p => p[0] === d), truth = W.w.meta.truth.find(p => p[0] === d), X = scene.x(d);
+  scene.pointer.setAttribute("x1", X); scene.pointer.setAttribute("x2", X); scene.pointer.setAttribute("opacity", 1);
+  if (all || d <= P.T) {
+    rows.push([t("recorded"), kg ? `${kg[1].toFixed(1)} kg${kg[2] ? ` (${t("copied")})` : ""}` : t("notWeighed")]); if (all && truth) rows.push([t("trueWeight"), truth[1].toFixed(1) + " kg"]);
+    for (const s in W.labs) { const p = W.labs[s].points.find(p => Math.abs(p[0] - d) <= 2); if (p) rows.push([named(s), `${p[1]} ${W.labs[s].spec.unit}`]); }
+    if (W.dose.length) rows.push([t("doseTaken"), `${short(G.doseAt(W.dose, d))} ${unit(P.drug)}`]);
+  }
+  const tip = byId("tip"); tip.innerHTML = `<b>${esc(capital(t("day", d)))}</b>` + (rows.length ? rows.map(r => `<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("") : esc(t("withheld"))); tip.hidden = false;
+  const r = tip.getBoundingClientRect(); tip.style.left = Math.min(e.clientX + 14, innerWidth - r.width - 12) + "px"; tip.style.top = Math.min(e.clientY + 14, innerHeight - r.height - 12) + "px";
+}
+function hideTip() { byId("tip").hidden = true; scene?.pointer.setAttribute("opacity", 0); }
+
+/* ------------------------------------------- a patient that is not possible */
+function reason(g) {
+  switch (g.kind) {
+    case "weekly_delta_exceeds_physio": return [t("rWeekly"), t("tWeekly", short(g.v0), short(g.v1), g.d0, g.d1, short(g.rate), g.limit)];
+    case "anchor_not_honored": return g.name ? [t(g.name === "start" ? "start" : "nadir"), t("tAnchor", g.want, short(g.got))] : [t("outcome"), t("tNoOutcome")];
+    case "anchor_infeasible": return [t("nadir"), t("tOrder")];
+    case "outcome_declared_not_derived": return [t("outcome"), t("tOutcome", g.declared === "event_occurred", short(g.threshold))];
+    case "outcome_not_derivable": return [t("outcome"), t("tNoOutcome")];
+    case "drug_not_indicated": case "drug_indication_unregistered": return [t("drug"), t("tDrug", esc(named(P.drug)), esc(named(P.disease)))];
+    default: return [t("rRange"), t("tRange", g.v, g.day, g.lo, g.hi)];
+  }
+}
+function refuse() {
+  const host = byId("chart"), mine = ++search, medicine = W.gate.some(g => g.kind.startsWith("drug_")), course = W.gate.some(g => !g.kind.startsWith("drug_"));
+  host.className = ""; host.style.height = ""; scene = null;
+  host.innerHTML = `<div class="refused" role="alert"><h3>${esc(t("refused"))}</h3><dl>${W.gate.map(reason).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl><div class="near" id="near"></div></div><div id="course"></div>`;
+  refusedCourse(byId("course"));
+  const near = byId("near"), usable = DRUGS.filter(d => { const e = ((K.indications || {})[P.disease] || {})[d]; return e && e.status !== "mismatch"; });
+  const head = medicine ? `<span>${esc(t("drugs", named(P.disease), usable.map(named).join(L ? "、" : ", ")))}</span>` : "";
+  if (!course) { near.innerHTML = head; return; }
+  near.innerHTML = head + `<span>${esc(t("near"))}: ${esc(t("looking"))}</span>`;
+  // Every value of one setting, the last one touched first, from the nearest to the farthest; a slice at a time, so that the page stays quick.
+  const order = [touched, ...COURSE.filter(f => f !== touched)].filter(f => P.outcome === "regain" || !ONLY_REGAIN.includes(f)), tries = [];
+  for (const f of order) { const [lo, hi, step] = SLIDERS[f]; for (let k = 1; k <= Math.round((hi - lo) / step); k++) for (const v of [P[f] - k * step, P[f] + k * step]) if (v >= lo - 1e-9 && v <= hi + 1e-9) tries.push([f, +v.toFixed(2)]); }
+  const go = () => {
+    if (mine !== search) return;
+    for (const until = performance.now() + 30; tries.length && performance.now() < until;) {
+      const [f, v] = tries.shift(), Q = {...P, [f]: v}; if (Q.nadir > Q.start - 1 || !courseOf(Q).gate.every(g => g.kind.startsWith("drug_"))) continue;
+      near.innerHTML = `${head}<span>${esc(t("near"))}: ${esc(t(f))} <b>${esc(shown[f](v))}</b></span><button type="button" class="plain" id="use">${esc(t("use"))}</button>`;
+      byId("use").onclick = () => change(f, v);
+      return;
+    }
+    if (tries.length) setTimeout(go); else near.innerHTML = head + `<span>${esc(t("nothing"))}</span>`;
+  };
+  setTimeout(go);
+}
+function refusedCourse(host) {
+  const marks = W.gate.filter(g => g.kind === "anchor_not_honored" && g.name).map(g => [g.want, t("declared", g.want)]).concat(W.gate.filter(g => g.kind === "outcome_declared_not_derived" && g.threshold != null && g.declared === "event_occurred").map(g => [g.threshold, t("needed", short(g.threshold))]));
+  const v = [...W.w.map(p => p[1]), ...marks.map(m => m[0])], lo = Math.floor(Math.min(...v) - 1), hi = Math.ceil(Math.max(...v) + 1), F = figure(host, 170, t("course_")), left = F.narrow ? 36 : 44, x = scale(0, P.course_end_day, left, F.width - 10), y = scale(lo, hi, 142, 26);
+  F.label(0, 8, t("course_"), "lane");
+  for (const at of ticks(lo, hi, 3)) { line(F.svg, left, y(at), F.width - 10, y(at), "var(--grid)"); F.label(left - 7, y(at), String(at), "", "end"); }
+  put(F.svg, "path", {d: trace(W.w, x, y), fill: "none", stroke: "var(--axis)", "stroke-width": 1.6, "stroke-linejoin": "round"});
+  for (const g of W.gate) if (g.kind === "weekly_delta_exceeds_physio") { line(F.svg, x(g.d0), y(g.v0), x(g.d1), y(g.v1), "var(--hidden)", 3, {"stroke-linecap": "round"}); ring(F.svg, x(g.d1), y(g.v1), "var(--hidden)", 4); }
+  for (const [at, text] of marks) { line(F.svg, left, y(at), F.width - 10, y(at), "var(--hidden)", 1, {"stroke-dasharray": "4 3"}); at > W.w[0][1] - 1 ? F.label(F.width - 10, y(at) - 9, text, "value", "end") : F.label(left + 4, y(at) - 9, text, "value"); }
+  line(F.svg, x(P.T), 20, x(P.T), 142, "var(--muted)"); days(F, x, 146, P.course_end_day);
+}
+
+/* --------------------------------------------------- words, settings, clicks */
+function drawSettings() {
+  const pick = (f, options) => `<label class="knob pick"><span>${esc(t(f))}</span><select id="${f}">${options.map(([v, name]) => `<option value="${v}"${v === P[f] ? " selected" : ""}>${esc(name)}</option>`).join("")}</select></label>`;
+  const slide = f => `<label class="knob"><span>${esc(t(f))}</span><input type="range" id="${f}" min="${SLIDERS[f][0]}" max="${SLIDERS[f][1]}" step="${SLIDERS[f][2]}"><b></b></label>`;
+  const group = (name, inner) => `<div><h3>${esc(t(name))}</h3>${inner}</div>`;
+  byId("knobs").innerHTML = group("person", pick("sex", [["F", t("F")], ["M", t("M")]]) + pick("age_range", AGES.map(a => [a, a.replace("-", "–")])) + pick("disease", DISEASES.map(d => [d, capital(named(d))])) + pick("drug", DRUGS.map(d => [d, capital(named(d))])) + pick("case_id", Object.keys(D.personas).map((c, i) => [c, t("set", i + 1)])))
+    + group("course", ["start", "nadir", "reversal_week", "regain_slope", "adherence_low"].map(slide).join("")) + group("follow", ["T", "measure_per_week"].map(slide).join(""))
+    + `<div class="switches"><label><input type="checkbox" id="scatter"${see.noise ? " checked" : ""}>${esc(t("layNoise"))}</label></div>`;
+}
+function drawSteps() {
+  const card = (i, name, inner) => `<li><h3><i>${i}</i>${esc(t(name))}</h3>${inner}</li>`, refused = W.gate.length > 0;
+  byId("steps").innerHTML = card(1, "s1", `<dl><div><dt>${esc(t("s1a"))}</dt><dd>${esc(capital(named(P.disease)))}</dd><dd>${esc(capital(named(P.drug)))}</dd></div><div class="hid"><dt><svg class="lock" aria-hidden="true"><use href="#lock"/></svg>${esc(t("s1b"))}</dt><dd>${esc(answer())}</dd></div></dl>`)
+    + card(2, "s2", `<p>${esc(t("s2p"))}</p><div id="mini"></div>`) + card(3, "s3", `<ul>${t("s3l").map(s => `<li>${esc(s)}</li>`).join("")}<li class="out">${esc(t("s3x"))}</li></ul>`)
+    + card(4, "s4", `<p>${esc(t("s4p"))}</p><div class="jobs">${t("jobs").map(j => `<span>${esc(j)}</span>`).join("")}</div>`) + card(5, "s5", `<p>${esc(t("s5p"))}</p><p class="muted">${esc(t("s5q"))}</p>`);
+  if (refused) return;
+  const points = record().filter(p => p[0] <= P.T), v = points.map(p => p[1]), x = scale(0, P.T * 1.16, 2, 160), y = scale(Math.min(...v), Math.max(...v), 44, 6), svg = put(byId("mini"), "svg", {viewBox: "0 0 160 96", preserveAspectRatio: "xMinYMid meet", "aria-hidden": "true"});
+  put(svg, "rect", {x: x(P.T), y: 0, width: 160 - x(P.T), height: 96, fill: "var(--wash)"});
+  points.forEach((p, i) => { if (i % 3 === 0) put(svg, "circle", {cx: x(p[0]), cy: y(p[1]), r: 1.5, fill: "var(--seen)"}); });
+  for (const p of Object.values(W.labs)[0]?.points || []) if (p[0] <= P.T) put(svg, "rect", {x: x(p[0]), y: 58, width: 6, height: 6, rx: 1.5, fill: "var(--seen)"});
+  for (const q of W.dose) if (q[0] <= P.T) line(svg, x(q[0]) + 1, 78, x(q[0]) + 1, 90, "var(--seen)", 2, {"stroke-linecap": "round"});
+  line(svg, x(P.T), 0, x(P.T), 96, "var(--ink)", 1.2);
+}
+const answer = () => W.gate.length ? t("none") : P.outcome === "regain" ? t("regains", P.reversal_week) : t("keeps");
+/** The patient as set: works out the course, then every part of the page that shows it. */
+function update() {
+  W = world(); search++;
+  const refused = W.gate.length > 0, regain = P.outcome === "regain";
+  for (const f in SLIDERS) { const n = byId(f), v = f === "adherence_low" ? Math.round(P[f] * 100) : P[f]; n.value = v; n.nextElementSibling.textContent = shown[f](v); n.disabled = !regain && ONLY_REGAIN.includes(f); }
+  for (const f of ["case_id", "sex", "age_range", "disease", "drug"]) byId(f).value = P[f];
+  byAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", String(PRESETS[b.dataset.preset].case_id === P.case_id)));
+  byAll("[data-outcome]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.outcome === P.outcome)));
+  byId("answer").textContent = answer();
+  byId("who").innerHTML = refused ? "" : t("who", {age: P.age_range.replace("-", "–"), woman: P.sex === "F", disease: esc(named(P.disease)), drug: esc(named(P.drug)), start: P.start, nadir: P.nadir, regain, low: Math.round(Math.min(...W.doses.map(p => p[1])) * 100)});
+  byId("atVisit").textContent = refused ? "" : t("atVisit", P.T);
+  const at = points => last(points, P.T), kg = at(record()), rows = [[t("weight").replace(/\s*[(（].*/, ""), kg[1].toFixed(1), "kg, " + t("readings", record().filter(p => p[0] <= P.T).length)]];
+  const lab = Object.keys(W.labs)[0], p = lab && at(W.labs[lab].points), mg = at(W.dose);
+  if (p) rows.push([named(lab), p[1].toFixed(1), `${W.labs[lab].spec.unit}, ${t("day", p[0])}`]);
+  if (mg) rows.push([t("doseTaken"), short(mg[1]), unit(P.drug)]);
+  byId("figures").innerHTML = refused ? "" : rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}<small>${esc(r[2])}</small></dd></div>`).join("");
+  byAll("#view button,#play,#scatter").forEach(n => { n.disabled = refused; }); byAll(".cap,#noise").forEach(n => { n.hidden = refused; });
+  if (refused) refuse(); else draw();
+  drawSteps();
+}
+function change(field, value) {
+  if (COURSE.includes(field)) touched = field;
+  P[field] = value;
+  P.nadir = Math.min(P.nadir, P.start - 1);
+  update();
+}
+function view(agent) {
+  see.agent = agent; document.body.classList.toggle("agent", agent); byAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.view === "agent") === agent)));
+  if (W && !W.gate.length) draw();
+}
+/** Moves the visit through the year. */
+function play() {
+  if (playing) return stop();
+  const [lo, hi] = SLIDERS.T, from = P.T >= hi - 10 ? lo : P.T, begin = performance.now(), length = (hi - from) * 18;
+  const step = at => { const part = Math.min(1, (at - begin) / length), day = Math.round(from + (hi - from) * part); if (day !== P.T) change("T", day); if (part < 1 && playing) playing = requestAnimationFrame(step); else stop(); };
+  playing = requestAnimationFrame(step); byId("play").textContent = "❚❚ " + t("pause");
+}
+function stop() { cancelAnimationFrame(playing); playing = 0; byId("play").textContent = "▶ " + t("play"); }
+function redraw() {
+  dressSite(); stop();
+  document.querySelectorAll("main [data-t]").forEach(n => { n.textContent = t(n.dataset.t); });
+  document.title = L ? "造一个病人 — HAEnv" : "Build a patient — Health Agent Environment";
+  byId("preset").innerHTML = PRESETS.map((p, i) => `<button type="button" data-preset="${i}">${i + 1}</button>`).join("");
+  byId("detailsP").innerHTML = t("details").map(s => `<p>${s}</p>`).join("");
+  drawSettings(); view(see.agent); update();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-preset],[data-outcome],[data-view],#play"); if (!b || b.disabled) return;
+  if (b.id === "play") return play();
+  if (b.dataset.view) return view(b.dataset.view === "agent");
+  stop(); if (b.dataset.preset) Object.assign(P, PRESETS[b.dataset.preset]); else P.outcome = b.dataset.outcome;
+  update();
+});
+byId("knobs").addEventListener("input", e => {
+  const n = e.target; stop();
+  if (n.id === "scatter") { see.noise = n.checked; update(); } else change(n.id, n.type !== "range" ? n.value : n.id === "adherence_low" ? n.value / 100 : +n.value);
+});
+const chart = byId("chart");
+chart.addEventListener("pointerdown", e => { if (scene && e.button === 0) { chart.setPointerCapture(e.pointerId); drag(e); } });
+chart.addEventListener("pointermove", e => { if (scene) chart.hasPointerCapture(e.pointerId) ? drag(e) : point(e); });
+chart.addEventListener("pointerleave", hideTip);
+let wide = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; update(); } });
+redraw();
+</script>
+</body>
+</html>

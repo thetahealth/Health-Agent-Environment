@@ -1,0 +1,1753 @@
+# Symptoms, signs, history and test results. A result names the tests it comes from.
+fatigue:
+  name: Tiredness
+  zh: 乏力
+  kind: symptom
+  find_by: [fatigue, tired, exhaustion, low energy, no energy, 疲劳, 疲倦, 疲乏, 没力气, 容易累, 倦怠, 疲惫]
+cold-intolerance:
+  name: Sensitive to cold
+  zh: 怕冷
+  kind: symptom
+  find_by: [cold intolerance, feeling cold, always cold, 畏寒, 总觉得冷, cold sensitivity, easily chilled, 不耐寒, 寒冷不耐受]
+heat-intolerance:
+  name: Sensitive to heat
+  zh: 怕热
+  kind: symptom
+  find_by: [heat intolerance, feeling hot, 畏热, heat sensitivity, easily overheated, 不耐热, 热不耐受]
+weight-gain:
+  name: Weight gain
+  zh: 体重增加
+  kind: symptom
+  find_by: [gaining weight, putting on weight, 发胖, 体重上升, 变胖, 增重, 长胖]
+weight-loss:
+  name: Weight loss
+  zh: 体重下降
+  kind: symptom
+  find_by: [losing weight, unintended weight loss, 消瘦, 变瘦, 体重减轻]
+hoarse-voice:
+  name: Hoarse voice
+  zh: 声音嘶哑
+  kind: symptom
+  find_by: [hoarseness, 声音沙哑, 嗓子哑, raspy voice, 声嘶, 声音发哑]
+constipation:
+  name: Constipation
+  zh: 便秘
+  kind: symptom
+  find_by: [hard stools, 大便干, 排便困难]
+low-mood:
+  name: Low mood
+  zh: 情绪低落
+  kind: symptom
+  find_by: [sad, sadness, feeling down, depressed mood, 心情不好, 情绪低, feeling low, feeling blue, 情绪消沉, 心情低落, 心情差]
+loss-of-interest:
+  name: Loss of interest or pleasure
+  zh: 对事物失去兴趣或愉悦感
+  kind: symptom
+  find_by: [no interest, anhedonia, 没兴趣, 提不起兴趣]
+past-elevated-mood:
+  name: Past mania or hypomania
+  zh: 既往躁狂或轻躁狂发作
+  kind: history
+  find_by: [past spells of elevated mood, 曾有情绪高涨期, history of mania or hypomania, previous manic or hypomanic episode]
+irritability:
+  name: Irritability
+  zh: 易怒
+  kind: symptom
+  find_by: [irritable, bad temper, 烦躁, 脾气大, irritable mood, easily annoyed, short temper, quick to anger, 易激惹, 烦躁易怒]
+poor-memory:
+  name: Poor memory or concentration
+  zh: 记忆力或注意力下降
+  kind: symptom
+  find_by: [memory loss, forgetful, forgetfulness, poor concentration, brain fog, 健忘, 记性差, 注意力不集中, 脑雾, 记忆力下降, 记忆力减退]
+confusion:
+  name: Confusion
+  zh: 思维混乱
+  kind: symptom
+  find_by: [confused, disoriented, 意识模糊, 糊涂, confusional state, 神志模糊]
+everyday-tasks-feel-hard:
+  name: Everyday tasks have become hard
+  zh: 日常事务变得吃力
+  kind: symptom
+  find_by: [difficulty performing daily tasks, 日常活动吃力]
+needs-help-with-daily-tasks:
+  name: Needs help with daily tasks
+  zh: 日常生活需要他人帮助
+  kind: symptom
+  find_by: [requires assistance with daily activities, needs help with activities of daily living, 日常生活需协助]
+poor-sleep:
+  name: Poor sleep
+  zh: 睡眠差
+  kind: symptom
+  find_by: [insomnia, trouble sleeping, cannot sleep, 失眠, 睡不好, 睡不着, sleeplessness, difficulty sleeping, 睡眠质量差]
+snoring:
+  name: Loud snoring
+  zh: 鼾声很大
+  kind: symptom
+  find_by: [snore, 打鼾, 打呼噜, 打呼]
+morning-headache:
+  name: Headache on waking
+  zh: 晨起头痛
+  kind: symptom
+  find_by: [morning headache, 早上头痛, 晨起头疼, headache on awakening, wake-up headache]
+hard-to-wake:
+  name: Drowsy and hard to wake
+  zh: 嗜睡、难以唤醒
+  kind: symptom
+  find_by: [drowsy, 叫不醒, difficult to wake, hard to rouse, difficult to arouse, 不易叫醒, 难以唤醒]
+dry-skin:
+  name: Dry skin
+  zh: 皮肤干燥
+  kind: symptom
+  find_by: [皮肤干, xerosis, xerosis cutis, xerotic skin, 皮肤发干]
+hair-loss:
+  name: Hair loss
+  zh: 脱发
+  kind: symptom
+  find_by: [losing hair, thinning hair, 掉头发, alopecia, hair fall, 掉发, 毛发脱落]
+excess-hair:
+  name: Excess facial or body hair
+  zh: 多毛
+  kind: sign
+  find_by: [hirsutism, facial hair, 体毛多, excess hair growth, excess body hair, 体毛过多, 毛发过多]
+acne:
+  name: Acne
+  zh: 痤疮
+  kind: sign
+  find_by: [pimples, spots, 青春痘, 粉刺, 痘痘, 暗疮]
+purple-stretch-marks:
+  name: Wide purple stretch marks
+  zh: 宽大紫纹
+  kind: sign
+  find_by: [stretch marks, striae, 紫纹, purple striae, violaceous striae, wide violaceous striae, 皮肤紫纹]
+easy-bruising:
+  name: Easy bruising
+  zh: 容易出现瘀斑
+  kind: symptom
+  find_by: [bruising, bruises, 瘀青, 淤青, 皮肤青紫, bruise easily, easy bruisability, 容易瘀青, 容易淤青]
+skin-darkening:
+  name: Darkening of the skin
+  zh: 皮肤色素沉着
+  kind: sign
+  find_by: [dark skin, hyperpigmentation, 皮肤变黑, 肤色变深, cutaneous hyperpigmentation, increased skin pigmentation, 皮肤发黑]
+darkened-skin-folds:
+  name: Dark velvety skin folds
+  zh: 皮肤皱褶处颜色变深、呈天鹅绒样（黑棘皮）
+  kind: sign
+  also: [acanthosis nigricans]
+  find_by: [黑棘皮病, 黑棘皮, 黑棘皮症]
+pale-skin:
+  name: Pale skin
+  zh: 皮肤苍白
+  kind: sign
+  find_by: [pallor, pale, 脸色苍白, 面色苍白, paleness, pallid skin, skin pallor, 皮肤发白]
+butterfly-rash:
+  name: Butterfly rash across the cheeks
+  zh: 面部蝶形红斑
+  kind: sign
+  find_by: [malar rash, rash, 皮疹, 红斑, malar erythema, butterfly erythema, 蝶形红斑]
+hives:
+  name: Hives
+  zh: 风团（荨麻疹样皮疹）
+  kind: symptom
+  find_by: [urticaria, wheals, welts, itchy rash, rash, 风疹块, 皮疹, 荨麻疹, urticarial rash, urticarial eruption, nettle rash, 风团, 风疙瘩, 鬼风疙瘩]
+angioedema:
+  name: Angioedema
+  zh: 血管性水肿
+  kind: symptom
+  also: [deep swelling under the skin]
+  includes: ['swelling of the face, lips, tongue or throat']
+  find_by: [angio-oedema, angioneurotic oedema, swollen lips, swollen tongue, 嘴唇肿, 舌头肿, 喉头水肿]
+itchy-blisters-on-elbows-and-knees:
+  name: Itchy blisters on elbows and knees
+  zh: 肘膝部瘙痒性水疱
+  kind: sign
+  find_by: [dermatitis herpetiformis, rash, 疱疹样皮炎, 皮疹, Duhring disease, herpetiform dermatitis, 杜林氏病]
+tender-red-lumps-on-shins:
+  name: Tender red lumps on the shins
+  zh: 小腿前侧有压痛的红色结节
+  kind: sign
+  find_by: [erythema nodosum, 结节性红斑, tender red nodules on shins, 胫前结节性红斑]
+tight-finger-skin:
+  name: Tight thickened skin on the fingers
+  zh: 手指皮肤增厚变紧
+  kind: sign
+  find_by: [sclerodactyly, 手指皮肤发紧, sclerodactylia, 指端硬化, 手指硬化, 硬指症]
+white-fingers-in-the-cold:
+  name: Fingers turn white in the cold
+  zh: 手指遇冷发白
+  kind: symptom
+  find_by: [Raynaud, Raynaud phenomenon, cold fingers, 雷诺现象, 手指发白, Raynaud syndrome, 雷诺氏综合征]
+mouth-ulcers:
+  name: Mouth ulcers
+  zh: 口腔溃疡
+  kind: symptom
+  find_by: [mouth sores, canker sores, 口疮, 嘴里溃疡, oral ulcers, oral ulcerations, 口腔黏膜溃疡, 口内溃疡]
+sore-smooth-tongue:
+  name: Sore smooth tongue
+  zh: 舌面光滑、疼痛
+  kind: sign
+  find_by: [glossitis, 舌炎]
+enlarged-hands-and-feet:
+  name: Enlarged hands and feet
+  zh: 手足变大
+  kind: sign
+  find_by: [手足增大]
+sweating:
+  name: Sweating more than usual
+  zh: 出汗增多
+  kind: symptom
+  find_by: [sweaty, night sweats, 多汗, 盗汗, 爱出汗, hyperhidrosis, diaphoresis, excessive sweating, 出汗过多]
+hot-flushes:
+  name: Hot flushes
+  zh: 潮热
+  kind: symptom
+  find_by: [hot flashes, 阵发性潮热, 烘热]
+tremor:
+  name: Trembling hands
+  zh: 手抖
+  kind: symptom
+  find_by: [shaking hands, shaky hands, 手颤, 震颤, 手部震颤]
+palpitations:
+  name: Palpitations
+  zh: 心悸
+  kind: symptom
+  find_by: [racing heart, fast heartbeat, pounding heart, heart fluttering, 心慌, 心跳快]
+irregular-pulse:
+  name: Irregular pulse
+  zh: 脉搏不齐
+  kind: sign
+  find_by: [irregular heartbeat, 心律不齐, 心跳不齐, irregular heart rhythm, 心律不规则]
+fever:
+  name: Fever
+  zh: 发热
+  kind: symptom
+  find_by: [high temperature, 发烧, 体温高, pyrexia, running a temperature]
+muscle-weakness:
+  name: Muscle weakness
+  zh: 肌无力
+  kind: symptom
+  find_by: [weakness, weak muscles, 肌肉无力, 没劲, reduced muscle strength, 肌力下降]
+muscle-cramps:
+  name: Muscle cramps
+  zh: 肌肉痉挛
+  kind: symptom
+  find_by: [leg cramps, cramps, 抽筋, 腿抽筋, muscle cramping, 肌肉抽筋]
+muscle-pain:
+  name: Muscle pain
+  zh: 肌肉疼痛
+  kind: symptom
+  find_by: [muscle ache, muscle aches, myalgia, 肌肉酸痛, 肌痛, 肌肉痛, muscle soreness, sore muscles, 肌肉疼]
+bone-pain:
+  name: Bone pain
+  zh: 骨痛
+  kind: symptom
+  find_by: [bone ache, aching bones, 骨头疼, 骨骼疼痛]
+joint-pain:
+  name: Joint pain
+  zh: 关节痛
+  kind: symptom
+  find_by: [joint ache, arthralgia, painful joints, 关节疼, aching joints, sore joints, articular pain, 关节疼痛, 关节酸痛]
+hot-swollen-joint:
+  name: Hot swollen joint
+  zh: 关节肿胀、局部皮温升高
+  kind: sign
+  find_by: [swollen joint, red joint, 关节红肿, warm swollen joint, 关节发热肿胀]
+back-pain-at-night:
+  name: Back pain at night
+  zh: 夜间腰背痛
+  kind: symptom
+  find_by: [back pain, 腰痛, 背痛, 腰背痛, nocturnal back pain, 夜间背痛]
+back-pain-better-with-movement:
+  name: Back pain that eases with movement
+  zh: 活动后减轻的腰背痛
+  kind: symptom
+  find_by: [back pain, 腰痛, 背痛, 腰背痛, back pain relieved by movement, back pain improved by movement, 活动后缓解的腰背痛]
+buttock-pain:
+  name: Buttock pain
+  zh: 臀部疼痛
+  kind: symptom
+  find_by: [buttock ache, 臀痛, 屁股痛]
+heel-pain:
+  name: Pain where tendons meet bone
+  zh: 肌腱附着处疼痛（如足跟）
+  kind: symptom
+  find_by: [enthesitis, heel pain, 足跟痛, 脚跟痛, 跟痛症, 足跟疼痛]
+unsteady-gait:
+  name: Unsteady walking
+  zh: 走路不稳
+  kind: symptom
+  find_by: [poor balance, trouble walking, 平衡差, 步态不稳, gait instability]
+numb-hands-and-feet:
+  name: Numb or tingling hands and feet
+  zh: 手脚麻木或针刺感
+  kind: symptom
+  find_by: [numbness, tingling, pins and needles, numb hands, numb feet, 手麻, 脚麻, 手脚发麻, 刺痛感, paraesthesia]
+leg-pain-when-walking:
+  name: Leg pain when walking
+  zh: 走路时腿痛
+  kind: symptom
+  find_by: [claudication, leg pain, 间歇性跛行, 腿痛, walking-induced leg pain, 步行时腿痛]
+dizziness:
+  name: Dizziness
+  zh: 头晕
+  kind: symptom
+  find_by: [dizzy, light-headed, lightheadedness, vertigo, 头昏, 眩晕, giddiness, wooziness]
+dizziness-on-standing:
+  name: Dizziness on standing up
+  zh: 起身时头晕
+  kind: symptom
+  find_by: [postural dizziness, dizzy when standing up, 体位性头晕, orthostatic dizziness, 直立性头晕, 起立时头晕]
+headache:
+  name: Headache
+  zh: 头痛
+  kind: symptom
+  find_by: [head pain, 头疼, 脑袋疼]
+headache-in-spells:
+  name: Headache that comes in spells
+  zh: 阵发性头痛
+  kind: symptom
+  find_by: [episodic headache, intermittent headache, paroxysmal headache, 发作性头痛, 间歇性头痛]
+blurred-vision:
+  name: Blurred vision
+  zh: 视物模糊
+  kind: symptom
+  find_by: [blurry vision, 看不清, 视力模糊, blurry eyesight, blurred eyesight, hazy vision, fuzzy vision, 视物不清, 看东西模糊, 眼睛模糊]
+dry-gritty-eyes:
+  name: Dry gritty eyes
+  zh: 眼干、异物感
+  kind: symptom
+  find_by: [dry eyes, 眼睛干, 干眼, 眼干涩, 眼睛干涩, 眼部干涩]
+red-painful-eye:
+  name: Red painful eye
+  zh: 眼红眼痛
+  kind: symptom
+  find_by: [eye pain, red eye, 眼睛痛, 眼睛红, red and painful eye, eye redness and pain, 眼睛红痛]
+thirst:
+  name: Thirst
+  zh: 口渴
+  kind: symptom
+  find_by: [thirsty, dry mouth, 口干, 多饮, polydipsia, 渴感, 想喝水]
+passing-a-lot-of-urine:
+  name: Passing a lot of urine
+  zh: 多尿
+  kind: symptom
+  find_by: [polyuria, frequent urination, 小便多, 尿多, increased urine output, large-volume urination, 尿量增多, 排尿量多, 小便量多]
+nocturia:
+  name: Getting up at night to pass urine
+  zh: 夜间起床排尿
+  kind: symptom
+  find_by: [nocturia, night-time urination, urinating at night, 夜尿, 夜尿多, 起夜, waking up at night to urinate, waking at night to pass urine, 半夜起来小便]
+frequent-urge-to-pass-urine:
+  name: Frequent or urgent need to pass urine
+  zh: 尿频或尿急
+  kind: symptom
+  find_by: [frequent urination, urinary urgency, 尿急, 尿频, frequent or urgent urination, need to pass urine often or urgently, 排尿频繁或急迫]
+pain-passing-urine:
+  name: Pain when passing urine
+  zh: 尿痛
+  kind: symptom
+  find_by: [dysuria, burning when urinating, painful urination, 排尿疼痛, 小便痛, painful micturition, 解尿疼痛]
+little-urine:
+  name: Very little urine
+  zh: 尿量很少
+  kind: sign
+  find_by: [low urine output, oliguria, 少尿, 尿少, scanty urine, low urine volume, 小便量少, 尿量少]
+foamy-urine:
+  name: Foamy urine
+  zh: 泡沫尿
+  kind: symptom
+  find_by: [frothy urine, bubbles in urine, 尿里有泡沫, bubbly urine, foam in urine, 小便有泡沫]
+salt-craving:
+  name: Craving for salt
+  zh: 特别想吃咸的食物
+  kind: symptom
+  find_by: [salt hunger, desire for salt, wanting salty food, 嗜盐, 想吃咸的]
+shaky-spells-when-hungry:
+  name: Shaky spells that settle after eating
+  zh: 阵发性发抖，进食后缓解
+  kind: symptom
+  find_by: [trembling relieved by eating, shaky feeling relieved by food]
+nausea:
+  name: Nausea
+  zh: 恶心
+  kind: symptom
+  find_by: [feeling sick, 想吐, nauseous, queasy, queasiness, sick to the stomach, 恶心想吐]
+vomiting:
+  name: Vomiting
+  zh: 呕吐
+  kind: symptom
+  find_by: [throwing up, 吐, emesis]
+heartburn:
+  name: Heartburn
+  zh: 烧心
+  kind: symptom
+  find_by: [acid reflux, 反酸, 胃灼热, pyrosis, retrosternal burning, burning behind the sternum, 胸骨后烧灼感, 心口灼热]
+bloating:
+  name: Bloating
+  zh: 腹胀
+  kind: symptom
+  find_by: [bloated, 肚子胀, 胀气, abdominal bloating, 腹部胀满, 肚子发胀]
+early-fullness:
+  name: Feeling full after a few bites
+  zh: 吃几口就饱
+  kind: symptom
+  find_by: [early satiety, 早饱, 食欲差, early satiation, premature satiety, 进食少量即饱]
+upper-abdominal-pain:
+  name: Upper abdominal pain
+  zh: 上腹痛
+  kind: symptom
+  find_by: [stomach pain, stomach ache, abdominal pain, belly pain, 肚子痛, 胃痛, 腹痛, upper belly pain]
+pain-through-to-the-back:
+  name: Upper abdominal pain going through to the back
+  zh: 上腹痛放射到背部
+  kind: symptom
+  find_by: [stomach pain, abdominal pain, 腹痛, upper abdominal pain radiating to the back]
+right-upper-abdominal-pain:
+  name: Right upper abdominal pain
+  zh: 右上腹痛
+  kind: symptom
+  find_by: [abdominal pain, belly pain, 腹痛, right upper quadrant pain, RUQ pain]
+greasy-stools:
+  name: Greasy stools
+  zh: 大便油腻
+  kind: symptom
+  find_by: [steatorrhea, steatorrhoea, fatty stools, 脂肪泻, oily stools, 油样便, 脂肪便]
+black-stools:
+  name: Black stools
+  zh: 黑便
+  kind: symptom
+  find_by: [melena, melaena, tarry stools, 柏油样便]
+breathlessness-lying-flat:
+  name: Breathlessness when lying flat
+  zh: 平卧时气短
+  kind: symptom
+  find_by: [orthopnea, orthopnoea, 端坐呼吸, shortness of breath when lying flat, dyspnea when supine, 平卧时呼吸困难]
+cough:
+  name: Cough
+  zh: 咳嗽
+  kind: symptom
+phlegm:
+  name: Coughing up phlegm
+  zh: 咳痰
+  kind: symptom
+  find_by: [sputum, 痰多, expectoration, sputum production, productive cough, 咯痰]
+wheeze:
+  name: Wheeze
+  zh: 喘鸣
+  kind: symptom
+  find_by: [wheezing, 喘息, 气喘, 哮鸣音]
+chest-pain-on-breathing-in:
+  name: Chest pain on breathing in
+  zh: 吸气时胸痛
+  kind: symptom
+  find_by: [chest pain, pleuritic chest pain, 胸痛, 胸膜性胸痛, inspiratory chest pain, 吸气性胸痛]
+ankle-swelling:
+  name: Ankle swelling
+  zh: 脚踝肿胀
+  kind: sign
+  find_by: [swollen ankles, swollen feet, swollen legs, leg swelling, oedema, edema, 脚肿, 腿肿, 水肿, 浮肿, puffy ankles, 足踝肿胀]
+irregular-periods:
+  name: Irregular periods
+  zh: 月经不规律
+  kind: symptom
+  find_by: [missed period, missed periods, no periods, 月经不调, 月经不来, irregular menstruation, menstrual irregularity, irregular menstrual cycle, 经期不规律]
+no-periods-for-a-year:
+  name: No periods for 12 months
+  zh: 停经满 12 个月
+  kind: symptom
+  find_by: [no periods, 停经, 闭经, 闭经一年]
+low-libido:
+  name: Low sex drive
+  zh: 性欲下降
+  kind: symptom
+  find_by: [low libido, loss of libido, 性欲减退, low sexual desire, 性欲低下]
+abnormal-vaginal-discharge:
+  name: Abnormal vaginal discharge
+  zh: 阴道分泌物异常
+  kind: symptom
+  find_by: [vaginal discharge, 白带异常]
+vulval-itching:
+  name: Vulval itching
+  zh: 外阴瘙痒
+  kind: symptom
+  find_by: [vaginal itching, itching, 外阴痒, 瘙痒, pruritus vulvae, vulvar pruritus, vulvar itching, itchy vulva]
+pregnancy:
+  name: Pregnancy
+  zh: 妊娠
+  kind: history
+  find_by: [pregnant, 怀孕, gestation]
+  from: [pregnancy-test]
+past-anaphylaxis-to-penicillin:
+  name: Past anaphylaxis to a penicillin
+  zh: 曾对青霉素类发生严重过敏反应
+  kind: history
+  find_by: [penicillin allergy, 青霉素过敏, history of penicillin anaphylaxis]
+past-eating-disorder:
+  name: Past or current eating disorder
+  zh: 现在或过去有进食障碍
+  kind: history
+  find_by: [eating disorder, anorexia, bulimia, 厌食症, 贪食症]
+morning-joint-stiffness:
+  name: Joints stiff in the morning
+  zh: 晨僵
+  kind: symptom
+  find_by: [morning stiffness, joint stiffness, stiff joints, 关节僵硬, 晨起关节僵硬]
+abdominal-pain-eased-by-bowel-movement:
+  name: Abdominal pain that eases after a bowel movement
+  zh: 排便后减轻的腹痛
+  kind: symptom
+  find_by: [abdominal pain, belly pain, stomach cramps, 腹痛, 肚子痛, abdominal pain relieved by bowel movement, 便后腹痛缓解]
+slow-resting-heart-rate:
+  name: Slow resting heart rate
+  zh: 静息心率慢
+  kind: sign
+  find_by: [bradycardia, slow heartbeat, 心动过缓, 心跳慢, resting bradycardia]
+alcohol-history:
+  name: Heavy alcohol intake
+  zh: 大量饮酒
+  kind: history
+  find_by: [alcohol, drinking, 喝酒, 酗酒, heavy drinking, heavy alcohol use, 重度饮酒, 过度饮酒, 饮酒过量]
+high-blood-pressure:
+  name: Raised blood pressure
+  zh: 血压升高
+  kind: result
+  from: [clinic-blood-pressure, home-blood-pressure]
+resistant-hypertension:
+  name: Resistant high blood pressure
+  zh: 难治性高血压
+  kind: result
+  find_by: [treatment-resistant hypertension, resistant HTN, drug-resistant hypertension, 顽固性高血压]
+  from: [home-blood-pressure]
+high-tsh:
+  name: High TSH
+  zh: TSH 升高
+  kind: result
+  find_by: [high thyroid-stimulating hormone, high thyrotropin, hyperthyrotropinemia, 促甲状腺激素升高, 促甲状腺素升高]
+  from: [tsh]
+low-tsh:
+  name: Low TSH
+  zh: TSH 降低
+  kind: result
+  find_by: [low thyroid-stimulating hormone, low thyrotropin, 促甲状腺激素降低, 促甲状腺素降低]
+  from: [tsh]
+high-free-t4:
+  name: High free T4
+  zh: 游离 T4 升高
+  kind: result
+  find_by: [elevated free thyroxine, high FT4, 游离甲状腺素升高, FT4升高]
+  from: [free-t4]
+low-free-t4:
+  name: Low free T4
+  zh: 游离 T4 降低
+  kind: result
+  find_by: [low free thyroxine, low FT4, 游离甲状腺素降低, FT4降低]
+  from: [free-t4]
+tpo-antibodies:
+  name: Positive TPO antibodies
+  zh: 甲状腺过氧化物酶抗体阳性
+  kind: result
+  find_by: [thyroid peroxidase antibodies, TPOAb positive, anti-TPO positive, TPO抗体阳性, TPOAb阳性]
+  from: [tpo-antibody-test]
+tsh-receptor-antibodies:
+  name: Positive TSH-receptor antibodies
+  zh: TSH 受体抗体阳性
+  kind: result
+  find_by: [TRAb, TRAb positive, TRAb阳性, 促甲状腺激素受体抗体阳性]
+  from: [tsh-receptor-antibody-test]
+low-morning-cortisol:
+  name: Low morning cortisol
+  zh: 早晨皮质醇降低
+  kind: result
+  find_by: [low AM cortisol, 晨皮质醇降低]
+  from: [morning-cortisol]
+cortisol-low-after-acth:
+  name: Cortisol too low after an ACTH test
+  zh: ACTH 兴奋试验后皮质醇未达到应有水平
+  kind: result
+  find_by: [subnormal cortisol response to ACTH, inadequate cortisol response to ACTH, failed ACTH stimulation test, ACTH 兴奋试验皮质醇反应低下]
+  from: [acth-stimulation-test]
+cortisol-not-suppressed:
+  name: Cortisol not suppressed by dexamethasone
+  zh: 地塞米松抑制试验中皮质醇未被抑制
+  kind: result
+  find_by: [dexamethasone nonsuppression, failure of cortisol suppression by dexamethasone]
+  from: [dexamethasone-suppression-test]
+high-urinary-cortisol:
+  name: High 24-hour urinary free cortisol
+  zh: 24 小时尿游离皮质醇升高
+  kind: result
+  find_by: [Elevated 24-hour UFC, 24小时UFC升高]
+  from: [urinary-free-cortisol]
+high-midnight-cortisol:
+  name: High late-night salivary cortisol
+  zh: 深夜唾液皮质醇升高
+  kind: result
+  from: [late-night-salivary-cortisol]
+high-acth:
+  name: High ACTH
+  zh: ACTH 升高
+  kind: result
+  find_by: [elevated adrenocorticotropic hormone, elevated corticotropin, 促肾上腺皮质激素升高]
+  from: [acth]
+high-aldosterone:
+  name: High aldosterone
+  zh: 醛固酮升高
+  kind: result
+  from: [aldosterone-renin-ratio]
+low-renin:
+  name: Low renin
+  zh: 肾素降低
+  kind: result
+  find_by: [suppressed renin]
+  from: [aldosterone-renin-ratio]
+high-metanephrines:
+  name: High metanephrines
+  zh: 甲氧基肾上腺素类升高
+  kind: result
+  from: [metanephrines]
+high-igf-1:
+  name: High IGF-1
+  zh: IGF-1 升高
+  kind: result
+  find_by: [elevated insulin-like growth factor 1, High somatomedin C, 胰岛素样生长因子1升高]
+  from: [igf-1]
+growth-hormone-not-suppressed:
+  name: Growth hormone not suppressed by glucose
+  zh: 口服葡萄糖后生长激素未被抑制
+  kind: result
+  find_by: [GH not suppressed by glucose, GH nonsuppression after oral glucose]
+  from: [growth-hormone-suppression-test]
+high-prolactin:
+  name: High prolactin
+  zh: 泌乳素升高
+  kind: result
+  find_by: [高泌乳素血症, 催乳素升高, hyperprolactinemia, 高催乳素血症]
+  from: [prolactin]
+low-testosterone:
+  name: Low morning testosterone
+  zh: 早晨睾酮降低
+  kind: result
+  find_by: [睾酮低]
+  from: [morning-testosterone]
+high-testosterone:
+  name: High testosterone
+  zh: 睾酮升高
+  kind: result
+  from: [testosterone]
+low-shbg:
+  name: Low SHBG
+  zh: 性激素结合球蛋白降低
+  kind: result
+  find_by: [low sex hormone-binding globulin]
+  from: [shbg]
+high-fsh:
+  name: High FSH
+  zh: FSH 升高
+  kind: result
+  find_by: [elevated follicle-stimulating hormone, 促卵泡激素升高, 卵泡刺激素升高, 促卵泡生成素升高]
+  from: [lh-and-fsh]
+high-amh:
+  name: High AMH
+  zh: AMH 升高
+  kind: result
+  find_by: [elevated anti-Müllerian hormone, 抗缪勒管激素升高, 抗苗勒管激素升高]
+  from: [amh]
+high-pth:
+  name: High parathyroid hormone
+  zh: 甲状旁腺激素升高
+  kind: result
+  find_by: [PTH elevation, 甲状旁腺素升高, PTH升高]
+  from: [pth]
+low-pth:
+  name: Low parathyroid hormone
+  zh: 甲状旁腺激素降低
+  kind: result
+  find_by: [PTH降低, 甲状旁腺素降低]
+  from: [pth]
+high-calcium:
+  name: High calcium
+  zh: 血钙升高
+  kind: result
+  find_by: [高血钙, 高钙血症, hypercalcemia]
+  from: [calcium]
+low-calcium:
+  name: Low calcium
+  zh: 血钙降低
+  kind: result
+  find_by: [低血钙, 低钙血症, hypocalcemia]
+  from: [calcium]
+high-urine-calcium:
+  name: High urine calcium
+  zh: 尿钙升高
+  kind: result
+  find_by: [hypercalciuria, 高尿钙症]
+  from: [urine-calcium-24h]
+low-urine-calcium:
+  name: Low urine calcium
+  zh: 尿钙降低
+  kind: result
+  find_by: [hypocalciuria, 低尿钙症]
+  from: [urine-calcium-24h]
+high-vitamin-d:
+  name: Very high 25-hydroxyvitamin D
+  zh: 25-羟维生素 D 过高
+  kind: result
+  find_by: [very high vitamin D, 维生素 D 过高]
+  from: [vitamin-d]
+low-vitamin-d:
+  name: Low vitamin D
+  zh: 维生素 D 降低
+  kind: result
+  find_by: [low 25-hydroxyvitamin D, 25-羟维生素D降低]
+  from: [vitamin-d]
+high-calcitriol:
+  name: High 1,25-dihydroxyvitamin D
+  zh: 1,25-二羟维生素 D 升高
+  kind: result
+  find_by: [high calcitriol, 'high 1,25(OH)2D', '1,25(OH)2D升高', 骨化三醇升高]
+  from: [calcitriol]
+low-bone-density:
+  name: Low bone density
+  zh: 骨密度降低
+  kind: result
+  find_by: [骨量减少, low bone mineral density, low BMD]
+  from: [dxa-scan]
+high-glucose:
+  name: High blood glucose
+  zh: 血糖升高
+  kind: result
+  find_by: [high blood sugar, 血糖高, 高血糖, hyperglycemia]
+  from: [fasting-glucose]
+low-glucose:
+  name: Low blood glucose
+  zh: 低血糖
+  kind: result
+  find_by: [low blood sugar, hypoglycemia, hypoglycaemia, 血糖低, 低血糖]
+  from: [glucose-insulin-c-peptide-together]
+high-hba1c:
+  name: High HbA1c
+  zh: 糖化血红蛋白升高
+  kind: result
+  find_by: [糖化升高, High A1c, high glycated hemoglobin, HbA1c 升高]
+  from: [hba1c]
+high-insulin:
+  name: Insulin too high for a low glucose
+  zh: 低血糖时胰岛素不适当升高
+  kind: result
+  find_by: [inappropriately elevated insulin during hypoglycemia]
+  from: [glucose-insulin-c-peptide-together]
+high-c-peptide:
+  name: C-peptide too high for a low glucose
+  zh: 低血糖时 C 肽不适当升高
+  kind: result
+  find_by: [C-peptide inappropriately elevated during hypoglycemia]
+  from: [glucose-insulin-c-peptide-together]
+low-c-peptide:
+  name: Low C-peptide
+  zh: C 肽降低
+  kind: result
+  from: [c-peptide]
+low-ketones:
+  name: Low ketones during a low glucose
+  zh: 低血糖时酮体低
+  kind: result
+  find_by: [inappropriately low ketones during hypoglycemia, hypoketonemia during hypoglycemia]
+  from: [supervised-fast]
+gad-antibodies:
+  name: Positive GAD antibodies
+  zh: GAD 抗体阳性
+  kind: result
+  find_by: [Positive anti-GAD antibodies, positive glutamic acid decarboxylase antibodies, 谷氨酸脱羧酶抗体阳性]
+  from: [gad-antibody-test]
+high-ldl-cholesterol:
+  name: High LDL cholesterol
+  zh: 低密度脂蛋白胆固醇升高
+  kind: result
+  find_by: [Elevated LDL-C, LDL 胆固醇升高]
+  from: [lipid-panel]
+high-triglycerides:
+  name: High triglycerides
+  zh: 甘油三酯升高
+  kind: result
+  find_by: [高甘油三酯血症, hypertriglyceridemia]
+  from: [lipid-panel]
+high-uric-acid:
+  name: High uric acid
+  zh: 尿酸升高
+  kind: result
+  find_by: [高尿酸, 高尿酸血症, hyperuricemia]
+  from: [uric-acid]
+urate-crystals-in-joint-fluid:
+  name: Urate crystals in joint fluid
+  zh: 关节液中见尿酸盐结晶
+  kind: result
+  find_by: [urate crystals in synovial fluid, 滑液中见尿酸盐结晶]
+  from: [joint-fluid-microscopy]
+calcium-pyrophosphate-crystals:
+  name: Calcium pyrophosphate crystals in joint fluid
+  zh: 关节液中见焦磷酸钙结晶
+  kind: result
+  from: [joint-fluid-microscopy]
+high-creatine-kinase:
+  name: High creatine kinase
+  zh: 肌酸激酶升高
+  kind: result
+  find_by: [CK elevation, HyperCKemia, CK升高]
+  from: [creatine-kinase]
+low-muscle-mass:
+  name: Low muscle mass
+  zh: 肌肉量减少
+  kind: result
+  find_by: [低肌肉量, 肌量减少]
+  from: [bioimpedance, dxa-scan]
+low-sodium:
+  name: Low sodium
+  zh: 血钠降低
+  kind: result
+  find_by: [低血钠, 低钠血症, hyponatremia]
+  from: [electrolytes]
+high-sodium:
+  name: High sodium
+  zh: 血钠升高
+  kind: result
+  find_by: [高血钠, 高钠血症, hypernatremia]
+  from: [electrolytes]
+low-potassium:
+  name: Low potassium
+  zh: 血钾降低
+  kind: result
+  find_by: [低血钾, 低钾血症, hypokalemia]
+  from: [potassium]
+high-potassium:
+  name: High potassium
+  zh: 血钾升高
+  kind: result
+  from: [potassium]
+low-magnesium:
+  name: Low magnesium
+  zh: 血镁降低
+  kind: result
+  find_by: [低血镁, 低镁血症, hypomagnesemia]
+  from: [magnesium]
+high-creatinine:
+  name: High creatinine
+  zh: 肌酐升高
+  kind: result
+  from: [creatinine]
+low-egfr:
+  name: Low eGFR
+  zh: 估算肾小球滤过率（eGFR）降低
+  kind: result
+  find_by: [Low estimated GFR, eGFR降低]
+  from: [kidney-function]
+albumin-in-urine:
+  name: Raised albumin in the urine
+  zh: 尿白蛋白升高
+  kind: result
+  find_by: [蛋白尿, 尿蛋白, proteinuria, protein in urine, albuminuria]
+  from: [urine-albumin-creatinine-ratio]
+white-cells-in-urine:
+  name: White cells in the urine
+  zh: 尿中白细胞增多
+  kind: result
+  find_by: [pyuria, leukocyturia, 白细胞尿]
+  from: [urine-microscopy]
+bacteria-in-urine:
+  name: Bacteria grown from urine
+  zh: 尿培养有细菌生长
+  kind: result
+  from: [urine-culture]
+kidney-stones:
+  name: Kidney stones on imaging
+  zh: 影像见肾结石
+  kind: result
+  find_by: [renal calculi]
+  from: [kidney-ultrasound]
+low-haemoglobin:
+  name: Low haemoglobin
+  zh: 血红蛋白降低
+  kind: result
+  find_by: [贫血, low Hb, low Hgb, 血色素低]
+  from: [blood-count]
+small-red-cells:
+  name: Small red cells
+  zh: 红细胞体积偏小
+  kind: result
+  find_by: [microcytosis, microcytic red cells, microcytes, 小红细胞]
+  from: [blood-count]
+large-red-cells:
+  name: Large red cells
+  zh: 红细胞体积偏大
+  kind: result
+  find_by: [macrocytosis, macrocytes, macrocytic red cells, 大红细胞]
+  from: [blood-count]
+low-platelets:
+  name: Low platelets
+  zh: 血小板减少
+  kind: result
+  find_by: [thrombocytopenia]
+  from: [blood-count]
+low-neutrophils:
+  name: Low neutrophils
+  zh: 中性粒细胞减少
+  kind: result
+  find_by: [neutropenia, low ANC]
+  from: [blood-count]
+high-white-cell-count:
+  name: High white cell count
+  zh: 白细胞升高
+  kind: result
+  find_by: [leukocytosis, high WBC count, 白细胞增多]
+  from: [blood-count]
+high-eosinophils:
+  name: High eosinophils
+  zh: 嗜酸性粒细胞升高
+  kind: result
+  find_by: [eosinophilia, 嗜酸性粒细胞增多]
+  from: [blood-count]
+broken-red-cells:
+  name: Broken red cells on the blood film
+  zh: 血涂片见破碎红细胞
+  kind: result
+  also: [schistocytes]
+  find_by: [schistocytosis, fragmented red cells, fragmented erythrocytes, red cell fragments, 裂红细胞, 红细胞碎片]
+  from: [blood-film]
+blasts-in-marrow:
+  name: Raised blasts in the bone marrow
+  zh: 骨髓原始细胞增多
+  kind: result
+  find_by: [骨髓原始细胞比例升高]
+  from: [bone-marrow-examination]
+low-ferritin:
+  name: Low ferritin
+  zh: 铁蛋白降低
+  kind: result
+  find_by: [low iron, 缺铁, hypoferritinaemia]
+  from: [ferritin]
+high-ferritin:
+  name: High ferritin
+  zh: 铁蛋白升高
+  kind: result
+  find_by: [hyperferritinemia, 高铁蛋白血症]
+  from: [ferritin]
+low-transferrin-saturation:
+  name: Low transferrin saturation
+  zh: 转铁蛋白饱和度降低
+  kind: result
+  find_by: [low TSAT, low iron saturation, 铁饱和度降低]
+  from: [transferrin-saturation]
+high-transferrin-saturation:
+  name: High transferrin saturation
+  zh: 转铁蛋白饱和度升高
+  kind: result
+  find_by: [elevated TSAT, high iron saturation, 铁饱和度升高]
+  from: [transferrin-saturation]
+low-b12:
+  name: Low vitamin B12
+  zh: 维生素 B12 降低
+  kind: result
+  find_by: [B12 低, low cobalamin]
+  from: [vitamin-b12]
+high-methylmalonic-acid:
+  name: High methylmalonic acid
+  zh: 甲基丙二酸升高
+  kind: result
+  find_by: [elevated MMA, MMA升高]
+  from: [methylmalonic-acid]
+high-homocysteine:
+  name: High homocysteine
+  zh: 同型半胱氨酸升高
+  kind: result
+  find_by: [hyperhomocysteinemia, 高同型半胱氨酸血症, Hcy升高]
+  from: [homocysteine]
+intrinsic-factor-antibodies:
+  name: Positive intrinsic factor antibodies
+  zh: 内因子抗体阳性
+  kind: result
+  find_by: [positive anti-intrinsic factor antibody, 抗内因子抗体阳性]
+  from: [intrinsic-factor-antibody-test]
+low-g6pd-activity:
+  name: Low G6PD activity
+  zh: G6PD 活性降低
+  kind: result
+  find_by: [low glucose-6-phosphate dehydrogenase activity, 葡萄糖-6-磷酸脱氢酶活性降低]
+  from: [g6pd-activity]
+high-crp:
+  name: High CRP
+  zh: C 反应蛋白升高
+  kind: result
+  find_by: [CRP 升高, elevated C-reactive protein]
+  from: [crp]
+high-esr:
+  name: High ESR
+  zh: 血沉升高
+  kind: result
+  find_by: [elevated erythrocyte sedimentation rate, 血沉增快, 红细胞沉降率增快]
+  from: [esr]
+high-alt:
+  name: High ALT
+  zh: 谷丙转氨酶升高
+  kind: result
+  find_by: [转氨酶升高, elevated alanine aminotransferase, 丙氨酸氨基转移酶升高, ALT升高]
+  from: [liver-panel]
+high-ast:
+  name: High AST
+  zh: 谷草转氨酶升高
+  kind: result
+  find_by: [转氨酶升高, elevated aspartate aminotransferase, 天门冬氨酸氨基转移酶升高, AST升高]
+  from: [liver-panel]
+high-fib-4:
+  name: High FIB-4
+  zh: FIB-4 指数升高
+  kind: result
+  find_by: [fibrosis-4 index elevated, 纤维化4指数升高]
+  from: [fib-4]
+stiff-liver-on-elastography:
+  name: Raised liver stiffness on elastography
+  zh: 弹性成像提示肝脏硬度升高
+  kind: result
+  from: [liver-elastography]
+high-lipase:
+  name: Lipase more than three times the upper limit
+  zh: 脂肪酶超过正常上限的 3 倍
+  kind: result
+  find_by: [high lipase, raised lipase, 脂肪酶升高, lipase greater than 3 times ULN]
+  from: [lipase]
+inflamed-pancreas-on-imaging:
+  name: Inflamed pancreas on imaging
+  zh: 影像见胰腺炎症
+  kind: result
+  find_by: [imaging evidence of pancreatitis, 影像学提示胰腺炎]
+  from: [pancreatic-ct]
+pancreatic-mass-on-imaging:
+  name: Suspicious pancreatic lesion on imaging
+  zh: 影像见可疑胰腺病灶
+  kind: result
+  from: [pancreatic-ct, endoscopic-ultrasound]
+inflamed-gallbladder-on-ultrasound:
+  name: Inflamed gallbladder on ultrasound
+  zh: 超声见胆囊炎症
+  kind: result
+  find_by: [cholecystitis on ultrasound, 超声提示胆囊炎]
+  from: [gallbladder-ultrasound]
+high-ca-19-9:
+  name: High CA 19-9
+  zh: CA 19-9 升高
+  kind: result
+  find_by: [糖类抗原19-9升高]
+  from: [ca-19-9]
+low-faecal-elastase:
+  name: Low faecal elastase
+  zh: 粪便弹性蛋白酶降低
+  kind: result
+  find_by: [low stool elastase, low faecal elastase-1, 粪弹性蛋白酶降低, 粪便胰弹性蛋白酶降低]
+  from: [faecal-elastase]
+tissue-transglutaminase-antibodies:
+  name: Positive tissue transglutaminase IgA antibodies
+  zh: 组织转谷氨酰胺酶 IgA 抗体阳性
+  kind: result
+  also: [tTG-IgA]
+  find_by: [positive tTG IgA antibodies, tTG-IgA阳性]
+  from: [coeliac-antibody-test]
+very-low-iga:
+  name: Very low total IgA
+  zh: 总 IgA 极低
+  kind: result
+  find_by: [severely reduced total IgA, 总IgA严重低下]
+  from: [total-iga]
+flattened-gut-lining-on-biopsy:
+  name: Flattened villi on a small-bowel biopsy
+  zh: 小肠活检见绒毛萎缩
+  kind: result
+  find_by: [villous atrophy on small-bowel biopsy, villous flattening on small-bowel biopsy, 小肠活检见绒毛变平]
+  from: [duodenal-biopsy]
+hydrogen-rise-after-lactose:
+  name: Breath hydrogen rises after lactose
+  zh: 服乳糖后呼气氢升高
+  kind: result
+  find_by: [lactose-induced rise in breath hydrogen, 乳糖负荷后呼气氢升高]
+  from: [lactose-breath-test]
+h-pylori-antigen-in-stool:
+  name: Positive stool or breath test for Helicobacter pylori
+  zh: 幽门螺杆菌粪便抗原或呼气试验阳性
+  kind: result
+  find_by: [H. pylori stool antigen or breath test positive, HpSA or UBT positive, HpSA或UBT阳性]
+  from: [h-pylori-stool-antigen, urea-breath-test]
+h-pylori-antibodies:
+  name: Helicobacter pylori antibodies in blood
+  zh: 血幽门螺杆菌抗体阳性
+  kind: result
+  find_by: [H. pylori antibody positive, H. pylori seropositive, Helicobacter pylori serology positive, Hp抗体阳性]
+  from: [h-pylori-blood-antibody]
+slow-stomach-emptying:
+  name: Slow stomach emptying
+  zh: 胃排空延迟
+  kind: result
+  find_by: [胃排空迟缓, 胃排空减慢]
+  from: [gastric-emptying-scan]
+weak-oesophagus:
+  name: Weak contractions of the oesophagus
+  zh: 食管蠕动减弱
+  kind: result
+  find_by: [weak esophageal contractions, decreased esophageal peristalsis, 食管蠕动无力]
+  from: [oesophageal-manometry]
+hepatitis-b-surface-antigen:
+  name: Hepatitis B surface antigen found
+  zh: 乙肝表面抗原阳性
+  kind: result
+  find_by: [HBsAg positive, HBsAg reactive, HBsAg detected, HBsAg阳性, 乙型肝炎病毒表面抗原阳性]
+  from: [hepatitis-b-panel]
+hepatitis-c-rna:
+  name: Hepatitis C virus RNA found
+  zh: 查到丙肝病毒 RNA
+  kind: result
+  find_by: [HCV RNA positive, HCV RNA detected, HCV RNA阳性, 丙肝病毒RNA阳性, 丙型肝炎病毒RNA阳性]
+  from: [hepatitis-c-rna-test]
+reactive-hiv-screen:
+  name: Reactive HIV screening test
+  zh: HIV 初筛阳性
+  kind: result
+  find_by: [HIV screening test positive, HIV筛查阳性, 艾滋病初筛阳性]
+  from: [hiv-antigen-antibody-screen]
+positive-tb-test:
+  name: Positive tuberculosis blood or skin test
+  zh: 结核感染血液检测或皮试阳性
+  kind: result
+  find_by: [positive TB blood or skin test, TST or IGRA positive, PPD or IGRA positive, 结核血检或皮试阳性, 结核感染检测阳性, 结核菌素或IGRA阳性]
+  from: [tb-blood-test, tb-skin-test]
+trichomonads-seen:
+  name: Trichomonads seen under the microscope
+  zh: 镜下见滴虫
+  kind: result
+  find_by: [trichomonads on microscopy, 滴虫镜检阳性]
+  from: [vaginal-wet-mount]
+yeast-seen:
+  name: Yeast found in a vaginal sample
+  zh: 阴道标本查见酵母菌
+  kind: result
+  find_by: [vaginal yeast detected, 阴道酵母菌检出]
+  from: [vaginal-wet-mount]
+high-vaginal-ph:
+  name: Vaginal pH above 4.5
+  zh: 阴道 pH 高于 4.5
+  kind: result
+  find_by: [vaginal pH >4.5]
+  from: [vaginal-ph]
+antinuclear-antibodies:
+  name: Positive antinuclear antibodies
+  zh: 抗核抗体阳性
+  kind: result
+  find_by: [ANA, ANA positive, ANA reactive, ANA阳性]
+  from: [antinuclear-antibody-test]
+anti-dsdna-antibodies:
+  name: Positive anti-dsDNA antibodies
+  zh: 抗双链 DNA 抗体阳性
+  kind: result
+  find_by: [positive anti-double-stranded DNA antibodies, dsDNA antibody positive, 抗dsDNA抗体阳性, 双链DNA抗体阳性]
+  from: [anti-dsdna-test]
+low-complement:
+  name: Low complement C3 or C4
+  zh: 补体 C3 或 C4 降低
+  kind: result
+  find_by: [low C3 or C4]
+  from: [complement-c3-c4]
+low-c4:
+  name: Low complement C4
+  zh: 补体 C4 降低
+  kind: result
+  find_by: [C4降低]
+  from: [complement-c4]
+low-c1-inhibitor-activity:
+  name: Low C1 inhibitor activity
+  zh: C1 抑制物功能降低
+  kind: result
+  find_by: [reduced C1 esterase inhibitor activity, low C1-INH activity, C1抑制物活性降低, C1酯酶抑制物活性降低]
+  from: [c1-inhibitor-test]
+hla-b27:
+  name: HLA-B27 found
+  zh: HLA-B27 阳性
+  kind: result
+  find_by: [HLA-B27 positive, HLA-B27 positivity, B27阳性, HLA-B27抗原阳性]
+  from: [hla-b27-test]
+inflamed-sacroiliac-joints-on-mri:
+  name: Inflamed sacroiliac joints on MRI
+  zh: 磁共振见骶髂关节炎症
+  kind: result
+  find_by: [sacroiliitis on MRI, MRI sacroiliitis, active sacroiliitis on MRI, 磁共振见骶髂关节炎, MRI见骶髂关节炎症]
+  from: [sacroiliac-mri]
+abnormal-nailfold-capillaries:
+  name: Abnormal nailfold capillaries
+  zh: 甲襞毛细血管异常
+  kind: result
+  find_by: [nailfold capillary abnormalities, abnormal nailfold capillary pattern]
+  from: [nailfold-capillaroscopy]
+granulomas-on-biopsy:
+  name: Granulomas on biopsy
+  zh: 活检见肉芽肿
+  kind: result
+  find_by: [biopsy-proven granulomas]
+  from: [bronchoscopic-biopsy]
+high-ace:
+  name: High ACE
+  zh: 血管紧张素转换酶升高
+  kind: result
+  find_by: [ACE elevation, increased angiotensin-converting enzyme, ACE升高, 血管紧张素转化酶升高]
+  from: [ace-level]
+high-nt-probnp:
+  name: High NT-proBNP
+  zh: NT-proBNP 升高
+  kind: result
+  find_by: [NT-proBNP elevation, elevated N-terminal pro-B-type natriuretic peptide, N末端脑钠肽前体升高, N末端B型利钠肽前体升高]
+  from: [nt-probnp]
+weak-or-congested-heart-on-echo:
+  name: Abnormal heart structure or function on echo
+  zh: 心脏超声见结构或功能异常
+  kind: result
+  find_by: [echocardiographic structural or functional abnormality, 心超见结构或功能异常]
+  from: [echocardiogram]
+irregular-rhythm-without-p-waves:
+  name: Irregular rhythm without P waves
+  zh: 心电图节律不齐且无 P 波
+  kind: result
+  from: [electrocardiogram]
+pre-excitation-on-ecg:
+  name: Pre-excitation on the ECG
+  zh: 心电图见预激
+  kind: result
+  find_by: [delta wave, pre-excitation, ventricular pre-excitation, pre-excitation pattern on ECG, 心室预激, 预激, 预激图形]
+  from: [electrocardiogram]
+long-qt-interval:
+  name: Long QT interval
+  zh: QT 间期延长
+  kind: result
+  from: [electrocardiogram]
+low-ankle-brachial-index:
+  name: Low ankle-brachial index
+  zh: 踝肱指数降低
+  kind: result
+  find_by: [low ABI, 低ABI, 踝臂指数降低]
+  from: [ankle-brachial-index]
+new-shadow-on-chest-x-ray:
+  name: New shadow on the chest X-ray
+  zh: 胸片见新发阴影
+  kind: result
+  find_by: [new opacity on chest X-ray, new shadow on chest radiograph, new opacity on CXR, 胸部X线新见阴影]
+  from: [chest-x-ray]
+lymph-nodes-or-nodules-on-chest-ct:
+  name: Enlarged lymph nodes or nodules on chest CT
+  zh: 胸部 CT 见淋巴结肿大或结节
+  kind: result
+  find_by: [lymphadenopathy or nodules on chest CT, 胸部CT见淋巴结肿大或结节影]
+  from: [chest-ct]
+low-fev1-with-normal-ratio:
+  name: Low FEV1 with a normal FEV1/FVC ratio
+  zh: FEV1 降低而 FEV1/FVC 正常
+  kind: result
+  find_by: [low FEV1 with preserved ratio]
+  from: [spirometry]
+airflow-obstruction-after-bronchodilator:
+  name: Airflow obstruction after a bronchodilator
+  zh: 用支气管扩张剂后仍有气流阻塞
+  kind: result
+  find_by: [post-bronchodilator airflow obstruction, 支气管舒张后仍有气流受限, 支气管扩张试验后气流受限]
+  from: [spirometry]
+low-fvc-with-normal-ratio:
+  name: Low FVC with a normal FEV1/FVC ratio
+  zh: FVC 降低而 FEV1/FVC 正常
+  kind: result
+  find_by: [low FVC with preserved ratio]
+  from: [spirometry]
+low-total-lung-capacity:
+  name: Low total lung capacity
+  zh: 肺总量降低
+  kind: result
+  from: [lung-volumes]
+low-alpha-1-antitrypsin:
+  name: Low alpha-1 antitrypsin
+  zh: α1-抗胰蛋白酶降低
+  kind: result
+  find_by: [low AAT]
+  from: [alpha-1-antitrypsin-level]
+high-carbon-dioxide-when-awake:
+  name: High carbon dioxide in arterial blood while awake
+  zh: 清醒时动脉血二氧化碳分压升高
+  kind: result
+  find_by: [awake hypercapnia, elevated PaCO2 while awake, 清醒时高碳酸血症, 清醒时PaCO2升高]
+  from: [blood-gas]
+many-breathing-pauses-in-sleep:
+  name: Many breathing pauses in sleep
+  zh: 睡眠中频繁呼吸暂停
+  kind: result
+  find_by: [frequent sleep apneas, frequent apneic episodes in sleep]
+  from: [sleep-study]
+clot-on-ct-pulmonary-angiogram:
+  name: Clot on CT pulmonary angiogram
+  zh: CT 肺动脉造影见血栓
+  kind: result
+  find_by: [clot on CTPA, CT pulmonary angiogram showing thrombus, 肺动脉CTA见血栓]
+  from: [ct-pulmonary-angiography]
+high-haematocrit:
+  name: High haematocrit
+  zh: 红细胞压积升高
+  kind: result
+  find_by: [红细胞增多, 红细胞比容升高, high Hct, 血细胞比容增高, Hct升高]
+  from: [blood-count]
+low-white-cell-count:
+  name: Low white cell count
+  zh: 白细胞减少
+  kind: result
+  find_by: [白细胞低, leukopenia, low WBC, low white blood cell count, 白血球减少]
+  from: [blood-count]
+anti-ccp-antibodies:
+  name: Positive anti-CCP antibodies
+  zh: 抗 CCP 抗体阳性
+  kind: result
+  find_by: [positive anti-cyclic citrullinated peptide antibodies, CCP antibody positive, anti-CCP positive, 抗环瓜氨酸肽抗体阳性, 抗环瓜氨酸多肽抗体阳性, CCP抗体阳性]
+  from: [anti-ccp-test]
+ulcer-on-gastroscopy:
+  name: Ulcer seen on gastroscopy
+  zh: 胃镜见溃疡
+  kind: result
+  find_by: [ulcer on upper endoscopy]
+  from: [gastroscopy]
+breathlessness:
+  name: Breathlessness
+  zh: 气短
+  kind: symptom
+  find_by: [shortness of breath, short of breath, out of breath, dyspnea, dyspnoea, 呼吸困难, 喘不上气, 气促, 气喘, 喘气, difficulty breathing, breathless, cannot catch one's breath, 气急,
+    喘不过气]
+diarrhoea:
+  name: Diarrhoea
+  zh: 腹泻
+  kind: symptom
+  find_by: [loose stools, 拉肚子, 稀便, loose bowel movements, runny stools, 拉稀, 泻肚子]
+blood-in-urine:
+  name: Blood in the urine
+  zh: 血尿
+  kind: result
+  find_by: [haematuria, bloody urine, blood in pee, 尿血, 小便带血]
+  from: [urine-dipstick, urine-microscopy]
+changed-facial-features:
+  name: Changed facial features
+  zh: 面容改变
+  kind: sign
+  find_by: [change in facial appearance]
+weight-around-the-trunk:
+  name: Weight gained around the trunk
+  zh: 体重增加集中在躯干（向心性肥胖）
+  kind: sign
+  find_by: [central obesity, belly fat, 向心性肥胖, truncal obesity, abdominal obesity, central adiposity, truncal weight gain, 中心性肥胖, 腹型肥胖]
+pain-in-the-side:
+  name: Pain in the side or lower back
+  zh: 腰部或侧腹痛
+  kind: symptom
+  find_by: [flank pain, back pain, side pain, 腰痛, 侧腰痛, loin pain, 腰侧疼痛]
+sleepiness:
+  name: Sleepiness
+  zh: 嗜睡
+  kind: symptom
+  find_by: [sleepy, daytime sleepiness, 犯困, 白天犯困, 瞌睡, somnolent, 困倦, 昏昏欲睡, 想睡觉]
+persistent-cough:
+  name: Persistent cough
+  zh: 持续咳嗽
+  kind: symptom
+  find_by: [chronic cough, 慢性咳嗽, 咳嗽不停, prolonged cough, long-standing cough, long-lasting cough, cough that won't go away, 久咳, 长期咳嗽]
+facial-pain:
+  name: Pain or pressure in the face
+  zh: 面部疼痛或胀压感
+  kind: symptom
+  find_by: [sinus pain, 脸痛, 鼻窦胀痛]
+blocked-nose:
+  name: Blocked or runny nose
+  zh: 鼻塞或流涕
+  kind: symptom
+  find_by: [runny nose, stuffy nose, nasal congestion, 流鼻涕, 鼻子不通]
+scaly-skin-patches:
+  name: Scaly patches of skin
+  zh: 皮肤鳞屑斑块
+  kind: sign
+  find_by: [scaly rash, rash, 脱屑, 皮疹, 鳞屑性皮疹, 鳞屑斑块]
+jaundice:
+  name: Yellow skin or eyes
+  zh: 皮肤或眼白发黄
+  kind: sign
+  also: [jaundice, 黄疸]
+  find_by: [icterus, yellow eyes, yellow skin, 皮肤发黄, 眼睛发黄]
+fast-heart-rate:
+  name: Fast heart rate
+  zh: 心率过快
+  kind: sign
+  also: [tachycardia, 心动过速]
+  find_by: [fast pulse, rapid pulse, 脉搏快]
+abdominal-pain:
+  name: Abdominal pain
+  zh: 腹痛
+  kind: symptom
+  also: [belly pain]
+  find_by: [stomach ache, tummy ache, belly ache, tummy pain, 肚子痛, 肚子疼]
+dark-urine:
+  name: Dark urine
+  zh: 尿色变深
+  kind: symptom
+  find_by: [tea-coloured urine, brown urine, 茶色尿, 酱油色尿, 尿色深]
+sore-throat:
+  name: Sore throat
+  zh: 咽喉痛
+  kind: symptom
+  find_by: [throat pain, painful throat, 嗓子疼, 喉咙痛, 咽痛]
+swollen-lymph-nodes:
+  name: Swollen lymph nodes
+  zh: 淋巴结肿大
+  kind: sign
+  also: [swollen glands, lymphadenopathy]
+  find_by: [enlarged lymph nodes, swollen neck glands, 淋巴结大]
+rash:
+  name: Rash
+  zh: 皮疹
+  kind: sign
+  also: [skin rash]
+  find_by: [exanthem, spots on the skin, 疹子, 起疹子]
+vaginal-dryness:
+  name: Vaginal dryness
+  zh: 阴道干涩
+  kind: symptom
+  find_by: [dry vagina, 阴道干燥]
+back-pain:
+  name: Back pain
+  zh: 背痛
+  kind: symptom
+  find_by: [backache, lower back pain, 腰痛, 腰背痛]
+coughing-up-blood:
+  name: Coughing up blood
+  zh: 咯血
+  kind: symptom
+  also: [haemoptysis]
+  find_by: [blood in phlegm, blood in sputum, 咳血, 痰中带血]
+chest-tightness:
+  name: Tight chest
+  zh: 胸闷
+  kind: symptom
+  also: [chest tightness]
+  find_by: [tightness in the chest, 胸口发紧]
+reversible-airflow-obstruction:
+  name: Airflow that improves after a bronchodilator
+  zh: 用支气管扩张剂后气流明显改善
+  kind: result
+  from: [spirometry]
+  find_by: [bronchodilator reversibility, reversible airflow obstruction, 支气管舒张试验阳性]
+variable-peak-flow:
+  name: Peak flow that varies a lot
+  zh: 呼气峰流量波动大
+  kind: result
+  from: [peak-flow]
+  find_by: [peak flow variability, PEF variability, 峰流速变异率高]
+high-exhaled-nitric-oxide:
+  name: High exhaled nitric oxide
+  zh: 呼出气一氧化氮升高
+  kind: result
+  from: [exhaled-nitric-oxide]
+  find_by: [high FeNO, FeNO 升高]
+overreactive-airways:
+  name: Overreactive airways on a challenge test
+  zh: 激发试验显示气道高反应性
+  kind: result
+  from: [airway-challenge-test]
+  find_by: [airway hyperresponsiveness, bronchial hyperresponsiveness, bronchial hyperreactivity, 气道高反应性, 支气管激发试验阳性]
+changed-oesophagus-lining:
+  name: Changed lining of the oesophagus on gastroscopy
+  zh: 胃镜见食管黏膜改变
+  kind: result
+  from: [gastroscopy]
+  find_by: [食管黏膜颜色改变]
+worse-after-activity:
+  name: Symptoms that get worse after activity
+  zh: 活动后症状加重
+  kind: symptom
+  also: [post-exertional malaise, PEM]
+  find_by: [crash after activity, 活动后不适, 劳累后加重]
+sensitive-to-light:
+  name: Sensitive to light
+  zh: 对光敏感
+  kind: symptom
+  also: [photophobia, sensitivity to light]
+  find_by: [light sensitivity, 怕光, 畏光]
+sensitive-to-sound:
+  name: Sensitive to sound
+  zh: 对声音敏感
+  kind: symptom
+  also: [phonophobia, sensitivity to sound]
+  find_by: [noise sensitivity, 畏声, 怕吵]
+chest-pain-on-exertion:
+  name: Chest pain on exertion
+  zh: 活动时胸痛
+  kind: symptom
+  also: [angina, 心绞痛]
+  find_by: [angina pectoris, exertional chest pain, chest pain, 胸痛, 劳力性胸痛]
+narrowed-heart-arteries:
+  name: Narrowed heart arteries on an angiogram
+  zh: 造影见冠状动脉狭窄
+  kind: result
+  from: [ct-coronary-angiography, coronary-angiography]
+  find_by: [coronary stenosis, coronary artery stenosis, 冠脉狭窄]
+one-sided-leg-pain:
+  name: Pain in one leg
+  zh: 单侧腿痛
+  kind: symptom
+  find_by: [calf pain, one-sided leg pain, 小腿痛]
+one-sided-leg-swelling:
+  name: Swelling in one leg
+  zh: 单侧腿肿
+  kind: sign
+  find_by: [swollen calf, unilateral leg swelling, 单侧下肢肿胀]
+trouble-with-words:
+  name: Trouble finding words
+  zh: 找词困难
+  kind: symptom
+  find_by: [word-finding difficulty, trouble following a conversation, 说话找不到词]
+mood-changes:
+  name: Changes in mood
+  zh: 情绪变化
+  kind: symptom
+  find_by: [mood swings, 情绪波动, 情绪不稳]
+short-tear-breakup-time:
+  name: Short tear film breakup time
+  zh: 泪膜破裂时间缩短
+  kind: result
+  from: [tear-film-breakup-time]
+  find_by: [tears that dry up quickly, short tear break-up time, short TBUT, unstable tear film, 泪液干得快, 泪膜不稳定]
+dehydration:
+  name: Dehydration
+  zh: 脱水
+  kind: sign
+  find_by: [dehydrated, lack of fluid, 缺水]
+high-osmolality:
+  name: High blood osmolality
+  zh: 血渗透压升高
+  kind: result
+  from: [serum-osmolality]
+  find_by: [hyperosmolality, hyperosmolarity, 高渗]
+enlarged-thyroid:
+  name: Enlarged thyroid
+  zh: 甲状腺肿大
+  kind: sign
+  also: [goitre, goiter]
+  find_by: [thyromegaly, swollen neck, 甲状腺肿, 大脖子]
+bleeding-spots-in-skin:
+  name: Small bleeding spots in the skin
+  zh: 皮肤小出血点
+  kind: sign
+  also: [petechiae]
+  find_by: [purpura, pinpoint red spots, 瘀点, 紫癜, 皮下出血点]
+nosebleeds:
+  name: Nosebleeds
+  zh: 流鼻血
+  kind: symptom
+  also: [epistaxis]
+  find_by: [nose bleed, 鼻出血, 鼻衄]
+heavy-periods:
+  name: Heavy periods
+  zh: 月经过多
+  kind: symptom
+  also: [menorrhagia, heavy menstrual bleeding]
+  find_by: [月经量多, 经量过多]
+joint-grating:
+  name: Grating or crackling in a joint
+  zh: 关节摩擦感或弹响
+  kind: symptom
+  also: [crepitus]
+  find_by: [creaking joints, 关节弹响, 关节咔咔响, 骨擦感]
+swollen-joint:
+  name: Swollen joint
+  zh: 关节肿胀
+  kind: sign
+  also: [joint swelling]
+  find_by: [swollen joints, 关节肿]
+poor-appetite:
+  name: Poor appetite
+  zh: 食欲不振
+  kind: symptom
+  also: [loss of appetite]
+  find_by: [reduced appetite, not hungry, 没胃口, 食欲减退, 不想吃饭]
+bmi-in-obesity-range:
+  name: BMI in the obesity range
+  zh: 体重指数达到肥胖标准
+  kind: result
+  from: [body-mass-index]
+  find_by: [high BMI, BMI 高]
+fragility-fracture:
+  name: Broken bone after a minor fall
+  zh: 轻微跌倒后骨折
+  kind: sign
+  also: [fragility fracture, 脆性骨折]
+  find_by: [low-trauma fracture, fracture, 骨折]
+hunched-posture:
+  name: Curved spine or hunched posture
+  zh: 脊柱弯曲或驼背
+  kind: sign
+  find_by: [kyphosis, stoop, hunched back, 驼背]
+height-loss:
+  name: Getting shorter
+  zh: 身高变矮
+  kind: sign
+  also: [height loss]
+  find_by: [loss of height, 变矮]
+cold-legs-or-feet:
+  name: Cold legs or feet
+  zh: 腿脚发凉
+  kind: symptom
+  find_by: [cold feet, 脚凉, 手脚冰凉]
+leg-sores-that-do-not-heal:
+  name: Sores on the legs or feet that do not heal
+  zh: 腿脚伤口不愈合
+  kind: sign
+  find_by: [leg ulcer, foot ulcer, slow-healing wound, 足部溃疡, 伤口不愈合]
+protein-in-urine:
+  name: Protein in the urine
+  zh: 尿蛋白阳性
+  kind: result
+  from: [urine-dipstick, urine-protein-creatinine-ratio]
+  also: [proteinuria, 蛋白尿]
+  find_by: [尿蛋白, 尿蛋白升高]
+sudden-face-or-hand-swelling:
+  name: Sudden swelling of the face, hands or feet
+  zh: 脸、手或脚突然肿胀
+  kind: sign
+  find_by: [puffy face, facial swelling, 脸肿, 面部浮肿]
+periods-stop:
+  name: Periods stop
+  zh: 月经停止
+  kind: symptom
+  also: [amenorrhoea, 闭经]
+  find_by: [missed periods, no periods, 停经]
+milky-breast-discharge:
+  name: Milky discharge from the breasts
+  zh: 乳房溢乳
+  kind: symptom
+  also: [galactorrhoea, 溢乳]
+  find_by: [nipple discharge, 泌乳, 乳头溢液]
+erection-problems:
+  name: Erection problems
+  zh: 勃起困难
+  kind: symptom
+  also: [erectile dysfunction, 勃起功能障碍]
+  find_by: [impotence, 阳痿]
+pituitary-tumour-on-scan:
+  name: Pituitary tumour on a scan
+  zh: 影像见垂体瘤
+  kind: result
+  from: [pituitary-mri]
+  find_by: [pituitary adenoma on MRI, 垂体占位]
+itchy-skin:
+  name: Itchy skin
+  zh: 皮肤瘙痒
+  kind: symptom
+  also: [pruritus]
+  find_by: [itching, itch, 皮肤痒, 发痒]
+pitted-nails:
+  name: Pitted nails
+  zh: 指甲点状凹陷
+  kind: sign
+  also: [nail pitting]
+  find_by: [dents in the nails, 顶针甲, 甲凹点]
+fainting:
+  name: Fainting
+  zh: 晕厥
+  kind: symptom
+  also: [syncope]
+  find_by: [passing out, blackout, 昏倒, 晕倒]
+painless-genital-sore:
+  name: Painless sore on the genitals
+  zh: 生殖器无痛性溃疡
+  kind: sign
+  also: [chancre, 硬下疳]
+  find_by: [genital ulcer, genital sore, 生殖器溃疡]
+rash-on-palms-and-soles:
+  name: Rash on the palms and soles
+  zh: 手掌和足底皮疹
+  kind: sign
+  find_by: [palmoplantar rash, 手脚心皮疹]
+night-sweats:
+  name: Night sweats
+  zh: 盗汗
+  kind: symptom
+  find_by: [sweating at night, 夜间出汗]
+high-ketones:
+  name: High ketones
+  zh: 酮体升高
+  kind: result
+  from: [ketones]
+  also: [ketosis, ketonuria]
+  find_by: [ketones in the blood, ketones in the urine, ketonaemia, positive urine ketones, 酮症, 尿酮阳性, 血酮升高]
+deep-breathing:
+  name: Deep, fast breathing
+  zh: 呼吸深而快
+  kind: sign
+  also: [Kussmaul breathing]
+  find_by: [breathing more deeply, 库斯莫尔呼吸, 深大呼吸]
+fruity-breath:
+  name: Breath that smells fruity
+  zh: 呼气有烂苹果味
+  kind: sign
+  find_by: [acetone breath, ketone breath, 烂苹果味, 丙酮味]
+metabolic-acidosis:
+  name: Metabolic acidosis
+  zh: 代谢性酸中毒
+  kind: result
+  from: [blood-gas, serum-bicarbonate]
+  also: [acidic blood]
+  find_by: [acidosis, low blood pH, low bicarbonate, 酸中毒, 血液偏酸]
+jerky-movements:
+  name: Jerky movements that cannot be controlled
+  zh: 不能控制的抽动
+  kind: sign
+  also: [chorea, 舞蹈样动作]
+  find_by: [involuntary movements, 不自主运动]
+low-blood-pressure:
+  name: Low blood pressure
+  zh: 低血压
+  kind: result
+  from: [clinic-blood-pressure, home-blood-pressure]
+  also: [hypotension]
+  find_by: [orthostatic hypotension, 血压低, 血压偏低, 体位性低血压]
+long-erection:
+  name: Erection that lasts more than four hours
+  zh: 勃起持续超过四小时
+  kind: symptom
+  also: [priapism]
+  find_by: [prolonged erection, 阴茎异常勃起]
+suicidal-thoughts:
+  name: Suicidal thoughts
+  zh: 自杀念头
+  kind: symptom
+  also: [suicidal ideation]
+  find_by: [suicidal behaviour, thoughts of suicide, 轻生念头, 自杀倾向]
+breathing-suppression:
+  name: Dangerously slow or shallow breathing
+  zh: 呼吸过慢或过浅
+  kind: sign
+  also: [respiratory depression, 呼吸抑制]
+  find_by: [slow breathing, shallow breathing]
+seizure:
+  name: Seizure
+  zh: 癫痫发作
+  kind: sign
+  also: [fit, convulsion]
+  find_by: [epileptic seizure, 抽搐, 惊厥, 抽风]
+dry-mouth:
+  name: Dry mouth
+  zh: 口干
+  kind: symptom
+  also: [xerostomia]
+  find_by: [嘴巴干, 口腔干燥]
+breast-enlargement:
+  name: Breast enlargement in men
+  zh: 男性乳房增大
+  kind: sign
+  also: [gynaecomastia]
+  find_by: [swollen breasts in men, 男性乳房发育]
+brief-flashes:
+  name: Brief flashes of light in the eyes
+  zh: 眼前短暂闪光
+  kind: symptom
+  also: [phosphenes]
+  find_by: [bright spots in vision, 闪光感]

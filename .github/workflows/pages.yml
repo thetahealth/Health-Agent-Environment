@@ -1,31 +1,21 @@
-# Publish the demo page to GitHub Pages.
+# Check the three demo pages and publish them at https://thetahealth.github.io/Health-Agent-Environment/.
 #
-# `web/demo/index.html` is a single self-contained page: its data and generator are inlined,
-# it makes no network requests, and it also opens from `file://`. This workflow checks it and
-# publishes it at https://thetahealth.github.io/Health-Agent-Environment/.
+#   index.html    the five questions and the leaderboard      web/demo/build_index.py
+#   graph.html    the clinical graph                          web/demo/build_graph.py
+#   patient.html  a patient worked out in the browser         web/demo/build_patient.py
 #
-# The page recomputes patients in the browser (`web/demo/gen.mjs`) and compares them point
-# for point with golden vectors from `src/haenv/world/generation/build.py`. Two checks gate every publish:
+# Each is one file with everything in it: it makes no network requests and also opens from `file://`.
 #
-#   1. `check_page_data.py` recomputes the golden vectors, kernel constants and random-layer
-#      tables with production code, with a few ULP of tolerance for persona drug-response
-#      coefficients and exact matches for the other checked data;
-#   2. `gen_check.mjs` requires the browser generator to reproduce those golden vectors.
+# A page is published only when it is the build of its sources. The patient page runs a port of the generator
+# (`gen.mjs`), so two more checks gate it: `page_data.py --check` recomputes the golden vectors, the kernel constants and
+# the random-layer tables of `data.json` with the Python code, and `gen_check.mjs` requires the port to reproduce those
+# vectors. The first without the second would pass a drifted port, the second without the first stale vectors. The
+# workflow also runs when `src/` or `registry/` changes, so a change that the page no longer matches fails here.
 #
-# `render_check.mjs` then renders the page in jsdom and moves every control, and
-# `layout_check.py` loads it in Chromium at several widths and checks the layout.
+# `page_check.py` and `graph_check.py` then open the pages in Chromium and go through everything they can show; their
+# `--selftest` puts faults into the pages and requires each to be found.
 #
-# A third check rebuilds `index.html` from `_template.html`, `data.json` and `gen.mjs` and
-# requires the committed page to be exactly that build, so the checks above are about the
-# page that gets published.
-#
-# Check 1 without check 2 would pass a page whose generator drifted; check 2 without check 1
-# would pass a generator that agrees with stale vectors. The workflow also runs when
-# `src/` or `registry/` changes, so a production change that the page no longer matches
-# fails here instead of leaving a stale page online.
-#
-# No step uses `|| true`: a failing check means no publish, and the site keeps its last good
-# version. `jsdom` is installed with `--no-save` so no `package.json` is written.
+# No step uses `|| true`: a failing check means no publish, and the site keeps its last good version.
 
 name: pages
 
@@ -36,7 +26,9 @@ on:
       - "web/demo/**"
       - "src/**"
       - "benchmarks/**"
+      - "docs/boards/**"
       - "registry/**"
+      - "graph/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -67,14 +59,14 @@ jobs:
           python -m pip install -q --upgrade pip
           python -m pip install -q -e .
 
-      - name: index.html is the build of its sources
+      - name: The pages are the build of their sources
         run: |
-          set -euo pipefail
-          python web/demo/build.py
-          git diff --exit-code -- web/demo/index.html
+          python web/demo/build_index.py --check
+          python web/demo/build_graph.py --check
+          python web/demo/build_patient.py --check
 
       - name: Page data matches production code (golden vectors, kernel, random layer)
-        run: python web/demo/check_page_data.py
+        run: python web/demo/page_data.py --check
 
       - uses: actions/setup-node@v4
         with:
@@ -83,31 +75,30 @@ jobs:
       - name: Browser generator reproduces the golden vectors
         run: node web/demo/gen_check.mjs
 
-      - name: Install jsdom (render check only)
-        run: npm i --no-save jsdom
-
-      - name: Page renders and every control changes the output
-        run: node web/demo/render_check.mjs
-
-      - name: Layout holds in a real browser (and its negative controls are caught)
+      - name: Install a browser
         run: |
           python -m pip install -q playwright==1.62.0
           python -m playwright install --with-deps chromium
-          python web/demo/layout_check.py
-          python web/demo/layout_check.py --selftest
 
-      - name: The page makes no external requests
+      - name: Every view of the pages holds in a real browser (and planted faults are found)
+        run: |
+          python web/demo/page_check.py
+          python web/demo/page_check.py --selftest
+          python web/demo/graph_check.py
+          python web/demo/graph_check.py --selftest
+
+      - name: The pages make no external requests
         run: |
           set -euo pipefail
-          n=$(grep -coE 'fetch\(|XMLHttpRequest|<script src=|<link [^>]*href="http' web/demo/index.html || true)
+          n=$(cat web/demo/index.html web/demo/graph.html web/demo/patient.html | grep -coE 'fetch\(|XMLHttpRequest|<script src=|<link [^>]*href="http' || true)
           echo "external request patterns: $n"
           test "$n" -eq 0
 
-      - name: Stage index.html only
+      - name: Stage the pages only
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp web/demo/index.html _site/index.html
+          cp web/demo/index.html web/demo/graph.html web/demo/patient.html _site/
           ls -l _site
 
       - uses: actions/configure-pages@v5

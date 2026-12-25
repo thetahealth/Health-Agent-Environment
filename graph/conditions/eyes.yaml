@@ -1,0 +1,30 @@
+# Eyes
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+glaucoma:
+  name: Primary angle-closure glaucoma
+  zh: 原发性闭角型青光眼
+  find_by: [PACG, primary closed-angle glaucoma, 原发性闭角青光眼]
+  shows:
+    red-painful-eye: [nei-glaucoma § When to get help right away]
+    blurred-vision: [nei-glaucoma § When to get help right away]
+    nausea: [nei-glaucoma § When to get help right away]
+  tests:
+    eye-pressure-and-angle-examination: [egs-glaucoma-2025 § II.1 Patient Examination]
+  guidelines_differ: [angle-closure-glaucoma-without-pas-or-raised-iop]
+dry-eye:
+  name: Dry eye disease
+  zh: 干眼症
+  find_by: [dry eye syndrome, keratoconjunctivitis sicca, 干眼综合征, 干燥性角结膜炎, 角结膜干燥症]
+  shows:
+    dry-gritty-eyes: [nhs-dry-eyes § Symptoms of dry eyes]
+    blurred-vision: ['nei-dry-eye § At a glance: Dry Eye']
+    sensitive-to-light: ['nei-dry-eye § What are the symptoms of dry eye?']
+    short-tear-breakup-time: ['nei-dry-eye § How will my eye doctor check for dry eye?']
+  tests:
+    tear-film-breakup-time: [chinese-dry-eye-2024]
+  diagnosed_by:
+  - text: The symptoms and an eye examination, which may measure how soon the tear film breaks up after a blink and how many tears the eyes make.
+    zh: 根据症状和眼科检查判断，检查可能包括泪膜破裂时间和泪液分泌量。
+    needs: [short-tear-breakup-time]
+    source: ['nei-dry-eye § How will my eye doctor check for dry eye?']
+  guidelines_differ: [dry-eye-fluorescein-breakup-china-korea]

@@ -1,0 +1,1377 @@
+# Where two current guidelines draw the line in different places.
+acute-bacterial-rhinosinusitis-persistent-two-features:
+  name: Bacterial sinusitis after a cold that does not improve
+  zh: 感冒迁延不愈时的细菌性鼻窦炎
+  applies:
+    text: Thick discharge and a blocked nose after a cold.
+    zh: 感冒后流脓涕、鼻塞。
+  says:
+  - body: American Academy of Otolaryngology–Head and Neck Surgery Foundation
+    where: United States
+    year: 2025
+    limit: No improvement for ≥ 10 days
+    limit_zh: ≥ 10 天不见好转
+    url: https://www.entnet.org/wp-content/uploads/2025/07/CPG_ASU_SummaryGuide_V3.pdf
+  - body: European Position Paper on Rhinosinusitis and Nasal Polyps Steering Group
+    where: Europe
+    year: 2020
+    limit: '≥ 3 of: discoloured mucus, severe local pain, fever, raised CRP or ESR, getting worse again after improving'
+    limit_zh: 以下 ≥ 3 项：鼻涕变色、局部剧痛、发热、CRP 或 ESR 升高、好转后又加重
+    url: https://aborlccf.org.br/wp-content/uploads/2026/10/epos2020-en.pdf
+acute-pancreatitis-lipase:
+  name: Acute pancreatitis by lipase
+  zh: 按脂肪酶判定急性胰腺炎
+  says:
+  - body: Acute Pancreatitis Classification Working Group
+    where: International
+    year: 2012
+    limit: Lipase ≥ 3 times the upper limit
+    limit_zh: 脂肪酶 ≥ 正常上限的 3 倍
+    url: https://gut.bmj.com/content/62/1/102
+  - body: American College of Gastroenterology
+    where: United States
+    year: 2024
+    limit: Lipase > 3 times the upper limit
+    limit_zh: 脂肪酶 > 正常上限的 3 倍
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/
+acute-rheumatic-fever-temperature-low-risk:
+  name: Fever in acute rheumatic fever, low-risk adults
+  zh: 低风险成人急性风湿热的发热界值
+  says:
+  - body: Health New Zealand | Te Whatu Ora
+    where: New Zealand
+    year: 2024
+    limit: Body temperature ≥ 38 °C
+    limit_zh: 体温 ≥ 38 °C
+    url: https://www.healthnz.govt.nz/health-professionals/guidance-standards/topic/conditions/acute-rheumatic-fever-and-rheumatic-heart-disease/acute-rheumatic-fever-and-rheumatic-heart-disease-guidelines
+  - body: RHD Australia / Menzies School of Health Research
+    where: Australia
+    year: 2026
+    limit: Body temperature ≥ 38.5 °C
+    limit_zh: 体温 ≥ 38.5 °C
+    url: https://www.rhdaustralia.org.au/wp-content/uploads/2026/11/Aust-ARFRHD-Guideline-Oct-2026.pdf
+albuminuric-ckd-diabetes-canada-australia:
+  name: Kidney disease in diabetes by urine albumin
+  zh: 糖尿病患者按尿白蛋白判定慢性肾脏病
+  says:
+  - body: Diabetes Canada Clinical Practice Guideline Steering Committee
+    where: Canada
+    year: 2025
+    limit: Urine albumin-to-creatinine ratio ≥ 2.0 mg/mmol
+    limit_zh: 尿白蛋白/肌酐比值 ≥ 2.0 mg/mmol
+    url: https://www.diabetes.ca/for-professionals/full-guidelines/chapter-29-2025-update
+  - body: Kidney Health Australia
+    where: Australia
+    year: 2024
+    limit: Urine albumin-to-creatinine ratio ≥ 3.0 mg/mmol
+    limit_zh: 尿白蛋白/肌酐比值 ≥ 3.0 mg/mmol
+    url: https://kidney.org.au/ckdhandbook
+aml-cbfb-myh11-low-blasts:
+  name: Acute myeloid leukaemia with CBFB::MYH11
+  zh: 伴 CBFB::MYH11 的急性髓系白血病
+  says:
+  - body: International Consensus Classification
+    where: International
+    year: 2022
+    limit: Blasts in blood or marrow ≥ 10%
+    limit_zh: 血液或骨髓中的原始细胞 ≥ 10%
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  - body: World Health Organization classification
+    where: International
+    year: 2022
+    limit: The gene change with matching morphology, at any blast count
+    limit_zh: 有这种基因改变且形态相符，原始细胞比例不限
+    url: https://www.nature.com/articles/s41375-022-01613-1
+aml-cebpa-bzip-blast-count:
+  name: Acute myeloid leukaemia with an in-frame CEBPA bZIP mutation
+  zh: 伴 CEBPA bZIP 框内突变的急性髓系白血病
+  says:
+  - body: International Consensus Classification
+    where: International
+    year: 2022
+    limit: Blasts in blood or marrow ≥ 10%
+    limit_zh: 血液或骨髓中的原始细胞 ≥ 10%
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  - body: World Health Organization classification
+    where: International
+    year: 2022
+    limit: Blasts ≥ 20%
+    limit_zh: 原始细胞 ≥ 20%
+    url: https://www.nature.com/articles/s41375-022-01613-1
+aml-dek-nup214-low-blasts:
+  name: Acute myeloid leukaemia with DEK::NUP214
+  zh: 伴 DEK::NUP214 的急性髓系白血病
+  says:
+  - body: International Consensus Classification
+    where: International
+    year: 2022
+    limit: Blasts in blood or marrow ≥ 10%
+    limit_zh: 血液或骨髓中的原始细胞 ≥ 10%
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  - body: World Health Organization classification
+    where: International
+    year: 2022
+    limit: The gene change with matching morphology, at any blast count
+    limit_zh: 有这种基因改变且形态相符，原始细胞比例不限
+    url: https://www.nature.com/articles/s41375-022-01613-1
+aml-mecom-rearranged-low-blasts:
+  name: Acute myeloid leukaemia with MECOM rearrangement
+  zh: 伴 MECOM 重排的急性髓系白血病
+  says:
+  - body: International Consensus Classification
+    where: International
+    year: 2022
+    limit: Blasts in blood or marrow ≥ 10%
+    limit_zh: 血液或骨髓中的原始细胞 ≥ 10%
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  - body: World Health Organization classification
+    where: International
+    year: 2022
+    limit: The gene change with matching morphology, at any blast count
+    limit_zh: 有这种基因改变且形态相符，原始细胞比例不限
+    url: https://www.nature.com/articles/s41375-022-01613-1
+aml-mllt3-kmt2a-low-blasts:
+  name: Acute myeloid leukaemia with MLLT3::KMT2A
+  zh: 伴 MLLT3::KMT2A 的急性髓系白血病
+  says:
+  - body: International Consensus Classification
+    where: International
+    year: 2022
+    limit: Blasts in blood or marrow ≥ 10%
+    limit_zh: 血液或骨髓中的原始细胞 ≥ 10%
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  - body: World Health Organization classification
+    where: International
+    year: 2022
+    limit: The gene change with matching morphology, at any blast count
+    limit_zh: 有这种基因改变且形态相符，原始细胞比例不限
+    url: https://www.nature.com/articles/s41375-022-01613-1
+aml-pml-rara-low-blasts:
+  name: Acute promyelocytic leukaemia with PML::RARA
+  zh: 伴 PML::RARA 的急性早幼粒细胞白血病
+  says:
+  - body: International Consensus Classification
+    where: International
+    year: 2022
+    limit: Blasts and abnormal promyelocytes in blood or marrow ≥ 10%
+    limit_zh: 血液或骨髓中的原始细胞和异常早幼粒细胞 ≥ 10%
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  - body: World Health Organization classification
+    where: International
+    year: 2022
+    limit: The gene change with matching morphology, at any blast count
+    limit_zh: 有这种基因改变且形态相符，原始细胞比例不限
+    url: https://www.nature.com/articles/s41375-022-01613-1
+aml-runx1-runx1t1-low-blasts:
+  name: Acute myeloid leukaemia with RUNX1::RUNX1T1
+  zh: 伴 RUNX1::RUNX1T1 的急性髓系白血病
+  says:
+  - body: International Consensus Classification
+    where: International
+    year: 2022
+    limit: Blasts in blood or marrow ≥ 10%
+    limit_zh: 血液或骨髓中的原始细胞 ≥ 10%
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  - body: World Health Organization classification
+    where: International
+    year: 2022
+    limit: The gene change with matching morphology, at any blast count
+    limit_zh: 有这种基因改变且形态相符，原始细胞比例不限
+    url: https://www.nature.com/articles/s41375-022-01613-1
+angle-closure-glaucoma-without-pas-or-raised-iop:
+  name: 'Primary angle-closure glaucoma: what has to be seen'
+  zh: 原发性闭角型青光眼：需要哪些表现
+  says:
+  - body: European Glaucoma Society
+    where: Europe
+    year: 2025
+    limit: Angle contact ≥ 180° and glaucomatous optic neuropathy
+    limit_zh: 房角接触 ≥ 180°，且有青光眼性视神经病变
+    url: https://dansk-oftalmologisk-selskab.dk/wp-content/uploads/2026/01/Glaucoma-Guidelines-6th-edition-English.pdf
+  - body: American Academy of Ophthalmology
+    where: United States
+    year: 2025
+    limit: Angle contact ≥ 180° and glaucomatous optic neuropathy, plus synechiae or raised eye pressure
+    limit_zh: 房角接触 ≥ 180°，且有青光眼性视神经病变，另有房角粘连或眼压升高
+    url: https://aao.org/education/preferred-practice-pattern/primary-angle-closure-disease-ppp
+asthma-feno-adult:
+  name: Asthma in adults by exhaled nitric oxide
+  zh: 成人哮喘的呼出气一氧化氮界值
+  says:
+  - body: National Asthma Council Australia
+    where: Australia
+    year: 2025
+    limit: Fractional exhaled nitric oxide ≥ 40 ppb
+    limit_zh: 呼出气一氧化氮 ≥ 40 ppb
+    url: https://www.asthmahandbook.org.au/diagnosis/adults-and-adolescents/diagnosing-asthma-in-adults-and-adolescents
+  - body: British Thoracic Society, NICE and SIGN
+    where: United Kingdom
+    year: 2024
+    limit: Fractional exhaled nitric oxide ≥ 50 ppb
+    limit_zh: 呼出气一氧化氮 ≥ 50 ppb
+    url: https://www.nice.org.uk/guidance/ng245/chapter/Recommendations
+barrett-length-and-histology:
+  name: Barrett oesophagus by length and tissue
+  zh: Barrett 食管的长度和组织要求
+  says:
+  - body: American College of Gastroenterology
+    where: United States
+    year: 2022
+    limit: Length of the columnar segment ≥ 1 cm and intestinal metaplasia
+    limit_zh: 柱状上皮段长度 ≥ 1 cm，且有肠上皮化生
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10259184/
+  - body: Japan Esophageal Society
+    where: Japan
+    year: 2022
+    limit: Continuous columnar mucosa, any length
+    limit_zh: 连续的柱状上皮黏膜，长度不限
+    url: https://doi.org/10.1007/s10388-024-01048-w
+blood-hypereosinophilia-repeat-interval:
+  name: 'High eosinophils: time between two counts'
+  zh: 嗜酸性粒细胞增多：两次计数的间隔
+  says:
+  - body: International Cooperative Working Group on Eosinophil Disorders
+    where: International
+    year: 2023
+    limit: Time between the two counts ≥ 2 weeks
+    limit_zh: 两次计数的间隔 ≥ 2 周
+    url: https://doi.org/10.1111/all.15544
+  - body: Leukemia and Lymphoma Group, Chinese Society of Hematology, Chinese Medical Association
+    where: China
+    year: 2024
+    limit: Time between the two counts > 1 month
+    limit_zh: 两次计数的间隔 > 1 个月
+    url: https://doi.org/10.3760/cma.j.cn121090-20231222-00334
+bmi-obesity-chinese-adults:
+  name: Obesity by body mass index, Chinese adults
+  zh: 中国成人按 BMI 判定肥胖
+  says:
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2025
+    limit: Body mass index ≥ 27.5 kg/m²
+    limit_zh: BMI ≥ 27.5 kg/m²
+    url: https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity
+  - body: National Health Commission of China
+    where: China
+    year: 2024
+    limit: Body mass index ≥ 28.0 kg/m²
+    limit_zh: BMI ≥ 28.0 kg/m²
+    url: https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf
+bmi-obesity-japanese-adults:
+  name: Obesity by body mass index, Japanese adults
+  zh: 日本成人按 BMI 判定肥胖
+  says:
+  - body: Japan Society for the Study of Obesity
+    where: Japan
+    year: 2022
+    limit: Body mass index ≥ 25 kg/m²
+    limit_zh: BMI ≥ 25 kg/m²
+    url: https://doi.org/10.1507/endocrj.EJ23-0593
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2025
+    limit: Body mass index ≥ 27.5 kg/m²
+    limit_zh: BMI ≥ 27.5 kg/m²
+    url: https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity
+bmi-overweight-chinese-adults:
+  name: Overweight by body mass index, Chinese adults
+  zh: 中国成人按 BMI 判定超重
+  says:
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2025
+    limit: Body mass index ≥ 23 kg/m² and ≤ 27.4 kg/m²
+    limit_zh: BMI ≥ 23 kg/m² 且 ≤ 27.4 kg/m²
+    url: https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity
+  - body: National Health Commission of China
+    where: China
+    year: 2024
+    limit: Body mass index ≥ 24.0 kg/m² and < 28.0 kg/m²
+    limit_zh: BMI ≥ 24.0 kg/m² 且 < 28.0 kg/m²
+    url: https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf
+central-obesity-waist-chinese-women:
+  name: Central obesity by waist, Chinese women
+  zh: 中国女性按腰围判定中心性肥胖
+  says:
+  - body: International Diabetes Federation
+    where: International
+    year: 2006
+    limit: Waist circumference ≥ 80 cm
+    limit_zh: 腰围 ≥ 80 cm
+    url: https://idf.org/news-and-resources/resources/idf-consensus-worldwide-definition-of-the-metabolic-syndrome/
+  - body: National Health Commission of China
+    where: China
+    year: 2024
+    limit: Waist circumference ≥ 85 cm
+    limit_zh: 腰围 ≥ 85 cm
+    url: https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf
+chemotherapy-neutropenia-grade-4:
+  name: Grade 4 neutropenia after chemotherapy
+  zh: 化疗后 4 级中性粒细胞减少
+  applies:
+    text: The United States limit is that of CTCAE version 6 (2025).
+    zh: 美国的界值出自 CTCAE 第 6 版（2025）。
+  says:
+  - body: China Anti-Cancer Association, Committees of Medical Oncology and Neoplastic Supportive Care
+    where: China
+    year: 2026
+    limit: Absolute neutrophil count < 0.5 × 10⁹/L
+    limit_zh: 中性粒细胞绝对计数 < 0.5 × 10⁹/L
+    url: https://www.hasyy.cn/Uploads/File/20260805/20260805154514817_3792ab19ab8513bd.pdf
+  - body: US National Cancer Institute
+    where: United States
+    year: 2025
+    limit: Absolute neutrophil count < 0.1 × 10⁹/L
+    limit_zh: 中性粒细胞绝对计数 < 0.1 × 10⁹/L
+    url: https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf
+chronic-neutrophilic-leukaemia-leukocytes:
+  name: Chronic neutrophilic leukaemia with an activating CSF3R mutation
+  zh: 伴 CSF3R 激活突变的慢性中性粒细胞白血病
+  says:
+  - body: International Consensus Classification
+    where: International
+    year: 2022
+    limit: White cell count ≥ 13 × 10⁹/L
+    limit_zh: 白细胞计数 ≥ 13 × 10⁹/L
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+  - body: World Health Organization classification
+    where: International
+    year: 2022
+    limit: White cell count ≥ 25 × 10⁹/L
+    limit_zh: 白细胞计数 ≥ 25 × 10⁹/L
+    url: https://www.nature.com/articles/s41375-022-01613-1
+diabetes-hba1c-alone:
+  name: 'Type 2 diabetes: are two high HbA1c results enough?'
+  zh: 2 型糖尿病：两次 HbA1c 升高够不够
+  says:
+  - body: American Diabetes Association
+    where: United States
+    year: 2026
+    limit: HbA1c ≥ 6.5% on two tests is enough
+    limit_zh: 两次 HbA1c ≥ 6.5% 就够
+    url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+  - body: Japan Diabetes Society
+    where: Japan
+    year: 2024
+    limit: HbA1c ≥ 6.5% also needs a glucose result in the diabetes range
+    limit_zh: HbA1c ≥ 6.5% 之外，还要有一次血糖达到糖尿病的界值
+    url: https://www.jds.or.jp/uploads/files/publications/gl2024/01.pdf
+dry-eye-fluorescein-breakup-china-korea:
+  name: Dry eye by tear film break-up time
+  zh: 按泪膜破裂时间判定干眼
+  applies:
+    text: For adults with symptoms of dry eye.
+    zh: 适用于有干眼症状的成人。
+  says:
+  - body: Chinese Medical Association and Chinese Medical Doctor Association, cornea groups
+    where: China
+    year: 2024
+    limit: Tear film break-up time ≤ 5 seconds
+    limit_zh: 泪膜破裂时间 ≤ 5 秒
+    url: https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/2024_zhongguoganyanlinchuangzhenliaozhuanjiagongshi2024nian.pdf
+  - body: Korean Dry Eye Society
+    where: South Korea
+    year: 2024
+    limit: Tear film break-up time < 7 seconds
+    limit_zh: 泪膜破裂时间 < 7 秒
+    url: https://doi.org/10.3341/kjo.2023.0076
+fasting-ldl-high-japan-korea:
+  name: High LDL cholesterol, fasting
+  zh: 空腹低密度脂蛋白胆固醇升高
+  says:
+  - body: Japan Atherosclerosis Society
+    where: Japan
+    year: 2022
+    limit: LDL cholesterol ≥ 140 mg/dL
+    limit_zh: 低密度脂蛋白胆固醇 ≥ 140 mg/dL
+    url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+  - body: Korean Society of Lipid and Atherosclerosis
+    where: South Korea
+    year: 2026
+    limit: LDL cholesterol ≥ 160 mg/dL
+    limit_zh: 低密度脂蛋白胆固醇 ≥ 160 mg/dL
+    url: https://lipid.or.kr/reference/guideline.php?boardid=guideline&mode=view&idx=1456&sk=&sw=&offset=&category=
+fasting-non-hdl-borderline-japan-china:
+  name: Borderline non-HDL cholesterol, fasting
+  zh: 空腹非高密度脂蛋白胆固醇边缘升高
+  applies:
+    text: The Chinese limits are for adults without diabetes whose risk of heart disease and stroke is low.
+    zh: 中国的界值适用于没有糖尿病、心血管病风险低的成人。
+  says:
+  - body: Japan Atherosclerosis Society
+    where: Japan
+    year: 2022
+    limit: Non-HDL cholesterol ≥ 150 mg/dL and ≤ 169 mg/dL
+    limit_zh: 非高密度脂蛋白胆固醇 ≥ 150 mg/dL 且 ≤ 169 mg/dL
+    url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+  - body: Joint Expert Committee for the Revision of the China Guidelines for Lipid Management
+    where: China
+    year: 2024
+    limit: Non-HDL cholesterol ≥ 4.1 mmol/L (158 mg/dL) and < 4.9 mmol/L (189 mg/dL)
+    limit_zh: 非高密度脂蛋白胆固醇 ≥ 4.1 mmol/L（158 mg/dL）且 < 4.9 mmol/L（189 mg/dL）
+    url: https://www.chinagp.net/CN/Y2024/V27/I20/2429
+fasting-non-hdl-high-japan-china:
+  name: High non-HDL cholesterol, fasting
+  zh: 空腹非高密度脂蛋白胆固醇升高
+  applies:
+    text: The Chinese limits are for adults without diabetes whose risk of heart disease and stroke is low.
+    zh: 中国的界值适用于没有糖尿病、心血管病风险低的成人。
+  says:
+  - body: Japan Atherosclerosis Society
+    where: Japan
+    year: 2022
+    limit: Non-HDL cholesterol ≥ 170 mg/dL
+    limit_zh: 非高密度脂蛋白胆固醇 ≥ 170 mg/dL
+    url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+  - body: Joint Committee on the 2023 China Guidelines for Lipid Management
+    where: China
+    year: 2023
+    limit: Non-HDL cholesterol ≥ 4.9 mmol/L (189 mg/dL)
+    limit_zh: 非高密度脂蛋白胆固醇 ≥ 4.9 mmol/L（189 mg/dL）
+    url: https://www.sciopen.com/local/article_pdf/10.26599/1671-5411.2023.09.008.pdf
+fasting-triglycerides-high-japan-korea:
+  name: High triglycerides, fasting
+  zh: 空腹甘油三酯升高
+  says:
+  - body: Japan Atherosclerosis Society
+    where: Japan
+    year: 2022
+    limit: Triglycerides ≥ 150 mg/dL
+    limit_zh: 甘油三酯 ≥ 150 mg/dL
+    url: https://www.jstage.jst.go.jp/article/jat/31/6/31_GL2022/_html/-char/en
+  - body: Korean Society of Lipid and Atherosclerosis
+    where: South Korea
+    year: 2026
+    limit: Triglycerides ≥ 200 mg/dL
+    limit_zh: 甘油三酯 ≥ 200 mg/dL
+    url: https://lipid.or.kr/reference/guideline.php?boardid=guideline&mode=view&idx=1456&sk=&sw=&offset=&category=
+fetal-growth-restriction-size-alone:
+  name: Late growth restriction by estimated weight alone
+  zh: 仅凭估计体重判定晚期胎儿生长受限
+  applies:
+    text: From 32 weeks of pregnancy, with normal Doppler findings.
+    zh: 妊娠 32 周起，多普勒检查正常时。
+  says:
+  - body: Society for Maternal-Fetal Medicine
+    where: United States
+    year: 2020
+    limit: Estimated fetal weight < 10th percentile
+    limit_zh: 估计胎儿体重 < 第 10 百分位数
+    url: https://doi.org/10.1016/j.ajog.2020.05.010
+  - body: International Society of Ultrasound in Obstetrics and Gynecology
+    where: International
+    year: 2020
+    limit: Estimated fetal weight < 3rd percentile
+    limit_zh: 估计胎儿体重 < 第 3 百分位数
+    url: https://www.isuog.org/static/b2aa3fb4-031e-4d84-b7246d613a466884/ISUOG-Practice-Guidelines-diagnosis-and-management-of-small-for-gestational-age-fetus-and-fetal-growth-restriction.pdf
+gestational-diabetes-fasting:
+  name: Gestational diabetes, fasting glucose
+  zh: 妊娠期糖尿病：空腹血糖
+  applies:
+    text: Before a 75 g glucose drink at 24 to 28 weeks.
+    zh: 妊娠 24–28 周做 75 g 葡萄糖耐量试验，喝糖水之前。
+  says:
+  - body: National Health Commission of China
+    where: China
+    year: 2023
+    limit: Plasma glucose ≥ 5.1 mmol/L
+    limit_zh: 血糖 ≥ 5.1 mmol/L
+    url: https://www.nhc.gov.cn/cms-search/downFiles/0a3f6e226b7c47089cf40eb54b7554a7.pdf
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2015
+    limit: Plasma glucose ≥ 5.6 mmol/L
+    limit_zh: 血糖 ≥ 5.6 mmol/L
+    url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+gestational-diabetes-one-hour:
+  name: Gestational diabetes, glucose at one hour
+  zh: 妊娠期糖尿病：1 小时血糖
+  applies:
+    text: After a 75 g glucose drink at 24 to 28 weeks.
+    zh: 妊娠 24–28 周做 75 g 葡萄糖耐量试验，喝糖水之后。
+  says:
+  - body: National Health Commission of China
+    where: China
+    year: 2023
+    limit: Plasma glucose ≥ 10.0 mmol/L
+    limit_zh: 血糖 ≥ 10.0 mmol/L
+    url: https://www.nhc.gov.cn/cms-search/downFiles/0a3f6e226b7c47089cf40eb54b7554a7.pdf
+  - body: Australasian Diabetes in Pregnancy Society
+    where: Australia
+    year: 2025
+    limit: Plasma glucose ≥ 10.6 mmol/L
+    limit_zh: 血糖 ≥ 10.6 mmol/L
+    url: https://www.mja.com.au/journal/2025/223/3/australasian-diabetes-pregnancy-society-adips-2025-consensus-recommendations
+gestational-diabetes-two-hour:
+  name: Gestational diabetes, glucose at two hours
+  zh: 妊娠期糖尿病：2 小时血糖
+  applies:
+    text: After a 75 g glucose drink at 24 to 28 weeks.
+    zh: 妊娠 24–28 周做 75 g 葡萄糖耐量试验，喝糖水之后。
+  says:
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2015
+    limit: Plasma glucose ≥ 7.8 mmol/L
+    limit_zh: 血糖 ≥ 7.8 mmol/L
+    url: https://www.nice.org.uk/guidance/ng3/chapter/recommendations
+  - body: Australasian Diabetes in Pregnancy Society
+    where: Australia
+    year: 2025
+    limit: Plasma glucose ≥ 9.0 mmol/L and ≤ 11.0 mmol/L
+    limit_zh: 血糖 ≥ 9.0 mmol/L 且 ≤ 11.0 mmol/L
+    url: https://www.mja.com.au/journal/2025/223/3/australasian-diabetes-pregnancy-society-adips-2025-consensus-recommendations
+hhs-effective-osmolality:
+  name: Hyperosmolar hyperglycaemic state by osmolality
+  zh: 按渗透压判定高渗性高血糖状态
+  says:
+  - body: Chinese Diabetes Society, Chinese Medical Association
+    where: China
+    year: 2024
+    limit: Effective osmolality > 300 mOsm/kg
+    limit_zh: 有效渗透压 > 300 mOsm/kg
+    url: https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn115791-20241203-00705
+  - body: Japan Diabetes Society
+    where: Japan
+    year: 2024
+    limit: Effective osmolality > 320 mOsm/kg
+    limit_zh: 有效渗透压 > 320 mOsm/kg
+    url: https://www.jds.or.jp/modules/publication/index.php?content_id=40
+home-hypertension:
+  name: Hypertension by home readings
+  zh: 按家庭血压判定高血压
+  says:
+  - body: European Society of Cardiology
+    where: Europe
+    year: 2024
+    limit: Systolic blood pressure ≥ 135 mmHg or diastolic blood pressure ≥ 85 mmHg
+    limit_zh: 收缩压 ≥ 135 mmHg，或舒张压 ≥ 85 mmHg
+    url: https://academic.oup.com/eurheartj/article/45/38/3912/7741010
+  - body: American Heart Association and American College of Cardiology
+    where: United States
+    year: 2025
+    limit: Systolic blood pressure ≥ 130 mmHg or diastolic blood pressure ≥ 80 mmHg
+    limit_zh: 收缩压 ≥ 130 mmHg，或舒张压 ≥ 80 mmHg
+    url: https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356
+impaired-fasting-glucose-canada-us:
+  name: Impaired fasting glucose
+  zh: 空腹血糖受损
+  says:
+  - body: American Diabetes Association
+    where: United States
+    year: 2026
+    limit: Fasting plasma glucose ≥ 5.6 mmol/L and ≤ 6.9 mmol/L
+    limit_zh: 空腹血糖 ≥ 5.6 mmol/L 且 ≤ 6.9 mmol/L
+    url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+  - body: Diabetes Canada Clinical Practice Guidelines Expert Committee
+    where: Canada
+    year: 2018
+    limit: Fasting plasma glucose ≥ 6.1 mmol/L and ≤ 6.9 mmol/L
+    limit_zh: 空腹血糖 ≥ 6.1 mmol/L 且 ≤ 6.9 mmol/L
+    url: https://www.diabetes.ca/for-professionals/full-guidelines/chapter-3
+impaired-fasting-glucose-who-us:
+  name: Impaired fasting glucose, World Health Organization and United States
+  zh: 空腹血糖受损：世卫组织与美国
+  says:
+  - body: World Health Organization and International Diabetes Federation
+    where: International
+    year: 2006
+    limit: Fasting plasma glucose ≥ 6.1 mmol/L and ≤ 6.9 mmol/L
+    limit_zh: 空腹血糖 ≥ 6.1 mmol/L 且 ≤ 6.9 mmol/L
+    url: https://iris.who.int/bitstream/handle/10665/43588/9241594934_eng.pdf
+  - body: American Diabetes Association
+    where: United States
+    year: 2026
+    limit: Fasting plasma glucose ≥ 5.6 mmol/L and ≤ 6.9 mmol/L
+    limit_zh: 空腹血糖 ≥ 5.6 mmol/L 且 ≤ 6.9 mmol/L
+    url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+intermediate-hyperglycaemia-one-hour-ogtt:
+  name: 'Prediabetes after a glucose drink: one-hour or two-hour value'
+  zh: 葡萄糖耐量试验判定糖尿病前期：看 1 小时还是 2 小时血糖
+  applies:
+    text: Below the limits for diabetes.
+    zh: 低于糖尿病的界值时。
+  says:
+  - body: International Diabetes Federation
+    where: International
+    year: 2024
+    limit: One-hour plasma glucose ≥ 155 mg/dL
+    limit_zh: 1 小时血糖 ≥ 155 mg/dL
+    url: https://diabetes.org.ar/2020/wp-content/uploads/2024/03/DRCP-1-h-PG-IDF-Position-Statement-March-2024.pdf
+  - body: American Diabetes Association
+    where: United States
+    year: 2026
+    limit: Two-hour plasma glucose ≥ 140 mg/dL and ≤ 199 mg/dL
+    limit_zh: 2 小时血糖 ≥ 140 mg/dL 且 ≤ 199 mg/dL
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/
+iron-deficiency-anaemia-ferritin:
+  name: Iron deficiency by ferritin
+  zh: 按铁蛋白判定缺铁
+  says:
+  - body: World Health Organization
+    where: International
+    year: 2020
+    limit: Serum ferritin < 15 µg/L in apparently healthy adults
+    limit_zh: 血清铁蛋白 < 15 µg/L（看上去健康的成人）
+    url: https://iris.who.int/bitstream/handle/10665/337666/9789240008526-eng.pdf
+  - body: American Gastroenterological Association
+    where: United States
+    year: 2020
+    limit: Serum ferritin < 45 µg/L in people with anaemia
+    limit_zh: 血清铁蛋白 < 45 µg/L（有贫血的人）
+    url: https://doi.org/10.1053/j.gastro.2020.06.046
+iron-deficiency-first-trimester-without-anaemia:
+  name: Iron deficiency in the first trimester, no anaemia
+  zh: 妊娠早期无贫血的缺铁
+  says:
+  - body: World Health Organization
+    where: International
+    year: 2020
+    limit: Serum ferritin < 15 µg/L
+    limit_zh: 血清铁蛋白 < 15 µg/L
+    url: https://www.who.int/publications/i/item/9789240000124
+  - body: American Society of Hematology
+    where: United States
+    year: 2026
+    limit: Serum ferritin ≤ 30 µg/L
+    limit_zh: 血清铁蛋白 ≤ 30 µg/L
+    url: https://doi.org/10.1182/bloodadvances.2025015950
+iron-deficiency-without-anaemia:
+  name: Iron deficiency without anaemia, adults who do not menstruate
+  zh: 不来月经的成人无贫血的缺铁
+  find_by: [Non-anaemic iron deficiency, latent iron deficiency, Pre-anaemic iron deficiency, 非贫血性缺铁, 缺铁不伴贫血, 隐匿性缺铁]
+  says:
+  - body: World Health Organization
+    where: International
+    year: 2020
+    limit: Serum ferritin < 15 µg/L
+    limit_zh: 血清铁蛋白 < 15 µg/L
+    url: https://www.who.int/publications/i/item/9789240000124
+  - body: American Society of Hematology
+    where: United States
+    year: 2026
+    limit: Serum ferritin ≤ 30 µg/L
+    limit_zh: 血清铁蛋白 ≤ 30 µg/L
+    url: https://doi.org/10.1182/bloodadvances.2025015950
+knee-osteoarthritis-clinical-age:
+  name: Knee osteoarthritis without imaging
+  zh: 不拍片诊断膝骨关节炎
+  says:
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2022
+    limit: Age ≥ 45 years
+    limit_zh: 年龄 ≥ 45 岁
+    url: https://www.nice.org.uk/guidance/ng226/chapter/Recommendations
+  - body: Chinese Aging Well Association, Pain Medicine Branch
+    where: China
+    year: 2024
+    limit: Age ≥ 50 years
+    limit_zh: 年龄 ≥ 50 岁
+    url: https://io.ctdm.org.cn/upload/ueditor/file/20260228/1772274039721025931.pdf
+long-covid-symptom-persistence-who-nasem:
+  name: Long COVID by duration
+  zh: 按病程判定长新冠
+  says:
+  - body: World Health Organization
+    where: International
+    year: 2021
+    limit: Symptoms that last ≥ 2 months, usually present 3 months after COVID-19 began
+    limit_zh: 症状持续 ≥ 2 个月，通常在新冠起病 3 个月时仍有
+    url: https://www.who.int/Publications/i/Item/WHO-2019-NCoV-Post_COVID-19_condition-Clinical_case_definition-2021.1
+  - body: National Academies of Sciences, Engineering, and Medicine
+    where: United States
+    year: 2024
+    limit: Illness present for ≥ 3 months
+    limit_zh: 病情持续 ≥ 3 个月
+    url: https://doi.org/10.17226/27768
+long-qt-interval:
+  name: Long QT syndrome by the QT interval
+  zh: 按 QT 间期判定长 QT 综合征
+  find_by: [prolonged QT interval, QT prolongation, long QT, prolonged QT, QT延长, 长QT]
+  says:
+  - body: European Society of Cardiology
+    where: Europe
+    year: 2022
+    limit: Corrected QT interval ≥ 480 ms
+    limit_zh: 校正 QT 间期 ≥ 480 ms
+    url: https://academic.oup.com/eurheartj/article/43/40/3997/6675633
+  - body: Heart rhythm societies HRS, EHRA and APHRS
+    where: International
+    year: 2013
+    limit: Corrected QT interval ≥ 500 ms
+    limit_zh: 校正 QT 间期 ≥ 500 ms
+    url: https://academic.oup.com/europace/article/15/10/1389/532177
+low-testosterone:
+  name: Low testosterone in men
+  zh: 男性睾酮低
+  says:
+  - body: Endocrine Society
+    where: United States
+    year: 2018
+    limit: Total testosterone < 264 ng/dL (9.2 nmol/L)
+    limit_zh: 总睾酮 < 264 ng/dL（9.2 nmol/L）
+    url: https://doi.org/10.1210/jc.2018-00229
+  - body: American Urological Association
+    where: United States
+    year: 2018
+    limit: Total testosterone < 300 ng/dL (10.4 nmol/L)
+    limit_zh: 总睾酮 < 300 ng/dL（10.4 nmol/L）
+    url: https://www.auanet.org/documents/Guidelines/PDF/Testosterone-Deficiency-JU.pdf
+malnutrition-bmi-70-and-over:
+  name: Low body mass index in malnutrition, age 70 and over
+  zh: 70 岁及以上营养不良的低 BMI 界值
+  applies:
+    text: For adults who are not Asian. The international criteria also ask for a cause, such as eating little or an illness; the British limit stands on its own.
+    zh: 适用于非亚洲成人。国际标准还要求有病因，例如进食减少或疾病；英国的界值单独成立。
+  says:
+  - body: Global Leadership Initiative on Malnutrition
+    where: International
+    year: 2025
+    limit: Body mass index < 22 kg/m²
+    limit_zh: BMI < 22 kg/m²
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12053077/
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2017
+    limit: Body mass index < 18.5 kg/m²
+    limit_zh: BMI < 18.5 kg/m²
+    url: https://www.nice.org.uk/guidance/cg32/chapter/Recommendations
+malnutrition-bmi-older-chinese-adults:
+  name: Low body mass index in malnutrition, Chinese adults aged 70 and over
+  zh: 70 岁及以上中国人营养不良的低 BMI 界值
+  applies:
+    text: The Chinese criteria also ask for a cause, such as eating little or an illness; the British limit stands on its own.
+    zh: 中国标准还要求有病因，例如进食减少或疾病；英国的界值单独成立。
+  says:
+  - body: CSPEN/CNS Nutrition Branch/CPAM Nutrition and Health Branch
+    where: China
+    year: 2025
+    limit: Body mass index < 20 kg/m²
+    limit_zh: BMI < 20 kg/m²
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12490954/
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2017
+    limit: Body mass index < 18.5 kg/m²
+    limit_zh: BMI < 18.5 kg/m²
+    url: https://www.nice.org.uk/guidance/cg32/chapter/Recommendations
+malnutrition-bmi-under-70:
+  name: Low body mass index in malnutrition, under 70
+  zh: 70 岁以下营养不良的低 BMI 界值
+  applies:
+    text: For adults who are not Asian. The international criteria also ask for a cause, such as eating little or an illness; the British limit stands on its own.
+    zh: 适用于非亚洲成人。国际标准还要求有病因，例如进食减少或疾病；英国的界值单独成立。
+  says:
+  - body: Global Leadership Initiative on Malnutrition
+    where: International
+    year: 2025
+    limit: Body mass index < 20 kg/m²
+    limit_zh: BMI < 20 kg/m²
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12053077/
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2017
+    limit: Body mass index < 18.5 kg/m²
+    limit_zh: BMI < 18.5 kg/m²
+    url: https://www.nice.org.uk/guidance/cg32/chapter/Recommendations
+malnutrition-six-month-weight-loss:
+  name: Weight loss in malnutrition
+  zh: 营养不良的体重下降界值
+  applies:
+    text: The international criteria also ask for a cause, such as eating little or an illness; the British limit stands on its own.
+    zh: 国际标准还要求有病因，例如进食减少或疾病；英国的界值单独成立。
+  says:
+  - body: Global Leadership Initiative on Malnutrition
+    where: International
+    year: 2025
+    limit: Unintended weight loss > 5%, within 6 months
+    limit_zh: 6 个月内非有意的体重下降 > 5%
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12053077/
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2017
+    limit: Unintended weight loss > 10%, within 3 to 6 months
+    limit_zh: 3–6 个月内非有意的体重下降 > 10%
+    url: https://www.nice.org.uk/guidance/cg32/chapter/Recommendations
+mantoux-recent-migrants:
+  name: Positive tuberculin skin test after moving from a country with much tuberculosis
+  zh: 从结核病高发国家新近迁来者的结核菌素皮试阳性
+  says:
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2024
+    limit: Width of the firm swelling ≥ 5 mm
+    limit_zh: 硬结直径 ≥ 5 mm
+    url: https://www.nice.org.uk/guidance/ng33
+  - body: American Thoracic Society, Infectious Diseases Society of America and Centers for Disease Control and Prevention
+    where: United States
+    year: 2017
+    limit: Width of the firm swelling ≥ 10 mm
+    limit_zh: 硬结直径 ≥ 10 mm
+    url: https://doi.org/10.1093/cid/ciw694
+mds-excess-blasts-repeat-peripheral-one-percent:
+  name: Myelodysplastic neoplasm with increased blasts, by blasts in the blood
+  zh: 按外周血原始细胞判定原始细胞增多的骨髓增生异常肿瘤
+  applies:
+    text: With fewer than 5% blasts in the marrow and fewer than 20% in the blood.
+    zh: 骨髓原始细胞低于 5%、外周血原始细胞低于 20% 时。
+  says:
+  - body: World Health Organization classification
+    where: International
+    year: 2022
+    limit: Blasts in the blood ≥ 2%
+    limit_zh: 外周血原始细胞 ≥ 2%
+    url: https://www.nature.com/articles/s41375-022-01613-1
+  - body: International Consensus Classification
+    where: International
+    year: 2022
+    limit: Blasts in the blood ≥ 2%, or 1% found on two occasions
+    limit_zh: 外周血原始细胞 ≥ 2%，或两次查到 1%
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+mds-sf3b1-variant-allele-fraction:
+  name: Myelodysplastic neoplasm with SF3B1 mutation
+  zh: 伴 SF3B1 突变的骨髓增生异常肿瘤
+  says:
+  - body: Chinese Society of Hematology, Chinese Medical Association
+    where: China
+    year: 2026
+    limit: SF3B1 mutation, at any allele fraction
+    limit_zh: 有 SF3B1 突变，等位基因频率不限
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13008562/
+  - body: International Consensus Classification
+    where: International
+    year: 2022
+    limit: SF3B1 variant allele fraction ≥ 10%
+    limit_zh: SF3B1 变异等位基因频率 ≥ 10%
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+mecfs-persistent-symptoms-duration:
+  name: Chronic fatigue syndrome by duration
+  zh: 按病程判定慢性疲劳综合征
+  says:
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2021
+    limit: Duration of the symptoms ≥ 3 months
+    limit_zh: 症状持续时间 ≥ 3 个月
+    url: https://www.nice.org.uk/guidance/ng206
+  - body: US Institute of Medicine
+    where: United States
+    year: 2015
+    limit: Duration of the symptoms > 6 months
+    limit_zh: 症状持续时间 > 6 个月
+    url: https://nap.nationalacademies.org/catalog/19012
+microscopic-haematuria-red-cells:
+  name: Microscopic haematuria by red cell count
+  zh: 按红细胞数判定镜下血尿
+  says:
+  - body: American Urological Association
+    where: United States
+    year: 2025
+    limit: Red cells per high-power field ≥ 3
+    limit_zh: 每高倍视野红细胞数 ≥ 3
+    url: https://doi.org/10.1097/JU.0000000000004490
+  - body: Japanese joint committee on haematuria
+    where: Japan
+    year: 2023
+    limit: Red cells per high-power field ≥ 5
+    limit_zh: 每高倍视野红细胞数 ≥ 5
+    url: https://cdn.jsn.or.jp/medic/guideline/pdf/guide/2023-hematuria-diagnostic-guidelines.pdf
+mild-subclinical-hypothyroidism:
+  name: Mild subclinical hypothyroidism, Korean adults
+  zh: 韩国成人轻度亚临床甲减
+  says:
+  - body: European Thyroid Association
+    where: Europe
+    year: 2013
+    limit: TSH ≥ 4.0 mIU/L and ≤ 10.0 mIU/L
+    limit_zh: TSH ≥ 4.0 mIU/L 且 ≤ 10.0 mIU/L
+    url: https://www.eurothyroid.com/files/download/ETA-Guideline-Management-of-Subclinical-Hypothyroidism.pdf
+  - body: Korean Thyroid Association
+    where: South Korea
+    year: 2023
+    limit: TSH ≥ 6.8 mIU/L and ≤ 10.0 mIU/L
+    limit_zh: TSH ≥ 6.8 mIU/L 且 ≤ 10.0 mIU/L
+    url: https://ekjm.org/journal/view.php?number=25889
+neutropenic-fever-38-degree-boundary:
+  name: Neutropenic fever at exactly 38 °C
+  zh: 恰好 38 °C 时的中性粒细胞减少性发热
+  says:
+  - body: Cancer Institute NSW, eviQ
+    where: Australia
+    year: 2026
+    limit: Body temperature ≥ 38 °C
+    limit_zh: 体温 ≥ 38 °C
+    url: https://www.eviq.org.au/clinical-resources/oncological-emergencies/123-neutropenic-fever-patient-evaluation-risk-as
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2024
+    limit: Body temperature > 38 °C
+    limit_zh: 体温 > 38 °C
+    url: https://www.nice.org.uk/guidance/cg151/chapter/Recommendations
+obesity-with-central-adiposity-china-ada:
+  name: Obesity in Chinese adults whose waist is at least half their height
+  zh: 腰高比达到 0.5 的中国成人肥胖
+  says:
+  - body: American Diabetes Association
+    where: United States
+    year: 2026
+    limit: Body mass index ≥ 23 kg/m² and waist-to-height ratio ≥ 0.5
+    limit_zh: BMI ≥ 23 kg/m²，且腰高比 ≥ 0.5
+    url: https://doi.org/10.2337/doci26-0003
+  - body: National Health Commission of China
+    where: China
+    year: 2024
+    limit: Body mass index ≥ 28 kg/m²
+    limit_zh: BMI ≥ 28 kg/m²
+    url: https://www.nhc.gov.cn/wjw/c100378/202410/bcf804e19e0c4246b5aea6cd338b55e1/files/1732873189749_61795.pdf
+office-hypertension:
+  name: Hypertension by clinic readings
+  zh: 按诊室血压判定高血压
+  says:
+  - body: European Society of Cardiology
+    where: Europe
+    year: 2024
+    limit: Systolic blood pressure ≥ 140 mmHg or diastolic blood pressure ≥ 90 mmHg
+    limit_zh: 收缩压 ≥ 140 mmHg，或舒张压 ≥ 90 mmHg
+    url: https://academic.oup.com/eurheartj/article/45/38/3912/7741010
+  - body: Hypertension Canada
+    where: Canada
+    year: 2025
+    limit: Systolic blood pressure ≥ 130 mmHg or diastolic blood pressure ≥ 80 mmHg
+    limit_zh: 收缩压 ≥ 130 mmHg，或舒张压 ≥ 80 mmHg
+    url: https://hypertension.ca/wp-content/uploads/2025/05/Hypertension-guideline.pdf
+office-hypertension-repeat-visits:
+  name: 'Hypertension by clinic readings alone: how many further visits'
+  zh: 只凭诊室血压诊断高血压：需要再复查几次
+  says:
+  - body: European Society of Cardiology
+    where: Europe
+    year: 2024
+    limit: Further visits with raised readings ≥ 1
+    limit_zh: 再复查 ≥ 1 次，血压仍高
+    url: https://academic.oup.com/eurheartj/article/45/38/3912/7741010
+  - body: National Center for Cardiovascular Diseases and National Primary Hypertension Guideline Writing Group
+    where: China
+    year: 2025
+    limit: Further visits with raised readings ≥ 2
+    limit_zh: 再复查 ≥ 2 次，血压仍高
+    url: https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn112148-20250401-00234
+office-nonelevated-blood-pressure:
+  name: 'Clinic blood pressure that is not raised: the lower (diastolic) value'
+  zh: 诊室血压不高：舒张压
+  applies:
+    text: With an upper (systolic) value below 120 mmHg.
+    zh: 收缩压低于 120 mmHg 时。
+  says:
+  - body: ACC/AHA Joint Committee on Clinical Practice Guidelines
+    where: United States
+    year: 2025
+    limit: Diastolic blood pressure < 80 mmHg
+    limit_zh: 舒张压 < 80 mmHg
+    url: https://www.jacc.org/doi/10.1016/j.jacc.2025.05.007
+  - body: European Society of Cardiology
+    where: Europe
+    year: 2024
+    limit: Diastolic blood pressure < 70 mmHg
+    limit_zh: 舒张压 < 70 mmHg
+    url: https://academic.oup.com/eurheartj/article/45/38/3912/7741010
+osteoporosis-after-peripheral-fragility-fracture:
+  name: Osteoporosis after the menopause when a minor fall breaks the wrist
+  zh: 绝经后轻微跌倒致腕部骨折时的骨质疏松
+  applies:
+    text: Without a hip or spine fracture.
+    zh: 没有髋部或脊柱骨折。
+  says:
+  - body: Royal Australian College of General Practitioners / Healthy Bones Australia
+    where: Australia
+    year: 2024
+    limit: Age > 50 years
+    limit_zh: 年龄 > 50 岁
+    url: https://www.mja.com.au/journal/2025/222/9/2024-royal-australian-college-general-practitioners-and-healthy-bones-australia
+  - body: Japan Osteoporosis Society / Japanese Society for Bone and Mineral Research and partners
+    where: Japan
+    year: 2025
+    limit: Bone density against the young adult mean < 80%
+    limit_zh: 骨密度 < 年轻成人均值的 80%
+    url: https://www.josteo.com/data/publications/guideline/2025_01.pdf
+plaque-psoriasis-mild-severity:
+  name: Mild plaque psoriasis
+  zh: 轻度斑块状银屑病
+  says:
+  - body: Chinese Society of Dermatology, Psoriasis Committee
+    where: China
+    year: 2023
+    limit: Skin affected < 3% and PASI < 3 and DLQI < 6
+    limit_zh: 皮损面积 < 3%，且 PASI < 3、DLQI < 6
+    url: https://11871494.s21i.faimallusr.com/61/ABUIABA9GAAg-4DStQYo97iIzAI.pdf
+  - body: Deutsche Dermatologische Gesellschaft
+    where: Germany
+    year: 2026
+    limit: Skin affected ≤ 10% and PASI ≤ 10 and DLQI ≤ 10
+    limit_zh: 皮损面积 ≤ 10%，且 PASI ≤ 10、DLQI ≤ 10
+    url: https://derma.de/leitlinien-2/s3-leitlinie-therapie-der-psoriasis-vulgaris
+polycystic-ovary-syndrome-feature-count:
+  name: 'Polycystic ovary syndrome: how many features'
+  zh: 多囊卵巢综合征：需要几项特征
+  says:
+  - body: International Evidence-based PCOS Guideline Group (Monash / ESHRE / ASRM and partners)
+    where: International
+    year: 2023
+    limit: Features present ≥ 2 of 3
+    limit_zh: 3 项特征中 ≥ 2 项
+    url: https://doi.org/10.1210/clinem/dgad463
+  - body: Japan Society of Obstetrics and Gynecology
+    where: Japan
+    year: 2024
+    limit: Features present ≥ 3 of 3
+    limit_zh: 3 项特征中 ≥ 3 项
+    url: https://www.jsog.or.jp/news/pdf/PCOS2_20231204.pdf
+prediabetes-hba1c-us-canada:
+  name: Prediabetes by HbA1c
+  zh: 按 HbA1c 判定糖尿病前期
+  says:
+  - body: American Diabetes Association
+    where: United States
+    year: 2026
+    limit: HbA1c ≥ 5.7% and ≤ 6.4%
+    limit_zh: HbA1c ≥ 5.7% 且 ≤ 6.4%
+    url: https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes
+  - body: Diabetes Canada Clinical Practice Guidelines Expert Committee
+    where: Canada
+    year: 2018
+    limit: HbA1c ≥ 6.0% and ≤ 6.4%
+    limit_zh: HbA1c ≥ 6.0% 且 ≤ 6.4%
+    url: https://www.diabetes.ca/for-professionals/full-guidelines/chapter-3
+preeclampsia-creatinine:
+  name: 'Pre-eclampsia: creatinine limit for kidney involvement'
+  zh: 子痫前期判定肾功能受损的肌酐界值
+  says:
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2019
+    limit: Serum creatinine ≥ 90 µmol/L (1.02 mg/dL)
+    limit_zh: 血清肌酐 ≥ 90 µmol/L（1.02 mg/dL）
+    url: https://www.nice.org.uk/guidance/ng133/chapter/Terms-used-in-this-guideline
+  - body: American College of Obstetricians and Gynecologists
+    where: United States
+    year: 2020
+    limit: Serum creatinine > 1.1 mg/dL (97 µmol/L)
+    limit_zh: 血清肌酐 > 1.1 mg/dL（97 µmol/L）
+    url: https://doi.org/10.1097/AOG.0000000000003891
+premature-ovarian-insufficiency-fsh-repetition:
+  name: 'Premature ovarian insufficiency: how many FSH tests'
+  zh: 早发性卵巢功能不全：需要查几次 FSH
+  says:
+  - body: ESHRE / ASRM / CRE WHiRL / International Menopause Society
+    where: International
+    year: 2024
+    limit: Raised FSH samples ≥ 1
+    limit_zh: FSH 升高 ≥ 1 次
+    url: https://doi.org/10.1093/hropen/hoae065
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2015
+    limit: Raised FSH samples ≥ 2
+    limit_zh: FSH 升高 ≥ 2 次
+    url: https://www.nice.org.uk/guidance/ng23/chapter/recommendations
+sarcopenia-chair-stand-diagnostic-role:
+  name: Sarcopenia when chair stands are slow but grip is normal
+  zh: 起坐变慢而握力正常时的肌少症
+  applies:
+    text: With low muscle mass. The Asian group uses chair stands to follow how well someone moves, not to make the diagnosis.
+    zh: 肌肉量低时。亚洲工作组用起坐试验观察活动能力，不用来诊断。
+  says:
+  - body: European Working Group on Sarcopenia in Older People
+    where: Europe
+    year: 2019
+    limit: Five chair rises in > 15 seconds count as low strength
+    limit_zh: 5 次起坐 > 15 秒即算肌力低
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+  - body: Asian Working Group for Sarcopenia
+    where: Asia
+    year: 2025
+    limit: Low grip strength is needed
+    limit_zh: 必须有握力低
+    url: https://doi.org/10.1038/s43587-025-01004-y
+sarcopenia-low-handgrip-men:
+  name: Low grip strength, men aged 65 and over
+  zh: 65 岁及以上男性握力低
+  says:
+  - body: European Working Group on Sarcopenia in Older People
+    where: Europe
+    year: 2019
+    limit: Handgrip strength < 27 kg
+    limit_zh: 握力 < 27 kg
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+  - body: Asian Working Group for Sarcopenia
+    where: Asia
+    year: 2025
+    limit: Handgrip strength < 28 kg
+    limit_zh: 握力 < 28 kg
+    url: https://doi.org/10.1038/s43587-025-01004-y
+sarcopenia-low-handgrip-women:
+  name: Low grip strength, women aged 65 and over
+  zh: 65 岁及以上女性握力低
+  says:
+  - body: European Working Group on Sarcopenia in Older People
+    where: Europe
+    year: 2019
+    limit: Handgrip strength < 16 kg
+    limit_zh: 握力 < 16 kg
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+  - body: Asian Working Group for Sarcopenia
+    where: Asia
+    year: 2025
+    limit: Handgrip strength < 18 kg
+    limit_zh: 握力 < 18 kg
+    url: https://doi.org/10.1038/s43587-025-01004-y
+sarcopenia-low-muscle-mass-women-bia:
+  name: Low muscle mass by bioimpedance, women aged 65 and over
+  zh: 65 岁及以上女性按生物电阻抗判定肌肉量低
+  says:
+  - body: European Working Group on Sarcopenia in Older People
+    where: Europe
+    year: 2019
+    limit: Limb muscle mass divided by height squared < 5.5 kg/m²
+    limit_zh: 四肢肌肉量除以身高的平方 < 5.5 kg/m²
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+  - body: Asian Working Group for Sarcopenia
+    where: Asia
+    year: 2025
+    limit: Limb muscle mass divided by height squared < 5.7 kg/m²
+    limit_zh: 四肢肌肉量除以身高的平方 < 5.7 kg/m²
+    url: https://doi.org/10.1038/s43587-025-01004-y
+sarcopenia-low-muscle-mass-women-dxa:
+  name: Low muscle mass by DXA, women aged 65 and over
+  zh: 65 岁及以上女性按 DXA 判定肌肉量低
+  says:
+  - body: European Working Group on Sarcopenia in Older People
+    where: Europe
+    year: 2019
+    limit: Limb muscle mass divided by height squared < 5.5 kg/m²
+    limit_zh: 四肢肌肉量除以身高的平方 < 5.5 kg/m²
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+  - body: Asian Working Group for Sarcopenia
+    where: Asia
+    year: 2025
+    limit: Limb muscle mass divided by height squared < 5.4 kg/m²
+    limit_zh: 四肢肌肉量除以身高的平方 < 5.4 kg/m²
+    url: https://doi.org/10.1038/s43587-025-01004-y
+second-trimester-anaemia:
+  name: Anaemia in the second trimester
+  zh: 妊娠中期贫血
+  applies:
+    text: At sea level, for someone who does not smoke.
+    zh: 适用于海平面地区、不吸烟的人。
+  says:
+  - body: World Health Organization
+    where: International
+    year: 2024
+    limit: Haemoglobin < 105 g/L
+    limit_zh: 血红蛋白 < 105 g/L
+    url: https://www.who.int/publications/i/item/9789240088542/
+  - body: Chinese Society of Perinatal Medicine, Chinese Medical Association
+    where: China
+    year: 2026
+    limit: Haemoglobin < 110 g/L
+    limit_zh: 血红蛋白 < 110 g/L
+    url: https://cspm.cma.org.cn/index/news?id=3837
+stage-two-office-hypertension:
+  name: Stage 2 hypertension, systolic pressure
+  zh: 按收缩压判定 2 级高血压
+  applies:
+    text: The British stage also needs a home or daytime average of 150/95 mmHg or higher.
+    zh: 英国的分级还要求家庭或日间血压平均值达到 150/95 mmHg。
+  says:
+  - body: ACC/AHA Joint Committee on Clinical Practice Guidelines
+    where: United States
+    year: 2025
+    limit: Office systolic blood pressure ≥ 140 mmHg
+    limit_zh: 诊室收缩压 ≥ 140 mmHg
+    url: https://www.jacc.org/doi/10.1016/j.jacc.2025.05.007
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2019
+    limit: Office systolic blood pressure ≥ 160 mmHg and < 180 mmHg
+    limit_zh: 诊室收缩压 ≥ 160 mmHg 且 < 180 mmHg
+    url: https://www.nice.org.uk/guidance/ng136/chapter/recommendations
+steatotic-liver-japanese-waist-men:
+  name: Waist limit in metabolic fatty liver, Japanese men
+  zh: 代谢相关脂肪肝的腰围界值：日本男性
+  applies:
+    text: 'The European text has its own limits for Japanese people: 85 cm in men and 90 cm in women. The Japanese guideline uses more than 94 cm and more than 80 cm.'
+    zh: 欧洲指南给日本人单列界值：男性 85 cm、女性 90 cm；日本指南用超过 94 cm 和超过 80 cm。
+  says:
+  - body: European associations for the liver, diabetes and obesity (EASL, EASD, EASO)
+    where: Europe
+    year: 2024
+    limit: Waist circumference ≥ 85 cm
+    limit_zh: 腰围 ≥ 85 cm
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11299976/
+  - body: Japanese societies of gastroenterology and hepatology
+    where: Japan
+    year: 2026
+    limit: Waist circumference > 94 cm
+    limit_zh: 腰围 > 94 cm
+    url: https://doi.org/10.1007/s00535-026-02408-2
+steatotic-liver-japanese-waist-women:
+  name: Waist limit in metabolic fatty liver, Japanese women
+  zh: 代谢相关脂肪肝的腰围界值：日本女性
+  applies:
+    text: 'The European text has its own limits for Japanese people: 85 cm in men and 90 cm in women. The Japanese guideline uses more than 94 cm and more than 80 cm.'
+    zh: 欧洲指南给日本人单列界值：男性 85 cm、女性 90 cm；日本指南用超过 94 cm 和超过 80 cm。
+  says:
+  - body: European associations for the liver, diabetes and obesity (EASL, EASD, EASO)
+    where: Europe
+    year: 2024
+    limit: Waist circumference ≥ 90 cm
+    limit_zh: 腰围 ≥ 90 cm
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11299976/
+  - body: Japanese societies of gastroenterology and hepatology
+    where: Japan
+    year: 2026
+    limit: Waist circumference > 80 cm
+    limit_zh: 腰围 > 80 cm
+    url: https://doi.org/10.1007/s00535-026-02408-2
+third-trimester-anaemia:
+  name: Anaemia in the third trimester
+  zh: 妊娠晚期贫血
+  applies:
+    text: At sea level, for someone who does not smoke.
+    zh: 适用于海平面地区、不吸烟的人。
+  says:
+  - body: World Health Organization
+    where: International
+    year: 2024
+    limit: Haemoglobin < 110 g/L
+    limit_zh: 血红蛋白 < 110 g/L
+    url: https://www.who.int/publications/i/item/9789240088542/
+  - body: British Society for Haematology
+    where: United Kingdom
+    year: 2020
+    limit: Haemoglobin < 105 g/L
+    limit_zh: 血红蛋白 < 105 g/L
+    url: https://doi.org/10.1111/bjh.16221
+total-b12-confirmed-deficiency:
+  name: Vitamin B12 deficiency by total B12
+  zh: 按血清总 B12 判定维生素 B12 缺乏
+  applies:
+    text: Where the laboratory gives no limits of its own.
+    zh: 适用于实验室没有给出自己的界值时。
+  says:
+  - body: British Columbia Guidelines and Protocols Advisory Committee
+    where: Canada
+    year: 2023
+    limit: Total serum cobalamin < 75 pmol/L
+    limit_zh: 血清总维生素 B12 < 75 pmol/L
+    url: https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/cobal_folate_guideline_final-1.pdf
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2024
+    limit: Total serum cobalamin < 133 pmol/L
+    limit_zh: 血清总维生素 B12 < 133 pmol/L
+    url: https://www.nice.org.uk/guidance/ng239/chapter/Recommendations
+total-b12-unlikely-deficiency:
+  name: Total B12 that makes a deficiency unlikely
+  zh: 血清总 B12 多高时不太可能缺乏
+  applies:
+    text: Where the laboratory gives no limits of its own.
+    zh: 适用于实验室没有给出自己的界值时。
+  says:
+  - body: British Columbia Guidelines and Protocols Advisory Committee
+    where: Canada
+    year: 2023
+    limit: Total serum cobalamin > 150 pmol/L
+    limit_zh: 血清总维生素 B12 > 150 pmol/L
+    url: https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/cobal_folate_guideline_final-1.pdf
+  - body: National Institute for Health and Care Excellence
+    where: United Kingdom
+    year: 2024
+    limit: Total serum cobalamin > 258 pmol/L
+    limit_zh: 血清总维生素 B12 > 258 pmol/L
+    url: https://www.nice.org.uk/guidance/ng239/chapter/Recommendations
+trichomoniasis-retest:
+  name: 'Trichomoniasis: earliest repeat test after treatment'
+  zh: 滴虫病治疗后最早何时复查
+  applies:
+    text: For a repeat nucleic acid test.
+    zh: 指复查核酸检测。
+  says:
+  - body: Centers for Disease Control and Prevention
+    where: United States
+    year: 2021
+    limit: Time since treatment ≥ 3 weeks
+    limit_zh: 治疗后 ≥ 3 周
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8344968/
+  - body: Aotearoa New Zealand STI Management Guidelines
+    where: New Zealand
+    year: 2026
+    limit: Time since treatment ≥ 4 weeks
+    limit_zh: 治疗后 ≥ 4 周
+    url: https://sti.guidelines.org.nz/infections/trichomoniasis/
+uric-acid-stones-hyperuricosuria-men:
+  name: High uric acid in the urine, men with uric acid stones
+  zh: 尿酸结石男性的高尿酸尿
+  says:
+  - body: European Association of Urology
+    where: Europe
+    year: 2026
+    limit: Daily urinary uric acid excretion > 5 mmol/day (841 mg/day)
+    limit_zh: 每日尿尿酸排泄量 > 5 mmol/day（841 mg/day）
+    url: https://uroweb.org/guidelines/urolithiasis/chapter/metabolic-evaluation-and-recurrence-prevention
+  - body: Japanese Urological Association / Japanese Society on Urolithiasis Research / Japanese Society of Endourology and Robotics
+    where: Japan
+    year: 2023
+    limit: Daily urinary uric acid excretion ≥ 800 mg/day
+    limit_zh: 每日尿尿酸排泄量 ≥ 800 mg/day
+    url: https://www.urol.or.jp/lib/files/other/guideline/46_urolithiasis_2023.pdf
+uric-acid-stones-hyperuricosuria-women:
+  name: High uric acid in the urine, women with uric acid stones
+  zh: 尿酸结石女性的高尿酸尿
+  says:
+  - body: European Association of Urology
+    where: Europe
+    year: 2026
+    limit: Daily urinary uric acid excretion > 4 mmol/day (672 mg/day)
+    limit_zh: 每日尿尿酸排泄量 > 4 mmol/day（672 mg/day）
+    url: https://uroweb.org/guidelines/urolithiasis/chapter/metabolic-evaluation-and-recurrence-prevention
+  - body: Japanese Urological Association / Japanese Society on Urolithiasis Research / Japanese Society of Endourology and Robotics
+    where: Japan
+    year: 2023
+    limit: Daily urinary uric acid excretion ≥ 750 mg/day
+    limit_zh: 每日尿尿酸排泄量 ≥ 750 mg/day
+    url: https://www.urol.or.jp/lib/files/other/guideline/46_urolithiasis_2023.pdf
+vitamin-d-deficiency-japan-china:
+  name: Vitamin D deficiency by blood level
+  zh: 按血液水平判定维生素 D 缺乏
+  says:
+  - body: Japan Endocrine Society and Japanese Society for Bone and Mineral Research expert panel
+    where: Japan
+    year: 2017
+    limit: 25-hydroxyvitamin D < 20 ng/mL
+    limit_zh: 25-羟维生素 D < 20 ng/mL
+    url: https://www.jstage.jst.go.jp/article/endocrj/64/1/64_EJ16-0548/_article
+  - body: National Health Commission of China
+    where: China
+    year: 2020
+    limit: 25-hydroxyvitamin D < 12 ng/mL
+    limit_zh: 25-羟维生素 D < 12 ng/mL
+    url: https://www.nhc.gov.cn/fzs/c100048/202005/69a4ae35ff314ebbb34d281196a6dc87/files/1733125339208_57791.pdf
+vitamin-d-inadequate-japan-china:
+  name: Vitamin D below the sufficient level
+  zh: 维生素 D 未达到充足水平
+  says:
+  - body: Japan Endocrine Society and Japanese Society for Bone and Mineral Research expert panel
+    where: Japan
+    year: 2017
+    limit: 25-hydroxyvitamin D < 30 ng/mL
+    limit_zh: 25-羟维生素 D < 30 ng/mL
+    url: https://www.jstage.jst.go.jp/article/endocrj/64/1/64_EJ16-0548/_article
+  - body: National Health Commission of China
+    where: China
+    year: 2020
+    limit: 25-hydroxyvitamin D < 20 ng/mL
+    limit_zh: 25-羟维生素 D < 20 ng/mL
+    url: https://www.nhc.gov.cn/fzs/c100048/202005/69a4ae35ff314ebbb34d281196a6dc87/files/1733125339208_57791.pdf

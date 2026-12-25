@@ -1,0 +1,402 @@
+# Gut and liver
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+acid-reflux:
+  name: Gastro-oesophageal reflux disease
+  zh: 胃食管反流病
+  also: [GERD, GORD]
+  find_by: [acid reflux, 胃食管反流, 胃酸反流, 反流性食管炎, oesophageal reflux disease, 胃食道逆流]
+  shows:
+    heartburn: [nhs-heartburn-and-acid-reflux § Heartburn and acid reflux]
+    persistent-cough: [nhs-heartburn-and-acid-reflux § Symptoms of acid reflux]
+    hoarse-voice: [nhs-heartburn-and-acid-reflux § Symptoms of acid reflux]
+    bloating: [nhs-heartburn-and-acid-reflux § Symptoms of acid reflux]
+    nausea: [nhs-heartburn-and-acid-reflux § Symptoms of acid reflux]
+  tests:
+    gastroscopy: [nhs-heartburn-and-acid-reflux § Tests and treatments for severe heartburn and acid reflux]
+  goes_with:
+    barrett-oesophagus: ['niddk-barretts-esophagus-symptoms-causes § What causes Barrett’s esophagus?']
+    obesity: [nhs-heartburn-and-acid-reflux § Causes of heartburn and acid reflux]
+irritable-bowel-syndrome:
+  name: Irritable bowel syndrome
+  zh: 肠易激综合征
+  find_by: [IBS, spastic colon, 肠易激惹综合征, 肠躁症, 大肠激躁症]
+  shows:
+    abdominal-pain-eased-by-bowel-movement: [nice-cg61 § 1.1.1 Initial assessment, nhs-irritable-bowel-syndrome-symptoms § Main symptoms of IBS (irritable bowel syndrome)]
+    bloating: [nice-cg61 § 1.1.1 Initial assessment, nhs-irritable-bowel-syndrome-symptoms § Main symptoms of IBS (irritable bowel syndrome)]
+    diarrhoea: [nice-cg61 § 1.2.2 Pharmacological therapy, nhs-irritable-bowel-syndrome-symptoms § Main symptoms of IBS (irritable bowel syndrome)]
+    constipation: [nice-cg61 § 1.2.2 Pharmacological therapy, nhs-irritable-bowel-syndrome-symptoms § Main symptoms of IBS (irritable bowel syndrome)]
+    fatigue: [nice-cg61 § 1.1.1 Initial assessment, nhs-irritable-bowel-syndrome-symptoms § Other symptoms of IBS]
+  also_check:
+    blood-count: [nice-cg61 § 1.1.2 Diagnostic tests]
+    crp: [nice-cg61 § 1.1.2 Diagnostic tests]
+    coeliac-antibody-test: [nice-cg61 § 1.1.2 Diagnostic tests, nhs-irritable-bowel-syndrome-diagnosis § Tests for IBS]
+  diagnosed_by:
+  - text: 'Abdominal pain, bloating or a change in bowel habit for at least six months. The pain or discomfort eases with a bowel movement or goes with a change in how often
+      stools are passed or how hard or loose they are, and there are at least two of: straining, urgency or incomplete emptying; bloating; worse after eating; mucus (the British
+      NICE guideline). Warning signs are looked for first; a blood count, inflammation markers such as CRP, and a coeliac test look for other causes.'
+    zh: 腹痛、腹胀或排便习惯改变持续至少六个月。腹痛或腹部不适在排便后缓解，或伴有排便次数、粪便软硬的改变，并且至少有以下两项：排便费力、急迫或排不尽；腹胀；进食后加重；黏液便（英国 NICE 指南）。先看有没有警示征象，再用血常规、炎症指标（如 CRP）和乳糜泻检测查找其他原因。
+    needs: [abdominal-pain-eased-by-bowel-movement, bloating]
+    source: [nice-cg61 § 1.1.1 Initial assessment]
+  not_proof:
+  - text: Weight loss, bleeding from the bottom or a low haemoglobin needs its own explanation.
+    zh: 体重下降、便血或血红蛋白降低，要另外找原因。
+    about: [weight-loss, low-haemoglobin]
+    source: ['nhs-irritable-bowel-syndrome-symptoms § Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if']
+  looks_like:
+    lactose-intolerance:
+      clues:
+        hydrogen-rise-after-lactose: lactose-intolerance
+      text: A rise of 20 ppm or more above the start shows poor absorption; it is intolerance when the usual symptoms come on as well.
+      zh: 呼气氢比开始时升高 20 ppm 或以上说明吸收不良，同时引出平时的症状才是不耐受。
+      source: ['niddk-irritable-bowel-syndrome-diagnosis § What tests do doctors use to diagnose IBS?']
+peptic-ulcer:
+  name: Stomach or duodenal ulcer
+  zh: 消化性溃疡
+  also: [peptic ulcer]
+  find_by: [胃溃疡, 十二指肠溃疡, PUD, gastroduodenal ulcer, 胃十二指肠溃疡]
+  shows:
+    upper-abdominal-pain: [nhs-stomach-ulcer § Symptoms of a stomach ulcer]
+    early-fullness: ['nhs-stomach-ulcer § Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if']
+    nausea: [nhs-stomach-ulcer § Symptoms of a stomach ulcer]
+    vomiting: ['nhs-stomach-ulcer § Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if']
+    bloating: [nhs-stomach-ulcer § Symptoms of a stomach ulcer]
+    black-stools: ['nhs-stomach-ulcer § Immediate action required: Call 999 or go to A&E if']
+    ulcer-on-gastroscopy: [niddk-indigestion-dyspepsia-diagnosis § Upper GI endoscopy]
+  also_check:
+    urea-breath-test: [nhs-stomach-ulcer § What happens at your GP appointment]
+    h-pylori-stool-antigen: [niddk-peptic-ulcers-diagnosis § Stool test]
+  diagnosed_by:
+  - text: An ulcer seen on gastroscopy. Helicobacter pylori is tested for as a possible cause.
+    zh: 胃镜看到溃疡；同时检查幽门螺杆菌，看它是不是病因。
+    needs: [ulcer-on-gastroscopy]
+    source: [niddk-peptic-ulcers-stomach-ulcers-symptoms-causes § H. pylori]
+  looks_like:
+    functional-dyspepsia:
+      clues:
+        ulcer-on-gastroscopy: peptic-ulcer
+      text: Functional dyspepsia is the diagnosis when no other cause of the symptoms is found.
+      zh: 找不到其他原因时，才诊断功能性消化不良。
+      source: [niddk-indigestion-dyspepsia-diagnosis § Upper GI endoscopy]
+  goes_with:
+    helicobacter-pylori: [nhs-stomach-ulcer § Causes of a stomach ulcer]
+coeliac-disease:
+  name: Coeliac disease
+  zh: 乳糜泻
+  also: [celiac disease, gluten-sensitive enteropathy]
+  find_by: [麸质过敏, celiac sprue, nontropical sprue, 麦胶性肠病, 麸质敏感性肠病, 谷蛋白敏感性肠病]
+  shows:
+    bloating: [nice-ng20 § 1.1.1, 'niddk-celiac-disease-symptoms-causes § What are the symptoms of celiac disease?']
+    diarrhoea: [nice-ng20 § 1.1.1, 'niddk-celiac-disease-symptoms-causes § What are the symptoms of celiac disease?']
+    itchy-blisters-on-elbows-and-knees: [bsg-coeliac-disease-2014 § Dermatitis herpetiformis, niddk-celiac-disease-symptoms-causes § Dermatitis herpetiformis]
+    mouth-ulcers: [nice-ng20 § 1.1.1, 'niddk-celiac-disease-symptoms-causes § What are the symptoms of celiac disease?']
+    weight-loss: [nice-ng20 § 1.1.1, 'niddk-celiac-disease-symptoms-causes § What are the symptoms of celiac disease?']
+    low-bone-density: [nice-ng20 § 1.1.2]
+    low-haemoglobin: [esscd-coeliac-disease-2025 § Table]
+    low-ferritin: [esscd-coeliac-disease-2019 § Section 6.2.1]
+    low-vitamin-d: ['coeliac-vitamin-d-2013 § Abstract, Conclusions']
+    tissue-transglutaminase-antibodies: ['nice-ng20 § 1.3.1, definition of a positive serological result']
+    flattened-gut-lining-on-biopsy: ['esscd-coeliac-disease-2025 § Q.IV.1.1 (strong, high certainty)']
+  tests:
+    endomysial-antibody-test: [nice-ng20 § 1.2.2]
+  also_check:
+    ferritin: ['esscd-coeliac-disease-2019 § Section 6, recommendation 4 (strong, moderate evidence)']
+    vitamin-d: ['esscd-coeliac-disease-2019 § Section 6, recommendation 4 (strong, moderate evidence)']
+    dxa-scan: [nice-ng20 § 1.4 Monitoring in people with coeliac disease]
+    total-iga: [nice-ng20 § 1.2.2]
+  diagnosed_by:
+  - text: Usually a positive tissue transglutaminase IgA and a duodenal biopsy that shows the typical damage, shortened or lost villi, both before gluten is stopped. Total
+      IgA is measured too, because the antibody test can miss the disease when it is low.
+    zh: 通常要求组织转谷氨酰胺酶 IgA 抗体阳性，并且十二指肠活检看到典型损伤（绒毛变短或消失），两项都要在停吃麸质之前做。还要测总 IgA，因为总 IgA 低时抗体检测可能漏诊。
+    needs: [tissue-transglutaminase-antibodies, flattened-gut-lining-on-biopsy]
+    source: [esscd-coeliac-disease-2025 § TABLE 1]
+  not_proof:
+  - text: People with low IgA can have a negative antibody test and still have the disease.
+    zh: IgA 缺乏的人抗体可以是阴性，但仍可能有病。
+    about: [total-iga, coeliac-antibody-test]
+    source: [nice-ng20 § 1.2 Serological testing for coeliac disease]
+  looks_like:
+    irritable-bowel-syndrome:
+      clues:
+        tissue-transglutaminase-antibodies: coeliac-disease
+      source: [nice-ng20 § 1.5 Non‑responsive and refractory coeliac disease, niddk-irritable-bowel-syndrome-diagnosis § Other tests]
+    lactose-intolerance:
+      clues:
+        tissue-transglutaminase-antibodies: coeliac-disease
+      source: [nice-ng20 § 1.5 Non‑responsive and refractory coeliac disease, niddk-celiac-disease-diagnosis § Medical and family history]
+  goes_with:
+    bacterial-overgrowth: [study-coeliac-esscd-coeliac-2026 § Section on lactose restriction (3.1.5.1)]
+pancreatic-cancer:
+  name: Pancreatic cancer
+  zh: 胰腺癌
+  find_by: [胰脏癌]
+  shows:
+    high-glucose: ['pancreatic-cancer-diabetes-2008 § Abstract, Results (512 cases, 933 controls)']
+    weight-loss: [pancreatogenic-diabetes-2016 § Clinical implications, 'medlineplus-ca-19-9-test § Why do I need a CA 19-9 test?']
+    upper-abdominal-pain: ['nhs-pancreatic-cancer-symptoms § Main symptoms, digestive symptoms']
+    pain-through-to-the-back: ['nhs-pancreatic-cancer-symptoms § Main symptoms, digestive symptoms']
+    greasy-stools: [pancreatic-cancer-review-2021 § Clinical presentation (tumours of the head)]
+    high-ca-19-9: ['medlineplus-ca-19-9-test § What is a CA 19-9 blood test?']
+    pancreatic-mass-on-imaging: [nice-ng85 § People without jaundice who have pancreatic abnormalities on imaging]
+    jaundice: [nhs-pancreatic-cancer-symptoms § Main symptoms of pancreatic cancer]
+    itchy-skin: [nhs-pancreatic-cancer-symptoms § Main symptoms of pancreatic cancer]
+    dark-urine: [nhs-pancreatic-cancer-symptoms § Main symptoms of pancreatic cancer]
+  also_check:
+    ca-19-9: [ca-19-9-review-2011 § Abstract, 'medlineplus-ca-19-9-test § What is it used for?']
+  diagnosed_by:
+  - text: A CT scan of the pancreas comes first. When the diagnosis stays unclear, a PET-CT scan or an endoscopic ultrasound with a tissue sample is next. Proof from cells
+      or tissue is needed before chemotherapy starts.
+    zh: 先做胰腺 CT；诊断仍不明确时，下一步做 PET-CT，或在超声内镜下取组织。开始化疗之前要有细胞学或组织学证据。
+    needs: [pancreatic-mass-on-imaging]
+    source: [seom-pancreatic-cancer-2016 § Diagnosis]
+  not_proof:
+  - text: CA 19-9 also rises in other conditions and cannot make the diagnosis.
+    zh: CA 19-9 在其他疾病中也会升高，不能用来确诊。
+    about: [high-ca-19-9]
+    source: [ca-19-9-review-2011 § Abstract, 'nci-pancreatic-cancer § General information, tumor markers']
+  looks_like:
+    type-2-diabetes:
+      clues:
+        pancreatic-mass-on-imaging: pancreatic-cancer
+      text: The cancer can cause diabetes that is taken for ordinary type 2 diabetes. New diabetes with weight loss from the age of 60 is a reason to scan the pancreas.
+      zh: 胰腺癌可以引起糖尿病，容易被当成普通的 2 型糖尿病。60 岁及以上新发糖尿病并伴体重下降，应考虑做胰腺影像检查。
+      source: [nice-ng12 § Pancreatic cancer, niddk-diabetes-symptoms-causes § Damage to or removal of the pancreas]
+acute-cholecystitis:
+  name: Acute cholecystitis
+  zh: 急性胆囊炎
+  shows:
+    right-upper-abdominal-pain: ['wses-cholecystitis-2020 § Section 1, statement 1.2', nhs-acute-cholecystitis § Symptoms of acute cholecystitis]
+    fever: ['wses-cholecystitis-2020 § Section 1, statement 1.2', nhs-acute-cholecystitis § Symptoms of acute cholecystitis]
+    nausea: ['wses-cholecystitis-2020 § Section 1, statement 1.2', nhs-acute-cholecystitis § Symptoms of acute cholecystitis]
+    high-white-cell-count: ['cholecystitis-fever-1996 § Abstract, Results']
+    inflamed-gallbladder-on-ultrasound: [wses-cholecystitis-2020 § Section 1. Diagnosis of ACC]
+    jaundice: [nhs-acute-cholecystitis § Symptoms of acute cholecystitis]
+  tests:
+    blood-count: ['cholecystitis-fever-1996 § Abstract, Results']
+    crp: [wses-cholecystitis-2020 § Section 1. Diagnosis of ACC]
+  diagnosed_by:
+  - text: Pain or tenderness in the right upper abdomen, a sign of inflammation (fever, raised white cells or CRP) and an ultrasound or another scan that shows cholecystitis.
+    zh: 右上腹疼痛或压痛，加上炎症表现（发热、白细胞或 CRP 升高），并且超声或其他影像显示胆囊炎。
+    needs: [right-upper-abdominal-pain, inflamed-gallbladder-on-ultrasound]
+    source: [tokyo-cholecystitis-2012 § TG13 diagnostic criteria for acute cholecystitis (table)]
+  not_proof:
+  - text: Stones alone are not cholecystitis; the two are different diagnoses.
+    zh: 只有胆囊结石不等于胆囊炎，这是两个诊断。
+    about: [gallbladder-ultrasound]
+    source: [tokyo-cholecystitis-2012 § Revision of TG07 diagnostic criteria, nhs-acute-cholecystitis § Causes of acute cholecystitis]
+  looks_like:
+    acute-pancreatitis:
+      clues:
+        high-lipase: acute-pancreatitis
+        inflamed-gallbladder-on-ultrasound: acute-cholecystitis
+      source: [niddk-gallstones-symptoms-causes § Seek care right away for a gallbladder attack]
+    peptic-ulcer:
+      clues:
+        inflamed-gallbladder-on-ultrasound: acute-cholecystitis
+      source: [niddk-gallstones-symptoms-causes § Seek care right away for a gallbladder attack]
+acute-pancreatitis:
+  name: Acute pancreatitis
+  zh: 急性胰腺炎
+  shows:
+    upper-abdominal-pain: ['nice-ng104 § Section 1.2, introduction', nhs-acute-pancreatitis § Symptoms of acute pancreatitis]
+    pain-through-to-the-back: [nhs-acute-pancreatitis § Symptoms of acute pancreatitis]
+    vomiting: ['nice-ng104 § Section 1.2, introduction', nhs-acute-pancreatitis § Symptoms of acute pancreatitis]
+    high-lipase: ['wses-pancreatitis-2019 § Statements (severity grading), Discussion']
+    inflamed-pancreas-on-imaging: ['wses-pancreatitis-2019 § Results, Diagnosis, Statements (imaging), Discussion', niddk-pancreatitis-diagnosis § Imaging tests]
+  also_check:
+    gallbladder-ultrasound: [wses-pancreatitis-2019 § Statements (imaging)]
+    lipid-panel: [wses-pancreatitis-2019 § Statements (diagnostic laboratory parameters)]
+    calcium: [wses-pancreatitis-2019 § Statements (diagnostic laboratory parameters)]
+  diagnosed_by:
+  - text: At least two of three - typical pain, lipase or amylase more than three times the upper limit, typical findings on a scan.
+    zh: 三项中至少满足两项：典型腹痛、脂肪酶或淀粉酶超过正常上限的 3 倍、典型的影像表现。
+    needs: [upper-abdominal-pain, high-lipase, inflamed-pancreas-on-imaging]
+    source: ['wses-pancreatitis-2019 § Statements (severity grading), Discussion']
+  not_proof:
+  - text: Poor kidney function can raise lipase without pancreatitis.
+    zh: 肾功能不全也会让脂肪酶升高，而并没有胰腺炎。
+    about: [high-lipase, low-egfr]
+    source: ['wses-pancreatitis-2019 § Results, Diagnosis, Statements (diagnostic laboratory parameters)']
+  looks_like:
+    peptic-ulcer:
+      clues:
+        high-lipase: acute-pancreatitis
+      source: ['wses-pancreatitis-2019 § Results, Diagnosis, Statements (severity grading), Discussion', nhs-acute-pancreatitis § Symptoms of acute pancreatitis]
+  guidelines_differ: [acute-pancreatitis-lipase]
+fatty-liver-disease:
+  name: Metabolic dysfunction-associated steatotic liver disease
+  zh: 代谢相关脂肪性肝病
+  also: [MASLD]
+  find_by: [fatty liver disease, NAFLD, 脂肪肝, 非酒精性脂肪肝, NASH, MASH, 代谢功能障碍相关脂肪性肝病]
+  shows:
+    high-alt: [easl-steatotic-liver-2024 § Summary, niddk-fatty-liver-diagnosis § Blood tests]
+    high-ast: [aasld-fatty-liver-2023, niddk-fatty-liver-diagnosis § Blood tests]
+    high-ferritin: ['bsg-liver-blood-tests-2018 § Response to abnormal liver blood tests: outcomes and pathways']
+  tests:
+    liver-ultrasound: [aasld-fatty-liver-2023 § Pearls for the assessment of NAFLD, niddk-fatty-liver-diagnosis § Imaging tests]
+  also_check:
+    fib-4: [easl-steatotic-liver-2024 § Recommended strategy in adults with suspected MASLD, niddk-fatty-liver-diagnosis § Blood tests]
+  looks_like:
+    alcohol-related-liver-disease:
+      clues:
+        alcohol-history: alcohol-related-liver-disease
+      source: [aasld-fatty-liver-2023 § INITIAL EVALUATION OF A PATIENT WITH NAFLD, niddk-fatty-liver-diagnosis § Medical history]
+  goes_with:
+    type-2-diabetes: ['aasld-fatty-liver-2023 § COMORBID CONDITIONS ASSOCIATED WITH NAFLD, Type 2 diabetes mellitus (T2DM)', niddk-fatty-liver-diagnosis § Medical history]
+    obesity: ['aasld-fatty-liver-2023 § COMORBID CONDITIONS ASSOCIATED WITH NAFLD, Obesity', niddk-fatty-liver-diagnosis § Medical history]
+  guidelines_differ: [steatotic-liver-japanese-waist-men, steatotic-liver-japanese-waist-women]
+advanced-liver-fibrosis:
+  name: Advanced fibrosis in metabolic fatty liver disease
+  zh: 代谢相关脂肪性肝病伴进展期纤维化
+  find_by: [肝纤维化, 肝硬化, MASLD-related advanced fibrosis, 代谢功能障碍相关脂肪性肝病伴进展期纤维化]
+  shows:
+    high-fib-4: [aasld-fatty-liver-2023 § Screening for advanced fibrosis and risk stratification]
+    stiff-liver-on-elastography: [aasld-fatty-liver-2023 § Elastography, niddk-fatty-liver-diagnosis § Imaging tests]
+  tests:
+    fib-4: [easl-steatotic-liver-2024 § Recommended strategy in adults with suspected MASLD, niddk-fatty-liver-diagnosis § Blood tests]
+  diagnosed_by:
+  - text: Liver stiffness of at least 12 kPa on transient elastography, or at least 3.63 kPa on MR elastography, makes it likely.
+    zh: 瞬时弹性成像肝脏硬度 ≥12 kPa，或磁共振弹性成像 ≥3.63 kPa，提示很可能存在。
+    needs: [stiff-liver-on-elastography]
+    source: [aasld-fatty-liver-2023 § Elastography]
+  not_proof:
+  - text: A raised FIB-4 only sorts people for the next test. Below 1.3, or below 2.0 after the age of 65, advanced fibrosis is unlikely and no second test is needed for now.
+    zh: FIB-4 升高只用来决定谁要做下一步检查。低于 1.3（65 岁以后低于 2.0）时，进展性纤维化的可能性小，暂时不需要进一步检查。
+    about: [high-fib-4]
+    source: [aasld-fatty-liver-2023]
+  - text: ALT and AST can be normal.
+    zh: ALT 和 AST 可以是正常的。
+    about: [high-alt, high-ast]
+    source: [aasld-fatty-liver-2023 § Pearls for the assessment of NAFLD]
+gastroparesis:
+  name: Gastroparesis
+  zh: 胃轻瘫
+  find_by: [delayed gastric emptying, 胃瘫]
+  shows:
+    early-fullness: [acg-gastroparesis-2022 § Introduction, 'niddk-gastroparesis-symptoms-causes § What are the symptoms of gastroparesis?']
+    nausea: [acg-gastroparesis-2022 § Introduction, 'niddk-gastroparesis-symptoms-causes § What are the symptoms of gastroparesis?']
+    vomiting: [acg-gastroparesis-2022 § Introduction, 'niddk-gastroparesis-symptoms-causes § What are the symptoms of gastroparesis?']
+    slow-stomach-emptying: [acg-gastroparesis-2022 § Recommendation 2]
+  diagnosed_by:
+  - text: Matching symptoms, more than 10% of a standard solid meal still in the stomach after four hours on a gastric emptying scan, and no blockage on endoscopy or imaging.
+    zh: 症状相符，胃排空显像显示标准固体餐四小时后胃内残留超过 10%，并且内镜或影像没有发现梗阻。
+    needs: [slow-stomach-emptying, gastroscopy]
+    source: [acg-gastroparesis-2022 § Recommendation 2, 'niddk-gastroparesis-diagnosis § How do doctors diagnose gastroparesis?']
+  not_proof:
+  - text: A blocked stomach outlet empties slowly too, so the scan alone is not enough.
+    zh: 胃出口梗阻同样排空慢，所以只做排空检查不够。
+    about: [slow-stomach-emptying]
+    source: ['asge-outlet-obstruction-2021 § Introduction, definition of gastric outlet obstruction']
+  looks_like:
+    gastric-outlet-obstruction:
+      tests: [gastroscopy]
+      source: [niddk-gastroparesis-diagnosis § Imaging tests]
+    functional-dyspepsia:
+      text: The two overlap; many people move from one diagnosis to the other over time.
+      zh: 两者有重叠，不少人随时间会从一种诊断变成另一种。
+      source: [acg-gastroparesis-2022 § Potential confounding between GP and functional dyspepsia]
+exocrine-pancreatic-insufficiency:
+  name: Exocrine pancreatic insufficiency
+  zh: 胰腺外分泌功能不全
+  find_by: [胰腺外分泌不足, 胰外分泌功能不全]
+  shows:
+    greasy-stools: [pancreatic-cancer-review-2021 § Clinical presentation (tumours of the head), 'medlineplus-stool-elastase § Why do I need a stool elastase test?']
+    low-faecal-elastase: ['medlineplus-stool-elastase § What is a stool elastase test?']
+  diagnosed_by:
+  - text: Faecal elastase below 100 µg/g in a formed stool is good evidence in someone with matching symptoms and a reason for it.
+    zh: 有相应病因和症状的人，成形便的粪弹性蛋白酶低于 100 µg/g 是有力的证据。
+    needs: [low-faecal-elastase, greasy-stools]
+    source: ['medlineplus-stool-elastase § What happens during a stool elastase test?']
+  not_proof:
+  - text: Watery stool dilutes the enzyme and can read falsely low; repeat it on a formed stool.
+    zh: 水样便会把酶稀释，结果可以假性偏低，要用成形便复查。
+    about: [low-faecal-elastase]
+    source: ['medlineplus-stool-elastase § What happens during a stool elastase test?']
+  - text: Low faecal elastase does not name the cause; chronic pancreatitis, cystic fibrosis and pancreatic cancer can all do it.
+    zh: 粪便弹性蛋白酶低并不说明病因；慢性胰腺炎、囊性纤维化和胰腺癌都可以引起。
+    about: [low-faecal-elastase]
+    source: ['medlineplus-stool-elastase § What is a stool elastase test?']
+helicobacter-pylori:
+  name: Helicobacter pylori infection
+  zh: 幽门螺杆菌感染
+  find_by: [幽门螺杆菌, 幽门螺旋杆菌, H. pylori infection, hp infection, 幽门螺旋杆菌感染]
+  shows:
+    h-pylori-antigen-in-stool: ['polish-h-pylori-2023 § Section 4.1 Statement 16 and Table III, stool antigen', niddk-peptic-ulcers-diagnosis § Urea breath test]
+  diagnosed_by:
+  - text: A positive stool antigen test or urea breath test.
+    zh: 粪便抗原检测或尿素呼气试验阳性。
+    needs: [h-pylori-antigen-in-stool, urea-breath-test]
+    source: [niddk-peptic-ulcers-diagnosis § Urea breath test, nice-cg184 § Testing]
+  not_proof:
+  - text: IgG antibodies can stay positive after the infection has gone.
+    zh: 感染清除后 IgG 抗体仍可呈阳性。
+    about: [h-pylori-antibodies]
+    source: ['polish-h-pylori-2023 § Section 4.2 Statement 17 and Table III, Serology', 'medlineplus-h-pylori-tests § What happens during an H. pylori test?']
+  - text: Proton pump inhibitors, such as omeprazole, can make the stool and breath tests falsely negative.
+    zh: 质子泵抑制剂（如奥美拉唑）会让粪便抗原检测和呼气试验出现假阴性。
+    about: [h-pylori-stool-antigen, urea-breath-test]
+    source: [polish-h-pylori-2023 § 4. Diagnostic methods]
+c-difficile-infection:
+  name: Clostridioides difficile infection
+  zh: 艰难梭菌感染
+  find_by: [Clostridium difficile infection, C. diff infection, 难辨梭菌感染]
+  shows:
+    diarrhoea: ['idsa-clostridioides-difficile-2017 § Diagnosis VI, recommendation', nhs-c-difficile § Symptoms of a C. diff infection]
+    fever: [nhs-c-difficile § Symptoms of a C. diff infection]
+    poor-appetite: [nhs-c-difficile § Symptoms of a C. diff infection]
+    nausea: [nhs-c-difficile § Symptoms of a C. diff infection]
+    abdominal-pain: [nhs-c-difficile § Symptoms of a C. diff infection]
+  diagnosed_by:
+  - text: Symptoms, usually diarrhoea, together with a stool test that finds the toxin or its gene, or with the typical coating on the bowel wall seen at endoscopy or in a
+      tissue sample.
+    zh: 有症状（通常是腹泻），并且粪便检测查到毒素或毒素基因，或内镜、活检见到肠壁上典型的假膜。
+    needs: [diarrhoea, c-difficile-toxin-test]
+    source: [idsa-clostridioides-difficile-2017 § Executive summary]
+  not_proof:
+  - text: The gene test alone can be positive in people who only carry the bacterium, so testing is meant for people with symptoms, usually three or more new, unexplained loose
+      stools in 24 hours.
+    zh: 只携带细菌而没有感染的人，基因检测也会阳性，所以只给有症状的人做检测，通常是 24 小时内新出现三次以上无法解释的稀便。
+    about: [c-difficile-toxin-test]
+    source: ['idsa-clostridioides-difficile-2017 § Diagnosis VI, summary of evidence, alternate causes']
+lactose-intolerance:
+  name: Lactose intolerance
+  zh: 乳糖不耐受
+  find_by: [乳糖不耐, 乳糖不耐症]
+  shows:
+    bloating: ['ueg-breath-tests-2022 § Recommendations 2.18–2.19, symptom assessment', niddk-lactose-intolerance-diagnosis § Physical exam]
+    diarrhoea: [nhs-lactose-intolerance § Symptoms of lactose intolerance]
+    hydrogen-rise-after-lactose: ['ueg-breath-tests-2022 § Recommendations 2.18–2.19, symptom assessment', niddk-lactose-intolerance-diagnosis § Hydrogen breath test]
+  diagnosed_by:
+  - text: After a dose of lactose, breath hydrogen that rises by at least 20 ppm above the start shows that lactose is poorly absorbed; it is intolerance when the usual symptoms
+      come on as well.
+    zh: 服乳糖后呼气氢比开始时升高至少 20 ppm，说明乳糖吸收不良；同时引出平时的症状才是乳糖不耐受。
+    needs: [hydrogen-rise-after-lactose, bloating]
+    source: ['ueg-breath-tests-2022 § Recommendations 2.18–2.19, symptom assessment']
+  not_proof:
+  - text: A rise of 20 ppm without symptoms points to lactose malabsorption, not intolerance.
+    zh: 呼气氢升高 20 ppm 而没有症状，提示乳糖吸收不良，不是不耐受。
+    about: [hydrogen-rise-after-lactose]
+    source: [ueg-breath-tests-2022 § Recommendations 2.5–2.10 and 2.18–2.19]
+barrett-oesophagus:
+  name: Barrett oesophagus
+  zh: 巴雷特食管
+  find_by: [Barrett食管, 巴雷特氏食管]
+  shows:
+    changed-oesophagus-lining: [niddk-barretts-esophagus-diagnosis § Upper GI endoscopy and biopsy]
+  tests:
+    gastroscopy: ['acg-barrett-oesophagus-2022 § SCREENING FOR BE, Recommendation., Summary of evidence']
+    oesophageal-biopsy: [niddk-barretts-esophagus-diagnosis § Upper GI endoscopy and biopsy]
+  diagnosed_by:
+  - text: A changed lining seen on gastroscopy; samples of it are checked under the microscope for the typical cells.
+    zh: 胃镜见到食管黏膜改变，并取样在显微镜下找典型细胞。
+    needs: [changed-oesophagus-lining, oesophageal-biopsy]
+    source: [niddk-barretts-esophagus-diagnosis § Upper GI endoscopy and biopsy]
+  not_proof:
+  - text: Samples from a single place can miss it, because it does not affect the whole lining.
+    zh: 它不会累及整个食管黏膜，只从一处取样可能漏诊。
+    about: [oesophageal-biopsy]
+    source: [niddk-barretts-esophagus-diagnosis § Upper GI endoscopy and biopsy]
+  - text: It causes no symptoms itself; heartburn comes from the acid reflux that can go with it.
+    zh: 它本身没有症状；烧心来自可能同时存在的胃酸反流。
+    about: [heartburn]
+    source: ['niddk-barretts-esophagus-symptoms-causes § What are the symptoms of Barrett’s esophagus?']
+  guidelines_differ: [barrett-length-and-histology]

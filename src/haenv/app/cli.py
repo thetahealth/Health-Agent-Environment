@@ -225,6 +225,7 @@ def _rel(p) -> str:
 OVERVIEW = """usage: haenv COMMAND ...
 
   bench        put a model or an agent on the questions of the published board
+  graph        look up the clinical graph: conditions, what they show and what settles them
   build        generate a job's patients, questions and expected answers
   verify       check a built job
   run          ask models a job's questions and score the answers
@@ -283,6 +284,9 @@ def main(argv=None) -> int:
     if _argv[:1] == ["juris"]:
         from haenv.benchmarks.juris_pluralism.cli import main as juris_main
         return juris_main(_argv[1:])
+    if _argv[:1] == ["graph"]:
+        from haenv.graph.cli import main as graph_main
+        return graph_main(_argv[1:])
     if _argv[:1] == ["bench"]:
         from haenv.bench.cli import main as bench_main
         return bench_main(_argv[1:])

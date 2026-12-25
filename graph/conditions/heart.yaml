@@ -1,0 +1,249 @@
+# Heart and vessels
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+heart-failure:
+  name: Heart failure
+  zh: 心力衰竭
+  find_by: [心衰, 心功能不全, CHF, HFrEF, HFpEF, cardiac failure, HF, 心脏衰竭, 心功能衰竭]
+  shows:
+    breathlessness: [heart-failure-definition-2026 § Definition of HF Syndrome, nhs-heart-failure § Symptoms of heart failure]
+    breathlessness-lying-flat: [nhs-heart-failure § Symptoms of heart failure]
+    ankle-swelling: [nhs-heart-failure § Symptoms of heart failure]
+    bloating: [nhs-heart-failure § Symptoms of heart failure]
+    weight-gain: [nhs-heart-failure § Symptoms of heart failure]
+    high-nt-probnp: [nice-ng106 § 1.2.7, 'medlineplus-natriuretic-peptide-tests § What do the results mean?']
+    weak-or-congested-heart-on-echo: [heart-failure-definition-2026 § Definition of HF Syndrome]
+  tests:
+    nt-probnp: ['nice-ng106 § 1.2.2 (echocardiography: 1.2.3, 1.2.4, 1.2.8)', 'medlineplus-natriuretic-peptide-tests § What are they used for?']
+    chest-x-ray: ['nice-ng106 § Symptoms, signs and investigations', nhs-heart-failure § Tests for heart failure]
+  also_check:
+    kidney-function: ['nice-ng106 § Symptoms, signs and investigations', nhlbi-heart-failure-diagnosis § Blood tests]
+    electrolytes: ['nice-ng106 § Symptoms, signs and investigations']
+    electrocardiogram: ['nice-ng106 § Symptoms, signs and investigations', nhs-heart-failure § Tests for heart failure]
+  diagnosed_by:
+  - text: Symptoms or signs of heart failure, and an abnormal structure or function of the heart that explains them, usually seen on the echocardiogram.
+    zh: 有心衰的症状或体征，并且发现能解释这些表现的心脏结构或功能异常，通常由超声心动图看到。
+    needs: [weak-or-congested-heart-on-echo]
+    source: ['nice-ng106 § Symptoms, signs and investigations']
+  not_proof:
+  - text: A normal NT-proBNP or a preserved ejection fraction does not rule heart failure out, and a high NT-proBNP alone does not prove it.
+    zh: NT-proBNP 正常或射血分数保留都不能排除心衰；单凭 NT-proBNP 升高也不能确诊。
+    about: [high-nt-probnp]
+    source: ['nice-ng106 § Symptoms, signs and investigations', 'medlineplus-natriuretic-peptide-tests § What do the results mean?']
+  looks_like:
+    community-acquired-pneumonia:
+      clues:
+        weak-or-congested-heart-on-echo: heart-failure
+        high-nt-probnp: heart-failure
+      source: [nice-ng250 § Imaging]
+atrial-fibrillation:
+  name: Atrial fibrillation
+  zh: 心房颤动
+  also: [AF]
+  find_by: [房颤, AFib, A-fib, 心房纤颤, 心房纤维颤动]
+  shows:
+    palpitations: [nice-ng196 § Recommendation 1.1.1, nhs-atrial-fibrillation § Symptoms of atrial fibrillation]
+    fatigue: [nhs-atrial-fibrillation § Symptoms of atrial fibrillation]
+    dizziness: [nice-ng196 § Recommendation 1.1.1, nhs-atrial-fibrillation § Symptoms of atrial fibrillation]
+    irregular-pulse: [nice-ng196 § Recommendation 1.1.1, nhs-atrial-fibrillation § Symptoms of atrial fibrillation]
+    irregular-rhythm-without-p-waves: [esc-atrial-fibrillation-2024 § Section 3.1]
+  also_check:
+    tsh: [palpitations-review-2022 § Laboratory testing, nhlbi-atrial-fibrillation-diagnosis § Diagnostic tests]
+    potassium: [esc-atrial-fibrillation-2024 § Section 3.4, nhlbi-atrial-fibrillation-diagnosis § Diagnostic tests]
+  diagnosed_by:
+  - text: An ECG that shows irregular RR intervals, no distinct repeating P waves and irregular activity of the atria.
+    zh: 心电图显示 RR 间期不规则，没有清楚重复出现的 P 波，并且心房活动不规则。
+    needs: [irregular-rhythm-without-p-waves]
+    source: [esc-atrial-fibrillation-2024 § Section 3.1]
+  not_proof:
+  - text: A watch alert or an automatic device flag is a reason to look at the tracing; a disturbed signal can trigger it too.
+    zh: 手表提醒或设备自动判读只说明要去看心电图记录；信号受干扰也会触发提醒。
+    about: [irregular-pulse]
+    source: ['acc-aha-atrial-fibrillation-2023 § Section 4.2, recommendation 1']
+  looks_like:
+    premature-atrial-beats:
+      clues:
+        irregular-rhythm-without-p-waves: atrial-fibrillation
+      source: [palpitations-review-2022 § Cardiac examination]
+hypertension:
+  name: Hypertension
+  zh: 高血压
+  also: [high blood pressure]
+  find_by: [blood pressure, 血压高, HTN, systemic hypertension, 动脉高血压]
+  shows:
+    high-blood-pressure: [nice-ng136 § Choosing antihypertensive drug treatment, nhs-high-blood-pressure § What your blood pressure reading means]
+  tests:
+    clinic-blood-pressure: [nice-ng136 § 1.2.1]
+  also_check:
+    urine-albumin-creatinine-ratio: [nice-ng136 § 1.3.3]
+    urine-dipstick: [nice-ng136 § 1.3.3]
+    hba1c: [nice-ng136 § 1.3.3]
+    electrolytes: [nice-ng136 § 1.3.3]
+    kidney-function: [nice-ng136 § 1.3.3]
+    lipid-panel: [nice-ng136 § 1.3.3]
+    back-of-the-eye-examination: [nice-ng136 § 1.3.3]
+    electrocardiogram: [nice-ng136 § 1.3.3]
+    aldosterone-renin-ratio: ['endocrine-society-primary-aldosteronism-2025 § Abstract, Results']
+  diagnosed_by:
+  - text: High readings in the clinic that are confirmed by the average at home or on a 24-hour monitor or, where these cannot be done, at further visits.
+    zh: 诊室血压升高，并由家庭血压或 24 小时动态血压的平均值证实；做不了时，在以后的就诊中复测证实。
+    needs: [high-blood-pressure, home-blood-pressure]
+    source: [chinese-primary-care-hypertension-2025]
+  not_proof:
+  - text: A cuff that is too small reads too high.
+    zh: 袖带太小，测出来的血压会偏高。
+    about: [high-blood-pressure]
+    source: [aha-resistant-hypertension-2018 § Obesity]
+  - text: An irregular pulse, for example from atrial fibrillation, can make an automatic reading wrong, so the pulse is felt first.
+    zh: 脉搏不规则（例如心房颤动）会让自动血压计读数不准，所以要先摸脉搏。
+    about: [clinic-blood-pressure]
+    source: [nice-ng136 § 1.1.2]
+  guidelines_differ: [office-hypertension, office-hypertension-repeat-visits, stage-two-office-hypertension, office-nonelevated-blood-pressure, home-hypertension]
+white-coat-hypertension:
+  name: White-coat hypertension
+  zh: 白大衣高血压
+  find_by: [isolated office hypertension, 孤立性诊室高血压, 单纯诊室高血压]
+  diagnosed_by:
+  - text: Clinic readings at or above the limit for hypertension, but home averages below the home limit, in someone who takes no blood pressure medicine.
+    zh: 未服降压药的人，诊室血压达到高血压界值，而家庭血压平均值低于家庭血压的界值。
+    needs: [high-blood-pressure, home-blood-pressure]
+    source: [aha-blood-pressure-measurement-2019 § White-Coat Hypertension]
+  looks_like:
+    hypertension:
+      tests: [home-blood-pressure]
+      source: ['aha-acc-hypertension-2025 § Section 3.1.3, out-of-office blood pressure monitoring']
+masked-hypertension:
+  name: Masked hypertension
+  zh: 隐蔽性高血压
+  find_by: [reverse white-coat hypertension, inverse white-coat hypertension, isolated out-of-office hypertension, 隐匿性高血压, 反向白大衣高血压]
+  diagnosed_by:
+  - text: 'In someone who takes no blood pressure medicine: clinic readings below the limit for hypertension, but averages at home or on a 24-hour monitor at or above their
+      own limits.'
+    zh: 未服降压药的人，诊室血压低于高血压界值，但家庭血压或 24 小时动态血压的平均值达到各自的界值。
+    needs: [home-blood-pressure]
+    source: [aha-blood-pressure-measurement-2019 § Abstract]
+peripheral-artery-disease:
+  name: Peripheral artery disease
+  zh: 外周动脉疾病
+  also: [PAD]
+  find_by: [peripheral arterial disease, 周围动脉疾病, 周围动脉病]
+  shows:
+    leg-pain-when-walking: [nhlbi-peripheral-artery-disease-diagnosis § Medical history and physical exam, claudication-treadmill-2021 § Background]
+    low-ankle-brachial-index: [acc-aha-peripheral-artery-disease-2024 § Section 3.1 recommendations 3–5 and supportive text, nhlbi-peripheral-artery-disease-diagnosis § Diagnostic
+        tests and procedures]
+    cold-legs-or-feet: [nhs-peripheral-arterial-disease § Symptoms of peripheral arterial disease (PAD)]
+    leg-sores-that-do-not-heal: [nhs-peripheral-arterial-disease § Symptoms of peripheral arterial disease (PAD)]
+  tests:
+    toe-brachial-index: [acc-aha-peripheral-artery-disease-2024 § Section 3.1 recommendations 3–5 and supportive text, nhlbi-peripheral-artery-disease-diagnosis § Diagnostic
+        tests and procedures]
+  diagnosed_by:
+  - text: A resting ankle–brachial index of 0.90 or less.
+    zh: 静息踝肱指数 ≤0.90。
+    needs: [low-ankle-brachial-index]
+    source: [acc-aha-peripheral-artery-disease-2024 § Resting ABI]
+  not_proof:
+  - text: An ankle index above 1.40 means that the arteries cannot be compressed and the result is not reliable; the toe index is measured instead.
+    zh: 踝肱指数高于 1.40 说明动脉不可压缩，结果不可靠，要改测趾肱指数。
+    about: [ankle-brachial-index, toe-brachial-index]
+    source: [acc-aha-peripheral-artery-disease-2024 § Resting ABI]
+  - text: Having no leg pain does not rule it out; some people with it have no symptoms.
+    zh: 没有腿痛不能排除；有些患者没有任何症状。
+    about: [leg-pain-when-walking]
+    source: [nhs-peripheral-arterial-disease § Symptoms of peripheral arterial disease (PAD)]
+  looks_like:
+    neurogenic-claudication:
+      clues:
+        low-ankle-brachial-index: peripheral-artery-disease
+      source: [nhlbi-peripheral-artery-disease-diagnosis § Conditions that can seem like PAD, claudication-treadmill-2021 § Abstract]
+long-qt-syndrome:
+  name: Congenital long QT syndrome
+  zh: 先天性长 QT 综合征
+  find_by: [congenital LQTS, hereditary long QT syndrome, 遗传性长 QT 综合征, 先天性长 QT 间期综合征, 先天性 QT 延长综合征]
+  shows:
+    long-qt-interval: [hrs-inherited-arrhythmia-2013 § LQTS Diagnosis recommendation 1c, 'nhlbi-long-qt-syndrome § What is long QT syndrome?']
+    fainting: [nhs-long-qt-syndrome § Symptoms of long QT syndrome]
+  diagnosed_by:
+  - text: A corrected QT interval that stays long on repeated 12-lead ECGs, once drugs and other causes are excluded; 500 ms or more is enough on its own.
+    zh: 多次十二导联心电图的校正 QT 间期持续延长，并且排除了药物等其他原因；达到 500 ms 时单凭这一项就够了。
+    needs: [long-qt-interval]
+    source: [hrs-inherited-arrhythmia-2013 § LQTS Diagnosis recommendation 1c]
+  not_proof:
+  - text: Some drugs lengthen the QT interval; it can return to normal once the drug has left the body.
+    zh: 有些药物会延长 QT 间期，停药、药物从体内清除后可以恢复。
+    about: [long-qt-interval]
+    source: [aha-ecg-monitoring-2017 § Table 6]
+  guidelines_differ: [long-qt-interval]
+wolff-parkinson-white:
+  name: Wolff–Parkinson–White syndrome
+  zh: 预激综合征（WPW）
+  find_by: [WPW syndrome, WPW 综合征, 沃夫-帕金森-怀特综合征, Wolff-Parkinson-White 综合征]
+  shows:
+    palpitations: [nhs-wolff-parkinson-white-syndrome § Symptoms of Wolff-Parkinson-White syndrome]
+    pre-excitation-on-ecg: ['esc-supraventricular-tachycardia-2019 § Section 11.3.2, WPW syndrome']
+  diagnosed_by:
+  - text: Pre-excitation on the resting ECG, the mark of an extra pathway in the heart, together with attacks of a fast heart rhythm that uses this pathway, best recorded on
+      an ECG.
+    zh: 静息心电图有预激（说明心脏有旁路），并且有经旁路的快速心律失常发作，最好有心电图记录。
+    needs: [pre-excitation-on-ecg, palpitations]
+    source: ['esc-supraventricular-tachycardia-2019 § Section 11.3.2, WPW syndrome']
+  not_proof:
+  - text: Pre-excitation on the ECG without attacks of a fast rhythm or symptoms of them is a pattern, not the syndrome.
+    zh: 心电图有预激，但没有快速心律失常发作，也没有相应症状的，只是心电图表现，不算综合征。
+    about: [pre-excitation-on-ecg]
+    source: ['acc-aha-supraventricular-tachycardia-2015 § Table 3, isolated pre-excitation']
+coronary-artery-disease:
+  name: Coronary artery disease
+  zh: 冠心病
+  also: [coronary heart disease]
+  find_by: [冠状动脉疾病, 心绞痛, CAD, CHD, IHD, ischaemic heart disease, coronary arterial disease, 冠脉疾病]
+  shows:
+    breathlessness: [nhlbi-coronary-heart-disease-symptoms § Coronary Heart Disease Symptoms]
+    narrowed-heart-arteries: [nice-cg95 § Box 1 Definition of significant coronary artery disease]
+    chest-pain-on-exertion: [nhs-coronary-heart-disease-symptoms § Symptoms - Coronary heart disease, nice-cg95 § 1.3.3.1]
+  tests:
+    electrocardiogram: [nhs-coronary-heart-disease § Diagnosing coronary heart disease (CHD)]
+    ct-coronary-angiography: [nice-cg95 § 1.3.4.3]
+    coronary-angiography: [medlineplus-coronary-heart-disease § Exams and Tests]
+  also_check:
+    blood-count: [nice-cg95 § 1.3.3.7]
+  diagnosed_by:
+  - text: A CT scan of the heart arteries that shows a narrowing. It counts as significant from 70% in a major artery, or from 50% in the left main artery.
+    zh: 冠状动脉 CT 血管造影见到狭窄。主要冠状动脉狭窄达到 70%，或左主干狭窄达到 50%，算显著狭窄。
+    needs: [narrowed-heart-arteries]
+    source: [nice-cg95 § Box 1 Definition of significant coronary artery disease]
+  not_proof:
+  - text: A normal ECG at rest does not rule out stable angina.
+    zh: 静息心电图正常不能排除稳定型心绞痛。
+    about: [electrocardiogram]
+    source: [nice-cg95 § 1.3.3.11]
+  - text: Whether glyceryl trinitrate eases the pain must not decide the diagnosis.
+    zh: 用硝酸甘油后疼痛是否缓解，不能作为诊断依据。
+    about: [glyceryl-trinitrate]
+    source: [nice-cg95 § 1.2.1.4]
+deep-vein-thrombosis:
+  name: Deep vein thrombosis
+  zh: 深静脉血栓形成
+  also: [DVT, deep vein clot, 深静脉血栓]
+  find_by: [deep venous thrombosis]
+  shows:
+    one-sided-leg-pain: [nhs-deep-vein-thrombosis § Symptoms of DVT (deep vein thrombosis)]
+    one-sided-leg-swelling: [nhs-deep-vein-thrombosis § Symptoms of DVT (deep vein thrombosis)]
+  tests:
+    leg-vein-ultrasound: [nhs-deep-vein-thrombosis § How DVT (deep vein thrombosis) is diagnosed]
+    d-dimer: [nice-ng158 § 1.1.8]
+    wells-score: [nice-ng158 § 1.1.2]
+  diagnosed_by:
+  - text: An ultrasound scan of the leg veins that finds the clot. Outside pregnancy the Wells score comes first; when it makes a clot unlikely, a D-dimer test decides whether
+      the scan is needed.
+    zh: 下肢静脉超声见到血栓。非妊娠者先算 Wells 评分；评分提示血栓可能性低时，由 D-二聚体决定要不要做超声。
+    needs: [leg-vein-ultrasound, wells-score, d-dimer]
+    source: [nice-ng158 § Overview, nice-ng158 § 1.1.3, nice-ng158 § 1.1.5, nice-ng158 § 1.1.8, nice-ng158 § 1.1.10]
+  not_proof:
+  - text: When the Wells score makes a clot likely and the D-dimer is positive, a clear scan of the veins from the knee up does not rule it out; it is repeated 6 to 8 days
+      later.
+    zh: Wells 评分提示血栓可能性高、D-二聚体又阳性时，膝部以上近端静脉超声没见血栓还不能排除，6 到 8 天后要再做一次。
+    about: [leg-vein-ultrasound, d-dimer]
+    source: [nice-ng158 § 1.1.6]
+  - text: A high D-dimer is not proof of a clot; pregnancy, recent surgery, heart disease, rheumatoid arthritis, older age and not being able to move can raise it too.
+    zh: D-二聚体升高不等于有血栓；妊娠、近期手术、心脏病、类风湿关节炎、年龄大和长期不能活动也会使它升高。
+    about: [d-dimer]
+    source: ['medlineplus-d-dimer-test § What do the results mean?']

@@ -1,8 +1,7 @@
 /* Run `gen.mjs`'s golden-vector comparison headlessly. Run it after changing production
  * trajectory code.
  *
- * The page runs the same `selfCheck()` on load and prints any deviation for the reader; this
- * copy needs no browser, and its exit code is the answer:
+ * It runs `selfCheck()` of the generator without a browser, and its exit code is the answer:
  *
  *     node web/demo/gen_check.mjs        # 0 = matches point for point · 1 = drifted · 2 = missing input
  *
@@ -10,7 +9,7 @@
  * lab series, the daily course behind the weight readings, the carried-forward copies and
  * the abnormal-value flags, the recorded readings after the scale's observation noise, the
  * dose record and the emission gate's verdict.
- * `check_page_data.py` checks that those golden vectors are what production code computes now.
+ * `page_data.py --check` checks that those golden vectors are what production code computes now.
  * `.github/workflows/pages.yml` runs both before publishing.
  *
  * SYNTHETIC data, evaluation use only, not medical advice.
@@ -19,7 +18,7 @@ import fs from "fs";
 await import("./gen.mjs");
 const G = globalThis.HaenvGen;
 const p = new URL("./data.json", import.meta.url);
-if (!fs.existsSync(p)) { console.error("data.json is missing; run export_demo_data.py first"); process.exit(2); }
+if (!fs.existsSync(p)) { console.error("data.json is missing; run python web/demo/page_data.py first"); process.exit(2); }
 const D = JSON.parse(fs.readFileSync(p, "utf-8"));
 const r = G.selfCheck(D);
 console.log(JSON.stringify(r, null, 1));

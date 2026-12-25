@@ -939,9 +939,7 @@ test selection (per-case F1 of `tests_recall` and `tests_precision`), `dx_listed
 `review_macro`, `quant_ok`, plus `tool_target_grounded_rate` on `ddx-workup`. `dx_hit` is
 reported beside them; `disc_recall` is withheld because its judged atom type did not pass the
 cross-protocol stability gate.
-*95% CI* is the case-level bootstrap interval (10,000 resamples) and a tier number is 1 plus the count of models significantly better (Holm-corrected α = 0.05). *Answered* counts the cells with a scorable answer out of 145; a cell without one scored 0. Each cell ran once. The diagnosis dimensions of that composite had no blind-human validity reading, so the board was labelled preliminary. The archived snapshot is `web/demo/data.json:history_1x` (CSV export preserved at git tag `v1.6.0`).
-The browser demo can drop unanswered-cell causes one by one and recompute the board; the case
-set may then differ from the default board, so ranks there are indicative.
+*95% CI* is the case-level bootstrap interval (10,000 resamples) and a tier number is 1 plus the count of models significantly better (Holm-corrected α = 0.05). *Answered* counts the cells with a scorable answer out of 145; a cell without one scored 0. Each cell ran once. The diagnosis dimensions of that composite had no blind-human validity reading, so the board was labelled preliminary. The archived snapshot is [`boards/1.1.1/board.json`](boards/1.1.1/board.json) (CSV export preserved at git tag `v1.6.0`).
 
 ## Licence
 

@@ -3,7 +3,8 @@
 This file lists the third-party code, data and vocabularies in this repository or behind it, with
 their licence and use. Short passages quoted from guidelines, product labels and studies are not
 listed here: they stand next to their source in `registry/` and `docs/` and belong to their
-publishers. The file complements — it does not replace — [`LICENSE`](LICENSE)
+publishers. The clinical graph in `graph/` quotes nothing: its statements are worded by this project
+and link to their sources. The file complements — it does not replace — [`LICENSE`](LICENSE)
 (code, MIT) and [`LICENSE-DATA`](LICENSE-DATA) (data, CC BY 4.0).
 
 > Scope note: those two files say *what grant applies to which path*. This file says

@@ -1,0 +1,206 @@
+# Brain and mind
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+depression:
+  name: Depression
+  zh: 抑郁症
+  also: [major depressive disorder]
+  find_by: [major depression, clinical depression, MDD, 重性抑郁障碍, 忧郁症]
+  shows:
+    low-mood: ['nice-ng222 § Terms used in this guideline, Depression (ICD-11 definition)', nhs-depression-diagnosis § Opening paragraph]
+    loss-of-interest: ['nice-ng222 § Terms used in this guideline, Depression (DSM-5 symptom list); also 1.2.1', nhs-depression-symptoms § Opening paragraph]
+    poor-sleep: ['nice-ng222 § Terms used in this guideline, Depression (DSM-5 symptom list)', nhs-depression-symptoms § Physical symptoms]
+    fatigue: [nice-ng222 § Depression, nhs-depression-symptoms § Physical symptoms]
+    everyday-tasks-feel-hard: ['nice-ng222 § Terms used in this guideline, Depression (DSM-5 symptom list)', nhs-depression-symptoms § Psychological symptoms]
+  also_check:
+    tsh: [nice-ng145 § Indications for tests for thyroid dysfunction]
+    blood-count: ['canmat-depression-2023 § Section 1, assessment, medical workup paragraph']
+  diagnosed_by:
+  - text: A clinical interview that finds low mood or a marked loss of interest or pleasure most of the day, nearly every day, for at least two weeks, with other symptoms (at
+      least five in all in the American DSM-5 criteria) that cause distress or disturb daily life, without past mania or hypomania and with no other cause that explains it
+      better.
+    zh: 临床访谈发现情绪低落，或兴趣、愉快感明显丧失，几乎每天、一天中大部分时间都有，持续至少两周，伴其他症状（美国 DSM-5 标准要求合计至少五项），令人痛苦或影响日常生活；既往没有躁狂或轻躁狂，也没有更合理的其他原因。
+    needs: [low-mood, loss-of-interest, mental-state-assessment]
+    source: [nice-ng222 § 1.2.3, nhs-depression-diagnosis § Diagnosis paragraph]
+  not_proof:
+  - text: A questionnaire score or a count of symptoms is not enough by itself; it takes a full assessment.
+    zh: 问卷得分或症状条数本身不够，需要完整的评估。
+    about: [mental-state-assessment]
+    source: [nice-ng222 § Initial assessment]
+  looks_like:
+    bipolar-disorder:
+      clues:
+        past-elevated-mood: bipolar-disorder
+      text: A depressive episode can be part of bipolar disorder, so past spells of unusually high or irritable mood are asked about.
+      zh: 抑郁发作可能是双相障碍的一部分，所以要问以前有没有情绪异常高涨或易怒的时期。
+      source: [nice-ng222 § Initial assessment, nhs-depression-symptoms § Other types of depression]
+    hypothyroidism:
+      clues:
+        high-tsh: hypothyroidism
+      source: [nice-ng145 § Indications for tests for thyroid dysfunction]
+premenstrual-dysphoric-disorder:
+  name: Premenstrual dysphoric disorder
+  zh: 经前期烦躁障碍
+  also: [PMDD]
+  find_by: [PMDD, late luteal phase dysphoric disorder, LLPDD, 经前期心境恶劣障碍]
+  shows:
+    low-mood: [medlineplus-premenstrual-dysphoric-disorder § Symptoms]
+    irritability: [medlineplus-premenstrual-dysphoric-disorder § Symptoms]
+  diagnosed_by:
+  - text: 'In most cycles of a year, at least five symptoms in the week before the period that cause distress or disturb daily life, at least one of them in mood: mood swings,
+      irritability, low mood or anxiety. They ease within a few days after the period starts and are almost gone in the week after it. Daily ratings over at least two cycles
+      confirm the pattern.'
+    zh: 一年中多数周期里，月经前一周至少有五项症状，令人痛苦或影响日常生活，其中至少一项是情绪症状：情绪波动、易怒、情绪低落或焦虑。月经开始后几天内减轻，月经后一周几乎消失。至少两个周期的逐日记录可以证实这种规律。
+    needs: [symptom-diary]
+    source: [acog-premenstrual-disorders-2023 § Box 1]
+  looks_like:
+    depression:
+      tests: [symptom-diary]
+      source: [nhs-depression-symptoms § Other types of depression]
+chronic-migraine:
+  name: Chronic migraine
+  zh: 慢性偏头痛
+  find_by: [migraine, 偏头痛]
+  shows:
+    headache: ['nice-cg150 § Migraine, chronic']
+    nausea: ['ninds-migraine § What is migraine?']
+    vomiting: ['ninds-migraine § What is migraine?']
+    sensitive-to-light: ['ninds-migraine § What is migraine?']
+    sensitive-to-sound: ['ninds-migraine § What is migraine?']
+  diagnosed_by:
+  - text: 'In someone who has had at least five migraine attacks: headache on at least 15 days a month for more than three months, at least 8 of them with migraine features,
+      or with a headache that the person believed was a migraine at the start and that a triptan or ergot medicine relieved. Nothing else explains it better.'
+    zh: 有过至少五次偏头痛发作的人，每月头痛至少 15 天，持续超过三个月，其中每月至少 8 天有偏头痛特征，或开始时自觉是偏头痛、用曲坦类或麦角类药物后缓解，并且没有更合理的解释。
+    needs: [headache, symptom-diary]
+    source: [ichd-3-chronic-migraine § 1.3 Chronic migraine]
+  goes_with:
+    medication-overuse-headache: [ichd-3-chronic-migraine § 1.3 criteria A–D]
+medication-overuse-headache:
+  name: Medication-overuse headache
+  zh: 药物过度使用性头痛
+  find_by: [MOH, rebound headache, Drug-overuse headache, 药物滥用性头痛, 反跳性头痛]
+  shows:
+    headache: [nice-cg150 § Medication overuse headache]
+  diagnosed_by:
+  - text: Headache on at least 15 days a month in someone with an earlier headache disorder who has used medicines for headache attacks on at least 10 or 15 days a month, depending
+      on the medicine, for more than three months, with no better explanation.
+    zh: 原有头痛疾病的人，每月用头痛急性期药物至少 10 天或 15 天（因药而异），超过三个月，每月头痛至少 15 天，并且没有更合理的解释。
+    needs: [headache]
+    source: [ichd-3-medication-overuse-headache § 8.2 Medication-overuse headache]
+vestibular-migraine:
+  name: Vestibular migraine
+  zh: 前庭性偏头痛
+  find_by: [migraine, 偏头痛, migrainous vertigo, Migraine-associated vertigo, 前庭偏头痛, 偏头痛性眩晕, 眩晕性偏头痛]
+  shows:
+    dizziness: ['vestibular-migraine-criteria-2022 § Comments, Other symptoms']
+    headache: [vestibular-migraine-criteria-2022 § Diagnostic criteria for vestibular migraine]
+  diagnosed_by:
+  - text: At least five attacks of vertigo, or of dizziness with nausea set off by head movement, each moderate or severe and lasting 5 minutes to 72 hours; a history of migraine;
+      migraine features in at least half of the attacks; and no better explanation.
+    zh: 至少五次眩晕发作（或头部活动诱发的头晕伴恶心），程度为中度或重度，每次 5 分钟到 72 小时；有偏头痛病史；至少一半发作伴偏头痛特征；没有更合理的解释。
+    needs: [dizziness, headache]
+    source: [vestibular-migraine-criteria-2022 § Diagnostic criteria for vestibular migraine]
+  looks_like:
+    positional-vertigo:
+      tests: [dix-hallpike-test]
+      text: In positional vertigo the Dix-Hallpike test can bring on vertigo with typical eye movements.
+      zh: 良性位置性眩晕做 Dix-Hallpike 试验时可以诱发眩晕和典型的眼球震颤。
+      source: [vestibular-migraine-criteria-2022 § Other differential diagnoses]
+dementia:
+  name: Dementia
+  zh: 痴呆
+  find_by: [老年痴呆, 失智症, 脑退化症, 认知症]
+  shows:
+    poor-memory: [nhs-dementia-symptoms § Common early symptoms of dementia]
+    needs-help-with-daily-tasks: ['alzheimers-association-evaluation-2025 § Table 1, NIA-AA dementia criteria']
+    everyday-tasks-feel-hard: [nhs-dementia-symptoms § Common early symptoms of dementia]
+    trouble-with-words: [nhs-dementia-symptoms § Common early symptoms of dementia]
+    confusion: ['nia-dementia § What are the signs and symptoms of dementia?']
+    mood-changes: [nhs-dementia-symptoms § Common early symptoms of dementia]
+  also_check:
+    liver-panel: [nhs-dementia-tests § Blood tests to check for other conditions]
+    kidney-function: [nhs-dementia-tests § Blood tests to check for other conditions]
+    tsh: [nhs-dementia-tests § Blood tests to check for other conditions]
+    hba1c: [nhs-dementia-tests § Blood tests to check for other conditions]
+    vitamin-b12: [nhs-dementia-tests § Blood tests to check for other conditions]
+    brain-scan: [nice-ng97 § 1.2.13]
+  diagnosed_by:
+  - text: A clear decline in thinking from an earlier level that interferes with independence in daily life and is not explained by delirium or another mental illness.
+    zh: 认知能力比以前明显下降，影响日常生活的独立性，并且不能用谵妄或其他精神疾病解释。
+    needs: [poor-memory, needs-help-with-daily-tasks, cognitive-test]
+    source: [alzheimers-association-evaluation-2025 § DSM‐5 diagnostic criteria for major neurocognitive disorder]
+  not_proof:
+  - text: A poor score during delirium does not show dementia; test again after the delirium has cleared.
+    zh: 谵妄期间得分低不能说明是痴呆，要等谵妄消退后重测。
+    about: [cognitive-test]
+    source: [nice-ng97 § Recommendations 1.2.31–1.2.32]
+  - text: A normal score on a thinking test does not rule out dementia.
+    zh: 认知测试得分正常不能排除痴呆。
+    about: [cognitive-test]
+    source: [nice-ng97 § 1.2.4]
+  - text: A brain scan without obvious changes does not rule it out.
+    zh: 脑部扫描没有明显变化也不能排除。
+    about: [brain-scan]
+    source: [nhs-dementia-tests § Dementia brain scans]
+  looks_like:
+    mild-cognitive-impairment:
+      clues:
+        needs-help-with-daily-tasks: dementia
+      text: In dementia the decline in thinking interferes with independence; in mild cognitive impairment daily life is still managed.
+      zh: 痴呆时认知下降影响独立生活；轻度认知障碍时日常生活仍能自理。
+      source: [alzheimers-association-evaluation-2025 § TABLE 1. Diagnostic criteria for mild cognitive impairment and dementia, nhs-dementia-symptoms § Common early symptoms
+          of dementia]
+    delirium:
+      text: Delirium comes on suddenly; dementia usually develops slowly. Both can be present at once.
+      zh: 谵妄是突然出现的，痴呆通常慢慢发展；两者也可以同时存在。
+      source: [nice-ng97 § Initial assessment in non-specialist settings, 'nhs-confusion § Non-urgent advice: See a GP if']
+mild-cognitive-impairment:
+  name: Mild cognitive impairment
+  zh: 轻度认知障碍
+  find_by: [MCI, 轻度认知损害]
+  shows:
+    poor-memory: [nhs-dementia-symptoms § Common early symptoms of dementia]
+    trouble-with-words: ['nia-mild-cognitive-impairment § What are the symptoms of mild cognitive impairment?']
+  diagnosed_by:
+  - text: A measured decline in thinking, with daily life still managed independently, that is not seen only during delirium and is not better explained by another mental illness.
+    zh: 测出认知能力下降，但日常生活仍能自理；不只是在谵妄期间出现，也不能用其他精神疾病更好地解释。
+    needs: [poor-memory, cognitive-test]
+    source: [alzheimers-association-evaluation-2025 § DSM‐5 diagnostic criteria for mild neurocognitive disorder 40]
+chronic-fatigue-syndrome:
+  name: Chronic fatigue syndrome
+  zh: 慢性疲劳综合征
+  also: [ME/CFS, myalgic encephalomyelitis]
+  find_by: [慢性疲劳, systemic exertion intolerance disease, SEID, chronic fatigue and immune dysfunction syndrome, CFIDS, 肌痛性脑脊髓炎, 系统性劳累不耐受疾病]
+  shows:
+    fatigue: [nice-ng206 § Recommendation 1.4.1 (Diagnosis), nhs-chronic-fatigue-syndrome § Overview - Myalgic encephalomyelitis or chronic fatigue syndrome (ME/CFS)]
+    worse-after-activity: [nhs-me-cfs-symptoms § Post-exertional malaise (PEM)]
+    poor-sleep: [nhs-me-cfs-symptoms § Problems sleeping]
+    poor-memory: ['nhs-me-cfs-symptoms § Problems with thinking, memory and concentration']
+    muscle-pain: [nhs-me-cfs-symptoms § Other symptoms]
+    joint-pain: [nhs-me-cfs-symptoms § Other symptoms]
+    headache: [nhs-me-cfs-symptoms § Other symptoms]
+    dizziness-on-standing: [nice-ng206 § 1.2.4]
+  also_check:
+    urine-dipstick: [nice-ng206 § 1.2.3]
+    blood-count: [nice-ng206 § 1.2.3]
+    electrolytes: [nice-ng206 § 1.2.3]
+    liver-panel: [nice-ng206 § 1.2.3]
+    tsh: [nice-ng206 § 1.2.3]
+    esr: [nice-ng206 § 1.2.3]
+    crp: [nice-ng206 § 1.2.3]
+    calcium: [nice-ng206 § 1.2.3]
+    hba1c: [nice-ng206 § 1.2.3]
+    ferritin: [nice-ng206 § 1.2.3]
+    coeliac-antibody-test: [nice-ng206 § 1.2.3]
+    creatine-kinase: [nice-ng206 § 1.2.3]
+  diagnosed_by:
+  - text: 'By the British guideline, all four together for at least three months, with clearly less activity than before the illness and no other condition that explains them:
+      severe tiredness that rest hardly relieves, symptoms that get much worse after activity, often hours or days later, sleep that does not refresh or is disturbed, and trouble
+      with thinking.'
+    zh: 按英国指南，四种表现同时存在至少三个月，活动能力明显不如患病前，且不能用其他疾病解释：休息后也难以缓解的严重疲劳、活动后（常在几小时或几天后）症状明显加重、睡眠不解乏或睡眠紊乱、思考困难。
+    needs: [fatigue, worse-after-activity, poor-sleep, poor-memory]
+    source: [nice-ng206 § Box 2 Symptoms for suspecting ME/CFS, nice-ng206 § 1.2.2, nice-ng206 § 1.3.2]
+  not_proof:
+  - text: No test can confirm it; it is recognised from the symptoms.
+    zh: 没有检查能确诊，靠症状来判断。
+    source: [nice-ng206 § 1.2.1]
+  guidelines_differ: [mecfs-persistent-symptoms-duration]

@@ -1,38 +1,35 @@
 #!/usr/bin/env python
-"""Data for the in-browser generator (`gen.mjs`): kernel constants, per-persona random
-layers and golden vectors, all computed by production code.
+"""Compute `data.json`, what `gen.mjs` needs to work out a patient in the browser.
 
-`gen.mjs` computes the patient from the page's knobs. Two layers:
+    python web/demo/page_data.py            # -> web/demo/data.json (generated, do not hand-edit)
+    python web/demo/page_data.py --check    # exit 1 when data.json is not what the package computes now
 
-| Layer | Computed by |
+`gen.mjs` is a port of the package's generator for weight and diabetes. It draws no random numbers of its own:
+
+| Part of `data.json` | What it is |
 |---|---|
-| Deterministic math (curve shapes, feasible curvature, adherence line, drug effect, clamps) | the browser |
-| Random layer (AR(1) shocks, missed weigh-ins, measurement variation, per-person draws) | production, exported as tables |
+| `kernel` | every constant that the port uses |
+| `personas`, `wnoise` | the random numbers of twelve patients; they depend on the patient and the day, never on a setting |
+| `golden` | what the package computes for 27 sets of settings; `gen_check.mjs` has the port compute them again and compares |
 
-The random layer depends only on `(case_id, index)`, never on a knob, so production
-computes it ahead of time and the browser looks it up. The deterministic layer is checked
-against golden vectors that production computes (`_golden`).
-
-This module needs only the haenv package. The page-data export writes its output into
-`data.json`; `check_page_data.py` recomputes it to confirm the page data is current.
-
-SYNTHETIC data, evaluation use only, not medical advice.
+After a change, build the page again with `build_patient.py`. SYNTHETIC data, evaluation use only, not medical advice.
 """
 from __future__ import annotations
 
+import argparse
+from collections.abc import Iterator
 import inspect
+import json
+import math
 import pathlib
 import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+DATA = pathlib.Path(__file__).resolve().parent / "data.json"
 
 #: The patients the page can switch between; each has its own exported random layer.
 PERSONAS = tuple(f"DEMO-{i:02d}" for i in range(1, 13))
-
-#: Extra random layers for the "parallel futures" fan: the same knobs rendered with other
-#: case ids. Only the weight-stream tables are exported for them.
-FAN_PERSONAS = tuple(f"DEMO-{i:02d}" for i in range(13, 33))
 
 #: Decimals kept for the carried-forward uniforms. The page compares them with a rate in
 #: 0.1 % steps; at 9 decimals a comparison flips only when a draw lies within 5e-10 of it.
@@ -41,42 +38,6 @@ _CF_ND = 9
 #: Decimals kept for shock tables. Shocks lie in [-1, 1) and are scaled by at most 0.12 kg,
 #: so the rounding error (1e-7 kg) cannot change a value rounded to 0.01.
 _SHOCK_ND = 6
-
-
-#: English citation for registry drug entries whose `source` is not written in English.
-#: The registry file is part of the release fingerprint, so the translation lives here.
-DRUG_SOURCE_EN = {
-    "metformin": (
-        "Hirst JA, Farmer AJ, Ali R, Roberts NW, Stevens RJ. Quantifying the effect of "
-        "metformin treatment and dose on glycemic control. Diabetes Care 2012;35(2):446-54. "
-        "PMID 22275444 · DOI 10.2337/dc11-1465. Abstract, verbatim: \"Metformin monotherapy "
-        "lowered HbA(1c) by 1.12% (95% CI 0.92-1.32; I(2) = 80%) versus placebo\"; 35 trials."),
-    "dulaglutide": (
-        "Dungan KM et al. Once-weekly dulaglutide versus once-daily liraglutide in "
-        "metformin-treated patients with type 2 diabetes (AWARD-6). Lancet "
-        "2014;384(9951):1349-57. PMID 25018121 · DOI 10.1016/S0140-6736(14)60976-4 · "
-        "NCT01624259. Verbatim: \"Least-squares mean reduction in HbA1c was -1·42% (SE 0·05) "
-        "in the dulaglutide group\". Weight from the trial registry: -2.90 kg (SE 0.22) at "
-        "26 weeks."),
-    "liraglutide": (
-        "Dungan KM et al. Once-weekly dulaglutide versus once-daily liraglutide in "
-        "metformin-treated patients with type 2 diabetes (AWARD-6). Lancet "
-        "2014;384(9951):1349-57. PMID 25018121 · NCT01624259. Verbatim: \"-1·36% (0·05) in "
-        "the liraglutide group\". Weight from the trial registry: -3.61 kg (SE 0.22) at "
-        "26 weeks."),
-}
-
-
-def _drug_source(name: str, spec: dict) -> str | None:
-    """The drug's citation in English: the registry text, or `DRUG_SOURCE_EN` when the
-    registry text has CJK. A CJK source without an English entry raises."""
-    src = spec.get("source")
-    if src is None or not re.search(r"[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]", src):
-        return src
-    if name not in DRUG_SOURCE_EN:
-        raise ValueError(f"drug `{name}`: registry source is not in English and "
-                         f"DRUG_SOURCE_EN has no entry for it")
-    return DRUG_SOURCE_EN[name]
 
 
 def _drug_fields() -> tuple[str, ...]:
@@ -97,18 +58,15 @@ def _kernel() -> dict:
     import haenv.world.clinical.indicators as _ind
     from haenv_kernel.latent import DISEASE_SIGNAL_DOMAIN as DOM          # kernel
 
-    # The descent curvature is sampled per case; only the registered target and spread
-    # are kernel constants. Each persona's value is in `personas[cid].descent_k`.
-    k_desc_target, k_reb, k_desc_spread = B._trajectory_shape_registered()
+    # The descent curvature is sampled per case: `personas[cid].descent_k`.
+    _, k_reb, _ = B._trajectory_shape_registered()
     drug_fields = _drug_fields()
     return {
         # Weight trajectory (`build._weight_series`)
         "weight_step": B.WEIGHT_STEP, "weight_max_gap": B.WEIGHT_MAX_GAP,
-        "weigh_p_weekday": B.WEIGH_P_WEEKDAY, "weigh_p_weekend": B.WEIGH_P_WEEKEND,
         "end": B.END, "wobble_period": B.WOBBLE_PERIOD,
         "ar_phi": E._AR_PHI, "ar_sd_frac": E._AR_SD_FRAC,
         "descent_budget_frac": LR.DESCENT_BUDGET_FRAC,
-        "descent_k_target": k_desc_target, "descent_k_spread": k_desc_spread,
         "rebound_k": k_reb,
         "amp_cap": 0.12,
         # Clinical signals (`build.render_clinical`, `drug_effects.effect_at`)
@@ -138,8 +96,7 @@ def _kernel() -> dict:
         "drugs": {n: {**{f: s.get(f) for f in drug_fields},
                       "trial_baseline_hba1c": s.get("trial_baseline_hba1c"),
                       "dose_ladder": {str(k): {f: v.get(f) for f in drug_fields}
-                                      for k, v in (s.get("dose_ladder") or {}).items()},
-                      "source": _drug_source(n, s), "background": s.get("background")}
+                                      for k, v in (s.get("dose_ladder") or {}).items()}}
                   for n, s in DE.drugs().items()},
         "drug_forbidden": list(DE.FORBIDDEN),
         "drug_cohorts": list(DE._doc().get("applies_to_cohorts_default") or []),
@@ -176,6 +133,8 @@ def _kernel() -> dict:
         # The emission-gate limits the page re-applies (`synth.premise_conflicts`,
         # `gates_case.check_anchors_honored`)
         "gate": {"slope_tol": _slope_tol(), "anchor_tol_kg": _anchor_tol()},
+        # How often a reading repeats the one before (`post_inject.carried_forward`)
+        "carried_forward_rate": _cf_rates()[0],
         # The label rule the build writes into every case (`latent_rules`)
         "label_rule": {"min_change_frac": LR.MIN_CHANGE_FRAC, "min_change_kg": LR.MIN_CHANGE_KG,
                        "smoothing": LR.LABEL_SMOOTHING,
@@ -264,20 +223,10 @@ def _anchor_tol() -> float:
     return float(gates_case.ANCHOR_TOL_KG)
 
 
-def _release() -> dict:
-    """The current release: freeze revision from `docs/anchor`, and the world and judging
-    fingerprints of the code as it is now."""
-    sys.path.insert(0, str(ROOT))
-    import haenv.provenance.anchor as anchor
-    snap = anchor.load_freeze()
-    return {"freeze_revision": snap.get("revision"), "world_sha": anchor.world_fingerprint(),
-            "judging_sha16": anchor.judging_fingerprint()}
-
-
-#: The page's Act 1 devices; the lab baseline is sampled for this inventory.
+#: The devices of the page's patients; they decide which laboratory baselines are sampled.
 PAGE_DEVICES = ("smart_scale", "lab_panel")
 
-#: The conditions the page's builder offers.
+#: The conditions that the page offers.
 PAGE_DISEASES = ("T2D", "obesity")
 
 
@@ -350,12 +299,6 @@ def _weight_layer(cid: str) -> dict:
         # Carried-forward draws (`post_inject.carried_forward`), by point index
         "cf_u": _cf_uniforms(cid),
     }
-
-
-def _fan_personas() -> dict:
-    """Weight-stream random layers for `FAN_PERSONAS`, computed by production."""
-    sys.path.insert(0, str(ROOT))
-    return {cid: _weight_layer(cid) for cid in FAN_PERSONAS}
 
 
 def _personas() -> dict:
@@ -654,3 +597,52 @@ def _golden_overlay() -> list[dict]:
                     "skeleton": {"level": meta["level"], "guard_ok": meta["guard_ok"],
                                  "pre": meta["pre"], "regain": meta["regain"]}})
     return out
+
+
+def data() -> dict:
+    return {"kernel": _kernel(), "personas": _personas(), "wnoise": _wnoise(), "golden": _golden()}
+
+
+#: The drug-response multipliers end differently on Python 3.14, whose `NormalDist.cdf` uses another formula: by a few units
+#: in the last place, which no reading shows.
+_LAST_PLACE = re.compile(r"/personas/[^/]+/response/(?:low|by_drug/[^/]+)")
+
+
+def differences(want: object, have: object, path: str = "") -> Iterator[str]:
+    """Where `have` is not `want`."""
+    if isinstance(want, dict) and isinstance(have, dict):
+        for key in sorted(want.keys() | have.keys()):
+            if key in want and key in have:
+                yield from differences(want[key], have[key], f"{path}/{key}")
+            else:
+                yield f"{path}/{key} is {'missing' if key in want else 'not computed any more'}"
+    elif isinstance(want, list) and isinstance(have, list) and len(want) == len(have):
+        for index, pair in enumerate(zip(want, have)):
+            yield from differences(*pair, f"{path}/{index}")
+    elif type(want) is not type(have) or want != have:
+        if not (_LAST_PLACE.fullmatch(path) and type(have) is float and math.isclose(want, have, rel_tol=1e-15)):
+            yield f"{path} is {str(have)[:60]}, computed {str(want)[:60]}"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true", help="compare data.json with what the package computes and write nothing")
+    args = parser.parse_args(argv)
+    text = json.dumps(data(), ensure_ascii=False, separators=(",", ":"))
+    if not args.check:
+        DATA.write_text(text, encoding="utf-8")
+        print(f"wrote {DATA.name}: {len(text):,} characters")
+        return 0
+    if not DATA.is_file():
+        print(f"{DATA.name} is missing; run python web/demo/page_data.py")
+        return 1
+    if stale := list(differences(json.loads(text), json.loads(DATA.read_text(encoding="utf-8")))):
+        print(f"{DATA.name} is not what the package computes now; run python web/demo/page_data.py, then build_patient.py")
+        print("\n".join(f"  {line}" for line in stale[:20]))
+        return 1
+    print(f"{DATA.name} is what the package computes now")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

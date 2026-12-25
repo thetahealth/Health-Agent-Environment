@@ -1,0 +1,300 @@
+# Conditions that other entries point to and that have no entry of their own.
+acute-bronchitis:
+  name: Acute bronchitis
+  zh: 急性支气管炎
+alcohol-related-liver-disease:
+  name: Alcohol-related liver disease
+  zh: 酒精相关性肝病
+  find_by: [酒精肝, 酒精性肝病, alcoholic liver disease, alcohol-associated liver disease, ARLD]
+anaemia-of-inflammation:
+  name: Anaemia of inflammation
+  zh: 炎症性贫血
+  find_by: [慢性病贫血, anemia of chronic disease, anemia of chronic disorders, inflammatory anemia]
+anxiety-disorder:
+  name: Anxiety disorder
+  zh: 焦虑障碍
+  find_by: [anxiety, 焦虑, 焦虑症]
+bacterial-overgrowth:
+  name: Small intestinal bacterial overgrowth
+  zh: 小肠细菌过度生长
+  find_by: [SIBO, small bowel bacterial overgrowth, 小肠细菌过度繁殖, 小肠菌群过度生长]
+bipolar-disorder:
+  name: Bipolar disorder
+  zh: 双相情感障碍
+  find_by: [双相, 躁郁症, bipolar affective disorder, manic depression, manic-depressive illness]
+bladder-pain-syndrome:
+  name: Bladder pain syndrome
+  zh: 膀胱疼痛综合征
+  find_by: [painful bladder syndrome, IC/BPS, 膀胱痛综合征]
+cancer-hypercalcaemia:
+  name: High calcium caused by cancer
+  zh: 恶性肿瘤相关高钙血症
+  find_by: [hypercalcaemia of malignancy, malignancy-related hypercalcaemia, cancer-associated hypercalcaemia, 癌性高钙血症, 肿瘤相关高钙血症]
+central-sleep-apnoea:
+  name: Central sleep apnoea
+  zh: 中枢性睡眠呼吸暂停
+cervical-myelopathy:
+  name: Degenerative cervical myelopathy
+  zh: 退行性颈髓病
+  find_by: [cervical myelopathy, 颈髓病, 退行性颈脊髓病]
+congenital-adrenal-hyperplasia:
+  name: Non-classic congenital adrenal hyperplasia
+  zh: 非经典型先天性肾上腺皮质增生症
+  find_by: [late-onset congenital adrenal hyperplasia, LOCAH, NCAH, 迟发型先天性肾上腺皮质增生症, 晚发型先天性肾上腺皮质增生症]
+delirium:
+  name: Delirium
+  zh: 谵妄
+  find_by: [acute confusional state, acute confusional syndrome, 急性意识混乱状态]
+diabetic-neuropathy:
+  name: Diabetic neuropathy
+  zh: 糖尿病神经病变
+  find_by: [diabetes-related neuropathy, neuropathy due to diabetes, 糖尿病性神经病变, 糖尿病性神经病]
+diffuse-idiopathic-skeletal-hyperostosis:
+  name: Diffuse idiopathic skeletal hyperostosis
+  zh: 弥漫性特发性骨肥厚
+  find_by: [DISH, Forestier disease, ankylosing hyperostosis, 弥漫性特发性骨质增生症, Forestier病]
+edta-platelet-clumping:
+  name: Platelets clumping in the sample tube
+  zh: 采血管内血小板聚集
+  also: [EDTA pseudothrombocytopenia]
+  find_by: [EDTA-dependent pseudothrombocytopenia, EDTA-induced pseudothrombocytopenia, EDTA-dependent platelet clumping, EDTA-PTCP, EDTA依赖性假性血小板减少症, EDTA依赖性血小板聚集]
+functional-dyspepsia:
+  name: Functional dyspepsia
+  zh: 功能性消化不良
+  find_by: [non-ulcer dyspepsia, idiopathic dyspepsia, 非溃疡性消化不良, 特发性消化不良]
+gastric-outlet-obstruction:
+  name: Gastric outlet obstruction
+  zh: 胃出口梗阻
+  find_by: [gastric outflow obstruction, GOO, 胃流出道梗阻]
+high-prolactin-states:
+  name: High prolactin from another cause
+  zh: 其他原因的高泌乳素血症
+  find_by: [secondary hyperprolactinaemia, non-prolactinoma hyperprolactinaemia, 继发性高泌乳素血症, 继发性高催乳素血症]
+lymphoma:
+  name: Lymphoma
+  zh: 淋巴瘤
+  find_by: [malignant lymphoma, 恶性淋巴瘤, 淋巴癌]
+mechanical-back-pain:
+  name: Mechanical back pain
+  zh: 机械性腰背痛
+  find_by: [mechanical backache, 机械性背痛]
+metabolic-syndrome:
+  name: Metabolic syndrome
+  zh: 代谢综合征
+  find_by: [insulin resistance syndrome, cardiometabolic syndrome, 代谢症候群, 胰岛素抵抗综合征]
+neurogenic-claudication:
+  name: Neurogenic claudication
+  zh: 神经源性跛行
+  find_by: [neurogenic intermittent claudication, spinal claudication, pseudoclaudication, 神经源性间歇性跛行, 神经性跛行]
+panic-disorder:
+  name: Panic disorder
+  zh: 惊恐障碍
+  find_by: [惊恐发作, 恐慌症, 惊恐性障碍, 惊恐症]
+positional-vertigo:
+  name: Benign positional vertigo
+  zh: 良性阵发性位置性眩晕
+  find_by: [vertigo, BPPV, 眩晕, 耳石症, benign paroxysmal positional vertigo, otolithiasis, 良性位置性眩晕, 耳石病]
+premature-atrial-beats:
+  name: Extra beats from the atria
+  zh: 房性早搏
+  find_by: [premature atrial contraction, premature atrial complex, atrial extrasystole, atrial ectopic beat, 房性期前收缩, 房早]
+primary-raynaud:
+  name: Primary Raynaud phenomenon
+  zh: 原发性雷诺现象
+  find_by: [雷诺病, Raynaud's disease, idiopathic Raynaud phenomenon, 特发性雷诺现象]
+pseudo-cushing:
+  name: Cortisol raised by depression, alcohol or another illness
+  zh: 抑郁、饮酒或其他疾病引起的皮质醇升高（假性库欣）
+  also: [pseudo-Cushing state]
+  find_by: [pseudo-Cushing syndrome, non-neoplastic hypercortisolism, 假性库欣综合征, 非肿瘤性高皮质醇血症, 假性库欣状态]
+pseudohyperkalaemia:
+  name: Falsely high potassium from the blood sample
+  zh: 采血或标本引起的假性高钾
+  also: [pseudohyperkalaemia]
+  find_by: [false hyperkalaemia, spurious hyperkalaemia, factitious hyperkalaemia, 假性高钾血症]
+renal-artery-stenosis:
+  name: Renal artery stenosis
+  zh: 肾动脉狭窄
+  find_by: [renal arterial stenosis]
+secondary-adrenal-insufficiency:
+  name: Secondary adrenal insufficiency
+  zh: 继发性肾上腺皮质功能减退
+  find_by: [secondary adrenocortical insufficiency, secondary adrenal failure, secondary hypocortisolism, 继发性肾上腺皮质功能不全, 继发性肾上腺功能减退]
+secondary-hyperparathyroidism:
+  name: Secondary hyperparathyroidism
+  zh: 继发性甲状旁腺功能亢进
+  find_by: [继发性甲旁亢, SHPT, secondary HPT]
+stress-hyperglycaemia:
+  name: Glucose raised by illness
+  zh: 应激性高血糖
+  find_by: [stress-induced hyperglycaemia, stress-related hyperglycaemia, 应激高血糖]
+subacute-thyroiditis:
+  name: Subacute thyroiditis
+  zh: 亚急性甲状腺炎
+  find_by: [亚甲炎, de Quervain thyroiditis, subacute granulomatous thyroiditis, giant cell thyroiditis, subacute painful thyroiditis, 亚急性肉芽肿性甲状腺炎, 巨细胞性甲状腺炎]
+transient-albuminuria:
+  name: Short-lived rise of albumin in the urine
+  zh: 一过性白蛋白尿
+  find_by: [temporary albuminuria, 暂时性白蛋白尿]
+undifferentiated-connective-tissue-disease:
+  name: Undifferentiated connective tissue disease
+  zh: 未分化结缔组织病
+  find_by: [UCTD, undifferentiated connective tissue disorder, 未分化CTD]
+urticarial-vasculitis:
+  name: Urticarial vasculitis
+  zh: 荨麻疹性血管炎
+  find_by: [urticarial angiitis, 荨麻疹样血管炎]
+vitamin-d-toxicity:
+  name: Vitamin D toxicity
+  zh: 维生素 D 中毒
+  find_by: [hypervitaminosis D, vitamin D intoxication, vitamin D poisoning, 维生素D过多症, 维D中毒]
+lactic-acidosis:
+  name: Lactic acidosis
+  zh: 乳酸性酸中毒
+  find_by: [metformin-associated lactic acidosis]
+fournier-gangrene:
+  name: Severe infection of the tissue around the genitals
+  zh: 会阴坏死性筋膜炎
+  also: [Fournier gangrene]
+  find_by: [necrotising fasciitis of the perineum, 富尼埃坏疽, 会阴坏疽]
+severe-allergic-reaction:
+  name: Severe allergic reaction
+  zh: 严重过敏反应
+  also: [anaphylaxis]
+  find_by: [anaphylactic shock, hypersensitivity reaction, 过敏性休克, 全身性过敏反应]
+severe-skin-reaction:
+  name: Severe skin reaction to a medicine
+  zh: 严重药疹
+  also: [Stevens–Johnson syndrome]
+  find_by: [SJS, toxic epidermal necrolysis, DRESS, 史蒂文斯-约翰逊综合征, 中毒性表皮坏死松解症]
+liver-injury:
+  name: Liver injury caused by a medicine
+  zh: 药物性肝损伤
+  also: [drug-induced liver injury]
+  find_by: [DILI, hepatotoxicity, 药物性肝炎, 肝毒性]
+rhabdomyolysis:
+  name: Severe muscle breakdown
+  zh: 横纹肌溶解
+  also: [rhabdomyolysis]
+  find_by: [横纹肌溶解症]
+serotonin-syndrome:
+  name: Serotonin syndrome
+  zh: 5-羟色胺综合征
+  find_by: [serotonin toxicity, 血清素综合征]
+serious-bleeding:
+  name: Serious bleeding
+  zh: 严重出血
+  also: [major bleeding]
+  find_by: [haemorrhage, 大出血]
+serious-infection:
+  name: Serious infection
+  zh: 严重感染
+  find_by: [opportunistic infection, 重症感染]
+stomach-bleeding:
+  name: Bleeding, ulcer or hole in the stomach or bowel
+  zh: 胃肠道出血、溃疡或穿孔
+  also: [gastrointestinal bleeding]
+  find_by: [GI bleeding, stomach bleeding, 消化道出血, 胃出血]
+heart-attack:
+  name: Heart attack
+  zh: 心肌梗死
+  also: [myocardial infarction]
+  find_by: [MI, acute coronary syndrome, 心梗, 急性心肌梗死]
+stroke:
+  name: Stroke
+  zh: 脑卒中
+  find_by: [cerebrovascular accident, CVA, 中风, 脑梗死]
+tendon-damage:
+  name: Inflamed or torn tendon
+  zh: 肌腱炎或肌腱断裂
+  find_by: [tendinitis, tendon rupture, Achilles tendon rupture, 跟腱断裂]
+nerve-damage:
+  name: Peripheral nerve damage
+  zh: 周围神经损伤
+  also: [peripheral neuropathy]
+  find_by: [polyneuropathy, 周围神经病, 周围神经病变]
+lung-injury:
+  name: Lung inflammation caused by a medicine
+  zh: 药物性肺损伤
+  also: [drug-induced pneumonitis]
+  find_by: [pulmonary toxicity, interstitial pneumonitis, 药物性间质性肺炎]
+jaw-bone-damage:
+  name: Death of jaw bone
+  zh: 颌骨坏死
+  also: [osteonecrosis of the jaw]
+  find_by: [ONJ, 下颌骨坏死]
+unusual-thigh-fracture:
+  name: Break of the thigh bone after little force
+  zh: 非典型股骨骨折
+  also: [atypical femoral fracture]
+  find_by: [atypical fracture, 不典型股骨骨折]
+harm-to-unborn-baby:
+  name: Harm to an unborn baby
+  zh: 胎儿受损
+  find_by: [birth defects, fetal toxicity, teratogenic, 致畸, 胎儿毒性, 胎儿畸形]
+aplastic-anaemia:
+  name: Aplastic anaemia
+  zh: 再生障碍性贫血
+  also: [bone marrow failure]
+  find_by: [agranulocytosis, 再障, 骨髓衰竭]
+haemolytic-anaemia:
+  name: Anaemia from the breakdown of red blood cells
+  zh: 溶血性贫血
+  also: [haemolytic anaemia]
+  find_by: [haemolysis, 溶血]
+medicine-angle-closure-glaucoma:
+  name: Angle-closure glaucoma caused by a medicine
+  zh: 药物引起的闭角型青光眼
+  also: [secondary angle-closure glaucoma]
+  find_by: [继发性闭角型青光眼]
+kidney-inflammation:
+  name: Sudden inflammation of the kidneys caused by a medicine
+  zh: 药物引起的急性间质性肾炎
+  also: [acute interstitial nephritis]
+  find_by: [acute tubulointerstitial nephritis, 急性间质性肾炎, 药物性间质性肾炎]
+lithium-poisoning:
+  name: Lithium poisoning
+  zh: 锂中毒
+  also: [lithium toxicity]
+opioid-addiction:
+  name: Opioid addiction
+  zh: 阿片类药物成瘾
+  also: [opioid use disorder]
+  find_by: [opioid dependence, 药物成瘾]
+acute-lymphoblastic-leukaemia:
+  name: Acute lymphoblastic leukaemia
+  zh: 急性淋巴细胞白血病
+  find_by: [acute lymphocytic leukemia, 急淋]
+epilepsy:
+  name: Epilepsy
+  zh: 癫痫
+  find_by: [epileptic seizures, seizure disorder, 羊癫疯]
+trigeminal-neuralgia:
+  name: Trigeminal neuralgia
+  zh: 三叉神经痛
+  find_by: [tic douloureux]
+spasticity:
+  name: Spasticity
+  zh: 痉挛状态（肌张力过高）
+  find_by: [muscle spasticity, 'stiff, tight muscles after nerve damage', 肌痉挛]
+parkinson-disease:
+  name: Parkinson’s disease
+  zh: 帕金森病
+  find_by: [parkinsonism, 帕金森]
+malaria:
+  name: Malaria
+  zh: 疟疾
+central-diabetes-insipidus:
+  name: Central diabetes insipidus
+  zh: 中枢性尿崩症
+  also: [arginine vasopressin deficiency]
+  find_by: [AVP deficiency, diabetes insipidus, 尿崩症]
+ventricular-arrhythmia:
+  name: Ventricular tachycardia or fibrillation
+  zh: 室性心动过速或心室颤动
+  find_by: [ventricular tachycardia, ventricular fibrillation, ventricular arrhythmia, 室速, 室颤]
+diabetic-retinopathy:
+  name: Diabetic retinopathy
+  zh: 糖尿病视网膜病变
+  also: [diabetic eye disease]
+  find_by: [糖网]

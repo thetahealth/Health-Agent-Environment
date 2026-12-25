@@ -1,0 +1,483 @@
+# Metabolism and nutrition
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+type-1-diabetes:
+  name: Type 1 diabetes
+  zh: 1 型糖尿病
+  find_by: [diabetes, 糖尿病, T1D, T1DM, IDDM, type 1 diabetes mellitus, 胰岛素依赖型糖尿病]
+  shows:
+    thirst: [ada-diabetes-diagnosis-2025 § Classification, 'niddk-diabetes-symptoms-causes § What are the symptoms of diabetes?']
+    passing-a-lot-of-urine: [ada-diabetes-diagnosis-2025 § Classification, 'niddk-diabetes-symptoms-causes § What are the symptoms of diabetes?']
+    weight-loss: [ada-diabetes-diagnosis-2025 § Classification, niddk-diabetes-symptoms-causes § Type 1 diabetes symptoms]
+    fatigue: ['niddk-diabetes-symptoms-causes § What are the symptoms of diabetes?']
+    blurred-vision: ['niddk-diabetes-symptoms-causes § What are the symptoms of diabetes?']
+    high-glucose: [ada-diabetes-diagnosis-2025 § Screening for Type 1 Diabetes Risk, 'niddk-diabetes-symptoms-causes § What causes type 1 diabetes?']
+    high-hba1c: [ada-diabetes-diagnosis-2025 § Classification]
+    gad-antibodies: [ada-diabetes-diagnosis-2025 § Immune-Mediated Diabetes]
+    low-c-peptide: [ada-diabetes-diagnosis-2025 § Immune-Mediated Diabetes, 'medlineplus-c-peptide-test § What do the results mean?']
+    high-ketones: [nice-ng17 § 1.1.1]
+  tests:
+    hba1c: [ada-diabetes-diagnosis-2025 § Classification, niddk-type-1-diabetes § Blood glucose tests]
+    c-peptide: [ada-diabetes-diagnosis-2025 § Figure 2.1, 'medlineplus-c-peptide-test § What is it used for?']
+  also_check:
+    urine-albumin-creatinine-ratio: [nice-ng17 § 1.14.8]
+    kidney-function: [nice-ng17 § 1.14.8]
+    back-of-the-eye-examination: [nice-ng17 § 1.14.4]
+    foot-check: [nice-ng17 § 1.1.11]
+    tsh: [nice-ng17 § 1.14.34]
+    lipid-panel: [nice-ng17 § 1.12.2]
+  diagnosed_by:
+  - text: Diabetes shown by glucose or HbA1c, typed from the whole picture. Antibodies against the insulin-producing cells point to type 1; a negative test does not rule it
+      out.
+    zh: 血糖或 HbA1c 达到糖尿病标准，再结合整体情况判断分型。查到针对胰岛细胞的抗体提示 1 型，抗体阴性不能排除。
+    needs: [high-glucose, gad-antibodies]
+    source: [niddk-type-1-diabetes § Autoantibodies test, ada-diabetes-diagnosis-2025 § Figure 2.1]
+  not_proof:
+  - text: Neither age nor body mass index alone can decide whether an adult has it.
+    zh: 只看年龄或体重指数，不能判断成年人是不是 1 型糖尿病。
+    about: [body-mass-index]
+    source: [nice-ng17 § 1.1.2]
+  - text: C-peptide tells the types of diabetes apart better some time after the diagnosis than at the start.
+    zh: 确诊一段时间后再测 C 肽，比刚确诊时更能分清糖尿病类型。
+    about: [c-peptide]
+    source: [nice-ng17 § 1.1.8]
+  looks_like:
+    type-2-diabetes:
+      clues:
+        gad-antibodies: type-1-diabetes
+        low-c-peptide: type-1-diabetes
+      source: [ada-diabetes-diagnosis-2025 § Classification, niddk-diabetes-symptoms-causes § Type 1 diabetes symptoms]
+  goes_with:
+    graves-disease: [ada-diabetes-diagnosis-2025 § Immune-Mediated Diabetes]
+    coeliac-disease: [ada-diabetes-diagnosis-2025 § Immune-Mediated Diabetes]
+    addison-disease: [ada-diabetes-diagnosis-2025 § Immune-Mediated Diabetes]
+type-2-diabetes:
+  name: Type 2 diabetes
+  zh: 2 型糖尿病
+  find_by: [diabetes, 糖尿病, T2D, T2DM, NIDDM, type 2 diabetes mellitus, 非胰岛素依赖型糖尿病]
+  shows:
+    thirst: ['niddk-diabetes-symptoms-causes § What are the symptoms of diabetes?']
+    nocturia: ['niddk-diabetes-symptoms-causes § What are the symptoms of diabetes?']
+    passing-a-lot-of-urine: ['niddk-diabetes-symptoms-causes § What are the symptoms of diabetes?']
+    fatigue: ['niddk-diabetes-symptoms-causes § What are the symptoms of diabetes?']
+    blurred-vision: ['niddk-diabetes-symptoms-causes § What are the symptoms of diabetes?']
+    darkened-skin-folds: [nhs-acanthosis-nigricans § Symptoms; Causes]
+    numb-hands-and-feet: [niddk-diabetes-symptoms-causes § Type 2 diabetes symptoms]
+    high-hba1c: [ada-diabetes-diagnosis-2025 § Recommendations, 'medlineplus-hemoglobin-a1c-hba1c-test § What is a hemoglobin A1C (HbA1C) test?']
+    high-glucose: ['easl-steatotic-liver-2024 § Table 3, dysglycaemia or type 2 diabetes', 'niddk-diabetes-symptoms-causes § What causes type 2 diabetes?']
+  tests:
+    glucose-tolerance-test: [ada-diabetes-diagnosis-2025 § Recommendations, 'medlineplus-hemoglobin-a1c-hba1c-test § What do the results mean?']
+  also_check:
+    lipid-panel: [niddk-managing-diabetes § C is for cholesterol]
+    back-of-the-eye-examination: [nhs-diabetic-eye-screening § How to get diabetic eye screening]
+    urine-albumin-creatinine-ratio: ['niddk-diabetic-kidney-disease § How can I tell if I have diabetic kidney disease?']
+    kidney-function: ['niddk-diabetic-kidney-disease § How can I tell if I have diabetic kidney disease?']
+  diagnosed_by:
+  - text: 'Two abnormal results show diabetes: HbA1c of 6.5% or more, fasting glucose of 7.0 mmol/L (126 mg/dL) or more, or a two-hour value of 11.1 mmol/L (200 mg/dL) or more
+      on a glucose tolerance test. With typical symptoms, one random glucose of 11.1 mmol/L (200 mg/dL) or more is enough. Which type it is has to be found out separately.'
+    zh: 有两个异常结果就可以诊断糖尿病：HbA1c ≥6.5%，空腹血糖 ≥7.0 mmol/L（126 mg/dL），或葡萄糖耐量试验两小时血糖 ≥11.1 mmol/L（200 mg/dL）。有典型症状时，一次随机血糖 ≥11.1 mmol/L（200 mg/dL）就够了。属于哪一型要另外判断。
+    needs: [high-hba1c, high-glucose, glucose-tolerance-test]
+    source: [ada-diabetes-diagnosis-2025 § Criteria for the diagnosis of diabetes in nonpregnant individuals, niddk-diabetes-tests-diagnosis § Test results for diagnosis of
+        prediabetes and diabetes]
+  not_proof:
+  - text: High glucose in hospital can be stress hyperglycaemia; an HbA1c at admission helps to tell whether diabetes was already there.
+    zh: 住院期间血糖高可能是应激性高血糖；入院时查 HbA1c 有助于判断之前是否已有糖尿病。
+    about: [high-glucose]
+    source: [ada-hospital-care-2026 § Recommendations]
+  - text: A raised insulin suggests insulin resistance; it does not diagnose diabetes.
+    zh: 胰岛素升高提示有胰岛素抵抗，不能用来诊断糖尿病。
+    source: [nhs-type-2-diabetes-symptoms § How type 2 diabetes is diagnosed, diabetes-laboratory-2023 § Diagnosis]
+  looks_like:
+    lada:
+      clues:
+        gad-antibodies: lada
+      text: A low C-peptide shows that the body makes little insulin; it does not say why.
+      zh: C 肽低说明自身胰岛素分泌少，但不能说明原因。
+      source: [ada-diabetes-diagnosis-2025 § Classification]
+    stress-hyperglycaemia:
+      clues:
+        high-hba1c: type-2-diabetes
+      text: An HbA1c of 6.5% or more at admission suggests that diabetes was there before.
+      zh: 入院时 HbA1c ≥6.5% 提示之前就有糖尿病。
+      source: [ada-hospital-care-2026 § Standard definitions of glucose abnormalities]
+  goes_with:
+    obstructive-sleep-apnoea: ['niddk-type-2-diabetes § What health problems can people with diabetes develop?']
+  guidelines_differ: [diabetes-hba1c-alone]
+lada:
+  name: Latent autoimmune diabetes in adults
+  zh: 成人隐匿性自身免疫性糖尿病
+  also: [LADA, 'slowly evolving, immune-mediated diabetes of adults']
+  find_by: [diabetes, type 1.5 diabetes, 1.5型糖尿病, 成人迟发性自身免疫性糖尿病]
+  shows:
+    thirst: ['lada-score-2023 § Materials and methods, Duration and development of the study']
+    passing-a-lot-of-urine: ['lada-score-2023 § Materials and methods, Duration and development of the study']
+    weight-loss: [lada-review-2018 § LADA AND DIAGNOSTIC CHALLENGES]
+    gad-antibodies: ['lada-consensus-2020 § Identifying Subjects With LADA, ii) Autoantibodies']
+    low-c-peptide: ['lada-consensus-2020 § Introduction, Proposal for Management of LADA']
+    high-glucose: [lada-consensus-2020 § Sodium–Glucose Cotransporter 2 Inhibitors]
+  also_check:
+    c-peptide: ['lada-consensus-2020 § Diagnostic Challenges in LADA, C-peptide >0.7 nmol/L']
+  diagnosed_by:
+  - text: 'Usually recognised by three things together: diabetes that starts in adulthood, islet autoantibodies (GAD is tested first) and no need for insulin in the first six
+      months after the diagnosis. None of them is absolute.'
+    zh: 通常根据三点一起判断：成年起病；胰岛自身抗体阳性（先查 GAD 抗体）；确诊后六个月内不需要胰岛素。三点都不是绝对的。
+    needs: [gad-antibodies, high-hba1c]
+    source: [ada-diabetes-diagnosis-2025 § Figure 2.1]
+prediabetes:
+  name: Prediabetes
+  zh: 糖尿病前期
+  also: [intermediate hyperglycaemia]
+  find_by: [糖前期, 糖耐量减低, 糖耐量异常, borderline diabetes, impaired glucose regulation, IGR, 糖调节受损, non-diabetic hyperglycaemia]
+  shows:
+    high-glucose: [ada-diabetes-diagnosis-2025 § Table 2.2, 'medlineplus-hemoglobin-a1c-hba1c-test § What is it used for?']
+    high-hba1c: [niddk-prediabetes § Blood tests]
+  tests:
+    glucose-tolerance-test: [ada-diabetes-diagnosis-2025 § Recommendations, niddk-diabetes-tests-diagnosis § Oral glucose tolerance test]
+    hba1c: [ada-diabetes-diagnosis-2025 § Recommendations, 'medlineplus-hemoglobin-a1c-hba1c-test § What is it used for?']
+  diagnosed_by:
+  - text: 'By the American criteria, any one of these: fasting glucose of 5.6 to 6.9 mmol/L (100 to 125 mg/dL), a two-hour value of 7.8 to 11.0 mmol/L (140 to 199 mg/dL) on
+      a glucose tolerance test, or HbA1c of 5.7 to 6.4%.'
+    zh: 按美国标准，符合其中一项即可：空腹血糖 5.6–6.9 mmol/L（100–125 mg/dL）、葡萄糖耐量试验两小时血糖 7.8–11.0 mmol/L（140–199 mg/dL），或 HbA1c 5.7%–6.4%。
+    needs: [high-glucose, glucose-tolerance-test, hba1c]
+    source: [ada-diabetes-diagnosis-2025 § Table 2.2, niddk-diabetes-tests-diagnosis § Test results for diagnosis of prediabetes and diabetes]
+  not_proof:
+  - text: In people with certain health conditions, HbA1c can miss it.
+    zh: 患有某些疾病的人，只查 HbA1c 可能漏掉糖尿病前期。
+    about: [hba1c]
+    source: [niddk-prediabetes § Blood tests]
+  includes: [impaired fasting glucose, impaired glucose tolerance]
+  guidelines_differ: [impaired-fasting-glucose-canada-us, prediabetes-hba1c-us-canada, intermediate-hyperglycaemia-one-hour-ogtt, impaired-fasting-glucose-who-us]
+gestational-diabetes:
+  name: Gestational diabetes
+  zh: 妊娠期糖尿病
+  find_by: [diabetes, 妊娠糖尿病, 孕期糖尿病, GDM, gestational diabetes mellitus]
+  shows:
+    high-glucose: [nhs-gestational-diabetes § Overview - Gestational diabetes]
+    thirst: [nhs-gestational-diabetes § Symptoms of gestational diabetes]
+    passing-a-lot-of-urine: ['niddk-gestational-diabetes-symptoms-causes § What are the symptoms of gestational diabetes?']
+    blurred-vision: [nhs-gestational-diabetes § Symptoms of gestational diabetes]
+  tests:
+    glucose-tolerance-test: [ada-diabetes-diagnosis-2025 § Definition, nhs-gestational-diabetes § Screening for gestational diabetes]
+    glucose-challenge-test: ['niddk-gestational-diabetes-tests-diagnosis § How do doctors diagnose gestational diabetes?']
+  diagnosed_by:
+  - text: High blood glucose on an oral glucose tolerance test. On the two-hour test one high reading is enough; the three-hour test needs two or more.
+    zh: 口服葡萄糖耐量试验血糖偏高。两小时试验有一次偏高即可；三小时试验要有两次或两次以上偏高。
+    needs: [glucose-tolerance-test]
+    source: [nice-ng3 § 1.2.8, niddk-gestational-diabetes-tests-diagnosis § Oral Glucose Tolerance Test (OGTT)]
+  not_proof:
+  - text: Feeling well does not rule it out; most cases are only found by testing during pregnancy.
+    zh: 没有不适不能排除；多数是在孕期筛查时才发现的。
+    source: [nhs-gestational-diabetes § Symptoms of gestational diabetes]
+  - text: Thirst and passing urine often are common in pregnancy and do not prove it.
+    zh: 口渴、尿频在孕期很常见，不能据此判断。
+    about: [thirst, passing-a-lot-of-urine]
+    source: [nhs-gestational-diabetes § Symptoms of gestational diabetes]
+  - text: A high result on the glucose challenge test is not yet the diagnosis; an oral glucose tolerance test may follow.
+    zh: 葡萄糖筛查试验偏高还不等于确诊，可能要再做口服葡萄糖耐量试验。
+    about: [glucose-challenge-test]
+    source: [niddk-gestational-diabetes-tests-diagnosis § Glucose Challenge Test]
+  guidelines_differ: [gestational-diabetes-fasting, gestational-diabetes-one-hour, gestational-diabetes-two-hour]
+hyperosmolar-hyperglycaemic-state:
+  name: Hyperosmolar hyperglycaemic state
+  zh: 高渗性高血糖状态
+  also: [HHS]
+  find_by: [hyperosmolar hyperglycaemic syndrome, hyperosmolar nonketotic state, 高渗高血糖综合征, 高渗性非酮症高血糖状态]
+  shows:
+    high-glucose: [medlineplus-hyperosmolar-syndrome § Diabetic hyperglycemic hyperosmolar syndrome]
+    high-osmolality: [medlineplus-hyperosmolar-syndrome § Causes]
+    dehydration: [medlineplus-hyperosmolar-syndrome § Causes]
+    thirst: [medlineplus-hyperosmolar-syndrome § Symptoms]
+    passing-a-lot-of-urine: [medlineplus-hyperosmolar-syndrome § Symptoms]
+    confusion: [medlineplus-hyperosmolar-syndrome § Symptoms]
+  tests:
+    serum-osmolality: ['hyperglycaemic-crises-2024 § Section 3. What are the diagnostic criteria of DKA and HHS?']
+    blood-glucose: [medlineplus-hyperosmolar-syndrome § Exams and Tests]
+    ketones: [medlineplus-hyperosmolar-syndrome § Exams and Tests]
+  also_check:
+    electrolytes: [medlineplus-hyperosmolar-syndrome § Exams and Tests]
+    creatinine: [medlineplus-hyperosmolar-syndrome § Exams and Tests]
+  diagnosed_by:
+  - text: Very high glucose and a high osmolality, without many ketones and without acidic blood.
+    zh: 血糖非常高、血渗透压升高，而酮体不多、血液也不偏酸。
+    needs: [blood-glucose, high-osmolality]
+    source: [hyperglycaemic-crises-2024 § Diagnostic criteria for HHS]
+  not_proof:
+  - text: A few ketones do not rule it out; a mild rise can occur.
+    zh: 有少量酮体不能排除，酮体可以轻度升高。
+    about: [ketones]
+    source: [hyperglycaemic-crises-2024 § Diagnostic criteria for HHS]
+  guidelines_differ: [hhs-effective-osmolality]
+insulinoma:
+  name: Insulinoma
+  zh: 胰岛素瘤
+  find_by: [insulin-producing pancreatic neuroendocrine tumour, insulin-secreting pancreatic neuroendocrine tumour, 胰岛β细胞瘤]
+  shows:
+    shaky-spells-when-hungry: ['insulinoma-approach-2024 § Background, paragraph on the Whipple triad']
+    palpitations: ['insulinoma-consensus-2026 § 1. What are the typical clinical manifestations of insulinoma?']
+    tremor: ['insulinoma-consensus-2026 § 1. What are the typical clinical manifestations of insulinoma?']
+    confusion: ['insulinoma-approach-2024 § Background, paragraph on the Whipple triad']
+    hard-to-wake: ['insulinoma-review-2009 § Clinical presentation (Table 1: coma or amnesia 47%)']
+    weight-gain: [insulinoma-review-2009 § Table 1]
+    sweating: ['insulinoma-approach-2024 § Background, paragraph on the Whipple triad']
+    blurred-vision: ['insulinoma-approach-2024 § Background, paragraph on the Whipple triad']
+    low-glucose: [endocrine-society-hypoglycaemia-2009 § Abstract (Whipple's triad), 'medlineplus-c-peptide-test § What is it used for?']
+    high-insulin: [endocrine-society-hypoglycaemia-2009 § Recommendation 2.1; Table 3]
+    low-ketones: [endocrine-society-hypoglycaemia-2009 § Recommendation 2.1; Table 3]
+  tests:
+    pancreatic-ct: [insulinoma-approach-2024 § Localization (order of methods); algorithm figure (order of steps)]
+    endoscopic-ultrasound: [insulinoma-approach-2024 § Localization (order of methods); algorithm figure (order of steps)]
+  also_check:
+    sulfonylurea-screen: ['insulinoma-consensus-2026 § 1. What are the typical clinical manifestations of insulinoma?']
+  diagnosed_by:
+  - text: During an episode of low glucose, insulin and C-peptide are not switched off, beta-hydroxybutyrate is low and the screen for glucose-lowering drugs is negative. Imaging
+      then looks for the tumour.
+    zh: 低血糖发作时，胰岛素和 C 肽没有被抑制，β-羟丁酸低，降糖药筛查阴性；之后再用影像寻找肿瘤。
+    needs: [low-glucose, high-insulin, low-ketones, sulfonylurea-screen]
+    source: [insulinoma-approach-2024 § Localization (order of methods); algorithm figure (order of steps)]
+  not_proof:
+  - text: A sulfonylurea or a glinide can raise insulin and C-peptide too; a drug screen looks for it.
+    zh: 磺脲类或格列奈类药物也会让胰岛素和 C 肽升高，要做药物筛查。
+    about: [high-insulin, sulfonylurea-screen]
+    source: ['insulinoma-consensus-2026 § 1. What are the typical clinical manifestations of insulinoma?', 'niddk-low-blood-glucose § What causes low blood glucose in people
+        with diabetes?']
+  - text: Low glucose with high insulin but low C-peptide points to injected insulin, not to a tumour.
+    zh: 低血糖时胰岛素高而 C 肽低，提示是注射了胰岛素，不是肿瘤。
+    about: [high-insulin, low-c-peptide]
+    source: [factitious-hypoglycaemia-2022 § Background]
+vitamin-b12-deficiency:
+  name: Vitamin B12 deficiency
+  zh: 维生素 B12 缺乏
+  also: [cobalamin deficiency]
+  includes: [pernicious anaemia]
+  find_by: [B12缺乏症]
+  shows:
+    numb-hands-and-feet: [cobalamin-neuropsychiatric-1988 § Abstract, 'medlineplus-homocysteine-test § Why do I need a homocysteine test?']
+    unsteady-gait: [cobalamin-neuropsychiatric-1988 § Abstract, 'nhlbi-anemia-vitamin-b12-deficiency-anemia § What are the symptoms of vitamin B12–deficiency anemia?']
+    poor-memory: ['nhlbi-anemia-vitamin-b12-deficiency-anemia § What are the symptoms of vitamin B12–deficiency anemia?', nice-ng239 § Box 1]
+    sore-smooth-tongue: ['nhlbi-anemia-vitamin-b12-deficiency-anemia § What are the symptoms of vitamin B12–deficiency anemia?']
+    fatigue: ['nhlbi-anemia-vitamin-b12-deficiency-anemia § What are the symptoms of vitamin B12–deficiency anemia?', nice-ng239 § Box 1]
+    breathlessness: ['nhlbi-anemia-vitamin-b12-deficiency-anemia § What are the symptoms of vitamin B12–deficiency anemia?']
+    low-b12: [bsh-cobalamin-folate-2014 § Abstract, nhlbi-anemia-vitamin-b12-deficiency-anemia § Healthy and Abnormal Blood Levels in Adults]
+    high-methylmalonic-acid: ['methylmalonic-acid-1994 § Abstract, results', 'medlineplus-methylmalonic-acid-test § What is a methylmalonic acid (MMA) test?']
+    high-homocysteine: ['methylmalonic-acid-1994 § Abstract, results', 'medlineplus-homocysteine-test § What is it used for?']
+    low-haemoglobin: ['nhlbi-anemia-vitamin-b12-deficiency-anemia § How is vitamin B12–deficiency anemia diagnosed?']
+    large-red-cells: ['methylmalonic-acid-1994 § Abstract, results', nhs-vitamin-b12-or-folate-deficiency § Overview - Vitamin B12 or folate deficiency anaemia]
+    intrinsic-factor-antibodies: ['intrinsic-factor-antibodies-2010 § Abstract, results']
+  tests:
+    homocysteine: ['methylmalonic-acid-1994 § Abstract, results', 'medlineplus-homocysteine-test § What is it used for?']
+    blood-count: ['nhlbi-anemia-vitamin-b12-deficiency-anemia § How is vitamin B12–deficiency anemia diagnosed?']
+  also_check:
+    intrinsic-factor-antibody-test: [nice-ng239 § 1.4 Identifying the cause of vitamin B12 deficiency]
+  diagnosed_by:
+  - text: Total vitamin B12 below 180 ng/L (133 pmol/L), or below the laboratory's own validated limit where local limits differ much.
+    zh: 血清总维生素 B12 低于 180 ng/L（133 pmol/L）；当地实验室经验证的界值相差较大时，以实验室的界值为准。
+    needs: [low-b12]
+    source: [nice-ng239 § Thresholds for initial test results]
+  - text: When B12 is borderline, a raised methylmalonic acid supports the diagnosis.
+    zh: B12 处于临界值时，甲基丙二酸升高支持诊断。
+    needs: [high-methylmalonic-acid]
+    source: [nice-ng239 § When results are indeterminate or suggest deficiency is unlikely]
+  not_proof:
+  - text: Reduced kidney function can raise methylmalonic acid without any lack of B12.
+    zh: 肾功能减退会让甲基丙二酸升高，并不代表缺 B12。
+    about: [high-methylmalonic-acid, low-egfr]
+    source: ['eflm-nitrous-oxide-2026 § P. 818, Interpretation of biological markers']
+  - text: Nitrous oxide can block B12 while the blood level still looks normal.
+    zh: 吸入笑气会让 B12 失去作用，而血中浓度看上去仍正常。
+    about: [high-homocysteine, high-methylmalonic-acid]
+    source: [eflm-nitrous-oxide-2026 § Abstract]
+  looks_like:
+    diabetic-neuropathy:
+      clues:
+        low-b12: vitamin-b12-deficiency
+      source: [nice-ng239 § Thresholds for initial test results, 'niddk-peripheral-neuropathy § What tests do doctors use to diagnose peripheral neuropathy?']
+    cervical-myelopathy:
+      clues:
+        low-b12: vitamin-b12-deficiency
+      text: 'Both can damage the spinal cord: one through a lack of B12, the other through pressure in the neck.'
+      zh: 两者都会损伤脊髓：一个是缺乏维生素 B12，一个是颈部受压。
+      source: [role-vitamin-optimization-degenerative-2019 § Conclusions]
+  guidelines_differ: [total-b12-confirmed-deficiency, total-b12-unlikely-deficiency]
+obesity:
+  name: Obesity
+  zh: 肥胖
+  find_by: [肥胖症, 超重]
+  shows:
+    darkened-skin-folds: [nhs-acanthosis-nigricans § Causes of acanthosis nigricans]
+    breathlessness: [nhs-obesity § Risks of living with overweight and obesity]
+    bmi-in-obesity-range: [nhs-obesity § Body mass index (BMI)]
+    fatigue: [nhs-obesity § Risks of living with overweight and obesity]
+    joint-pain: [nhs-obesity § Risks of living with overweight and obesity]
+  tests:
+    body-mass-index: ['nice-ng246 § Recommendation 1.9.11, ethnicity-adjusted BMI, obesity', nhs-obesity § Body mass index (BMI)]
+    waist-measurement: [who-obesity § Overview]
+  diagnosed_by:
+  - text: A body mass index of 30 or more in most adults. British guidance uses 27.5 for people of South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean
+      background.
+    zh: 多数成年人体重指数达到 30。英国指南对南亚、华人、其他亚洲、中东、非洲黑人或非洲裔加勒比背景的人用 27.5。
+    needs: [bmi-in-obesity-range]
+    source: [nhs-obesity § Body mass index (BMI)]
+  not_proof:
+  - text: A very muscular person can reach this range without having much body fat.
+    zh: 肌肉很发达的人可能达到这个范围，但体脂并不多。
+    about: [bmi-in-obesity-range]
+    source: [nhs-obesity § Body mass index (BMI)]
+  - text: A healthy body mass index does not rule out too much fat around the waist.
+    zh: 体重指数正常不能排除腰腹部脂肪过多。
+    about: [body-mass-index, waist-measurement]
+    source: [nice-ng246 § 1.9.10]
+  goes_with:
+    type-2-diabetes: [nhs-obesity § Risks of living with overweight and obesity]
+    obstructive-sleep-apnoea: [nhs-sleep-apnoea § Causes of sleep apnoea]
+  guidelines_differ: [bmi-obesity-chinese-adults, bmi-obesity-japanese-adults, bmi-overweight-chinese-adults, central-obesity-waist-chinese-women, obesity-with-central-adiposity-china-ada]
+high-cholesterol:
+  name: Dyslipidaemia
+  zh: 血脂异常
+  also: [abnormal blood fats]
+  find_by: [cholesterol, high cholesterol, 血脂高, 胆固醇高, 高血脂, 高脂血症, 高胆固醇血症, hypercholesterolaemia, lipid disorder, 血脂紊乱]
+  shows:
+    high-ldl-cholesterol: ['jas-atherosclerosis-2022 § Chapter 1, §1.7, Table 1, dyslipidemia diagnostic criteria']
+    high-triglycerides: ['jas-atherosclerosis-2022 § Chapter 1, §1.7, Table 1, dyslipidemia diagnostic criteria']
+  tests:
+    lipid-panel: ['jas-atherosclerosis-2022 § Chapter 1, §1.7, Table 1, dyslipidemia diagnostic criteria']
+  also_check:
+    kidney-function: [nice-ng238 § 1.5.5]
+    liver-panel: [nice-ng238 § 1.5.5]
+    tsh: [nice-ng238 § 1.4.3]
+    hba1c: [nice-ng238 § 1.4.3]
+  not_proof:
+  - text: Feeling well does not rule out high cholesterol; only a blood test shows it.
+    zh: 没有不适不能排除胆固醇偏高，只有抽血才能知道。
+    source: ['nhs-high-cholesterol § What is high cholesterol? - High cholesterol']
+  includes: [high cholesterol, hyperlipidaemia]
+  guidelines_differ: [fasting-ldl-high-japan-korea, fasting-non-hdl-borderline-japan-china, fasting-non-hdl-high-japan-china, fasting-triglycerides-high-japan-korea]
+osteoporosis:
+  name: Osteoporosis
+  zh: 骨质疏松症
+  shows:
+    low-bone-density: [iscd-positions-2023 § Central DXA for Diagnosis]
+    fragility-fracture: [nhs-osteoporosis § Symptoms of osteoporosis]
+    back-pain: [nhs-osteoporosis § Symptoms of osteoporosis]
+    hunched-posture: [nhs-osteoporosis § Symptoms of osteoporosis]
+    height-loss: [nhs-osteoporosis § Symptoms of osteoporosis]
+  diagnosed_by:
+  - text: 'After the menopause, or in men from the age of 50: a bone density T-score of −2.5 or lower at the lumbar spine, total hip or femoral neck on a valid DXA scan. Between
+      −2.5 and −1 it is low bone density (osteopenia).'
+    zh: 绝经后女性或 50 岁以上男性，有效的 DXA 检查中腰椎、全髋或股骨颈骨密度 T 值 ≤ −2.5；在 −2.5 与 −1 之间属于骨量减少。
+    needs: [low-bone-density]
+    source: ['medlineplus-bone-density-scan § What do the results mean?']
+  not_proof:
+  - text: A vertebra spoilt by an artefact on the scan is left out; when only one can still be read, another site such as the hip is used.
+    zh: 扫描中受伪影影响的椎体要剔除；如果只剩一个椎体可用，就改用髋部等其他部位。
+    about: [low-bone-density]
+    source: [iscd-positions-2023 § Spine Region of Interest (ROI)]
+  guidelines_differ: [osteoporosis-after-peripheral-fragility-fracture]
+vitamin-d-deficiency:
+  name: Vitamin D deficiency
+  zh: 维生素 D 缺乏
+  shows:
+    low-vitamin-d: ['medlineplus-vitamin-d-test § What do the results mean?']
+    low-bone-density: ['medlineplus-vitamin-d-deficiency § What problems does vitamin D deficiency cause?']
+  tests:
+    vitamin-d: ['medlineplus-vitamin-d-test § What is a vitamin D test?']
+  guidelines_differ: [vitamin-d-deficiency-japan-china, vitamin-d-inadequate-japan-china]
+malnutrition:
+  name: Malnutrition
+  zh: 营养不良
+  find_by: [malnourishment]
+  shows:
+    weight-loss: ['glim-malnutrition-2025 § Table 5, Weight loss', nhs-malnutrition-symptoms § Weight loss]
+    poor-appetite: [nhs-malnutrition-symptoms § Other symptoms]
+    fatigue: [nhs-malnutrition-symptoms § Other symptoms]
+    muscle-weakness: [nhs-malnutrition-symptoms § Other symptoms]
+    cold-intolerance: [nhs-malnutrition-symptoms § Other symptoms]
+    low-mood: [nhs-malnutrition-symptoms § Other symptoms]
+  tests:
+    body-mass-index: ['glim-malnutrition-2025 § Table 5, Low BMI; footnote a', nhs-malnutrition-symptoms § Weight loss]
+  not_proof:
+  - text: A healthy or high body mass index does not rule it out.
+    zh: 体重指数正常或偏高不能排除。
+    about: [body-mass-index]
+    source: [nhs-malnutrition-symptoms § Weight loss]
+  guidelines_differ: [malnutrition-bmi-under-70, malnutrition-bmi-70-and-over, malnutrition-bmi-older-chinese-adults, malnutrition-six-month-weight-loss]
+haemochromatosis:
+  name: Hereditary haemochromatosis
+  zh: 遗传性血色病
+  includes: [HFE haemochromatosis]
+  find_by: [血色病, primary haemochromatosis, genetic haemochromatosis, 原发性血色病]
+  shows:
+    fatigue: ['aasld-haemochromatosis-2011 § Clinical Features, Table 5 Symptoms in Patients with HH', nhs-haemochromatosis-symptoms § Early symptoms]
+    joint-pain: ['aasld-haemochromatosis-2011 § Clinical Features, Table 5 Symptoms in Patients with HH', nhs-haemochromatosis-symptoms § Early symptoms]
+    low-libido: ['aasld-haemochromatosis-2011 § Clinical Features, Table 5 Symptoms in Patients with HH', nhs-haemochromatosis-symptoms § Later problems]
+    skin-darkening: ['aasld-haemochromatosis-2011 § Clinical Features, Table 6 Physical Findings in Patients with HH', nhs-haemochromatosis-symptoms § Later problems]
+    high-glucose: [nhs-haemochromatosis § Complications of haemochromatosis]
+    high-alt: [aasld-haemochromatosis-2011 § Treatment of Hemochromatosis]
+    high-transferrin-saturation: [aasld-haemochromatosis-2011 § General Population Screening]
+    high-ferritin: [aasld-haemochromatosis-2011 § Recommendations, niddk-hemochromatosis-diagnosis § Blood tests]
+  diagnosed_by:
+  - text: 'In the common HFE form: raised transferrin saturation and ferritin with two copies of the HFE C282Y variant.'
+    zh: 最常见的 HFE 型：转铁蛋白饱和度和铁蛋白升高，并且 HFE 基因 C282Y 纯合。
+    needs: [high-transferrin-saturation, high-ferritin, hfe-gene-test]
+    source: [aasld-haemochromatosis-2011 § Introduction, niddk-hemochromatosis-diagnosis § Blood tests]
+  looks_like:
+    fatty-liver-disease:
+      tests: [hfe-gene-test]
+      text: Alcohol and the metabolic syndrome also change the iron tests, so the gene test has an important part in telling them apart.
+      zh: 饮酒和代谢综合征也会影响铁代谢指标，所以基因检测对区分很重要。
+      source: [aasld-haemochromatosis-2011 § Diagnosis]
+    alcohol-related-liver-disease:
+      tests: [hfe-gene-test]
+      text: Alcohol and the metabolic syndrome also change the iron tests, so the gene test has an important part in telling them apart.
+      zh: 饮酒和代谢综合征也会影响铁代谢指标，所以基因检测对区分很重要。
+      source: [aasld-haemochromatosis-2011 § Diagnosis]
+uric-acid-stones:
+  name: Uric acid kidney stones
+  zh: 尿酸性肾结石
+  find_by: [尿酸结石, uric acid nephrolithiasis]
+  also_check:
+    urine-uric-acid-24h: ['medlineplus-uric-acid-test § What is it used for?']
+  guidelines_differ: [uric-acid-stones-hyperuricosuria-men, uric-acid-stones-hyperuricosuria-women]
+diabetic-ketoacidosis:
+  name: Diabetic ketoacidosis
+  zh: 糖尿病酮症酸中毒
+  also: [DKA]
+  find_by: [ketoacidosis, euglycaemic ketoacidosis, hyperglycaemic crisis, 酮症酸中毒]
+  shows:
+    thirst: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA)]
+    passing-a-lot-of-urine: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA)]
+    abdominal-pain: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA)]
+    nausea: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA)]
+    vomiting: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA)]
+    deep-breathing: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA), medlineplus-diabetic-ketoacidosis § Symptoms]
+    fruity-breath: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA)]
+    fatigue: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA)]
+    confusion: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA)]
+    blurred-vision: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA)]
+    high-glucose: [hyperglycaemic-crises-2024 § Introduction]
+    high-ketones: [hyperglycaemic-crises-2024 § Introduction]
+    metabolic-acidosis: [hyperglycaemic-crises-2024 § Introduction]
+  also_check:
+    electrolytes: [medlineplus-diabetic-ketoacidosis § Exams and Tests]
+    creatinine: [hyperglycaemic-crises-2024 § Monitoring, medlineplus-diabetic-ketoacidosis § Exams and Tests]
+  diagnosed_by:
+  - text: 'All three: glucose of at least 11.1 mmol/L (200 mg/dL) or known diabetes; blood ketones of at least 3.0 mmol/L, or 2+ in the urine; and acidic blood, with a pH below
+      7.3 or bicarbonate below 18 mmol/L.'
+    zh: 三项都要有：血糖至少 11.1 mmol/L（200 mg/dL）或已知有糖尿病；血酮至少 3.0 mmol/L，或尿酮 2+ 以上；血液偏酸，pH 低于 7.3 或碳酸氢根低于 18 mmol/L。
+    needs: [blood-glucose, high-ketones, metabolic-acidosis]
+    source: [hyperglycaemic-crises-2024 § Diagnostic criteria for DKA, 'hyperglycaemic-crises-2024 § Treatment, Insulin therapy']
+  not_proof:
+  - text: A glucose that is not high does not rule it out. About 1 in 10 people with it read below 11.1 mmol/L, often while taking an SGLT2 inhibitor.
+    zh: 血糖不高不能排除。大约每 10 个患者中有 1 个血糖低于 11.1 mmol/L，常见于服用 SGLT2 抑制剂的人。
+    about: [high-glucose, dapagliflozin]
+    source: [hyperglycaemic-crises-2024 § Diagnostic criteria for DKA]
+  looks_like:
+    hyperosmolar-hyperglycaemic-state:
+      clues:
+        high-ketones: diabetic-ketoacidosis
+        metabolic-acidosis: diabetic-ketoacidosis
+        high-osmolality: hyperosmolar-hyperglycaemic-state
+      text: The two can also come together.
+      zh: 两者也可能同时存在。
+      source: [hyperglycaemic-crises-2024 § Diagnostic criteria for HHS]
+  goes_with:
+    type-1-diabetes: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA)]
+    type-2-diabetes: [nhs-diabetic-ketoacidosis § Symptoms of diabetic ketoacidosis (DKA)]

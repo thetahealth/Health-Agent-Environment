@@ -185,6 +185,17 @@ def _isolate_registries_per_module():
 
 
 @pytest.fixture(autouse=True)
+def _isolate_protocol_edition():
+    """Serving a saved batch pins the protocol texts to the batch's edition for the rest of the process; undo it."""
+    from haenv.world.protocols import library
+    previous = library._PINNED[0]
+    try:
+        yield
+    finally:
+        library.pin_edition(previous)
+
+
+@pytest.fixture(autouse=True)
 def _isolate_config_set():
     """`haenv ... --set` / `--pooling` run in-process writes `$HAENV_CONFIG_SET`; restore it."""
     import os

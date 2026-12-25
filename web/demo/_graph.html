@@ -1,0 +1,462 @@
+<!doctype html>
+<html data-theme="light" lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The clinical graph — Health Agent Environment</title>
+<meta name="description" content="A map of common adult medicine: conditions, symptoms, tests and medicines, how they connect, and the public source behind every statement.">
+<meta property="og:title" content="The clinical graph — Health Agent Environment">
+<meta property="og:description" content="A map of common adult medicine: conditions, symptoms, tests and medicines, how they connect, and the public source behind every statement.">
+<!--
+  Source of the graph page. `build_graph.py` puts the data of `graph/` and the positions of `graph_layout.json` into
+  this file and writes `graph.html`; edit this file, never `graph.html`.
+
+  The address carries the state, so every view can be shared: #<entry>, #explain=<findings>&known=<conditions>, #differ=<row>.
+  Education and evaluation only, not medical advice.
+-->
+<style>
+/*__SITE_CSS__*/
+html,body{height:100%} body{display:flex;flex-direction:column}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,33vw,460px)}
+/* the map */
+#map{position:relative;overflow:hidden;min-width:0}
+#map svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#base{transition:opacity .3s} #base.behind{opacity:.55} #map svg.over{cursor:pointer} #map svg.drag{cursor:grabbing}
+.find{position:absolute;left:clamp(12px,1.8vw,24px);top:16px;width:min(340px,calc(100% - 24px));z-index:3}
+input[type=search]{width:100%;height:40px;font:inherit;color:var(--ink);background:var(--raised);border:1px solid var(--border);border-radius:6px;padding:0 12px}
+input[type=search]::placeholder{color:var(--muted)}
+.hits{position:absolute;left:0;right:0;top:44px;margin:0;padding:4px;list-style:none;background:var(--raised);border:1px solid var(--border);border-radius:6px;box-shadow:0 8px 24px var(--shadow);max-height:340px;overflow:auto;z-index:6}
+.hits:empty{display:none}
+.hits li{display:flex;gap:9px;align-items:baseline;padding:7px 9px;border-radius:4px;cursor:pointer;font-size:14px}
+.hits li[aria-selected=true],.hits li:hover{background:var(--sub)}
+.hits small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.back{border:0;background:none;padding:0;color:var(--muted);font-size:13px;margin-bottom:10px} .back:hover{color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block;background:var(--c)}
+.legend{position:absolute;left:clamp(12px,1.8vw,24px);bottom:14px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted);z-index:2;pointer-events:none;max-width:calc(100% - 90px)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.zoom{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:4px;z-index:3}
+.zoom button{width:32px;height:32px;border:1px solid var(--border);border-radius:5px;background:var(--raised);font-size:16px;line-height:1;padding:0}
+.zoom button:hover{border-color:var(--ink)}
+/* the panel */
+#panel{border-left:1px solid var(--grid);display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--ground)}
+[role=tablist]{display:flex;gap:2px;padding:10px 18px 0;border-bottom:1px solid var(--grid);flex:none}
+[role=tab]{border:0;background:none;color:var(--muted);font-size:13.5px;font-weight:500;padding:9px 10px 11px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+#body{overflow:auto;padding:20px 22px 34px;flex:1;min-height:0;overflow-wrap:anywhere}
+h1{font-size:23px;line-height:1.22;letter-spacing:-.02em;margin:0 0 4px;font-weight:680}
+h2{font-size:13px;letter-spacing:.01em;margin:22px 0 7px;font-weight:650}
+p{margin:0 0 10px} .muted{color:var(--muted)} .small{font-size:13px}
+.kind{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;margin-bottom:6px}
+ul.say{margin:0;padding:0;list-style:none;display:grid;gap:9px} ul.say li{padding-left:13px;border-left:2px solid var(--border)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--raised);border-radius:15px;font-size:13.5px;line-height:1.3;padding:4px 11px;text-align:left}
+.chip:hover{border-color:var(--ink)} .chip .x{color:var(--muted);margin-right:-3px} .chip.left{border-color:var(--left)}
+.name{border:0;background:none;padding:0;font-weight:600;color:var(--ink);text-align:left} .name:hover{text-decoration:underline}
+sup a{font-size:10.5px;padding:0 1px} sup{line-height:0}
+.differ{border:1px solid var(--border);border-radius:6px;padding:11px 13px;display:grid;gap:7px;margin:0 0 9px;background:var(--raised);width:100%;text-align:left;scroll-margin:14px}
+.differ[aria-current]{border-color:var(--difference);box-shadow:0 0 0 1px var(--difference)}
+.differ .row{display:grid;grid-template-columns:minmax(84px,30%) 1fr;gap:10px;font-size:13.5px} .differ .row span:first-child{color:var(--muted)}
+ol.src{margin:0;padding:0 0 0 22px;font-size:12.5px;color:var(--muted);display:grid;gap:5px}
+.ask{display:grid;gap:8px;margin:14px 0 4px} .ask button{border:1px solid var(--border);border-radius:6px;background:var(--raised);padding:10px 13px;text-align:left;font-weight:550}
+.ask button:hover{border-color:var(--ink)}
+.field{position:relative;margin:6px 0 10px} .field .chips{margin-top:8px}
+.note{border-top:1px solid var(--grid);margin-top:26px;padding-top:12px;font-size:12.5px;color:var(--muted)}
+.result{display:grid;gap:8px} .result .line{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+@media(max-width:860px){
+  html,body{height:auto} main{display:block} #map{height:min(74vh,540px);border-bottom:1px solid var(--grid)} #panel{border-left:0} #body{overflow:visible}
+  .legend{gap:3px 11px;font-size:11.5px} [role=tablist]{padding-left:14px;overflow-x:auto} #body{padding:18px 16px 30px}
+  .back,.chip{min-height:40px} .zoom{display:none} .chip{border-radius:20px} .find{width:calc(100% - 24px)}
+}
+</style>
+<body>
+<!--__SITE_HEADER__-->
+<main>
+  <section id="map" aria-label="Map">
+    <svg role="img"><g id="base"></g><g id="lit"></g></svg>
+    <div class="find" id="find"></div>
+    <div class="legend" id="legend"></div>
+    <div class="zoom"><button type="button" data-z="1.35" aria-label="Zoom in">+</button><button type="button" data-z="0.74" aria-label="Zoom out">−</button><button type="button" data-z="0" aria-label="Show everything">⤢</button></div>
+  </section>
+  <aside id="panel"><div role="tablist" id="tabs"></div><div id="body" tabindex="-1"></div></aside>
+</main>
+<noscript><p style="padding:24px">This page draws the graph in the browser and needs JavaScript. The same data is in the <a href="https://github.com/thetahealth/Health-Agent-Environment/tree/main/graph">graph folder</a> of the repository.</p></noscript>
+<script>
+"use strict";
+const D = __DATA__;
+/* Words come as [English, Chinese]; a source is its place in D.sources.
+   D.entries: id -> {k kind, r 1 for a test result, g group, n name, a also, i includes, f find by, w rows of D.differ, p [x, y, radius],
+                     s {diagnosed_by, not_proof, rules: [[words, sources]]}, stub true when it has no entry of its own}     D.groups: id -> {n name, ids}
+   D.links: [start, relation, end, sources, words | 0]     D.relations: name -> [read from the start, read from the end]
+   D.differ: id -> {n name, t who it is about | 0, says: [{body, where, year, limit, url}], p}     D.sources: [title, publisher, year, url] */
+const E = D.entries, SVG = "http://www.w3.org/2000/svg", $ = s => document.querySelector(s);
+/*__SITE_JS__*/
+const UI = {
+  search: ["Condition, symptom, test or medicine", "疾病、症状、检查或药物"], nothing: ["Nothing by this name", "没有这个名称"],
+  tabEntry: ["Look up", "查询"], tabExplain: ["Explain findings", "解释这些发现"], tabDiffer: ["Guidelines differ", "指南分歧"],
+  condition: ["Conditions", "疾病"], result: ["Tests and results", "检查与结果"], symptom: ["Symptoms and signs", "症状与体征"], medicine: ["Medicines", "药物"], difference: ["Guidelines that differ", "指南分歧"],
+  kCondition: ["Condition", "疾病"], kFinding: ["Finding", "发现"], kTest: ["Test", "检查"], kMedicine: ["Medicine", "药物"],
+  h: ["A map of common adult medicine", "常见成人疾病的图谱"],
+  lede: [`${D.counts.condition} conditions, ${D.counts.finding} symptoms and results, ${D.counts.test} tests and ${D.counts.medicine} medicines. Each of the ${D.counts.statements.toLocaleString("en-US")} statements names its public source.`,
+         `${D.counts.condition} 种疾病、${D.counts.finding} 个症状与结果、${D.counts.test} 项检查、${D.counts.medicine} 种药物。${D.counts.statements.toLocaleString("en-US")} 条陈述，每一条都标明公开来源。`],
+  ask: ["Try a question", "试一个问题"],
+  note: ["AI models wrote the statements from public sources and checked them; no clinician has signed them off. Education and evaluation only, not medical advice.",
+         "内容由 AI 模型根据公开来源撰写并核对，没有经过医生审定。仅用于教育和评测，不构成医疗建议。"],
+  how: ["How it was made", "制作方法"], also: ["Also called", "又称"], includes: ["Includes", "包括"], stub: ["Other entries point here; it has no entry of its own.", "其他条目会提到它，它自己没有单独的条目。"],
+  diagnosed_by: ["How it is diagnosed", "如何诊断"], not_proof: ["What can mislead", "什么会误导"], rules: ["Rules", "用药规则"], sources: ["Sources", "来源"], differ: ["Guidelines differ", "指南分歧"],
+  seen: ["What you see", "已有的发现"], seenHint: ["Add a symptom, sign or result", "添加症状、体征或结果"], known: ["What is already known", "已知的病或药"], knownHint: ["Add a condition or medicine", "添加疾病或药物"],
+  explained: ["Explained", "已经解释"], rest: ["Still unexplained", "仍未解释"], could: ["What could account for the rest", "什么可以解释剩下的"], knownShort: ["Already known", "已知"], couldShort: ["Possible causes", "可能的原因"], browse: ["Browse", "分类浏览"], none: ["Nothing in the graph accounts for it.", "图谱里没有能解释它的条目。"],
+  all: ["Everything is accounted for. A second condition can still be there.", "都能解释。但仍可能有第二种病。"], add: ["Add what a person shows, and what is already known about them. The graph tells what is left over.", "填入一个人的表现和已知的病，图谱会指出还有什么没有解释。"],
+  differLede: ["The same question, answered differently by two current guidelines. Both are shown; the graph does not say which one is right.", "同一个问题，两份现行指南给出不同的界值。两边都列出，不评判谁对。"],
+  filter: ["Filter", "筛选"], colon: [": ", "："], comma: [", ", "、"], remove: ["Remove", "移除"]
+};
+const ASK = [
+  [["What can be behind tiredness?", "疲乏背后可能是什么？"], "fatigue"],
+  [["What can vitamin B12 deficiency look like?", "维生素 B12 缺乏会有哪些表现？"], "vitamin-b12-deficiency"],
+  [["What does lisinopril do?", "赖诺普利有哪些作用？"], "lisinopril"],
+  [["Where does prediabetes begin?", "糖尿病前期从哪里算起？"], "differ=prediabetes-hba1c-us-canada"],
+  [["What is still unexplained?", "还有什么没有解释？"], "explain=fatigue,high-tsh,low-ferritin&known=hypothyroidism"]
+];
+const narrow = () => matchMedia("(max-width:860px)").matches;
+const t = key => UI[key][L], say = pair => pair[L] || pair[0], name = id => say((E[id] || D.differ[id.slice(7)]).n);
+const cls = id => { const e = E[id]; return !e ? "difference" : e.k === "finding" ? (e.r ? "result" : "symptom") : e.k === "test" ? "result" : e.k; };
+const colour = id => `var(--${cls(id)})`;
+
+/* ------------------------------------------------------------------ links */
+const AROUND = {}, NEAR = {};
+for (const id in E) { AROUND[id] = []; NEAR[id] = new Set(); }
+for (const id in D.differ) NEAR["differ:" + id] = new Set();
+for (const l of D.links) { AROUND[l[0]].push(l); AROUND[l[2]].push(l); NEAR[l[0]].add(l[2]); NEAR[l[2]].add(l[0]); }
+for (const id in E) for (const w of E[id].w || []) { NEAR[id].add("differ:" + w); NEAR["differ:" + w].add(id); }
+const names = (id, relation) => [...new Set(AROUND[id].filter(l => l[1] === relation && (D.symmetric.includes(relation) || l[0] === id)).map(l => l[0] === id ? l[2] : l[0]))];
+
+/** Which findings the known conditions and medicines account for, and what could account for the rest (Graph.explain). */
+function explain(seen, known) {
+  const have = {};
+  for (const k of known) {
+    const own = E[k].k === "condition" ? names(k, "shows") : names(k, "can_cause").flatMap(x => E[x].k === "condition" ? [x, ...names(x, "shows")] : [x]);
+    have[k] = new Set(own);
+  }
+  const by = Object.fromEntries(seen.map(f => [f, known.filter(k => have[k].has(f))])), rest = seen.filter(f => !by[f].length);
+  const covers = Object.keys(E).filter(id => E[id].k === "condition" && !(id in have)).map(id => [id, names(id, "shows")]).map(([id, shown]) => [id, rest.filter(f => shown.includes(f)), shown.length])
+    .filter(c => c[1].length).sort((a, b) => b[1].length - a[1].length || a[2] - b[2] || (a[0] < b[0] ? -1 : 1));
+  return {by, rest, covers: covers.slice(0, 10).map(c => [c[0], c[1]])};
+}
+
+/* ----------------------------------------------------------------- search */
+const words = s => (s.toLowerCase().replace(/[ao]e/g, "e").replace(/our/g, "or").replace(/['’]s\b/g, "").replace(/[降减偏]低/g, "低").replace(/[升增偏]高/g, "高").match(/[\u3400-\u9fff]+|(?:(?![\u3400-\u9fff])[\p{L}\p{N}])+/gu) || [])
+  .map(w => SAME[w] || w.replace(/^(.{2,})([高低])$/, "$2$1").replace(/^([a-z]{2,}[a-hj-rtv-z])s$/, "$1"));
+const SAME = {raised: "high", elevated: "high", increased: "high", decreased: "low", reduced: "low"};
+const SMALL = new Set("a an and at by for from in is it my no not of on or than that the to when with without".split(" "));
+const within = (w, part) => part.startsWith(w) || (w.length > 3 || /[^\x00-\x7f]/.test(w)) && part.includes(w);
+const begins = (w, part) => part.startsWith(w) || /[^\x00-\x7f]/.test(part) && part.length > 1 && w.includes(part);
+const NAMES = Object.fromEntries(Object.keys(E).map(id => {   // the words of every name, and the name as written when the entry is called so
+  const e = E[id], called = [e.n[0], ...(e.a || []), e.n[1], id.replace(/-/g, " ")], found = [...(e.i || []), ...(e.f || []), ...(e.k === "medicine" ? [e.g[0]] : [])];
+  return [id, [...called.map(s => [s, s.toLowerCase()]), ...found.map(s => [s, ""])].map(([s, written]) => [[...new Set(words(s))], written])];
+}));
+/** Entries by name, closest first; without a name that holds every word, those that hold some of them (Graph.search). */
+function search(text, kinds) {
+  const said = text.trim().toLowerCase(), want = [...new Set(words(text))], names = [], holders = {}, rows = [];
+  for (const id in E) if (!kinds || kinds.includes(E[id].k)) for (const [have, written] of NAMES[id]) names.push([have, id, written]);
+  const found = hits => [...new Set(hits.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(hit => hit[3]))];
+  const full = want.length ? names.filter(([have]) => want.every(w => have.some(p => within(w, p)))) : [];
+  if (full.length) return found(full.map(([have, id, written]) => [have.join(" ") !== want.join(" ") ? 3 : !written ? 2 : +(written !== said), +!want.every(w => have.some(p => p.startsWith(w))), have.length, id]));
+  const asked = want.filter(w => !SMALL.has(w));
+  for (const [have, id] of names) {
+    const parts = have.filter(p => !SMALL.has(p)), held = asked.filter(w => parts.some(p => begins(w, p)));
+    if (held.length) rows.push([held, parts.every(p => held.some(w => begins(w, p))), parts.length, id]);
+    for (const w of held) (holders[w] ||= new Set()).add(id);
+  }
+  const rare = w => Math.log(Object.keys(E).length / holders[w].size);
+  const worth = rows.map(([held, whole, length, id]) => [+!whole, -held.reduce((sum, w) => sum + rare(w), 0), length, id]);
+  const least = worth.reduce((low, row) => Math.min(low, row[1]), 0) / 2;
+  return found(worth.filter(row => !row[0] || row[1] <= least));
+}
+/** A search field with a list of hits; `pick` gets the id. */
+function finder(host, hint, kinds, pick) {
+  const id = "hits" + Math.random().toString(36).slice(2, 7);
+  host.innerHTML = `<input type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="${id}" placeholder="${esc(hint)}" aria-label="${esc(hint)}"><ul class="hits" role="listbox" id="${id}"></ul>`;
+  const field = host.firstChild, list = host.lastChild;
+  let hits = [], at = 0;
+  const draw = () => {
+    field.setAttribute("aria-expanded", String(!!hits.length));
+    list.innerHTML = hits.map((h, i) => `<li role="option" aria-selected="${i === at}" data-id="${h}"><span class="dot" style="--c:${colour(h)}"></span>${esc(name(h))}<small>${esc(t("k" + E[h].k[0].toUpperCase() + E[h].k.slice(1)))}</small></li>`).join("")
+      || (field.value.trim() ? `<li class="muted" aria-disabled="true">${esc(t("nothing"))}</li>` : "");
+    list.children[at]?.scrollIntoView?.({block: "nearest"});
+  };
+  const take = h => { field.value = ""; hits = []; draw(); pick(h); };
+  field.addEventListener("input", () => { hits = search(field.value, kinds).slice(0, 12); at = 0; draw(); });
+  field.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (hits.length) { at = (at + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; draw(); } }
+    else if (e.key === "Enter" && hits[at]) { e.preventDefault(); take(hits[at]); }
+    else if (e.key === "Escape") { field.value = ""; hits = []; draw(); }
+  });
+  list.addEventListener("pointerdown", e => { const li = e.target.closest("[data-id]"); if (li) { e.preventDefault(); take(li.dataset.id); } });
+  field.addEventListener("blur", () => setTimeout(() => { hits = []; list.innerHTML = ""; field.setAttribute("aria-expanded", "false"); }, 120));
+  return field;
+}
+
+/* -------------------------------------------------------------------- map
+   The whole graph stays pale. What is chosen comes out of it: `picture` gives every lit dot a place in pixels around an
+   anchor, so that names never cover each other, and `paint` moves the dots there from their place in the map. */
+const svg = $("#map svg"), base = byId("base"), lit = byId("lit"), ALL = [...Object.keys(E), ...Object.keys(D.differ).map(id => "differ:" + id)];
+const P = Object.fromEntries(ALL.map(id => [id, (E[id] || D.differ[id.slice(7)]).p]));
+let view = {k: 1, x: 0, y: 0}, home = 1, pic = {dots: {}, lines: [], boxes: []}, now = {}, moved = 0, hover = null, clock = 0;
+const at = id => [P[id][0] * view.k + view.x, P[id][1] * view.k + view.y], size = id => P[id][2] * Math.min(view.k, 1.9);
+const box = () => { const r = svg.getBoundingClientRect(); return [r.width, r.height]; }, big = () => box()[0] > 560, free = () => box()[0] - (big() ? 50 : 0);   // the zoom buttons take the rest
+const ruler = document.createElement("canvas").getContext("2d"), FONT = getComputedStyle(document.body).fontFamily;
+function wide(text, px, bold) { ruler.font = `${bold ? 600 : 400} ${px}px ${FONT}`; return ruler.measureText(text).width; }
+/** How two entries are linked: [the relation, its words], such as ["Set apart by", "rather than depression"]. */
+function between(a, b) {
+  if (!E[a] || !E[b]) return [[t("differ"), ""]];
+  return AROUND[a].filter(l => l[0] === b || l[2] === b).map(l => [l[0] === a && {not_proof: t("not_proof"), rule: t("rules")}[l[1]] || say(D.relations[l[1]][l[0] === a ? 0 : 1]), l[4] ? say(l[4]) : ""]);
+}
+/** The words in lines no wider than `max`; what does not fit into `most` lines ends in an ellipsis. */
+function wrap(text, px, max, most = 1, bold = false) {
+  const parts = text.match(/[\u3000-\u9fff\uff00-\uffef][，。、；：！？）]*\s*|[^\s\u3000-\u9fff\uff00-\uffef]+\s*/g) || [""], lines = [""];
+  for (const part of parts) { const next = lines[lines.length - 1] + part; if (wide(next.trimEnd(), px, bold) <= max || !lines[lines.length - 1]) lines[lines.length - 1] = next; else lines.push(part); }
+  const kept = lines.slice(0, most).map(s => s.trimEnd());
+  let last = kept[kept.length - 1];
+  if (lines.length > most || wide(last, px, bold) > max) { while (last && wide(last + "…", px, bold) > max) last = last.slice(0, -1); kept[kept.length - 1] = last.trimEnd() + "…"; }
+  return kept;
+}
+function drawBase() {
+  const pairs = new Set(); let d = "";
+  for (const id in NEAR) for (const o of NEAR[id]) { const key = id < o ? id + "|" + o : o + "|" + id; if (!pairs.has(key)) { pairs.add(key); d += `M${P[id][0]} ${P[id][1]}L${P[o][0]} ${P[o][1]}`; } }
+  base.innerHTML = `<path d="${d}" fill="none" stroke="var(--line)" stroke-width=".8" vector-effect="non-scaling-stroke" opacity="var(--lines)"/><g style="opacity:var(--dots)">`
+    + ALL.slice().sort((a, b) => P[a][2] - P[b][2]).map(id => `<circle cx="${P[id][0]}" cy="${P[id][1]}" r="${P[id][2]}" fill="${colour(id)}"/>`).join("") + "</g>";
+}
+/** A box with words: `x`, `y` is its middle, or the end next to the dot when it has a `side`. */
+function sign(id, text, x, y, more = {}) {
+  const o = {px: big() ? 14 : 12.5, max: 230, most: 1, bold: false, side: 0, ...more}, heads = o.head ? wrap(o.head, o.px, o.max, 1, true) : [];
+  const lines = [...heads, ...(text ? wrap(text, o.px, o.max, o.most, o.bold) : [])], strong = lines.map((s, i) => o.bold || i < heads.length), room = o.dot && big() ? 16 : 0, pad = o.frame ? big() ? 10 : 7 : 4;
+  const w = Math.max(...lines.map((s, i) => wide(s, o.px, strong[i]))) + room + 2 * pad, h = lines.length * o.px * 1.32 + (o.frame ? 11 : big() ? 4 : 2);
+  return {id, lines, strong, start: room > 0 || heads.length > 0, w, h, x: o.side ? x + o.side * w / 2 : x, y, room, pad, ...o};
+}
+/** An entry with everything linked to it on a ring around it, clockwise by kind. */
+const RANK = id => ["symptom", "result", "test", "condition", "medicine", "difference"].indexOf(E[id] && E[id].k === "test" ? "test" : cls(id));
+function star(hub) {
+  const W = free(), H = box()[1] - (big() ? 130 : 185), easy = big() ? 22 : 20, gap = Math.min(easy, Math.max(easy - 3, H / Math.ceil(NEAR[hub].size / 2))), room = Math.floor(H / gap), most = [...NEAR[hub]].sort((a, b) => NEAR[b].size - NEAR[a].size).slice(0, 2 * room);
+  const near = most.sort((a, b) => RANK(a) - RANK(b)), half = Math.ceil(near.length / 2), step = half > 1 ? Math.max(gap, Math.min(54, 270 / (half - 1))) : 0;
+  const ry = Math.max(step * (half - 1) / 1.8, big() ? 112 : 84), rx = Math.min(Math.max(ry, big() ? 150 : 66), big() ? 215 : 66), max = Math.min(W / 2 - rx - 24, 250);
+  const out = {ring: true, anchor: hub, dots: {[hub]: [0, 0]}, lines: [], boxes: []};
+  near.forEach((id, i) => {
+    const side = i < half ? 1 : -1, n = side > 0 ? half : near.length - half, y = ((side > 0 ? i : near.length - 1 - i) - (n - 1) / 2) * step, x = side * rx * Math.sqrt(1 - (y / ry) ** 2);
+    out.dots[id] = [x, y]; out.lines.push([hub, id, colour(hub)]); out.boxes.push(sign(id, name(id), x + side * 9, y, {side, max}));
+  });
+  const tag = sign(hub, name(hub), 0, 0, {px: big() ? 16 : 14, bold: true, most: 2, max: big() ? 240 : 250, frame: colour(hub)});
+  tag.y = big() ? size(hub) + 9 + tag.h / 2 : -Math.max(step * (half - 1) / 2, 14) - tag.h / 2 - 16; out.boxes.push(tag);
+  return out;
+}
+/** Where the dot of a box sits: before its words, or on its edge when there is little room. */
+const inside = b => [b.x - b.w / 2 + (b.room ? 14 : 0), b.y];
+/** Known on the left, seen in the middle, what could account for the rest on the right; lines from box to box. */
+function columns() {
+  const v = state, r = explain(v.seen, v.known), W = free(), left = "var(--left)", max = big() ? 190 : (W - 52) / 3 - 14, out = {dots: {}, lines: [], boxes: []};
+  const edge = (c, id) => !c ? colour(id) : c === 1 && (r.by[id].length || !v.known.length) ? "var(--border)" : left, lists = [v.known, v.seen, r.covers.slice(0, 6).map(c => c[0])];
+  const cols = lists.map((ids, c) => ids.map(id => sign(id, name(id), 0, 0, {dot: true, most: big() ? 2 : 3, max, frame: edge(c, id), ...(big() ? {} : {px: 11.5})}))), width = cols.map(c => Math.max(0, ...c.map(b => b.w)));
+  const space = Math.min(110, Math.max(14, (W - 20 - width[0] - width[1] - width[2]) / 2)), xs = [-(width[1] + width[0]) / 2 - space, 0, (width[1] + width[2]) / 2 + space], place = {};
+  if (!v.seen.length) xs[0] = 0;
+  cols.forEach((col, c) => {
+    const gap = big() ? 24 : 14, tall = col.reduce((s, b) => s + b.h + gap, -gap); let y = -tall / 2;
+    col.forEach(b => { b.x = xs[c]; b.y = y + b.h / 2; y += b.h + gap; place[b.id] = b; out.dots[b.id] = inside(b); out.boxes.push(b); });
+    if (col.length && c !== 1) out.boxes.push(sign(null, t(c ? "couldShort" : "knownShort"), xs[c], -tall / 2 - 22, {px: 12.5, max: width[c] + 40, quiet: true}));
+  });
+  const join = (a, b, c) => { const s = Math.sign(b.x - a.x) || 1; out.lines.push([[a.x + s * a.w / 2, a.y], [b.x - s * b.w / 2, b.y], c]); };
+  v.seen.forEach(f => r.by[f].forEach(k => join(place[k], place[f], colour(k))));
+  r.covers.slice(0, 6).forEach(([id, hits]) => hits.forEach(f => join(place[id], place[f], left)));
+  return out;
+}
+/** A question, the conditions it belongs to above it, and what the two guidelines say below. */
+function sides(row) {
+  const id = "differ:" + row, r = D.differ[row], out = {anchor: id, dots: {}, lines: [], boxes: []}, max = Math.min(big() ? 230 : 150, free() / 2 - 26);
+  const about = [...NEAR[id]].map(c => sign(c, name(c), 0, -84, {dot: true, frame: colour(c), max: 220})), ask = sign(id, say(r.n), 0, 0, {dot: true, bold: true, most: 3, max: 300, frame: colour(id)});
+  const says = r.says.map(p => sign(null, say(p.limit), 0, 0, {head: `${say(D.places[p.where])} ${p.year}`, most: 5, max, frame: "var(--border)"}));
+  let x = -about.reduce((s, b) => s + b.w + 12, -12) / 2; about.forEach(b => { b.x = x + b.w / 2; x += b.w + 12; out.lines.push([[b.x, b.y + b.h / 2], [ask.x, ask.y - ask.h / 2], colour(b.id)]); });
+  const both = Math.max(says[0].w, says[1].w), tall = Math.max(says[0].h, says[1].h);
+  says.forEach((b, i) => { b.w = both; b.h = tall; b.x = (i ? 1 : -1) * (both / 2 + 9); b.y = ask.h / 2 + 46 + tall / 2; out.lines.push([[0, ask.h / 2], [b.x, b.y - tall / 2], colour(id)]); });
+  [...about, ask].forEach(b => { out.dots[b.id] = inside(b); }); out.boxes.push(...about, ask, ...says);
+  return out;
+}
+function picture() {
+  const v = state;
+  if (v.tab === "entry" && v.id) return star(v.id);
+  if (v.tab === "differ" && v.row) return sides(v.row);
+  if (v.tab === "explain" && v.seen.length + v.known.length) return columns();
+  return {dots: {}, lines: [], boxes: [], still: v.group ? D.groups[v.group].ids : []};
+}
+/** Show the picture of the state: move the map as little as needed to make room, and the dots to their places. */
+function draw() {
+  const [W, H] = box(), from = {}, top = 64, floor = H - byId("legend").offsetHeight - 22, right = free();
+  for (const id in pic.dots) from[id] = spot(id);
+  pic = picture();
+  const b = pic.boxes, ex = [Math.min(0, ...b.map(o => o.x - o.w / 2)) - 10, Math.max(0, ...b.map(o => o.x + o.w / 2)) + 10], ey = [Math.min(0, ...b.map(o => o.y - o.h / 2)) - 8, Math.max(0, ...b.map(o => o.y + o.h / 2)) + 8];
+  const fit = (v, lo, hi, a, z) => hi - lo > z - a ? (a + z - lo - hi) / 2 : Math.max(a - lo, Math.min(z - hi, v)), [ax, ay] = pic.anchor ? at(pic.anchor) : [(right - ex[0] - ex[1]) / 2, (top + floor - ey[0] - ey[1]) / 2];
+  const goal = [fit(ax, ex[0], ex[1], 0, right), fit(ay, ey[0], ey[1], top, floor)], old = {...view};
+  const turn = pic.anchor ? [goal[0] - ax, goal[1] - ay] : view.k === home ? [W / 2 - view.x, homeY() - view.y] : [0, 0];
+  pic.map = [(goal[0] - view.x - turn[0]) / view.k, (goal[1] - view.y - turn[1]) / view.k];
+  cancelAnimationFrame(clock);
+  const start = performance.now(), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const frame = time => {
+    const p = still ? 1 : Math.max(0, Math.min(1, (time - start) / 360)), e = 1 - (1 - p) ** 3; view = {k: old.k, x: old.x + turn[0] * e, y: old.y + turn[1] * e};
+    now = Object.fromEntries(Object.entries(pic.dots).map(([id, d]) => { const a = from[id] || at(id), z = [goal[0] + d[0], goal[1] + d[1]]; return [id, [a[0] + (z[0] - a[0]) * e, a[1] + (z[1] - a[1]) * e]]; }));
+    moved = p; paint(); if (p < 1) clock = requestAnimationFrame(frame); else now = {};
+  };
+  frame(start);
+}
+const middle = () => [pic.map[0] * view.k + view.x, pic.map[1] * view.k + view.y];
+const spot = id => now[id] || (([x, y], d) => [x + d[0], y + d[1]])(middle(), pic.dots[id]);
+const homeY = () => { const h = box()[1], top = big() ? 26 : 62; return top + (h - top - 44) / 2; };
+function reset() { const [w, h] = box(); home = Math.min(w / (2 * D.radius + 30), (h - (big() ? 70 : 106)) / (2 * D.radius + 16)); view = {k: home, x: w / 2, y: homeY()}; draw(); }
+function zoom(f, cx, cy) { const k = Math.max(home * .8, Math.min(home * 9, view.k * f)), g = k / view.k; view = {k, x: cx - (cx - view.x) * g, y: cy - (cy - view.y) * g}; paint(); }
+const line = (p, q, c, w = 1.7) => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const dot = (id, [x, y], ring, r = Math.max(size(id), 4.5)) => `<circle cx="${x}" cy="${y}" r="${r + (ring ? 2 : 0)}" fill="${colour(id)}"${ring ? ` stroke="var(--ink)" stroke-width="2.4"` : ""}/>`;
+function drawn(b, [cx, cy]) {
+  const x = cx + b.x, y = cy + b.y, left = x - b.w / 2, step = b.px * 1.32, first = y - (b.lines.length - 1) * step / 2 + b.px * .35, edge = b.frame ? ` stroke="${b.id && b.id === hover ? "var(--ink)" : b.frame}" stroke-width="${b.bold ? 1.6 : 1.2}"` : b.id && b.id === hover ? ` stroke="${colour(b.id)}" stroke-width="1.2"` : "";
+  return `<g${b.id ? ` data-id="${b.id}"` : ""}><rect x="${left}" y="${y - b.h / 2}" width="${b.w}" height="${b.h}" rx="${b.frame ? 6 : 4}" fill="var(--ground)" fill-opacity="${b.frame ? 1 : .88}"${edge}/>`
+    + b.lines.map((s, i) => `<text x="${b.start ? left + b.room + b.pad : x}" y="${first + i * step}" text-anchor="${b.start ? "start" : "middle"}" font-size="${b.px}" font-weight="${b.strong[i] ? 600 : 400}" fill="var(--${b.quiet ? "muted" : "ink"})">${esc(s)}</text>`).join("") + "</g>";
+}
+function paint() {
+  base.setAttribute("transform", `translate(${view.x} ${view.y})scale(${view.k})`);
+  const m = pic.map ? middle() : [0, 0], ids = Object.keys(pic.dots), dots = {}, out = []; let front = "", tip = "";
+  for (const id of ids) dots[id] = spot(id);
+  for (const id of pic.still || []) front += dot(id, at(id));
+  if (hover && !dots[hover]) {
+    if (!ids.length) { for (const o of NEAR[hover]) { out.push(line(at(hover), at(o), colour(hover))); front += dot(o, at(o)); } }
+    const [x, y] = at(hover), b = sign(hover, name(hover), 0, 0, {bold: true, frame: colour(hover), max: 280}), up = y > 70 ? -1 : 1;
+    b.x = Math.max(b.w / 2 + 6, Math.min(box()[0] - b.w / 2 - 6, x)); b.y = y + up * (size(hover) + 22); front += dot(hover, [x, y], true); tip = drawn(b, [0, 0]);
+  }
+  if (hover && pic.ring && dots[hover] && hover !== pic.anchor && moved === 1) {
+    const own = pic.boxes.find(b => b.id === hover), why = between(pic.anchor, hover).map(([head, text]) => sign(null, text, 0, 0, {head, px: big() ? 13 : 12, most: 6, max: 270, frame: colour(hover)}));
+    const b = {...why[0], lines: why.flatMap(w => w.lines), strong: why.flatMap(w => w.strong), w: Math.max(...why.map(w => w.w))}; b.h = b.lines.length * b.px * 1.32 + 11;
+    const [x, y] = [m[0] + own.x, m[1] + own.y], below = y + own.h / 2 + b.h + 8 < box()[1]; b.x = Math.max(b.w / 2 + 6, Math.min(box()[0] - b.w / 2 - 6, x)); b.y = y + (below ? 1 : -1) * (own.h / 2 + b.h / 2 + 5); tip = drawn(b, [0, 0]);
+  }
+  if (pic.ring) pic.lines.forEach(([a, b, c]) => out.push(line(dots[a], dots[b], c, b === hover ? 3 : 1.7)));
+  else if (moved === 1) pic.lines.forEach(([p, q, c]) => out.push(line([p[0] + m[0], p[1] + m[1]], [q[0] + m[0], q[1] + m[1]], c, 1.8)));
+  const text = moved === 1 ? pic.boxes.map(b => drawn(b, m)).join("") : "", marks = ids.reverse().map(id => dot(id, dots[id], pic.ring && id === pic.anchor, ...(pic.ring ? [] : [5]))).join("");
+  base.classList.toggle("behind", !!ids.length);
+  lit.innerHTML = out.join("") + (pic.ring ? marks + text : text + marks) + front + tip;
+  svg.setAttribute("aria-label", ids.length ? ids.map(name).join(", ") : t("h"));
+}
+/** The entry under the pointer: a lit one first, by its dot or its name, then the nearest pale dot. */
+function nearest(e) {
+  const r = svg.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, m = pic.map ? middle() : [0, 0];
+  for (const b of pic.boxes) if (b.id && Math.abs(m[0] + b.x - x) <= b.w / 2 && Math.abs(m[1] + b.y - y) <= b.h / 2) return b.id;
+  for (const b of pic.boxes) if (Math.abs(m[0] + b.x - x) <= b.w / 2 && Math.abs(m[1] + b.y - y) <= b.h / 2) return null;
+  let best = null, reach = e.pointerType === "touch" ? 22 : 9;
+  for (const id in pic.dots) { const [px, py] = spot(id), d = Math.hypot(px - x, py - y) - size(id); if (d < reach) { reach = d; best = id; } }
+  if (best) return best;
+  for (const id of ALL) { const [px, py] = at(id), d = Math.hypot(px - x, py - y) - size(id); if (d < reach) { reach = d; best = id; } }
+  return best;
+}
+const fingers = new Map(); let travel = 0, pinch = 0;
+svg.addEventListener("pointerdown", e => { svg.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); travel = 0; pinch = 0; });
+svg.addEventListener("pointermove", e => {
+  const was = fingers.get(e.pointerId);
+  if (!was) { const id = e.pointerType === "mouse" ? nearest(e) : null; svg.classList.toggle("over", !!id); if (id !== hover) { hover = id; paint(); } return; }
+  const dx = e.clientX - was[0], dy = e.clientY - was[1]; fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (fingers.size === 2) {
+    const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = svg.getBoundingClientRect(); travel = 99;
+    if (pinch) zoom(d / pinch, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); pinch = d; return;
+  }
+  travel += Math.abs(dx) + Math.abs(dy); if (travel > 5) { hover = null; svg.classList.add("drag"); view.x += dx; view.y += dy; paint(); }
+});
+const lift = e => { if (!fingers.delete(e.pointerId)) return; svg.classList.remove("drag"); if (e.type === "pointerup" && travel <= 5) { const id = nearest(e); hover = null; id ? open(id) : go({tab: "entry"}); } };
+svg.addEventListener("pointerup", lift); svg.addEventListener("pointercancel", lift);
+svg.addEventListener("pointerleave", () => { if (hover && !fingers.size) { hover = null; paint(); } });
+svg.addEventListener("wheel", e => { e.preventDefault(); const r = svg.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+$(".zoom").addEventListener("click", e => { const f = +e.target.dataset.z, [w, h] = box(); if (e.target.dataset.z) f ? zoom(f, w / 2, h / 2) : reset(); });
+
+/* ------------------------------------------------------------------ panel */
+let state = {tab: "entry", seen: [], known: []};
+const hashOf = v => v.group ? "area=" + v.group : v.tab === "differ" ? "differ" + (v.row ? "=" + v.row : "") : v.tab === "explain" ? "explain=" + v.seen.join(",") + (v.known.length ? "&known=" + v.known.join(",") : "") : v.id || "";
+function read() {
+  const h = decodeURIComponent(location.hash.slice(1)), v = {tab: "entry", seen: state.seen, known: state.known};
+  if (h.startsWith("differ")) { v.tab = "differ"; const row = h.slice(7); if (row in D.differ) v.row = row; }
+  else if (h.startsWith("explain")) { const [a, b] = h.split("&known="), list = (s, ok) => [...new Set((s || "").split(",").filter(id => E[id] && ok(E[id].k)))]; v.tab = "explain"; v.seen = list(a.slice(8), k => k === "finding"); v.known = list(b, k => k === "condition" || k === "medicine"); }
+  else if (h.startsWith("area=")) { if (h.slice(5) in D.groups) v.group = h.slice(5); }
+  else if (E[h]) v.id = h;
+  return v;
+}
+function go(v) { const h = hashOf({seen: state.seen, known: state.known, ...v}); if ("#" + h === location.hash || !h && !location.hash) show(); else location.hash = h; }
+const open = id => go(id.startsWith("differ:") ? {tab: "differ", row: id.slice(7)} : {tab: "entry", id});
+const chip = (id, more = "") => `<button type="button" class="chip" data-open="${id}"><span class="dot" style="--c:${colour(id)}"></span>${esc(name(id))}${more}</button>`;
+/** Sources get their number in the order they are cited. */
+function notes() {
+  const seen = [];
+  const cite = refs => { const n = [...new Set(refs.map(s => { let i = seen.indexOf(s); if (i < 0) i = seen.push(s) - 1; return i + 1; }))].sort((a, b) => a - b); return n.length ? `<sup>${n.map(i => `<a href="${esc(D.sources[seen[i - 1]][3])}" target="_blank" rel="noopener" title="${esc(D.sources[seen[i - 1]][0])}">[${i}]</a>`).join("")}</sup>` : ""; };
+  const list = () => seen.length ? `<h2>${t("sources")}</h2><ol class="src">${seen.map(i => { const [title, publisher, year, url] = D.sources[i]; return `<li>${esc([title, publisher, year].filter(Boolean).join(". "))}. <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url.replace(/^https:\/\/(www\.)?/, "").split("/")[0])}</a></li>`; }).join("")}</ol>` : "";
+  return {cite, list};
+}
+function differCard(id, current) {
+  const r = D.differ[id];
+  return `<div class="differ"${current ? ' aria-current="true"' : ""} data-row="${id}"><button type="button" class="name" data-open="differ:${id}">${esc(say(r.n))}</button>${r.t ? `<span class="small muted">${esc(say(r.t))}</span>` : ""}`
+    + r.says.map(p => `<span class="row"><span>${esc(say(D.places[p.where]))}<br><a class="small" href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.body)}">${p.year} ↗</a></span><span>${esc(say(p.limit))}</span></span>`).join("")
+    + (current ? `<div class="chips">${[...NEAR["differ:" + id]].map(c => chip(c)).join("")}</div>` : "") + "</div>";
+}
+function entry(id) {
+  const e = E[id], {cite, list} = notes(), h = [], area = e.g ? say(e.g) : "";
+  h.push(`<span class="kind"><span class="dot" style="--c:${colour(id)}"></span>${esc(t("k" + e.k[0].toUpperCase() + e.k.slice(1)))}${area ? " · " + esc(area) : ""}</span><h1>${esc(name(id))}</h1>`);
+  h.push(`<p class="muted small">${esc(L ? e.n[0] : e.n[1])}${e.a ? ` · ${esc(t("also"))} ${esc(e.a.join(", "))}` : ""}${e.i ? ` · ${esc(t("includes"))} ${esc(e.i.join(", "))}` : ""}</p>`);
+  if (e.stub) h.push(`<p class="muted">${esc(t("stub"))}</p>`);
+  for (const key of ["diagnosed_by", "not_proof", "rules"]) if (e.s && e.s[key]) h.push(`<h2>${esc(t(key))}</h2><ul class="say">${e.s[key].map(([text, refs]) => `<li>${esc(say(text))} ${cite(refs)}</li>`).join("")}</ul>`);
+  for (const relation in D.relations) for (const back of D.symmetric.includes(relation) ? [0] : [0, 1]) {
+    const side = AROUND[id].filter(l => l[1] === relation && (D.symmetric.includes(relation) || (l[0] === id) === !back)); if (!side.length || !back && D.follows.includes(relation)) continue;
+    const other = l => l[0] === id ? l[2] : l[0], text = l => l[4] ? say(l[4]) : "", long = ["looks_like", "not_proof", "rule"].includes(relation);
+    h.push(`<h2>${esc(say(D.relations[relation][back]))}</h2>` + (long ? `<ul class="say">${side.map(l => `<li><button type="button" class="name" data-open="${other(l)}">${esc(name(other(l)))}</button><br>${esc(text(l))} ${cite(l[3])}</li>`).join("")}</ul>`
+      : `<div class="chips">${side.map(l => chip(other(l), (text(l) ? `<span class="muted">${esc(text(l))}</span>` : "") + cite(l[3]))).join("")}</div>`));
+  }
+  if (e.w) h.push(`<h2>${esc(t("differ"))}</h2>` + e.w.map(w => differCard(w)).join(""));
+  return h.join("") + list();
+}
+function intro() {
+  return `<h1>${esc(t("h"))}</h1><p class="muted">${esc(t("lede"))}</p><h2>${esc(t("ask"))}</h2><div class="ask">${ASK.map(([q, h]) => `<button type="button" data-go="${h}">${esc(say(q))}</button>`).join("")}</div>`
+    + `<h2>${esc(t("browse"))}</h2><div class="chips">${Object.entries(D.groups).map(([key, g]) => `<button type="button" class="chip" data-go="area=${key}">${esc(say(g.n))}<span class="muted">${g.ids.length}</span></button>`).join("")}</div>`;
+}
+function area(group) {
+  const g = D.groups[group];
+  return `<button type="button" class="back" data-go="">← ${esc(t("browse"))}</button><h1>${esc(say(g.n))}</h1><div class="chips" style="margin-top:14px">${g.ids.slice().sort((a, b) => name(a).localeCompare(name(b), L ? "zh" : "en")).map(id => chip(id)).join("")}</div>`;
+}
+function drawExplain(host) {
+  const v = state, r = explain(v.seen, v.known), chips = (ids, key) => ids.map(id => `<button type="button" class="chip" data-drop="${key}:${id}" aria-label="${esc(t("remove"))} ${esc(name(id))}"><span class="dot" style="--c:${colour(id)}"></span>${esc(name(id))}<span class="x">×</span></button>`).join("");
+  host.innerHTML = `<h1>${esc(t("tabExplain"))}</h1><p class="muted">${esc(t("add"))}</p><h2>${esc(t("seen"))}</h2><div class="field"><div id="fSeen"></div><div class="chips">${chips(v.seen, "seen")}</div></div><h2>${esc(t("known"))}</h2><div class="field"><div id="fKnown"></div><div class="chips">${chips(v.known, "known")}</div></div><div class="result">`
+    + (v.seen.some(f => r.by[f].length) ? `<h2>${esc(t("explained"))}</h2>` + v.seen.filter(f => r.by[f].length).map(f => `<div class="line">${chip(f)} ← ${r.by[f].map(k => chip(k)).join("")}</div>`).join("") : "")
+    + (r.rest.length && v.known.length ? `<h2 style="color:var(--warn)">${esc(t("rest"))}</h2><div class="chips">${r.rest.map(f => chip(f).replace('class="chip"', 'class="chip left"')).join("")}</div>` : "")
+    + (r.rest.length ? `<h2>${esc(t("could"))}</h2>` + (r.covers.map(([id, hits]) => `<div class="line">${chip(id)}<span class="small muted">${esc(hits.map(name).join(t("comma")))}</span></div>`).join("") || `<p class="muted">${esc(t("none"))}</p>`) : v.seen.length ? `<p class="muted" style="margin-top:14px">${esc(t("all"))}</p>` : "") + "</div>";
+  const add = key => id => go({tab: "explain", [key]: [...new Set([...state[key], id])]});
+  finder(byId("fSeen"), t("seenHint"), ["finding"], add("seen")); finder(byId("fKnown"), t("knownHint"), ["condition", "medicine"], add("known"));
+}
+function drawDiffer(host) {
+  host.innerHTML = `<h1>${esc(t("tabDiffer"))}</h1><p class="muted">${esc(t("differLede"))}</p><div class="field"><input type="search" placeholder="${esc(t("filter"))}" aria-label="${esc(t("filter"))}"></div><div id="rows"></div>`;
+  const rows = byId("rows"), field = host.querySelector("input");
+  if (state.row && narrow()) rows.insertAdjacentHTML("beforebegin", differCard(state.row, true));
+  const draw = () => { const want = words(field.value); rows.innerHTML = Object.keys(D.differ).filter(id => { const r = D.differ[id], have = words([...r.n, ...(r.t || []), ...r.says.flatMap(p => [...D.places[p.where], p.body, ...p.limit])].join(" ")); return want.every(w => have.some(p => within(w, p))); }).map(id => differCard(id, id === state.row)).join("") || `<p class="muted">${esc(t("nothing"))}</p>`; };
+  field.addEventListener("input", draw); draw();
+  if (!narrow()) rows.querySelector("[aria-current]")?.scrollIntoView({block: "nearest"});
+}
+function show() {
+  state = read(); hover = null;
+  byId("tabs").innerHTML = [["entry", "tabEntry"], ["explain", "tabExplain"], ["differ", "tabDiffer"]].map(([k, u]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${state.tab === k}">${esc(t(u))}</button>`).join("");
+  const host = byId("body");
+  if (state.tab === "explain") drawExplain(host); else if (state.tab === "differ") drawDiffer(host); else host.innerHTML = state.id ? entry(state.id) : state.group ? area(state.group) : intro();
+  host.insertAdjacentHTML("beforeend", `<p class="note">${esc(t("note"))} <a href="https://github.com/thetahealth/Health-Agent-Environment/blob/main/docs/graph.md">${esc(t("how"))}</a></p>`);
+  if (narrow()) scrollTo({top: 0}); else if (!state.row) host.scrollTop = 0;
+  document.title = (state.tab === "entry" && state.id ? name(state.id) + " — " : "") + (L ? "临床图谱 — HAEnv" : "The clinical graph — Health Agent Environment");
+  draw();
+}
+function dress() {
+  dressSite();
+  byId("legend").innerHTML = ["condition", "result", "symptom", "medicine", "difference"].map(k => `<span><span class="dot" style="--c:var(--${k})"></span>${esc(t(k))}</span>`).join("");
+  finder(byId("find"), t("search"), null, open);
+}
+byId("panel").addEventListener("click", e => {
+  const b = e.target.closest("[data-open],[data-go],[data-tab],[data-drop]"); if (!b || e.target.closest("sup")) return;
+  if (b.dataset.open) open(b.dataset.open); else if ("go" in b.dataset) location.hash = b.dataset.go;
+  else if (b.dataset.tab) go({tab: b.dataset.tab, ...(b.dataset.tab === "entry" ? {id: state.id} : {})});
+  else { const [key, id] = b.dataset.drop.split(":"); go({tab: "explain", [key]: state[key].filter(x => x !== id)}); }
+});
+function redraw() { dress(); show(); }
+drawBase(); dress(); state = read(); reset(); show();
+addEventListener("hashchange", show);
+addEventListener("resize", reset);
+</script>
+</body>
+</html>

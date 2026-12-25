@@ -1,0 +1,251 @@
+# Kidneys and urine
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+kidney-stone:
+  name: Kidney stone
+  zh: 肾结石
+  find_by: [renal calculus, calculus of kidney, 肾石病]
+  shows:
+    pain-in-the-side: ['niddk-kidney-stones-symptoms-causes § What are the symptoms of kidney stones?']
+    blood-in-urine: ['niddk-kidney-stones-symptoms-causes § What are the symptoms of kidney stones?']
+    pain-passing-urine: ['niddk-kidney-stones-symptoms-causes § What are the symptoms of kidney stones?']
+    nausea: ['niddk-kidney-stones-symptoms-causes § What are the symptoms of kidney stones?']
+    vomiting: ['niddk-kidney-stones-symptoms-causes § What are the symptoms of kidney stones?']
+    kidney-stones: [niddk-primary-hyperparathyroidism § Kidney imaging tests]
+    frequent-urge-to-pass-urine: ['niddk-kidney-stones-symptoms-causes § What are the symptoms of kidney stones?']
+  tests:
+    kidney-ultrasound: [niddk-primary-hyperparathyroidism § Kidney imaging tests]
+    urinary-tract-ct: [niddk-kidney-stones-diagnosis § Imaging tests]
+  diagnosed_by:
+  - text: A scan that shows the stone. CT also shows its size and place, and whether it blocks the urinary tract.
+    zh: 影像检查见到结石。CT 还能显示结石的大小、位置，以及是否堵住尿路。
+    needs: [kidney-stones, urinary-tract-ct]
+    source: [niddk-kidney-stones-diagnosis § Imaging tests]
+  not_proof:
+  - text: A plain X-ray without a stone does not rule it out; some stones do not show on it.
+    zh: 普通 X 线片没看到结石不能排除，有些结石在片上不显影。
+    about: [kidney-stones]
+    source: [niddk-kidney-stones-diagnosis § Imaging tests]
+  goes_with:
+    primary-hyperparathyroidism: ['niddk-primary-hyperparathyroidism § What is primary hyperparathyroidism?']
+    gout: [nhs-gout § Complications of gout]
+acute-kidney-injury:
+  name: Acute kidney injury
+  zh: 急性肾损伤
+  also: [AKI]
+  find_by: [急性肾衰竭, 急性肾衰]
+  shows:
+    vomiting: [nhs-acute-kidney-injury § Symptoms of acute kidney injury]
+    little-urine: [nice-ng148 § 1.3.1, nhs-acute-kidney-injury § Symptoms of acute kidney injury]
+    high-creatinine: [nice-ng148 § Recommendation 1.3.1, nhs-acute-kidney-injury § How acute kidney injury is diagnosed]
+  tests:
+    urine-output: [nice-ng148 § 1.3.1, nhs-acute-kidney-injury § How acute kidney injury is diagnosed]
+  also_check:
+    kidney-ultrasound: [nice-ng148 § Ultrasound, nhs-acute-kidney-injury § How acute kidney injury is diagnosed]
+    urine-dipstick: [nice-ng148 § 1.4.2]
+  diagnosed_by:
+  - text: Creatinine up by 26.5 µmol/L (0.3 mg/dL) or more within 48 hours, or to at least 1.5 times the baseline within 7 days; or less than 0.5 mL of urine per kg an hour
+      for 6 hours.
+    zh: 肌酐在 48 小时内上升 ≥26.5 µmol/L（0.3 mg/dL），或 7 天内升到基线的 1.5 倍以上；或者连续 6 小时尿量低于每小时 0.5 mL/kg。
+    needs: [high-creatinine]
+    source: ['kdigo-acute-kidney-injury-2012 § Section 2: AKI Definition']
+  - text: 'When the creatinine shows acute kidney injury, it also gives the stage: 1.5 to 1.9 times the baseline, or a rise of 26.5 µmol/L (0.3 mg/dL) or more within 48 hours,
+      is stage 1; 2.0 to 2.9 times is stage 2; 3 times or more, or a creatinine of 353.6 µmol/L (4.0 mg/dL) or more, is stage 3. The highest stage reached counts, and very
+      little urine can raise it.'
+    zh: 肌酐变化达到急性肾损伤标准时，也按肌酐分期：达到基线的 1.5–1.9 倍，或 48 小时内上升 ≥26.5 µmol/L（0.3 mg/dL）为 1 期；2.0–2.9 倍为 2 期；达到或超过 3 倍，或肌酐 ≥353.6 µmol/L（4.0 mg/dL）为 3 期。以达到的最高分期为准，尿量很少也会使分期升高。
+    needs: [high-creatinine]
+    source: [kdigo-acute-kidney-injury-2012 § Table 2]
+  not_proof:
+  - text: A creatinine that has long been high and has not changed suggests chronic kidney disease, though a new injury can come on top of it.
+    zh: 肌酐长期偏高而没有变化，提示慢性肾脏病，但在此基础上仍可能发生新的损伤。
+    about: [high-creatinine]
+    source: ['kdigo-acute-kidney-injury-2012 § Section 2.1 rationale and §2.5, Tables 11–12']
+  looks_like:
+    chronic-kidney-disease:
+      tests: [creatinine]
+      text: Earlier creatinine results show whether the change is new.
+      zh: 看以前的肌酐结果，能分清是新发生的还是一直偏高。
+      source: [nice-ng203 § Defining progression in adults, 'niddk-chronic-kidney-disease-causes § What else can cause CKD in adults?']
+chronic-kidney-disease:
+  name: Chronic kidney disease
+  zh: 慢性肾脏病
+  also: [CKD]
+  find_by: [慢性肾病, 肾功能不全, 肾衰竭, 肾衰, 慢性肾衰, chronic renal disease]
+  shows:
+    foamy-urine: [niddk-chronic-kidney-disease § Symptoms of advanced CKD]
+    ankle-swelling: [niddk-chronic-kidney-disease § Symptoms of early CKD]
+    fatigue: [nice-ng203 § Diagnostic role of haemoglobin levels, niddk-chronic-kidney-disease § Symptoms of advanced CKD]
+    high-creatinine: [niddk-chronic-kidney-disease-tests-diagnosis § Blood test for GFR]
+    low-egfr: [nice-ng203 § Chronic kidney disease (CKD), niddk-chronic-kidney-disease-tests-diagnosis § Blood test for GFR]
+    albumin-in-urine: [nice-ng203 § Recommendation 1.1.13, niddk-chronic-kidney-disease-tests-diagnosis § Urine Test for Albumin]
+    low-haemoglobin: [nice-ng203 § Diagnostic role of haemoglobin levels, 'niddk-anemia-in-kidney-disease § How is anemia related to chronic kidney disease?']
+    high-pth: [nice-ng203 § Secondary hyperparathyroidism, 'niddk-mineral-bone-disorder-in-kidney-disease § What causes mineral and bone disorder?']
+  also_check:
+    urine-dipstick:
+      text: for blood in the urine
+      zh: 查有无血尿
+      source: [nice-ng203 § 1.1.16]
+    kidney-ultrasound:
+      text: for example when kidney function drops fast, with blood in the urine that can be seen or that lasts, or with signs of a blockage
+      zh: 例如肾功能下降很快、有肉眼血尿或持续血尿，或有尿路梗阻表现时
+      source: [nice-ng203 § 1.2.5]
+    calcium:
+      text: when eGFR is below 30
+      zh: eGFR 低于 30 时
+      source: [nice-ng203 § 1.12.2]
+    phosphate:
+      text: when eGFR is below 30
+      zh: eGFR 低于 30 时
+      source: [nice-ng203 § 1.12.2]
+    pth:
+      text: when eGFR is below 30
+      zh: eGFR 低于 30 时
+      source: [nice-ng203 § 1.12.2]
+  diagnosed_by:
+  - text: Reduced kidney function (eGFR below 60 mL/min/1.73 m²), raised albumin in the urine or another marker of damage, lasting at least three months.
+    zh: 肾功能下降（eGFR 低于 60 mL/min/1.73 m²）、尿白蛋白升高或其他肾损伤标志，持续至少三个月。
+    needs: [low-egfr, albumin-in-urine]
+    source: [nice-ng203 § Chronic kidney disease (CKD), niddk-chronic-kidney-disease-tests-diagnosis § Blood test for GFR]
+  not_proof:
+  - text: Hard exercise, an illness or a urine infection can put albumin into the urine for a while; repeat it on a first-morning sample.
+    zh: 剧烈运动、患病或尿路感染会让尿白蛋白暂时升高，要用晨尿复查。
+    about: [albumin-in-urine]
+    source: [kdigo-chronic-kidney-disease-2024 § Table 16]
+  - text: Anti-inflammatory painkillers can raise creatinine.
+    zh: 非甾体抗炎药会让肌酐升高。
+    about: [high-creatinine]
+    source: [nice-ng203 § Recommendation 1.3.8]
+  - text: A normal eGFR does not rule it out when there are other signs of kidney damage.
+    zh: 有其他肾损伤迹象时，eGFR 正常不能排除。
+    about: [kidney-function]
+    source: [nice-ng203 § 1.2.2]
+  - text: An eGFR worked out from creatinine reads too high when there is little muscle and too low when there is a lot.
+    zh: 用肌酐估算的 eGFR，在肌肉很少时偏高，在肌肉很多时偏低。
+    about: [kidney-function]
+    source: [nice-ng203 § 1.1.3]
+  - text: An ordinary urine dipstick is not good enough to look for protein in adults; the albumin-to-creatinine ratio is measured instead.
+    zh: 成人查尿蛋白不能靠普通尿试纸，应测尿白蛋白/肌酐比值。
+    about: [urine-dipstick]
+    source: [nice-ng203 § 1.1.11]
+  looks_like:
+    transient-albuminuria:
+      tests: [urine-albumin-creatinine-ratio]
+      text: Repeat the test; albumin that is still raised after three months is a sign of kidney disease.
+      zh: 要复查；尿白蛋白三个月后仍然升高，提示肾脏病。
+      source: [nice-ng148 § Stages of chronic kidney disease, niddk-chronic-kidney-disease-tests-diagnosis § Urine Test for Albumin]
+  goes_with:
+    type-2-diabetes: [nice-ng203 § Mineralocorticoid receptor agonists for adults with type 2 diabetes, 'niddk-chronic-kidney-disease-causes § What are the most common causes
+        of CKD in adults?']
+    hypertension: [nice-ng203 § Who should be tested for CKD, 'niddk-chronic-kidney-disease § What Is Chronic Kidney Disease in Adults?']
+  guidelines_differ: [albuminuric-ckd-diabetes-canada-australia]
+kidney-infection:
+  name: Kidney infection
+  zh: 急性肾盂肾炎
+  also: [acute pyelonephritis]
+  find_by: [upper urinary tract infection, urinary tract infection, UTI, 尿路感染, renal infection, 肾脏感染, 肾感染]
+  shows:
+    frequent-urge-to-pass-urine: [nhs-kidney-infection § Symptoms of a kidney infection]
+    pain-passing-urine: [nhs-kidney-infection § Symptoms of a kidney infection]
+    fever: [nhs-kidney-infection § Symptoms of a kidney infection, nice-ng111 § Treatment]
+    pain-in-the-side: [nhs-kidney-infection § Symptoms of a kidney infection]
+    nausea: [nhs-kidney-infection § Symptoms of a kidney infection, nice-ng111 § Advice when an antibiotic prescription is given]
+    white-cells-in-urine: [eau-urological-infections § 3.6.1. Diagnostic evaluation]
+    bacteria-in-urine: ['ukhsa-urinary-infection § Sepsis or pyelonephritis [Grade D]']
+    high-crp: [urinary-infection-host-response-1989 § Abstract (174 women)]
+  also_check:
+    kidney-function: [pyelonephritis-kidney-injury-2019 § Definitions]
+    kidney-ultrasound: [afp-pyelonephritis-2020 § DIAGNOSTIC TESTING]
+  diagnosed_by:
+  - text: Fever, chills or pain in the side that fit a kidney infection, together with signs of infection in the urine. A urine culture that grows the organism supports it
+      and guides treatment.
+    zh: 有符合肾脏感染的表现（发热、寒战或腰部疼痛），同时尿检提示感染；尿培养长出病原菌可以进一步支持诊断，并指导用药。
+    needs: [fever, pain-in-the-side, bacteria-in-urine]
+    source: [nice-ng111 § 1.1 Managing acute pyelonephritis]
+bladder-infection:
+  name: Bladder infection
+  zh: 膀胱感染（急性细菌性膀胱炎）
+  also: [acute bacterial cystitis]
+  find_by: [cystitis, lower urinary tract infection, 膀胱炎, urinary tract infection, UTI, 尿路感染, 膀胱感染]
+  shows:
+    pain-passing-urine: [nhs-urinary-tract-infections § Symptoms of a urinary tract infection (UTI)]
+    frequent-urge-to-pass-urine: [nhs-urinary-tract-infections § Symptoms of a urinary tract infection (UTI)]
+    bacteria-in-urine: [eau-urological-infections § 3.8.3.b. Laboratory diagnosis]
+  tests:
+    urine-culture: [nice-ng109 § Reassessment, niddk-bladder-infection-diagnosis]
+  diagnosed_by:
+  - text: In an otherwise healthy woman who is not pregnant, painful and frequent urination without vaginal discharge, fever or pain in the side is enough. A culture is taken
+      when the symptoms are atypical or treatment fails.
+    zh: 其他方面健康、未怀孕的女性，尿痛、尿频，而没有阴道分泌物异常、发热或腰痛，就足以诊断；症状不典型或治疗无效时做尿培养。
+    needs: [pain-passing-urine, frequent-urge-to-pass-urine]
+    source: [eau-urological-infections § 3.4.3. Diagnostic evaluation]
+  looks_like:
+    bladder-pain-syndrome:
+      clues:
+        bacteria-in-urine: bladder-infection
+      text: Bacteria can also be in the urine without an infection, so the symptoms have to fit.
+      zh: 尿里有细菌也可能没有感染，所以症状要相符。
+      source: [nhs-bladder-pain-syndrome § Tests for bladder pain syndrome (BPS)]
+asymptomatic-bacteriuria:
+  name: Asymptomatic bacteriuria
+  zh: 无症状菌尿
+  find_by: [无症状细菌尿, 无症状性细菌尿]
+  shows:
+    bacteria-in-urine: [idsa-asymptomatic-bacteriuria-2019 § Definitions]
+  diagnosed_by:
+  - text: At least 100,000 colony-forming units per mL in a voided sample, without symptoms of a urine infection; in women who are not pregnant a second sample has to grow
+      the same organism.
+    zh: 没有尿路感染症状，而自然排出的尿样培养 ≥10 万 CFU/mL；未怀孕的女性，第二份尿样还要长出同一种细菌。
+    needs: [bacteria-in-urine]
+    source: [idsa-asymptomatic-bacteriuria-2019 § Definitions]
+  not_proof:
+  - text: Several organisms in one sample raise the suspicion that it was contaminated.
+    zh: 一份尿样长出多种细菌，要怀疑标本被污染。
+    about: [bacteria-in-urine]
+    source: ['aua-recurrent-uti-2025 § Statement 4 and discussion, pp. 21–22']
+microscopic-haematuria:
+  name: Microscopic haematuria
+  zh: 镜下血尿
+  find_by: [microscopic blood in urine, 显微镜下血尿]
+  shows:
+    blood-in-urine: ['aua-microhaematuria-2025 § Statement 1 and discussion, p. 11', 'niddk-hematuria § What is hematuria?']
+  diagnosed_by:
+  - text: Three or more red cells per high-power field on microscopy of a properly collected sample; a dipstick positive for blood is checked this way.
+    zh: 规范留取的尿样镜检，每高倍视野红细胞 ≥3 个；尿试纸潜血阳性要用镜检核实。
+    needs: [blood-in-urine]
+    source: ['aua-microhaematuria-2025 § Statement 1 and discussion, p. 11']
+  not_proof:
+  - text: Menstrual blood in the sample can turn the dipstick positive.
+    zh: 标本混入经血会让试纸呈阳性。
+    about: [blood-in-urine]
+    source: [aua-microhaematuria-2025 § Proper Sample Collection discussion for Statement 1]
+  guidelines_differ: [microscopic-haematuria-red-cells]
+hyperkalaemia:
+  name: Hyperkalaemia
+  zh: 高钾血症
+  find_by: [高血钾, 血钾过高]
+  shows:
+    high-potassium: ['medlineplus-potassium-blood-test § Why do I need a potassium blood test?']
+    muscle-weakness: ['medlineplus-potassium-blood-test § Why do I need a potassium blood test?']
+    palpitations: [medlineplus-high-potassium § Symptoms]
+    nausea: [medlineplus-high-potassium § Symptoms]
+  also_check:
+    electrocardiogram: [medlineplus-high-potassium § Exams and Tests]
+  diagnosed_by:
+  - text: Serum potassium of 5.5 mmol/L or more in a sample that can be trusted. When clotting may have raised it, a plasma sample drawn at the same time helps to show whether
+      the rise is real.
+    zh: 可靠标本的血清钾 ≥5.5 mmol/L。怀疑是凝血过程造成时，同时抽一份血浆标本，有助于判断是否真的升高。
+    needs: [high-potassium]
+    source: [ukka-hyperkalaemia-2026 § Section 5 Definition of hyperkalaemia]
+  not_proof:
+  - text: When platelets are very many, they release potassium while the blood clots, so serum can read high although plasma is normal.
+    zh: 血小板很多时，血液凝固过程中会释放钾，血清钾可以偏高而血浆钾正常。
+    about: [high-potassium]
+    source: ['ukka-hyperkalaemia-2026 § Guideline 15.3 rationale, p. 74']
+  - text: There are often no symptoms, so feeling well does not rule it out.
+    zh: 常常没有症状，所以没有不适不能排除。
+    source: [medlineplus-high-potassium § Symptoms]
+  looks_like:
+    pseudohyperkalaemia:
+      tests: [potassium]
+      text: Repeat the sample with a careful draw and prompt transport.
+      zh: 重新规范采血、及时送检后复查。
+      source: [ukka-hyperkalaemia-2026 § Clinical Practice Guidelines]

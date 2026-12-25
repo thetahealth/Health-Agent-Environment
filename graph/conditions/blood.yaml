@@ -1,0 +1,222 @@
+# Blood
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+iron-deficiency-anaemia:
+  name: Iron deficiency anaemia
+  zh: 缺铁性贫血
+  find_by: [low iron, 缺铁, IDA, anaemia due to iron deficiency]
+  shows:
+    fatigue: [nhs-iron-deficiency-anaemia § Symptoms of iron deficiency anaemia, bsg-iron-deficiency-2021 § Patient summary]
+    palpitations: [nhs-iron-deficiency-anaemia § Symptoms of iron deficiency anaemia]
+    pale-skin: [nhs-iron-deficiency-anaemia § Symptoms of iron deficiency anaemia]
+    breathlessness: [bsg-iron-deficiency-2021 § Patient summary, 'medlineplus-ferritin-blood-test § Why do I need a ferritin blood test?']
+    low-haemoglobin: ['bsg-iron-deficiency-2021 § Definitions, Anaemia']
+    low-ferritin: ['bsg-iron-deficiency-2021 § Definitions, Iron deficiency', 'medlineplus-ferritin-blood-test § What do the results mean?']
+    low-transferrin-saturation: [eha-iron-deficiency-2024 § Diagnosis]
+    small-red-cells: ['bsg-iron-deficiency-2021 § Definitions, Iron deficiency']
+  tests:
+    transferrin-saturation: [eha-iron-deficiency-2024 § Diagnosis]
+  also_check:
+    urine-dipstick: ['bsg-iron-deficiency-2021 § Initial clinical assessment, Preliminary investigations']
+    coeliac-antibody-test: [bsg-iron-deficiency-2021 § Coeliac disease and IDA]
+    gastroscopy: [bsg-iron-deficiency-2021 § Coeliac disease and IDA]
+    colonoscopy: [bsg-iron-deficiency-2021 § Coeliac disease and IDA]
+  diagnosed_by:
+  - text: Low haemoglobin with low ferritin. The cause is looked for next; in men and after the menopause this usually includes examining the stomach and bowel.
+    zh: 血红蛋白低且铁蛋白低。接着要找原因；男性和绝经后女性通常要检查胃和肠道。
+    needs: [low-haemoglobin, low-ferritin]
+    source: [bsg-iron-deficiency-2021 § Initial clinical assessment, 'nhlbi-iron-deficiency-anaemia § How is iron-deficiency anemia diagnosed?']
+  not_proof:
+  - text: Inflammation can keep ferritin normal although iron is short; other iron tests, such as transferrin saturation, can help then.
+    zh: 有炎症时，即使缺铁铁蛋白也可以正常，这时可以参考转铁蛋白饱和度等其他铁代谢检查。
+    about: [low-ferritin, low-transferrin-saturation]
+    source: ['bsg-iron-deficiency-2021 § Special situations, Specific comorbidities, Inflammatory bowel disease']
+  looks_like:
+    anaemia-of-inflammation:
+      clues:
+        low-ferritin: iron-deficiency-anaemia
+      source: ['bsg-iron-deficiency-2021 § Service considerations, Organisation', 'medlineplus-ferritin-blood-test § What do the results mean?']
+    vitamin-b12-deficiency:
+      clues:
+        low-ferritin: iron-deficiency-anaemia
+        low-b12: vitamin-b12-deficiency
+      source: ['bsg-iron-deficiency-2021 § Treatment of IDA, Oral IRT', nhs-iron-deficiency-anaemia § What happens at your appointment]
+  guidelines_differ: [iron-deficiency-anaemia-ferritin]
+iron-deficiency-without-anaemia:
+  name: Iron deficiency without anaemia
+  zh: 无贫血性缺铁
+  find_by: [low iron, 缺铁]
+  shows:
+    low-ferritin: ['bsg-iron-deficiency-2021 § Definitions, Iron deficiency']
+  also_check:
+    blood-count: ['bsg-iron-deficiency-2021 § Definitions, Iron deficiency']
+  diagnosed_by:
+  - text: Low ferritin while haemoglobin is still normal.
+    zh: 铁蛋白低，而血红蛋白仍正常。
+    needs: [low-ferritin]
+    source: ['bsg-iron-deficiency-2021 § Definitions, Iron deficiency']
+  guidelines_differ: [iron-deficiency-without-anaemia]
+immune-thrombocytopenia:
+  name: Primary immune thrombocytopenia
+  zh: 原发性免疫性血小板减少症
+  also: [primary ITP]
+  find_by: [ITP, immune thrombocytopenia, idiopathic thrombocytopenic purpura, primary immune thrombocytopenic purpura, 特发性血小板减少性紫癜, 原发性血小板减少性紫癜]
+  shows:
+    low-platelets: ['immune-thrombocytopenia-consensus-2019 § Diagnostic approach, Recommendation 1', 'nhlbi-immune-thrombocytopenia § What is ITP?']
+    easy-bruising: [medlineplus-immune-thrombocytopenic-purpura § Symptoms]
+    bleeding-spots-in-skin: [medlineplus-immune-thrombocytopenic-purpura § Symptoms]
+    nosebleeds: [medlineplus-immune-thrombocytopenic-purpura § Symptoms]
+    heavy-periods: [medlineplus-immune-thrombocytopenic-purpura § Symptoms]
+  tests:
+    blood-film: ['nhlbi-immune-thrombocytopenia § How is ITP diagnosed?']
+  diagnosed_by:
+  - text: A low platelet count, usually with otherwise normal blood cells, once other causes have been looked for and ruled out. No single test proves it.
+    zh: 血小板减少，其他血细胞通常正常，并且已经排除了其他原因；没有哪一项检查能单独确诊。
+    needs: [low-platelets]
+    source: [immune-thrombocytopenia-consensus-2019 § Recommendations for diagnosis of primary ITP in children and adults]
+  not_proof:
+  - text: In EDTA tubes platelets can clump and read falsely low; look at a blood film and repeat the count in a citrate tube.
+    zh: EDTA 管中血小板会聚集，计数假性偏低；要看血涂片，并换枸橼酸钠管复查。
+    about: [low-platelets, blood-film]
+    source: [croatian-pseudothrombocytopenia-2024 § Introduction]
+  looks_like:
+    edta-platelet-clumping:
+      tests: [blood-film]
+      text: Platelets that clump in the tube are counted too low although there may be enough of them.
+      zh: 血小板在试管里聚集时，计数会偏低，而实际数量可能并不少。
+      source: [immune-thrombocytopenia-consensus-2019 § Evaluation of peripheral blood smear]
+heparin-induced-thrombocytopenia:
+  name: Heparin-induced thrombocytopenia
+  zh: 肝素诱导的血小板减少症
+  also: [HIT]
+  find_by: [immune heparin-induced thrombocytopenia, 肝素诱导性血小板减少症, 肝素诱发血小板减少症]
+  shows:
+    low-platelets: [ash-heparin-thrombocytopenia-2018 § Benefits, 'nhlbi-thrombocytopenia § Did you know?']
+  diagnosed_by:
+  - text: An intermediate or high 4Ts score, antibodies against PF4-heparin and usually a positive platelet activation test. With a high score and a very strong antibody result
+      that last test may not be needed.
+    zh: 4Ts 评分为中度或高度可能，抗 PF4-肝素抗体阳性，通常还要血小板活化试验阳性。评分高而抗体呈强阳性时，可以不做活化试验。
+    needs: [four-ts-score, pf4-antibody-test, platelet-activation-test]
+    source: [ash-heparin-thrombocytopenia-2018 § Recommendation 2.1]
+  not_proof:
+  - text: PF4-heparin antibodies alone do not prove it; with a negative activation test most people do not have it.
+    zh: 单有抗 PF4-肝素抗体不能确诊；活化试验阴性时，多数人并没有这个病。
+    about: [pf4-antibody-test, platelet-activation-test]
+    source: [ash-heparin-thrombocytopenia-2018 § Table 1]
+thrombotic-thrombocytopenic-purpura:
+  name: Immune thrombotic thrombocytopenic purpura
+  zh: 免疫性血栓性血小板减少性紫癜
+  also: [iTTP]
+  find_by: [acquired TTP, Immune-mediated thrombotic thrombocytopenic purpura, Immune-mediated TTP, Immune TTP, 免疫介导性血栓性血小板减少性紫癜]
+  shows:
+    low-platelets: ['isth-ttp-2020 § Recommendation 2, step 4', 'nhlbi-thrombotic-thrombocytopenic-purpura § What is TTP?']
+    broken-red-cells: ['isth-ttp-2020 § Recommendation 2, step 4', 'nhlbi-thrombotic-thrombocytopenic-purpura § How is TTP diagnosed?']
+    bleeding-spots-in-skin: [medlineplus-thrombotic-thrombocytopenic-purpura § Symptoms]
+    confusion: [medlineplus-thrombotic-thrombocytopenic-purpura § Symptoms]
+    fever: [medlineplus-thrombotic-thrombocytopenic-purpura § Symptoms]
+    jaundice: [medlineplus-thrombotic-thrombocytopenic-purpura § Symptoms]
+  tests:
+    blood-film: ['nhlbi-thrombotic-thrombocytopenic-purpura § How is TTP diagnosed?']
+    blood-count: [medlineplus-thrombotic-thrombocytopenic-purpura § Exams and Tests]
+  also_check:
+    bilirubin: [medlineplus-thrombotic-thrombocytopenic-purpura § Exams and Tests]
+    creatinine: [medlineplus-thrombotic-thrombocytopenic-purpura § Exams and Tests]
+    lactate-dehydrogenase: [medlineplus-thrombotic-thrombocytopenic-purpura § Exams and Tests]
+    haptoglobin: [medlineplus-thrombotic-thrombocytopenic-purpura § Exams and Tests]
+    coombs-test: [medlineplus-thrombotic-thrombocytopenic-purpura § Exams and Tests]
+  diagnosed_by:
+  - text: ADAMTS13 activity below 10 IU/dL with an inhibitor of it or raised antibodies against it, on blood drawn before plasma is given.
+    zh: 输注血浆之前抽血，ADAMTS13 活性低于 10 IU/dL，并且查到它的抑制物，或针对它的抗体升高。
+    needs: [adamts13-activity]
+    source: ['isth-ttp-2020 § Recommendation 2, step 4']
+g6pd-deficiency:
+  name: G6PD deficiency
+  zh: 葡萄糖-6-磷酸脱氢酶缺乏症
+  find_by: [favism, 蚕豆病, G6PDD, G6PD缺乏症, 红细胞葡萄糖-6-磷酸脱氢酶缺乏症]
+  shows:
+    low-g6pd-activity: ['medlineplus-g6pd-test § What do the results mean?']
+    pale-skin: [medlineplus-genetics-g6pd-deficiency § Description]
+    jaundice: [medlineplus-genetics-g6pd-deficiency § Description]
+    dark-urine: [medlineplus-genetics-g6pd-deficiency § Description]
+    fatigue: [medlineplus-g6pd-deficiency § Symptoms]
+    fast-heart-rate: [medlineplus-g6pd-deficiency § Symptoms]
+  also_check:
+    blood-count: [medlineplus-g6pd-deficiency § Exams and Tests]
+    bilirubin: [medlineplus-g6pd-deficiency § Exams and Tests]
+    haptoglobin: [medlineplus-g6pd-deficiency § Exams and Tests]
+    lactate-dehydrogenase: [medlineplus-g6pd-deficiency § Exams and Tests]
+    reticulocyte-count: [medlineplus-g6pd-deficiency § Exams and Tests]
+  diagnosed_by:
+  - text: Low G6PD activity on a blood test. A normal result during or soon after a haemolytic episode is checked again at least 2 to 3 months after the episode, because an
+      early result can look normal.
+    zh: 验血 G6PD 活性降低。溶血发作期间或刚过时查得正常的，要在发作过后至少 2–3 个月再查，因为早期的结果可能看起来正常。
+    needs: [low-g6pd-activity]
+    source: ['bsh-g6pd-2020 § Factors affecting clinical interpretation, recovery testing']
+  not_proof:
+  - text: A normal result during a haemolytic episode or soon after it does not rule it out.
+    zh: 溶血发作期间或刚过去不久，检测结果正常不能排除本病。
+    about: [g6pd-activity]
+    source: ['bsh-g6pd-2020 § Recommendations: clinical interpretation']
+  - text: Feeling well does not rule it out; many people with it never have symptoms.
+    zh: 没有不适不能排除；很多人从不出现症状。
+    source: [medlineplus-genetics-g6pd-deficiency § Description]
+anaemia-in-pregnancy:
+  name: Anaemia in pregnancy
+  zh: 妊娠期贫血
+  find_by: [孕期贫血, anaemia of pregnancy, maternal anaemia, gestational anaemia, Pregnancy-associated anaemia, 妊娠合并贫血, 孕妇贫血]
+  shows:
+    low-haemoglobin: ['who-anaemia-cutoffs-2024 § Normative statement 1.a, Table 2, pregnancy, second trimester']
+  tests:
+    blood-count: ['womenshealth-iron-deficiency-anaemia § How is iron-deficiency anemia diagnosed?']
+  guidelines_differ: [second-trimester-anaemia, third-trimester-anaemia, iron-deficiency-first-trimester-without-anaemia]
+acute-myeloid-leukaemia:
+  name: Acute myeloid leukaemia with a defining gene change
+  zh: 伴特定基因异常的急性髓系白血病
+  also: [AML with defining genetic abnormalities]
+  find_by: [急性白血病, 急性髓系白血病, acute myeloid leukaemia with defining genetic abnormalities, 伴定义性遗传学异常的急性髓系白血病, 遗传学异常定义的急性髓系白血病]
+  shows:
+    blasts-in-marrow: [icc-myeloid-neoplasms-2022 § Table 25]
+  tests:
+    bone-marrow-examination: [icc-myeloid-neoplasms-2022 § Table 25]
+    leukaemia-gene-tests: [icc-myeloid-neoplasms-2022 § Table 25]
+  guidelines_differ: [aml-cbfb-myh11-low-blasts, aml-cebpa-bzip-blast-count, aml-dek-nup214-low-blasts, aml-mecom-rearranged-low-blasts, aml-mllt3-kmt2a-low-blasts, aml-pml-rara-low-blasts,
+    aml-runx1-runx1t1-low-blasts]
+myelodysplastic-syndrome:
+  name: Myelodysplastic neoplasm
+  zh: 骨髓增生异常肿瘤
+  also: [MDS, myelodysplastic syndrome]
+  find_by: [骨髓增生异常综合征, myelodysplastic disorder, 骨髓发育异常综合征]
+  shows:
+    blasts-in-marrow: [icc-myeloid-neoplasms-2022 § MDS with excess blasts]
+  tests:
+    bone-marrow-examination: ['medlineplus-bone-marrow-tests § What are they used for?']
+    leukaemia-gene-tests: [chinese-myelodysplastic-2026]
+  guidelines_differ: [mds-excess-blasts-repeat-peripheral-one-percent, mds-sf3b1-variant-allele-fraction]
+chronic-neutrophilic-leukaemia:
+  name: Chronic neutrophilic leukaemia
+  zh: 慢性中性粒细胞白血病
+  find_by: [CNL, 慢性嗜中性粒细胞白血病]
+  shows:
+    high-white-cell-count: [icc-myeloid-neoplasms-2022 § Table 6]
+  tests:
+    blood-count: [icc-myeloid-neoplasms-2022 § Table 6]
+  guidelines_differ: [chronic-neutrophilic-leukaemia-leukocytes]
+hypereosinophilia:
+  name: Hypereosinophilia
+  zh: 高嗜酸性粒细胞增多症
+  find_by: [高嗜酸粒细胞增多症]
+  shows:
+    high-eosinophils: ['eosinophil-disorders-2022 § Allergy p. 50 (PDF p. 4), Table 1, Hypereosinophilia (HE) row']
+  tests:
+    blood-count: ['eosinophil-disorders-2022 § Allergy p. 50 (PDF p. 4), Table 1, Hypereosinophilia (HE) row']
+  guidelines_differ: [blood-hypereosinophilia-repeat-interval]
+neutropenia-after-chemotherapy:
+  name: Neutropenia after chemotherapy
+  zh: 化疗后中性粒细胞减少
+  also: [chemotherapy-induced neutropenia]
+  find_by: [Post-chemotherapy neutropenia, Chemotherapy-related neutropenia, 化疗所致中性粒细胞减少]
+  shows:
+    fever: ['eviq-neutropenic-fever-2026 § Definition, Neutropenic fever']
+    low-neutrophils: [caca-neutropenia-2026]
+  tests:
+    blood-count: [nci-neutropenia § Infection and Neutropenia during Cancer Treatment]
+  guidelines_differ: [chemotherapy-neutropenia-grade-4, neutropenic-fever-38-degree-boundary]

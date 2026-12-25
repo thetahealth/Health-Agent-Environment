@@ -1,13 +1,13 @@
 #!/usr/bin/env python
-"""Write `board.json`, the board the demo page shows in its third act, from a board readout.
+"""Write `board.json`, the archived 1.3.1 board with its descriptive figures, from a board readout.
 
 The public 1.3.1 export needs only released inputs:
 
     python web/demo/export_board.py --score docs/boards/1.3.1/k3.json \\
         --pk1 docs/boards/1.3.1/pk1.json --sample-board web/demo/board-1.3.0.json
 
-Add `--check` to compare without writing. Act 2 retains only the historical snapshot's
-sample tool traces, explicitly labelled with their version; its board readings are not reused.
+Add `--check` to compare without writing. The sample tool traces are those of the 1.3.0 snapshot, labelled with their
+version; its board readings are not reused.
 
 For 1.3.0 use `--score <board_score.json> --figures <figures_data.json> --work <run-root>`
 (repeat --work for separate pack runs). Scores, overall intervals, ranks, profiles and adjacent
@@ -30,7 +30,6 @@ item and round), the review decision of pack 1, and the round-to-round disagreem
 A pack run in two parts (the first items in one batch, the rest in a byte copy of it) is named
 `--batch pack=<stampA>+<stampB>` with `--items <stampA>=<job.yaml> --items <stampB>=<job.yaml>`: each part
 contributes only the items its job file lists.
-    python web/demo/build.py
 
 `board.json` is generated; do not hand-edit it.
 

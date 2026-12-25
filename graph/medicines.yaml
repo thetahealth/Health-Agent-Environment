@@ -1,0 +1,1491 @@
+# Medicines: what they treat, what they can cause, and rules for using them safely.
+# Every statement is worded by us and names its sources (see sources.yaml). Education and evaluation only, not medical advice.
+metformin:
+  name: Metformin
+  zh: 二甲双胍
+  class: biguanide
+  find_by: [Glucophage, 格华止, 降糖药, Fortamet, Glumetza, Riomet]
+  treats:
+    type-2-diabetes: [us-label-metformin § 1 INDICATIONS AND USAGE]
+  can_cause:
+    low-b12: [us-label-metformin § 17 PATIENT COUNSELING INFORMATION]
+    diarrhoea: [us-label-metformin § 6 ADVERSE REACTIONS]
+    nausea: [us-label-metformin § 6 ADVERSE REACTIONS]
+    lactic-acidosis: [us-label-metformin § 5.1 Lactic Acidosis]
+  rules:
+  - text: Stop metformin when eGFR falls below 30.
+    zh: eGFR 降到 30 以下时，停用二甲双胍。
+    about: [low-egfr, chronic-kidney-disease]
+    source: [us-label-metformin § 2.3 Recommendations for Use in Renal Impairment, ada-glucose-lowering-2027]
+  - text: Work out eGFR before starting metformin. Creatinine reported in µmol/L is divided by 88.4 when the formula needs mg/dL.
+    zh: 开始用二甲双胍前先算 eGFR；公式需要 mg/dL 时，把以 µmol/L 报告的肌酐除以 88.4。
+    about: [creatinine, kidney-function]
+    source: [us-label-metformin, ada-glucose-lowering-2027]
+  - text: 'Pause it for a scan with iodinated contrast if any one of these is true: eGFR between 30 and 60, contrast that goes into an artery, or liver disease, alcohol dependence
+      or heart failure, now or in the past. Check eGFR again 48 hours later.'
+    zh: 做含碘造影剂检查时，只要符合以下任一条就暂停：eGFR 在 30–60 之间；造影剂经动脉注入；现在或曾经有肝病、酒精依赖或心力衰竭。48 小时后复查 eGFR。
+    about: [kidney-function, heart-failure]
+    source: [us-label-metformin § 2.4 Discontinuation for Iodinated Contrast Imaging Procedures]
+insulin-glargine:
+  name: Insulin glargine
+  zh: 甘精胰岛素
+  class: long-acting insulin
+  find_by: [Lantus, insulin, 胰岛素, glargine, Basaglar, Toujeo, Semglee, 来得时]
+  treats:
+    type-2-diabetes: ['us-label-insulin-glargine § What is LANTUS?']
+    type-1-diabetes:
+      text: always together with a short-acting insulin for meals
+      zh: 必须同时使用餐时的短效胰岛素
+      source: ['us-label-insulin-glargine § What is LANTUS?', us-label-insulin-glargine § 2.2 General Dosing Instructions]
+  can_cause:
+    low-glucose: ['us-label-insulin-glargine § What are the possible side effects of LANTUS and other insulins?']
+    weight-gain: ['us-label-insulin-glargine § What are the possible side effects of LANTUS and other insulins?']
+    low-potassium: [us-label-insulin-glargine § 5.6 Hypokalemia]
+  rules:
+  - text: A glucose below 70 mg/dL, which is 3.9 mmol/L, is hypoglycaemia.
+    zh: 血糖低于 70 mg/dL（即 3.9 mmol/L）就是低血糖。
+    about: [low-glucose]
+    source: [ispad-hypoglycaemia-2022 § 1. Clinical hypoglycemia alert]
+  - text: Check glucose more often whenever the insulin regimen changes.
+    zh: 调整胰岛素方案时要更勤地测血糖。
+    about: [blood-glucose]
+    source: [us-label-insulin-glargine § 5.2 Hyperglycemia or Hypoglycemia with Changes in Insulin Regimen]
+semaglutide:
+  name: Semaglutide
+  zh: 司美格鲁肽
+  class: GLP-1 receptor agonist
+  find_by: [Ozempic, Wegovy, Rybelsus, GLP-1, 诺和泰, 降糖药, 减肥针, 诺和盈, 索马鲁肽]
+  treats:
+    type-2-diabetes: [us-label-semaglutide § 14.1 Glycemic Control Trials in Adults with Type 2 Diabetes Mellitus]
+    obesity: [us-label-wegovy § 8.4 Pediatric Use]
+  can_cause:
+    nausea: ['us-label-semaglutide § What are the possible side effects of OZEMPIC?']
+    vomiting: ['us-label-semaglutide § What are the possible side effects of OZEMPIC?']
+    diarrhoea: ['us-label-semaglutide § What are the possible side effects of OZEMPIC?']
+    constipation: ['us-label-semaglutide § What are the possible side effects of OZEMPIC?']
+    acute-pancreatitis: [us-label-semaglutide § 5.2 Acute Pancreatitis]
+    acute-cholecystitis: [us-label-semaglutide § 5.9 Acute Gallbladder Disease]
+    abdominal-pain: [us-label-semaglutide § 6 ADVERSE REACTIONS]
+  rules:
+  - text: Not for anyone who has had medullary thyroid cancer, has it in the family, or has multiple endocrine neoplasia type 2.
+    zh: 本人或家人有过甲状腺髓样癌，或患有多发性内分泌腺瘤病 2 型的人不能用。
+    source: [us-label-semaglutide § 5.1 Risk of Thyroid C-Cell Tumors]
+  - text: Together with insulin or a sulfonylurea it can cause low glucose; the dose of those may have to come down.
+    zh: 与胰岛素或磺脲类药物合用可能引起低血糖，可能要减少这两类药的剂量。
+    about: [low-glucose, insulin-glargine, glimepiride]
+    source: ['us-label-semaglutide § 7.1 Concomitant Use with an Insulin Secretagogue (e.g., Sulfonylurea) or with Insulin']
+  - text: Follow people who have diabetic retinopathy; it can get worse, above all while glucose falls quickly.
+    zh: 有糖尿病视网膜病变的人要随访眼底；病变可能加重，血糖快速下降时更要留意。
+    about: [diabetic-retinopathy]
+    source: [us-label-semaglutide § 5.3 Diabetic Retinopathy Complications]
+  - text: Not recommended with severe gastroparesis.
+    zh: 有严重胃轻瘫的人不建议使用。
+    about: [gastroparesis]
+    source: [us-label-semaglutide § 5.7 Severe Gastrointestinal Adverse Reactions]
+  - text: Stop it at least two months before a planned pregnancy.
+    zh: 计划怀孕前至少两个月停药。
+    about: [pregnancy]
+    source: [us-label-semaglutide § 8.3 Females and Males of Reproductive Potential]
+liraglutide:
+  name: Liraglutide
+  zh: 利拉鲁肽
+  class: GLP-1 receptor agonist
+  find_by: [Victoza, Saxenda, GLP-1, 降糖药, 诺和力]
+  treats:
+    type-2-diabetes: [us-label-victoza § 8.4 Pediatric Use]
+    obesity: ['us-label-saxenda § What is SAXENDA?']
+  can_cause:
+    nausea: ['us-label-saxenda § What are the possible side effects of SAXENDA?']
+    vomiting: ['us-label-saxenda § What are the possible side effects of SAXENDA?']
+    diarrhoea: ['us-label-saxenda § What are the possible side effects of SAXENDA?']
+    acute-pancreatitis: [us-label-saxenda § 5.2 Acute Pancreatitis]
+    acute-cholecystitis: [us-label-saxenda § 5.3 Acute Gallbladder Disease]
+  rules:
+  - text: Not for anyone who has had medullary thyroid cancer, has it in the family, or has multiple endocrine neoplasia type 2.
+    zh: 本人或家人有过甲状腺髓样癌，或患有多发性内分泌腺瘤病 2 型的人不能用。
+    source: [us-label-saxenda § 4 CONTRAINDICATIONS]
+  - text: Together with insulin or a sulfonylurea it can cause low glucose; the dose of those may have to come down.
+    zh: 与胰岛素或磺脲类药物合用可能引起低血糖，可能要减少这两类药的剂量。
+    about: [low-glucose, insulin-glargine, glimepiride]
+    source: [us-label-saxenda § 5 WARNINGS AND PRECAUTIONS]
+  - text: Not recommended with severe gastroparesis.
+    zh: 有严重胃轻瘫的人不建议使用。
+    about: [gastroparesis]
+    source: [us-label-victoza § 5 WARNINGS AND PRECAUTIONS]
+tirzepatide:
+  name: Tirzepatide
+  zh: 替尔泊肽
+  class: GIP and GLP-1 receptor agonist
+  find_by: [Mounjaro, Zepbound, GLP-1, 降糖药, 减肥针, 穆峰达, 替西帕肽]
+  treats:
+    type-2-diabetes: [us-label-tirzepatide § 1 INDICATIONS AND USAGE]
+    obesity: [us-label-zepbound § 1 INDICATIONS AND USAGE]
+  can_cause:
+    nausea: [us-label-zepbound § 6 ADVERSE REACTIONS]
+    vomiting: [us-label-zepbound § 6 ADVERSE REACTIONS]
+    diarrhoea: [us-label-zepbound § 6 ADVERSE REACTIONS]
+    acute-pancreatitis: [us-label-tirzepatide § 5.2 Acute Pancreatitis]
+    acute-cholecystitis: [us-label-tirzepatide § 5.8 Acute Gallbladder Disease]
+  rules:
+  - text: Not for anyone who has had medullary thyroid cancer, has it in the family, or has multiple endocrine neoplasia type 2.
+    zh: 本人或家人有过甲状腺髓样癌，或患有多发性内分泌腺瘤病 2 型的人不能用。
+    source: [us-label-tirzepatide § 4 CONTRAINDICATIONS]
+  - text: Together with insulin or a sulfonylurea it can cause low glucose; the dose of those may have to come down.
+    zh: 与胰岛素或磺脲类药物合用可能引起低血糖，可能要减少这两类药的剂量。
+    about: [low-glucose, insulin-glargine, glimepiride]
+    source: ['us-label-tirzepatide § 7.1 Concomitant Use with an Insulin Secretagogue (e.g., Sulfonylurea) or with Insulin']
+  - text: Follow people who have diabetic retinopathy; it can get worse, above all while glucose falls quickly.
+    zh: 有糖尿病视网膜病变的人要随访眼底；病变可能加重，血糖快速下降时更要留意。
+    about: [diabetic-retinopathy]
+    source: [us-label-tirzepatide § 5.7 Diabetic Retinopathy Complications in Patients with a History of Diabetic Retinopathy]
+  - text: Not recommended with severe gastroparesis.
+    zh: 有严重胃轻瘫的人不建议使用。
+    about: [gastroparesis]
+    source: [us-label-tirzepatide § 5 WARNINGS AND PRECAUTIONS]
+dulaglutide:
+  name: Dulaglutide
+  zh: 度拉糖肽
+  class: GLP-1 receptor agonist
+  find_by: [Trulicity, GLP-1, 降糖药, 度易达]
+  treats:
+    type-2-diabetes: ['us-label-dulaglutide § What is TRULICITY?']
+  can_cause:
+    nausea: ['us-label-dulaglutide § What are the possible side effects of TRULICITY?']
+    vomiting: ['us-label-dulaglutide § What are the possible side effects of TRULICITY?']
+    diarrhoea: ['us-label-dulaglutide § What are the possible side effects of TRULICITY?']
+    acute-pancreatitis: [us-label-dulaglutide § 5.2 Acute Pancreatitis]
+    acute-cholecystitis: [us-label-dulaglutide § 5.8 Acute Gallbladder Disease]
+  rules:
+  - text: Not for anyone who has had medullary thyroid cancer, has it in the family, or has multiple endocrine neoplasia type 2.
+    zh: 本人或家人有过甲状腺髓样癌，或患有多发性内分泌腺瘤病 2 型的人不能用。
+    source: [us-label-dulaglutide § 4 CONTRAINDICATIONS]
+  - text: Together with insulin or a sulfonylurea it can cause low glucose; the dose of those may have to come down.
+    zh: 与胰岛素或磺脲类药物合用可能引起低血糖，可能要减少这两类药的剂量。
+    about: [low-glucose, insulin-glargine, glimepiride]
+    source: ['us-label-dulaglutide § 7.2 Concomitant Use with an Insulin Secretagogue (e.g., Sulfonylurea) or with Insulin']
+  - text: Follow people who have diabetic retinopathy; it can get worse, above all while glucose falls quickly.
+    zh: 有糖尿病视网膜病变的人要随访眼底；病变可能加重，血糖快速下降时更要留意。
+    about: [diabetic-retinopathy]
+    source: [us-label-dulaglutide § 5.7 Diabetic Retinopathy Complications in Patients with a History of Diabetic Retinopathy]
+  - text: Not recommended with severe gastroparesis.
+    zh: 有严重胃轻瘫的人不建议使用。
+    about: [gastroparesis]
+    source: [us-label-dulaglutide § 5 WARNINGS AND PRECAUTIONS]
+glimepiride:
+  name: Glimepiride
+  zh: 格列美脲
+  class: sulfonylurea
+  find_by: [Amaryl, 降糖药, 亚莫利]
+  treats:
+    type-2-diabetes: [us-label-glimepiride § 1 INDICATIONS AND USAGE]
+  can_cause:
+    low-glucose: [us-label-glimepiride § 5.1 Hypoglycemia]
+    weight-gain: [us-label-glimepiride § 6.1 Clinical Trials Experience]
+  rules:
+  - text: Take care in G6PD deficiency; it can break down red blood cells.
+    zh: G6PD 缺乏者要慎用，它可能引起溶血。
+    about: [g6pd-deficiency, haemolytic-anaemia]
+    source: [us-label-glimepiride § 5.3 Hemolytic Anemia]
+sitagliptin:
+  name: Sitagliptin
+  zh: 西格列汀
+  class: DPP-4 inhibitor
+  find_by: [Januvia, 降糖药, 捷诺维]
+  treats:
+    type-2-diabetes: [us-label-sitagliptin § 1 INDICATIONS AND USAGE]
+  can_cause:
+    acute-pancreatitis: [us-label-sitagliptin § 5.1 Pancreatitis]
+  rules:
+  - text: Check kidney function before starting and from time to time after that; the dose is lower when it is poor.
+    zh: 开始用药前和用药期间都要查肾功能；肾功能差时要减量。
+    about: [kidney-function, low-egfr]
+    source: [us-label-sitagliptin § 5.3 Acute Renal Failure]
+dapagliflozin:
+  name: Dapagliflozin
+  zh: 达格列净
+  class: SGLT2 inhibitor
+  find_by: [Farxiga, Forxiga, 降糖药, 安达唐]
+  treats:
+    type-2-diabetes: [us-label-dapagliflozin § Use in Adults with Type 2 Diabetes Mellitus and Moderate Renal Impairment]
+    heart-failure: [us-label-dapagliflozin § 1 INDICATIONS AND USAGE]
+    chronic-kidney-disease: [us-label-dapagliflozin § 14.4 Chronic Kidney Disease in Adults]
+  can_cause:
+    vaginal-thrush: [us-label-dapagliflozin § 6.1 Clinical Trials Experience]
+    diabetic-ketoacidosis: [us-label-dapagliflozin § 5.1 Diabetic Ketoacidosis in Patients with Type 1 Diabetes Mellitus and Other Ketoacidosis]
+    dehydration: [us-label-dapagliflozin § 6.1 Clinical Trials Experience]
+    fournier-gangrene: ['us-label-dapagliflozin § 5.3 Genitourinary Infections, including Urosepsis, Pyelonephritis, Necrotizing Fasciitis of the Perineum (Fournier’s Gangrene),
+        and Genital Mycotic Infections']
+  rules:
+  - text: Stop it when ketoacidosis is suspected, even if glucose is not high.
+    zh: 怀疑酮症酸中毒时要停药，血糖不高也一样。
+    about: [diabetic-ketoacidosis, ketones]
+    source: [us-label-dapagliflozin § 5.1 Diabetic Ketoacidosis in Patients with Type 1 Diabetes Mellitus and Other Ketoacidosis]
+  - text: If possible, stop it at least three days before surgery or a procedure with a long fast.
+    zh: 手术或需要长时间禁食的操作前，尽可能提前至少三天停药。
+    source: [us-label-dapagliflozin § 2.4 Temporary Interruption for Surgery]
+  - text: Check kidney function and make up for lost fluid before starting.
+    zh: 开始用药前查肾功能，并先纠正脱水。
+    about: [kidney-function, dehydration]
+    source: [us-label-dapagliflozin § 2.1 Testing Prior to Initiation of FARXIGA]
+levothyroxine:
+  name: Levothyroxine
+  zh: 左甲状腺素
+  class: thyroid hormone
+  find_by: [Synthroid, Euthyrox, thyroxine, 优甲乐, L-thyroxine, LT4, Levoxyl, Tirosint, 左旋甲状腺素]
+  treats:
+    hypothyroidism: ['us-label-levothyroxine § What is TIROSINT?']
+  can_cause:
+    palpitations: [us-label-levothyroxine § 6 ADVERSE REACTIONS]
+    atrial-fibrillation: [us-label-levothyroxine § 8.5 Geriatric Use]
+    hyperthyroidism:
+      text: when the dose is too high
+      zh: 剂量过大时
+      source: [us-label-levothyroxine § 6 Adverse Reactions]
+    low-bone-density: [us-label-levothyroxine § 5.6 Decreased Bone Mineral Density Associated with Thyroid Hormone Over-Replacement]
+  rules:
+  - text: Adrenal insufficiency is treated first; starting thyroid hormone before that can set off an adrenal crisis.
+    zh: 有肾上腺皮质功能不全时要先治疗它；先用甲状腺激素可能诱发肾上腺危象。
+    about: [addison-disease, secondary-adrenal-insufficiency]
+    source: [us-label-levothyroxine § 4 Contraindications, us-label-levothyroxine § 5.3 Acute Adrenal Crisis in Patients with Concomitant Adrenal Insufficiency]
+  - text: In adults whose thyroid itself is underactive, check TSH 6 to 8 weeks after every change of dose, and every 6 to 12 months once the dose is right.
+    zh: 成人原发性甲状腺功能减退，每次调整剂量后 6–8 周查 TSH，剂量合适后每 6–12 个月查一次。
+    about: [tsh]
+    source: [us-label-levothyroxine § 2.4 Monitoring TSH and/or Thyroxine (T4) Levels — Adults]
+  - text: Not for losing weight.
+    zh: 不能用来减肥。
+    about: [obesity]
+    source: ['us-label-levothyroxine § Patient Information — What is the most important information I should know about TIROSINT?']
+prednisone:
+  name: Prednisone
+  zh: 泼尼松
+  class: glucocorticoid
+  find_by: [steroid, corticosteroid, 激素, 强的松, Deltasone, Prednisone Intensol]
+  treats:
+    rheumatoid-arthritis:
+      text: for a short time during a flare
+      zh: 发作加重时短期使用
+      source: [us-label-prednisone § INDICATIONS AND USAGE — Rheumatic Disorders]
+    lupus: [us-label-prednisone § INDICATIONS AND USAGE — Collagen Diseases]
+    sarcoidosis: [us-label-prednisone § INDICATIONS AND USAGE — Respiratory Diseases]
+    immune-thrombocytopenia: [us-label-prednisone § INDICATIONS AND USAGE — Hematologic Disorders]
+    gout:
+      text: for a short time during an attack
+      zh: 急性发作时短期使用
+      source: [us-label-prednisone § INDICATIONS AND USAGE — Rheumatic Disorders]
+    asthma:
+      text: when it is severe and other treatment is not enough
+      zh: 病情严重、其他治疗不够时使用
+      source: [us-label-prednisone § INDICATIONS AND USAGE — Allergic States]
+  can_cause:
+    high-glucose: [us-label-prednisone § Endocrine]
+    cushing-syndrome: [us-label-prednisone § Endocrine]
+    osteoporosis: [us-label-prednisone § Musculoskeletal]
+    low-potassium: [us-label-prednisone § Fluid and Electrolyte Disturbances]
+    serious-infection: [us-label-prednisone § WARNINGS — Immunosuppression and Increased Risk of Infection]
+    mood-changes: [us-label-prednisone § PRECAUTIONS — General Precautions — Neuro-Psychiatric]
+  rules:
+  - text: After a long course, lower the dose step by step; stopping too fast can leave the body short of cortisol.
+    zh: 用药时间较长时要逐步减量；停得太快可能使体内皮质醇不足。
+    about: [secondary-adrenal-insufficiency]
+    source: [us-label-prednisone § WARNINGS — Endocrine]
+  - text: Test for hepatitis B before a long course or a dose that suppresses the immune system.
+    zh: 长期用药或使用免疫抑制剂量之前，要先查乙肝。
+    about: [hepatitis-b, hepatitis-b-panel]
+    source: [us-label-prednisone § WARNINGS — Hepatitis B Virus Reactivation]
+  - text: No live vaccines at doses that suppress the immune system.
+    zh: 达到免疫抑制剂量时不能接种活疫苗。
+    source: [us-label-prednisone § WARNINGS — Vaccination]
+testosterone-gel:
+  name: Testosterone gel
+  zh: 睾酮凝胶
+  class: androgen
+  find_by: [AndroGel, Testim, Fortesta, Testogel]
+  treats:
+    male-hypogonadism: [us-label-testosterone-gel § 1 INDICATIONS AND USAGE]
+  can_cause:
+    high-haematocrit: [us-label-testosterone-gel § 6.1 Clinical Trial Experience]
+    high-blood-pressure: [us-label-testosterone-gel § 5.5 Blood Pressure Increases]
+    deep-vein-thrombosis:
+      text: may raise the risk
+      zh: 可能增加风险
+      source: [us-label-testosterone-gel § 5.3 Venous Thromboembolism]
+  rules:
+  - text: Before treatment starts, testosterone has to be low in morning samples on two separate days.
+    zh: 开始治疗前，要有两个不同日子的早晨抽血结果都显示睾酮偏低。
+    about: [low-testosterone, morning-testosterone]
+    source: [us-label-testosterone-gel § 2 DOSAGE AND ADMINISTRATION]
+  - text: Cover the skin once the gel is dry, and wash that skin before anyone touches it; children have developed signs of puberty after contact with the gel.
+    zh: 凝胶干后用衣服盖住涂药处，他人接触该处皮肤前先洗净；有儿童接触凝胶后出现了性发育的表现。
+    source: [us-label-testosterone-gel § 2 DOSAGE AND ADMINISTRATION, 'us-label-testosterone-gel § WARNING: SECONDARY EXPOSURE TO TESTOSTERONE']
+  - text: Not for men with breast cancer, or with known or suspected prostate cancer.
+    zh: 有乳腺癌、已确诊或怀疑前列腺癌的男性不能用。
+    source: [us-label-testosterone-gel § 4 CONTRAINDICATIONS]
+  - text: Check the haematocrit before starting, after 3 to 6 months and then every year; stop treatment while it is too high.
+    zh: 开始前、3–6 个月后以及之后每年查红细胞压积；过高时停药。
+    about: [blood-count, high-haematocrit]
+    source: [us-label-testosterone-gel § 5.2 Polycythemia]
+desmopressin:
+  name: Desmopressin
+  zh: 去氨加压素
+  class: vasopressin analogue
+  find_by: [DDAVP, Minirin, Nocdurna, Noctiva, 弥凝]
+  treats:
+    central-diabetes-insipidus: [us-label-desmopressin § Central Diabetes Insipidus]
+    nocturia:
+      text: when the body makes too much urine at night for no other reason
+      zh: 用于没有其他原因的夜间尿量过多
+      source: [desmopressin-nocturia-2020 § Contraindications for desmopressin]
+  can_cause:
+    low-sodium: [us-label-desmopressin § WARNINGS]
+    headache: [us-label-desmopressin § ADVERSE REACTIONS — Primary Nocturnal Enuresis]
+  rules:
+  - text: When too much urine is made at night, sodium must be normal before the first dose. European advice for people of 65 and over, or with a risk of low sodium, is to
+      check it again in the first week and at one month.
+    zh: 用于夜间尿量过多时，首次用药前血钠必须正常。欧洲的建议是：65 岁及以上或有低钠风险的人，第一周和满一个月时还要复查。
+    about: [low-sodium, nocturia, electrolytes]
+    source: [desmopressin-nocturia-2020 § Treatment of idiopathic nocturnal polyuria, uk-label-desmopressin]
+  - text: Not when sodium is low or has been low before, and not with a creatinine clearance below 50 mL/min.
+    zh: 血钠低或曾经低过、肌酐清除率低于 50 mL/min 时不能用。
+    about: [low-sodium, kidney-function]
+    source: [us-label-desmopressin § CONTRAINDICATIONS]
+  - text: Limit what is drunk. With an SSRI, an opioid, an anti-inflammatory painkiller or carbamazepine the risk of low sodium is higher.
+    zh: 要限制饮水。与 SSRI、阿片类、非甾体抗炎药或卡马西平合用，低钠的风险更高。
+    about: [low-sodium, citalopram, morphine, ibuprofen, carbamazepine]
+    source: [us-label-desmopressin § PRECAUTIONS — Drug Interactions, us-label-desmopressin § WARNINGS]
+lisinopril:
+  name: Lisinopril
+  zh: 赖诺普利
+  class: ACE inhibitor
+  find_by: [Zestril, Prinivil, 降压药, Qbrelis]
+  treats:
+    hypertension: [us-label-lisinopril § 14.1 Hypertension]
+    heart-failure:
+      text: when the heart pumps too weakly (reduced ejection fraction)
+      zh: 用于射血分数降低的心衰
+      source: [us-label-lisinopril § 14.2 Heart Failure]
+  can_cause:
+    cough: [us-label-lisinopril § 6 ADVERSE REACTIONS]
+    high-potassium: [us-label-lisinopril § 17 PATIENT COUNSELING INFORMATION]
+    angioedema:
+      text: of the face, lips, tongue or throat too; a swollen tongue or throat is an emergency
+      zh: 也可累及面部、嘴唇、舌和咽喉；舌或咽喉肿胀要立即急救
+      source: [us-label-lisinopril § 5.2 Angioedema and Anaphylactoid Reactions]
+    high-creatinine: [us-label-lisinopril § 14.3 Acute Myocardial Infarction]
+    low-blood-pressure: [us-label-lisinopril § 5.4 Hypotension]
+    dizziness: [us-label-lisinopril § 6.1 Clinical Trials Experience]
+  rules:
+  - text: Never again after angioedema caused by an ACE inhibitor, and not with hereditary angioedema.
+    zh: 曾因 ACE 抑制剂出现血管性水肿的人不能再用，有遗传性血管性水肿的人也不能用。
+    about: [angioedema, hereditary-angioedema]
+    source: [us-label-lisinopril § 4 CONTRAINDICATIONS]
+  - text: Not together with sacubitril/valsartan. When switching either way, leave 36 hours between the last dose of one and the first dose of the other.
+    zh: 不能与沙库巴曲缬沙坦同用。无论从哪一种换到另一种，前一种最后一次用药与后一种第一次用药之间都要间隔 36 小时。
+    about: [sacubitril-valsartan]
+    source: [us-label-sacubitril-valsartan]
+  - text: Stop it as soon as a pregnancy is known; it can harm the unborn baby.
+    zh: 一旦发现怀孕就要停药，它会伤害胎儿。
+    about: [pregnancy, harm-to-unborn-baby]
+    source: ['us-label-lisinopril § WARNING: FETAL TOXICITY', us-label-lisinopril § 5.1 Fetal Toxicity]
+  - text: Check potassium and kidney function from time to time.
+    zh: 定期查血钾和肾功能。
+    about: [potassium, kidney-function]
+    source: [us-label-lisinopril § 5 WARNINGS AND PRECAUTIONS]
+ramipril:
+  name: Ramipril
+  zh: 雷米普利
+  class: ACE inhibitor
+  find_by: [Altace, 降压药, 瑞泰]
+  treats:
+    hypertension: [us-label-ramipril § 14.1 Hypertension]
+    heart-failure:
+      text: after a heart attack
+      zh: 用于心肌梗死后的心衰
+      source: [us-label-ramipril § 1 INDICATIONS AND USAGE]
+  can_cause:
+    high-potassium: [us-label-ramipril § 12.1 Mechanism of Action]
+    persistent-cough: [us-label-ramipril § 5.9 Cough]
+    angioedema: [us-label-ramipril § 5.1 Anaphylactoid and Possibly Related Reactions]
+    low-blood-pressure: [us-label-ramipril § 5.5 Hypotension]
+  rules:
+  - text: In chronic kidney disease, measure potassium and eGFR again one to two weeks after starting.
+    zh: 慢性肾病患者开始用药后 1 到 2 周，要复查血钾和 eGFR。
+    about: [chronic-kidney-disease, potassium, kidney-function]
+    source: [nice-ng203]
+  - text: Stop it as soon as a pregnancy is known; it can harm the unborn baby.
+    zh: 一旦发现怀孕就要停药，它会伤害胎儿。
+    about: [pregnancy, harm-to-unborn-baby]
+    source: [us-label-ramipril § 8.1 Pregnancy, 'us-label-ramipril § WARNING: FETAL TOXICITY']
+  - text: Never again after angioedema caused by an ACE inhibitor, not with hereditary angioedema, and not within 36 hours of sacubitril/valsartan.
+    zh: ACE 抑制剂引起过血管性水肿的人不能再用，有遗传性血管性水肿的人也不能用；与沙库巴曲缬沙坦至少间隔 36 小时。
+    about: [angioedema, hereditary-angioedema, sacubitril-valsartan]
+    source: [us-label-ramipril § 4 CONTRAINDICATIONS]
+losartan:
+  name: Losartan
+  zh: 氯沙坦
+  class: angiotensin receptor blocker
+  find_by: [Cozaar, 降压药, 科素亚]
+  treats:
+    hypertension: ['us-label-losartan § What is COZAAR?']
+  can_cause:
+    high-potassium: ['us-label-losartan § What are the possible side effects of COZAAR?']
+    low-blood-pressure: [us-label-losartan § 5.2 Hypotension in Volume- or Salt-Depleted Patients]
+    acute-kidney-injury: [us-label-losartan § 5.3 Renal Function Deterioration]
+  rules:
+  - text: Not in the second or third trimester of pregnancy; stop as soon as pregnancy is known.
+    zh: 妊娠中晚期禁用；一旦知道怀孕就要停。
+    about: [pregnancy]
+    source: [uk-label-losartan, nice-ng133]
+  - text: Check potassium and kidney function from time to time.
+    zh: 定期查血钾和肾功能。
+    about: [potassium, kidney-function]
+    source: [us-label-losartan § 5 WARNINGS AND PRECAUTIONS]
+sacubitril-valsartan:
+  name: Sacubitril/valsartan
+  zh: 沙库巴曲缬沙坦
+  class: neprilysin inhibitor and angiotensin receptor blocker
+  find_by: [Entresto, 诺欣妥, LCZ696]
+  treats:
+    heart-failure:
+      text: the benefit is clearest when the heart pumps more weakly than normal
+      zh: 射血分数低于正常的人获益最明确
+      source: ['us-label-sacubitril-valsartan § What is ENTRESTO or ENTRESTO SPRINKLE?']
+  can_cause:
+    high-potassium: [us-label-sacubitril-valsartan § 5.5 Hyperkalemia]
+    angioedema: [us-label-sacubitril-valsartan § 5.2 Angioedema]
+    low-blood-pressure: [us-label-sacubitril-valsartan § 5.3 Hypotension]
+  rules:
+  - text: Stop it as soon as a pregnancy is known; it can harm the unborn baby.
+    zh: 一旦发现怀孕就要停药，它会伤害胎儿。
+    about: [pregnancy, harm-to-unborn-baby]
+    source: ['us-label-sacubitril-valsartan § WARNING: FETAL TOXICITY', us-label-sacubitril-valsartan § 5.1 Fetal Toxicity]
+  - text: Never after angioedema caused by an ACE inhibitor or a sartan, and not with hereditary angioedema.
+    zh: ACE 抑制剂或沙坦类引起过血管性水肿、或有遗传性血管性水肿的人不能用。
+    about: [angioedema, hereditary-angioedema]
+    source: [us-label-sacubitril-valsartan § 5.2 Angioedema]
+  - text: Check potassium and kidney function from time to time.
+    zh: 定期查血钾和肾功能。
+    about: [potassium, kidney-function]
+    source: [us-label-sacubitril-valsartan § 5 WARNINGS AND PRECAUTIONS]
+amlodipine:
+  name: Amlodipine
+  zh: 氨氯地平
+  class: calcium channel blocker
+  find_by: [Norvasc, 络活喜, 降压药, Istin]
+  treats:
+    hypertension: ['us-label-amlodipine § What is NORVASC?']
+    coronary-artery-disease: [us-label-amlodipine § 1 INDICATIONS AND USAGE]
+  can_cause:
+    ankle-swelling: ['us-label-amlodipine § What are the possible side effects of NORVASC?']
+    low-blood-pressure: [us-label-amlodipine § 5.1 Hypotension]
+  rules:
+  - text: 'With simvastatin: no more than 20 mg of simvastatin a day.'
+    zh: 与辛伐他汀合用时，辛伐他汀每天不超过 20 mg。
+    about: [simvastatin]
+    source: [us-label-amlodipine § 7.2 Impact of Amlodipine on Other Drugs]
+hydrochlorothiazide:
+  name: Hydrochlorothiazide
+  zh: 氢氯噻嗪
+  class: thiazide diuretic
+  find_by: [HCTZ, water tablet, water pill, 降压药, 利尿剂, Microzide, HydroDIURIL, 双氢氯噻嗪, 双克]
+  treats:
+    hypertension: [us-label-hydrochlorothiazide § INDICATIONS AND USAGE]
+  can_cause:
+    low-potassium: [us-label-hydrochlorothiazide § General]
+    low-sodium: [us-label-hydrochlorothiazide § General]
+    high-calcium: [us-label-hydrochlorothiazide § General]
+    high-uric-acid: [us-label-hydrochlorothiazide § General]
+    low-blood-pressure: [us-label-hydrochlorothiazide § ADVERSE REACTIONS — Cardiovascular]
+    medicine-angle-closure-glaucoma: [us-label-hydrochlorothiazide § Acute Myopia and Secondary Angle-Closure Glaucoma]
+  rules:
+  - text: Check electrolytes from time to time.
+    zh: 定期查电解质。
+    about: [electrolytes]
+    source: [us-label-hydrochlorothiazide § Laboratory Tests]
+  - text: Generally not with lithium; it can make lithium poisonous.
+    zh: 一般不与锂盐合用，它可能使锂中毒。
+    about: [lithium, lithium-poisoning]
+    source: [us-label-hydrochlorothiazide § Drug Interactions — Lithium]
+spironolactone:
+  name: Spironolactone
+  zh: 螺内酯
+  class: mineralocorticoid receptor antagonist
+  find_by: [Aldactone, 利尿剂, 安体舒通, CaroSpir, 螺旋内酯]
+  treats:
+    heart-failure:
+      text: when the heart pumps too weakly (reduced ejection fraction)
+      zh: 用于射血分数降低的心衰
+      source: [us-label-spironolactone § 1.1 Heart Failure]
+    primary-aldosteronism: [us-label-spironolactone § 1.4 Primary Hyperaldosteronism]
+    hypertension:
+      text: added when other medicines are not enough
+      zh: 其他降压药效果不够时加用
+      source: [us-label-spironolactone § 1 INDICATIONS AND USAGE]
+  can_cause:
+    high-potassium: [us-label-spironolactone § 5.1 Hyperkalemia]
+    breast-enlargement: [us-label-spironolactone § 6 ADVERSE REACTIONS]
+    low-sodium: [us-label-spironolactone § 5.3 Electrolyte and Metabolic Abnormalities]
+    low-blood-pressure: [us-label-spironolactone § 5.2 Hypotension and Worsening Renal Function]
+  rules:
+  - text: In heart failure, start only when potassium is 5.0 mEq/L or lower.
+    zh: 心衰患者血钾不高于 5.0 mEq/L 才能开始用。
+    about: [high-potassium, heart-failure, potassium]
+    source: [us-label-spironolactone § 2.2 Treatment of Heart Failure]
+  - text: Check potassium within one week of starting or of a change of dose, then regularly.
+    zh: 开始用药或调整剂量后一周内查血钾，之后定期复查。
+    about: [potassium]
+    source: [us-label-spironolactone § 5.1 Hyperkalemia]
+  - text: Not with high potassium, with Addison disease or together with eplerenone.
+    zh: 血钾高、有艾迪生病时不能用，也不能与依普利酮合用。
+    about: [high-potassium, addison-disease, eplerenone]
+    source: [us-label-spironolactone § 4 CONTRAINDICATIONS]
+eplerenone:
+  name: Eplerenone
+  zh: 依普利酮
+  class: mineralocorticoid receptor antagonist
+  find_by: [Inspra, 利尿剂]
+  treats:
+    heart-failure:
+      text: after a heart attack, when the heart pumps too weakly (reduced ejection fraction)
+      zh: 用于心肌梗死后射血分数降低的心衰
+      source: [us-label-eplerenone § 1.1 Heart Failure Post-Myocardial Infarction]
+    hypertension: [us-label-eplerenone § 1.2 Hypertension]
+  can_cause:
+    high-potassium: [us-label-eplerenone § 6 ADVERSE REACTIONS]
+    high-creatinine: [us-label-eplerenone § 6.1 Clinical Trials Experience]
+  rules:
+  - text: 'After a heart attack, in heart failure with a reduced ejection fraction: halve 50 mg to 25 mg a day at a potassium of 5.5 to 5.9 mEq/L; hold it at 6.0 or above.'
+    zh: 心肌梗死后射血分数降低的心衰患者：血钾 5.5–5.9 mEq/L 时每日 50 mg 减到 25 mg；达到或超过 6.0 要暂停。
+    about: [high-potassium, heart-failure]
+    source: [us-label-eplerenone § 2.1 Heart Failure Post-Myocardial Infarction]
+  - text: Measure potassium before starting and regularly after that.
+    zh: 开始前查血钾，之后定期复查。
+    about: [potassium]
+    source: [us-label-eplerenone § 2 DOSAGE AND ADMINISTRATION]
+  - text: Do not start it with potassium above 5.5 mEq/L. Not with a creatinine clearance of 30 mL/min or less, or together with clarithromycin or another strong CYP3A inhibitor.
+    zh: 血钾高于 5.5 mEq/L 时不能开始用。肌酐清除率不超过 30 mL/min 时不能用，也不能与克拉霉素等强效 CYP3A 抑制剂合用。
+    about: [high-potassium, kidney-function, clarithromycin]
+    source: [us-label-eplerenone § 4 CONTRAINDICATIONS]
+ivabradine:
+  name: Ivabradine
+  zh: 伊伐布雷定
+  class: heart-rate lowering
+  find_by: [Corlanor, Procoralan]
+  treats:
+    heart-failure:
+      text: long-term heart failure with an ejection fraction of 35% or less, in sinus rhythm with 70 beats a minute or more at rest
+      zh: 用于射血分数 ≤35%、窦性心律且静息心率 ≥70 次/分的慢性心衰
+      source: [us-label-ivabradine § 1.1 Heart Failure in Adult Patients]
+  can_cause:
+    slow-resting-heart-rate: ['us-label-ivabradine § What is the most important information I should know about Corlanor?']
+    atrial-fibrillation: ['us-label-ivabradine § What is the most important information I should know about Corlanor?']
+    brief-flashes: [us-label-ivabradine § 6.1 Clinical Trials Experience]
+  rules:
+  - text: Lower the dose when the resting heart rate falls below 50 or a slow heart causes symptoms; on the lowest dose, stop it.
+    zh: 静息心率低于 50 或心跳过慢引起症状时要减量；已经是最低剂量的就停用。
+    about: [slow-resting-heart-rate]
+    source: [us-label-ivabradine § 2.1 Adults]
+  - text: Stop it when atrial fibrillation develops.
+    zh: 出现心房颤动时要停药。
+    about: [atrial-fibrillation]
+    source: [us-label-ivabradine § 5.2 Atrial Fibrillation]
+  - text: Anyone who can become pregnant needs reliable contraception; it may harm an unborn baby.
+    zh: 可能怀孕的人用药期间要可靠避孕，它可能伤害胎儿。
+    about: [pregnancy, harm-to-unborn-baby]
+    source: [us-label-ivabradine § 5.1 Fetal Toxicity]
+  - text: Not with clarithromycin or another strong CYP3A4 inhibitor.
+    zh: 不能与克拉霉素等强效 CYP3A4 抑制剂合用。
+    about: [clarithromycin]
+    source: [us-label-ivabradine § 7.1 Cytochrome P450-Based Interactions]
+apixaban:
+  name: Apixaban
+  zh: 阿哌沙班
+  class: anticoagulant
+  find_by: [Eliquis, blood thinner, anticoagulant, 抗凝药, 艾乐妥]
+  treats:
+    atrial-fibrillation:
+      text: prevents strokes in nonvalvular atrial fibrillation
+      zh: 预防非瓣膜性房颤引起的卒中
+      source: ['us-label-apixaban § What is ELIQUIS?']
+    pulmonary-embolism: [us-label-apixaban § 1.4 Treatment of Pulmonary Embolism]
+    deep-vein-thrombosis: [us-label-apixaban § 1 INDICATIONS AND USAGE]
+  can_cause:
+    easy-bruising: ['us-label-apixaban § What is the most important information I should know about ELIQUIS?']
+    serious-bleeding: [us-label-apixaban § 5.2 Bleeding]
+  rules:
+  - text: 'To prevent strokes in nonvalvular atrial fibrillation, the dose is 2.5 mg twice daily when at least two of three are met: age 80 or over, weight 60 kg or less, creatinine
+      1.5 mg/dL or more.'
+    zh: 用于预防非瓣膜性房颤引起的卒中时，以下三条至少满足两条，剂量为每次 2.5 mg、每日两次：80 岁及以上、体重不超过 60 kg、肌酐不低于 1.5 mg/dL。
+    about: [atrial-fibrillation, high-creatinine]
+    source: [us-label-apixaban § Dosage and administration, acc-aha-atrial-fibrillation-2023]
+  - text: Stopping it early raises the risk of a clot; another anticoagulant may have to take its place.
+    zh: 提前停药会使血栓风险升高，可能需要换用其他抗凝药。
+    source: [us-label-apixaban § 5.1 Increased Risk of Thrombotic Events after Premature Discontinuation]
+  - text: A needle near the spine, as for an epidural, can cause a bleed there that paralyses.
+    zh: 用药期间做硬膜外或腰椎穿刺，可能在脊髓周围出血并造成瘫痪。
+    about: [serious-bleeding]
+    source: ['us-label-apixaban § MEDICATION GUIDE — What is the most important information I should know about ELIQUIS?']
+  - text: Not with carbamazepine; it lowers the level of apixaban.
+    zh: 不与卡马西平合用，它会降低阿哌沙班的血药浓度。
+    about: [carbamazepine]
+    source: [us-label-apixaban § 7.2 Combined P-gp and Strong CYP3A4 Inducers]
+amiodarone:
+  name: Amiodarone
+  zh: 胺碘酮
+  class: antiarrhythmic
+  find_by: [Pacerone, Cordarone, Nexterone, 可达龙]
+  treats:
+    ventricular-arrhythmia:
+      text: when it keeps coming back, threatens life, and other medicines have not worked or were not tolerated
+      zh: 反复发作、危及生命，且其他药物无效或不能耐受时使用
+      source: [us-label-pacerone § 1 INDICATIONS AND USAGE]
+  can_cause:
+    hypothyroidism: [us-label-amiodarone § Hypothyroidism]
+    hyperthyroidism: [us-label-amiodarone § Hyperthyroidism and Thyrotoxicosis]
+    long-qt-interval: [us-label-amiodarone § 6.1 Clinical Trials Experience]
+    lung-injury: ['us-label-pacerone § WARNING: PULMONARY, HEPATIC and CARDIAC TOXICITY']
+    liver-injury: ['us-label-pacerone § WARNING: PULMONARY, HEPATIC and CARDIAC TOXICITY']
+    slow-resting-heart-rate: [us-label-amiodarone § 5.2 Bradycardia and Atrio-ventricular Block]
+    low-blood-pressure:
+      text: when it is given into a vein
+      zh: 静脉给药时
+      source: [us-label-amiodarone § 5.1 Hypotension]
+  rules:
+  - text: Check the thyroid before starting and from time to time after that.
+    zh: 开始前查甲状腺功能，之后定期复查。
+    about: [tsh]
+    source: [us-label-amiodarone § 5.7 Thyroid Abnormalities]
+  - text: Whenever possible, correct low potassium, magnesium or calcium first.
+    zh: 尽可能先纠正低钾、低镁或低钙。
+    about: [low-potassium, low-magnesium, low-calcium]
+    source: [us-label-amiodarone § 5.4 Proarrhythmia]
+  - text: The US label asks for a chest X-ray and lung function tests when tablets are started, and for an X-ray again every 3 to 6 months.
+    zh: 美国说明书要求：开始口服治疗时做胸部 X 线和肺功能检查，之后每 3–6 个月复查胸片。
+    about: [chest-x-ray, spirometry, lung-injury]
+    source: ['us-label-pacerone § WARNING: PULMONARY, HEPATIC and CARDIAC TOXICITY']
+  - text: Check liver enzymes before starting and from time to time after that.
+    zh: 开始前查肝酶，之后定期复查。
+    about: [liver-panel, liver-injury]
+    source: ['us-label-pacerone § WARNING: PULMONARY, HEPATIC and CARDIAC TOXICITY']
+sildenafil:
+  name: Sildenafil
+  zh: 西地那非
+  class: PDE5 inhibitor
+  find_by: [Viagra, Revatio, 万艾可, 伟哥]
+  treats:
+    erection-problems: [us-label-sildenafil § 1 INDICATIONS AND USAGE]
+  can_cause:
+    headache: [us-label-sildenafil § 6 ADVERSE REACTIONS]
+    long-erection: [us-label-sildenafil § 5.2 Prolonged Erection and Priapism]
+    low-blood-pressure: [us-label-sildenafil § 5.5 Hypotension when Co-administered with Alpha-blockers or Anti-hypertensives]
+  rules:
+  - text: Never with a nitrate in any form, even one used only now and then.
+    zh: 不能与任何形式的硝酸酯同用，偶尔使用也不行。
+    about: [glyceryl-trinitrate]
+    source: [us-label-sildenafil § 4.1 Nitrates]
+  - text: Stop it and get help at once if sight is suddenly lost, or hearing suddenly fades or is lost.
+    zh: 突然看不见，或听力突然下降、丧失时，要停药并立即就医。
+    source: [us-label-sildenafil § 5.3 Effects on the Eye, us-label-sildenafil § 5.4 Hearing Loss]
+  - text: Not together with riociguat.
+    zh: 不能与利奥西呱合用。
+    source: [us-label-sildenafil § 4 CONTRAINDICATIONS]
+glyceryl-trinitrate:
+  name: Glyceryl trinitrate
+  zh: 硝酸甘油
+  class: nitrate
+  also: [nitroglycerin]
+  find_by: [GTN, Nitrostat, nitrate, 硝化甘油, 三硝酸甘油酯, Nitrolingual, Nitro-Dur, Minitran, Nitroderm]
+  treats:
+    coronary-artery-disease:
+      text: eases or prevents angina
+      zh: 缓解或预防心绞痛
+      source: [us-label-glyceryl-trinitrate § 1 INDICATIONS AND USAGE]
+  can_cause:
+    headache: [us-label-glyceryl-trinitrate § 6 ADVERSE REACTIONS]
+    dizziness-on-standing: [us-label-glyceryl-trinitrate § 6 ADVERSE REACTIONS]
+    low-blood-pressure: [us-label-glyceryl-trinitrate § 5.2 Hypotension]
+    fainting: [us-label-glyceryl-trinitrate § 6 ADVERSE REACTIONS]
+  rules:
+  - text: Never together with sildenafil or a similar medicine; blood pressure can fall dangerously.
+    zh: 不能与西地那非或同类药物合用，血压会降到危险水平。
+    about: [sildenafil, low-blood-pressure]
+    source: [us-label-glyceryl-trinitrate § 4.1 PDE-5-Inhibitors and sGC-Stimulators]
+simvastatin:
+  name: Simvastatin
+  zh: 辛伐他汀
+  class: statin
+  find_by: [Zocor, statin, 他汀, 舒降之]
+  treats:
+    high-cholesterol: ['us-label-simvastatin § What is ZOCOR?']
+    coronary-artery-disease:
+      text: lowers the risk of a heart attack or a stroke
+      zh: 降低心肌梗死和脑卒中的风险
+      source: [us-label-simvastatin § 1 INDICATIONS AND USAGE]
+  can_cause:
+    muscle-pain: [us-label-simvastatin § Myopathy and Rhabdomyolysis]
+    high-creatine-kinase: [us-label-simvastatin § 5.1 Myopathy and Rhabdomyolysis]
+    rhabdomyolysis: [us-label-simvastatin § 5.1 Myopathy and Rhabdomyolysis]
+  rules:
+  - text: Not with clarithromycin; pause simvastatin for the course if the antibiotic cannot be avoided.
+    zh: 不能与克拉霉素同用；必须用这种抗生素时，疗程内停辛伐他汀。
+    about: [clarithromycin]
+    source: [us-label-simvastatin § Strong CYP3A4 inhibitors]
+  - text: No more than 20 mg a day together with amiodarone or amlodipine.
+    zh: 与胺碘酮或氨氯地平合用时每天不超过 20 mg。
+    about: [amiodarone, amlodipine]
+    source: [us-label-simvastatin § 7.1 Drug Interactions that Increase the Risk of Myopathy and Rhabdomyolysis with ZOCOR]
+  - text: Stop it when creatine kinase is markedly raised or muscle damage is suspected.
+    zh: 肌酸激酶明显升高或怀疑肌肉损伤时要停药。
+    about: [high-creatine-kinase, statin-muscle-symptoms]
+    source: [us-label-simvastatin § 5.1 Myopathy and Rhabdomyolysis]
+atorvastatin:
+  name: Atorvastatin
+  zh: 阿托伐他汀
+  class: statin
+  find_by: [Lipitor, statin, 立普妥, 他汀]
+  treats:
+    high-cholesterol: ['us-label-atorvastatin § What is LIPITOR?']
+    coronary-artery-disease:
+      text: lowers the risk of a heart attack or a stroke
+      zh: 降低心肌梗死和脑卒中的风险
+      source: [us-label-atorvastatin § 1 INDICATIONS AND USAGE]
+  can_cause:
+    muscle-pain: ['us-label-atorvastatin § What are the possible side effects of LIPITOR?']
+    high-creatine-kinase: [us-label-atorvastatin § 6.1 Clinical Trials Experience]
+    rhabdomyolysis: [us-label-atorvastatin § 5.1 Myopathy and Rhabdomyolysis]
+  rules:
+  - text: No more than 20 mg a day together with clarithromycin.
+    zh: 与克拉霉素合用时每天不超过 20 mg。
+    about: [clarithromycin]
+    source: [us-label-atorvastatin § 7.1 Drug Interactions that may Increase the Risk of Myopathy and Rhabdomyolysis with LIPITOR]
+  - text: Stop it when creatine kinase is markedly raised or muscle damage is suspected.
+    zh: 肌酸激酶明显升高或怀疑肌肉损伤时要停药。
+    about: [high-creatine-kinase, statin-muscle-symptoms]
+    source: [us-label-atorvastatin § 5.1 Myopathy and Rhabdomyolysis]
+  - text: Not in acute liver failure or decompensated cirrhosis.
+    zh: 急性肝衰竭或失代偿期肝硬化时不能用。
+    source: [us-label-atorvastatin § 4 CONTRAINDICATIONS]
+clarithromycin:
+  name: Clarithromycin
+  zh: 克拉霉素
+  class: macrolide antibiotic
+  find_by: [Biaxin, 抗生素, Klacid, 克拉仙]
+  treats:
+    community-acquired-pneumonia: [us-label-clarithromycin § 1.3 Community-Acquired Pneumonia]
+    helicobacter-pylori:
+      text: only together with other medicines
+      zh: 只与其他药物联用
+      source: [us-label-clarithromycin § 14.3 H. pylori Eradication to Decrease the Risk of Duodenal Ulcer Recurrence]
+  can_cause:
+    long-qt-interval: [us-label-clarithromycin § 7 DRUG INTERACTIONS]
+    c-difficile-infection: [us-label-clarithromycin § 5.6 Clostridium difficile Associated Diarrhea]
+    diarrhoea: [us-label-clarithromycin § 6.1 Clinical Trials Experience]
+    nausea: [us-label-clarithromycin § 6.1 Clinical Trials Experience]
+    liver-injury: [us-label-clarithromycin § 5.3 Hepatotoxicity]
+  rules:
+  - text: Avoid it with a long QT interval, with low potassium or magnesium, and together with other medicines that lengthen the QT interval.
+    zh: QT 间期延长、低钾或低镁时避免使用，也避免与其他延长 QT 间期的药物合用。
+    about: [long-qt-interval, low-potassium, low-magnesium]
+    source: [us-label-clarithromycin § 5 WARNINGS AND PRECAUTIONS]
+  - text: Not with colchicine when the kidneys or the liver do not work well.
+    zh: 肾功能或肝功能不好时不能与秋水仙碱合用。
+    about: [colchicine]
+    source: [us-label-clarithromycin § 5.4 Serious Adverse Reactions Due to Concomitant Use with Other Drugs]
+ciprofloxacin:
+  name: Ciprofloxacin
+  zh: 环丙沙星
+  class: fluoroquinolone antibiotic
+  find_by: [Cipro, 抗生素, Ciproxin, Ciprobay, 悉复欢]
+  treats:
+    bladder-infection:
+      text: for an uncomplicated infection only when no other treatment can be used
+      zh: 单纯性膀胱炎，仅在没有其他治疗可用时
+      source: [us-label-ciprofloxacin § Acute Uncomplicated Cystitis]
+  can_cause:
+    long-qt-interval: [us-label-ciprofloxacin § Serious Adverse Reactions]
+    tendon-damage: [us-label-ciprofloxacin § 5.2 Tendinitis and Tendon Rupture]
+    nerve-damage: [us-label-ciprofloxacin § 5.3 Peripheral Neuropathy]
+    nausea: [us-label-ciprofloxacin § 6.1 Clinical Trials Experience]
+    diarrhoea: [us-label-ciprofloxacin § 6.1 Clinical Trials Experience]
+    c-difficile-infection: [us-label-ciprofloxacin § 5.11 Clostridium difficile-Associated Diarrhea]
+  rules:
+  - text: Stop it at the first sign of a serious side effect. After one that affected the tendons, nerves or brain, do not use this class of antibiotic again.
+    zh: 一出现严重不良反应的迹象就停药。出现过累及肌腱、神经或脑部的不良反应后，以后不再用这类抗生素。
+    about: [tendon-damage, nerve-damage]
+    source: ['us-label-ciprofloxacin § 5.1 Disabling and Potentially Irreversible Serious Adverse Reactions Including Tendinitis and Tendon Rupture, Peripheral Neuropathy,
+        and Central Nervous System Effects', us-label-ciprofloxacin § 5.2 Tendinitis and Tendon Rupture, us-label-ciprofloxacin § 5.3 Peripheral Neuropathy]
+  - text: Avoid it together with other medicines that lengthen the QT interval.
+    zh: 避免与其他延长 QT 间期的药物合用。
+    about: [long-qt-interval]
+    source: [us-label-ciprofloxacin § 7 DRUG INTERACTIONS]
+nitrofurantoin:
+  name: Nitrofurantoin
+  zh: 呋喃妥因
+  class: urinary antibiotic
+  find_by: [Macrobid, 抗生素, Macrodantin, Furadantin, 呋喃坦啶]
+  treats:
+    bladder-infection: [us-label-nitrofurantoin § INDICATIONS AND USAGE]
+  can_cause:
+    lung-injury: [us-label-nitrofurantoin § WARNINGS — Pulmonary reactions]
+    liver-injury: [us-label-nitrofurantoin § WARNINGS — Hepatotoxicity]
+    nerve-damage: [us-label-nitrofurantoin § WARNINGS — Neuropathy]
+    nausea: [us-label-nitrofurantoin § ADVERSE REACTIONS]
+    c-difficile-infection: [us-label-nitrofurantoin § WARNINGS]
+  rules:
+  - text: 'UK advice: not when eGFR is below 45. A short course at 30 to 44 is possible for a bladder infection when bacteria resistant to several antibiotics are suspected
+      or proven.'
+    zh: 英国的建议：eGFR 低于 45 时不能用；eGFR 30–44 且怀疑或证实为多重耐药菌引起的膀胱感染时，可以短期使用。
+    about: [low-egfr, chronic-kidney-disease]
+    source: [uk-label-nitrofurantoin, mhra-nitrofurantoin-kidney-2014 § Advice for healthcare professionals]
+  - text: Stop it when a lung reaction appears.
+    zh: 出现肺部反应时要停药。
+    about: [lung-injury]
+    source: [us-label-nitrofurantoin § WARNINGS — Pulmonary reactions]
+  - text: The US label rules it out below a creatinine clearance of 60 mL/min.
+    zh: 按美国说明书，肌酐清除率低于 60 mL/min 时不能用。
+    about: [kidney-function]
+    source: [us-label-nitrofurantoin § CONTRAINDICATIONS]
+  - text: Not from 38 weeks of pregnancy or during labour.
+    zh: 妊娠满 38 周后或分娩期间不能用。
+    about: [pregnancy]
+    source: [us-label-nitrofurantoin § CONTRAINDICATIONS]
+trimethoprim-sulfamethoxazole:
+  name: Trimethoprim/sulfamethoxazole
+  zh: 复方磺胺甲噁唑
+  class: antibiotic
+  find_by: [co-trimoxazole, Bactrim, Septra, 复方新诺明, 抗生素, TMP-SMX, SMZ-TMP, Septrin, Cotrim]
+  treats:
+    bladder-infection: [us-label-trimethoprim-sulfamethoxazole § Urinary Tract Infections]
+  can_cause:
+    high-potassium: [us-label-trimethoprim-sulfamethoxazole § Metabolic and Nutritional]
+    high-creatinine: [us-label-trimethoprim-sulfamethoxazole § Genitourinary]
+    low-sodium: [us-label-trimethoprim-sulfamethoxazole § Metabolic and Nutritional]
+    severe-skin-reaction: [us-label-trimethoprim-sulfamethoxazole § WARNINGS — Hypersensitivity and Other Serious or Fatal Reactions]
+    rash: [us-label-trimethoprim-sulfamethoxazole § ADVERSE REACTIONS]
+    nausea: [us-label-trimethoprim-sulfamethoxazole § ADVERSE REACTIONS]
+    c-difficile-infection: [us-label-trimethoprim-sulfamethoxazole § Clostridioides difficileAssociated Diarrhea]
+  rules:
+  - text: Stop it at the first sign of a rash.
+    zh: 一出现皮疹就要停药。
+    about: [rash, severe-skin-reaction]
+    source: [us-label-trimethoprim-sulfamethoxazole § WARNINGS — Hypersensitivity and Other Serious or Fatal Reactions]
+  - text: Avoid it together with methotrexate; it can raise the level of methotrexate.
+    zh: 避免与甲氨蝶呤合用，它可能使甲氨蝶呤的血药浓度升高。
+    about: [methotrexate]
+    source: [us-label-trimethoprim-sulfamethoxazole § PRECAUTIONS — Drug Interactions]
+amoxicillin:
+  name: Amoxicillin
+  zh: 阿莫西林
+  class: penicillin
+  find_by: [Amoxil, penicillin, 青霉素, 抗生素, 羟氨苄青霉素, Moxatag]
+  treats:
+    helicobacter-pylori:
+      text: only together with other medicines
+      zh: 只与其他药物联用
+      source: [us-label-amoxicillin § 1 INDICATIONS AND USAGE]
+    community-acquired-pneumonia: ['ats-idsa-pneumonia-2019 § Question 8: In the Outpatient Setting, Which Antibiotics Are Recommended for Empiric Treatment of CAP in Adults?']
+  can_cause:
+    severe-allergic-reaction: [us-label-amoxicillin § 5.1 Anaphylactic Reactions]
+    diarrhoea: [us-label-amoxicillin § 6.1 Clinical Trials Experience]
+    rash: [us-label-amoxicillin § 6.1 Clinical Trials Experience]
+    c-difficile-infection: [us-label-amoxicillin § 5.4 Clostridioides difficile-Associated Diarrhea (CDAD)]
+  rules:
+  - text: Not after a serious allergic reaction, such as anaphylaxis, to any penicillin or other beta-lactam.
+    zh: 对任何青霉素或其他 β-内酰胺类药物有过严重过敏反应（如过敏性休克）的人不能用。
+    about: [past-anaphylaxis-to-penicillin]
+    source: [us-label-amoxicillin § 4 CONTRAINDICATIONS]
+  - text: Not during glandular fever; many people then get a rash.
+    zh: 患传染性单核细胞增多症时不要用，很多人会因此出皮疹。
+    about: [glandular-fever, rash]
+    source: [us-label-amoxicillin § 5.6 Skin Rash in Patients with Mononucleosis]
+tafenoquine:
+  name: Tafenoquine
+  zh: 他非诺喹
+  class: antimalarial
+  find_by: [Arakoda, Krintafel]
+  treats:
+    malaria:
+      text: to prevent it
+      zh: 用于预防
+      source: [us-label-tafenoquine § 1 INDICATIONS AND USAGE]
+  can_cause:
+    haemolytic-anaemia: [us-label-tafenoquine § 5.1 Hemolytic Anemia]
+  rules:
+  - text: Not without a normal result on a test of G6PD activity, taken before the first dose.
+    zh: 首次用药前必须先查 G6PD 活性，结果正常才能用。
+    about: [g6pd-deficiency, g6pd-activity]
+    source: [us-label-tafenoquine]
+  - text: 'When it is taken to prevent malaria: not for anyone who has a psychotic illness or has had one.'
+    zh: 用于预防疟疾时，现在或曾经有精神病性障碍的人不能用。
+    source: [us-label-tafenoquine § 5.4 Psychiatric Effects]
+  - text: Not recommended in pregnancy. Breastfeeding only when the baby has been tested and is not G6PD deficient.
+    zh: 孕期不建议使用。只有婴儿查过 G6PD 且不缺乏时才能哺乳。
+    about: [pregnancy, g6pd-activity, g6pd-deficiency]
+    source: [us-label-tafenoquine § 5 WARNINGS AND PRECAUTIONS, us-label-tafenoquine § 4 CONTRAINDICATIONS]
+  - text: Avoid it together with metformin.
+    zh: 避免与二甲双胍合用。
+    about: [metformin]
+    source: [us-label-tafenoquine § 7.1 Effect of ARAKODA on Organic Cation Transporter-2 (OCT2) and Multidrug and Toxin Extrusion (MATE) Substrates]
+omeprazole:
+  name: Omeprazole
+  zh: 奥美拉唑
+  class: proton pump inhibitor
+  find_by: [Prilosec, PPI, proton pump inhibitor, Losec, 洛赛克]
+  treats:
+    acid-reflux: [us-label-omeprazole § 8.4 Pediatric Use]
+    helicobacter-pylori:
+      text: only together with other medicines
+      zh: 只与其他药物联用
+      source: [us-label-omeprazole § 14.2 H.pylori Eradication in Patients with Duodenal Ulcer Disease]
+    peptic-ulcer: [us-label-omeprazole § 1 INDICATIONS AND USAGE]
+  can_cause:
+    low-magnesium: [us-label-omeprazole § 5.9 Hypomagnesemia and Mineral Metabolism]
+    low-b12: [us-label-omeprazole § 5.8 Cyanocobalamin (Vitamin B-12) Deficiency]
+    c-difficile-infection:
+      text: may raise the risk
+      zh: 可能增加风险
+      source: [us-label-omeprazole § Effects on Gastrointestinal Microbial Ecology]
+    kidney-inflammation: [us-label-omeprazole § 5.2 Acute Tubulointerstitial Nephritis]
+    fragility-fracture:
+      text: may raise the risk
+      zh: 可能增加风险
+      source: [us-label-omeprazole § 5.4 Bone Fracture]
+    headache: [us-label-omeprazole § 6.1 Clinical Trials Experience with Omeprazole]
+  rules:
+  - text: Not together with clopidogrel.
+    zh: 不要与氯吡格雷合用。
+    source: [us-label-omeprazole § 5.7 Interaction with Clopidogrel]
+  - text: On long treatment, checking magnesium is an option, before the start and from time to time.
+    zh: 长期用药时，可以考虑在开始前和用药期间查血镁。
+    about: [magnesium, low-magnesium]
+    source: [us-label-omeprazole § 5.9 Hypomagnesemia and Mineral Metabolism]
+colchicine:
+  name: Colchicine
+  zh: 秋水仙碱
+  class: gout medicine
+  find_by: [秋水仙素, Colcrys, Mitigare]
+  treats:
+    gout: ['us-label-colchicine § What are colchicine tablets?']
+  can_cause:
+    diarrhoea: ['us-label-colchicine § What are the possible side effects of colchicine tablets?']
+    abdominal-pain: [us-label-colchicine § 6 ADVERSE REACTIONS]
+    nausea: [us-label-colchicine § 6 ADVERSE REACTIONS]
+    vomiting: [us-label-colchicine § 6 ADVERSE REACTIONS]
+    low-white-cell-count: [us-label-colchicine § 5.2 Blood Dyscrasias]
+    rhabdomyolysis: [us-label-colchicine § 5.4 Neuromuscular Toxicity]
+  rules:
+  - text: For a gout flare the usual adult dose is 1.2 mg, then 0.6 mg one hour later, and no more than 1.8 mg over that hour. Dialysis and some other medicines call for a
+      lower dose or rule it out.
+    zh: 成人痛风发作的常用量：先服 1.2 mg，1 小时后再服 0.6 mg，这 1 小时内不超过 1.8 mg。透析或同时用某些药物时，要减量或不能用。
+    about: [gout]
+    source: [us-label-colchicine § 2.1 Gout Flares]
+  - text: 'When the kidneys or the liver do not work well: not with clarithromycin or another medicine that inhibits P-glycoprotein or strongly inhibits CYP3A4.'
+    zh: 肾功能或肝功能不好时，不能与克拉霉素等 P-糖蛋白抑制剂或强效 CYP3A4 抑制剂合用。
+    about: [clarithromycin]
+    source: [us-label-colchicine § 4 CONTRAINDICATIONS, us-label-colchicine § 7 DRUG INTERACTIONS]
+  - text: An overdose can kill.
+    zh: 过量可以致死。
+    source: [us-label-colchicine § 5.1 Fatal Overdose]
+febuxostat:
+  name: Febuxostat
+  zh: 非布司他
+  class: xanthine oxidase inhibitor
+  find_by: [Uloric, Adenuric, 优立通, 菲布力]
+  treats:
+    gout: [us-label-febuxostat § 1 INDICATIONS AND USAGE]
+  can_cause:
+    liver-injury: [us-label-febuxostat § 5.3 Hepatic Effects]
+    severe-skin-reaction: [us-label-febuxostat § 5.4 Serious Skin Reactions]
+  rules:
+  - text: Not with azathioprine or mercaptopurine.
+    zh: 不能与硫唑嘌呤或巯嘌呤同用。
+    about: [azathioprine, mercaptopurine]
+    source: [us-label-febuxostat § 4 CONTRAINDICATIONS, febuxostat-thiopurine-2020]
+  - text: It is meant for people in whom allopurinol does not work or cannot be used. In people with heart or vessel disease, deaths from these were more frequent than on allopurinol.
+    zh: 用于别嘌醇无效或不能用的人。在已有心血管病的人中，心血管死亡比用别嘌醇时更多。
+    source: [us-label-febuxostat § 1 INDICATIONS AND USAGE, us-label-febuxostat § 5.1 Cardiovascular Death]
+  - text: Gout attacks are frequent at the start, so an anti-inflammatory painkiller or colchicine is recommended along with it.
+    zh: 刚开始用时痛风容易发作，所以建议同时服用非甾体抗炎药或秋水仙碱。
+    about: [gout, colchicine]
+    source: [us-label-febuxostat § 5.2 Gout Flares]
+azathioprine:
+  name: Azathioprine
+  zh: 硫唑嘌呤
+  class: immunosuppressant
+  find_by: [Imuran, Azasan, 依木兰]
+  treats:
+    rheumatoid-arthritis: ['us-label-azathioprine § INDICATIONS AND USAGE: Rheumatoid Arthritis']
+  can_cause:
+    low-white-cell-count: [us-label-azathioprine § Cytopenias]
+    low-platelets: [us-label-azathioprine § Cytopenias]
+    large-red-cells: [us-label-azathioprine § Cytopenias]
+    serious-infection: ['us-label-azathioprine § WARNINGS: Serious infections']
+    lymphoma: ['us-label-azathioprine § WARNINGS: Malignancy']
+  rules:
+  - text: Blood counts every week in the first month, twice a month in the second and third, then monthly or more often.
+    zh: 第一个月每周查血常规，第二、三个月每月查两次，之后每月或更频繁地查。
+    about: [blood-count, low-white-cell-count]
+    source: [us-label-azathioprine § Cytopenias, transplant-cytopenia-2018]
+  - text: With allopurinol, cut the dose to between a quarter and a third.
+    zh: 与别嘌醇合用时，剂量要减到平时的四分之一到三分之一。
+    source: ['us-label-azathioprine § PRECAUTIONS: Drug Interactions: Use with xanthine oxidase (XO) inhibitors']
+  - text: With TPMT or NUDT15 deficiency the usual dose can badly suppress the bone marrow; such people need a lower dose or another medicine.
+    zh: TPMT 或 NUDT15 缺乏的人用常规剂量可能严重抑制骨髓，需要减量或换药。
+    about: [low-white-cell-count, low-platelets]
+    source: [us-label-azathioprine § TPMT or NUDT15 Deficiency]
+mercaptopurine:
+  name: Mercaptopurine
+  zh: 巯嘌呤
+  class: antimetabolite
+  find_by: [6-mercaptopurine, 6-MP, Purinethol, Purixan, 6-巯基嘌呤]
+  treats:
+    acute-lymphoblastic-leukaemia:
+      text: as part of maintenance chemotherapy with other medicines
+      zh: 作为维持化疗的一部分，与其他药物合用
+      source: [us-label-mercaptopurine § 1.1 Acute Lymphoblastic Leukemia]
+  can_cause:
+    low-white-cell-count: ['us-label-mercaptopurine § What are the possible side effects of PURIXAN?']
+    low-platelets: [us-label-mercaptopurine § 5.1 Myelosuppression]
+    liver-injury: [us-label-mercaptopurine § 5.2 Hepatotoxicity]
+  rules:
+  - text: Count the blood cells during treatment.
+    zh: 用药期间要查血常规。
+    about: [blood-count]
+    source: [us-label-mercaptopurine § 5.1 Myelosuppression]
+  - text: Check the liver every week at first and every month after that.
+    zh: 开始时每周查肝功能，之后每月查一次。
+    about: [liver-panel]
+    source: [us-label-mercaptopurine § 5.2 Hepatotoxicity]
+  - text: With allopurinol, cut the dose to between a quarter and a third; together they can badly suppress the bone marrow.
+    zh: 与别嘌醇合用时，剂量要减到平时的四分之一到三分之一；两药合用可能严重抑制骨髓。
+    about: [low-white-cell-count]
+    source: [us-label-mercaptopurine § 2.4 Dosage Modification with Concomitant Use of Allopurinol, us-label-mercaptopurine § 5.1 Myelosuppression]
+  - text: When blood counts fall severely or repeatedly, consider a test for TPMT and NUDT15 deficiency, which can call for a much lower dose.
+    zh: 血细胞严重减少或反复减少时，考虑查 TPMT 和 NUDT15 是否缺乏；缺乏者可能要大幅减量。
+    about: [low-white-cell-count, low-platelets]
+    source: [us-label-mercaptopurine § 2.2 Dosage Modifications in Patients with TPMT and/or NUDT15 Deficiency]
+  - text: Anyone who could be pregnant is tested before starting; it can harm the unborn baby.
+    zh: 可能怀孕的人开始前要先做妊娠试验，它会伤害胎儿。
+    about: [pregnancy, pregnancy-test, harm-to-unborn-baby]
+    source: [us-label-mercaptopurine § 8.3 Females and Males of Reproductive Potential]
+methotrexate:
+  name: Methotrexate
+  zh: 甲氨蝶呤
+  class: antimetabolite
+  find_by: [MTX, Trexall, Rasuvo, 氨甲蝶呤]
+  treats:
+    rheumatoid-arthritis: [us-label-methotrexate § 1 INDICATIONS AND USAGE]
+    acute-lymphoblastic-leukaemia:
+      text: as part of maintenance chemotherapy with other medicines
+      zh: 作为维持化疗的一部分，与其他药物合用
+      source: [us-label-methotrexate § 1.1 Neoplastic Diseases]
+    psoriasis:
+      text: when it is severe
+      zh: 病情严重时使用
+      source: [us-label-methotrexate § 1.4 Psoriasis]
+  can_cause:
+    mouth-ulcers: ['us-label-methotrexate § What are the possible side effects of methotrexate tablets?']
+    low-white-cell-count: ['us-label-methotrexate § What are the possible side effects of methotrexate tablets?']
+    liver-injury: [us-label-methotrexate § 5.5 Hepatotoxicity]
+    lung-injury: [us-label-methotrexate § 5.6 Pulmonary Toxicity]
+  rules:
+  - text: Once a week for rheumatoid arthritis, never daily.
+    zh: 治类风湿关节炎每周只用一次，绝不能每天用。
+    about: [rheumatoid-arthritis]
+    source: ['us-label-methotrexate § How should I take methotrexate tablets?']
+  - text: Blood count, kidney and liver tests before starting, often in the first weeks (every week until the dose is stable by the UK label, every two weeks by NHS advice),
+      and regularly after that.
+    zh: 用药前查血常规、肾功能和肝功能；开始的几周要勤查（英国说明书为每周一次直到剂量稳定，NHS 建议每两周一次），以后仍要定期复查。
+    about: [blood-count, kidney-function, liver-panel]
+    source: [us-label-methotrexate § Myelosuppression, sps-methotrexate-monitoring]
+  - text: Not in pregnancy, except for some cancers; anyone who could be pregnant is tested first.
+    zh: 除某些癌症外，孕期不能用；可能怀孕的人开始前要先做妊娠试验。
+    about: [pregnancy, pregnancy-test, harm-to-unborn-baby]
+    source: [us-label-methotrexate § 8.3 Females and Males of Reproductive Potential, us-label-methotrexate § 4 CONTRAINDICATIONS, us-label-methotrexate § 5.1 Embryo-Fetal
+        Toxicity]
+leflunomide:
+  name: Leflunomide
+  zh: 来氟米特
+  class: immunosuppressant
+  find_by: [Arava, 爱若华]
+  treats:
+    rheumatoid-arthritis: [us-label-leflunomide § 1 INDICATIONS AND USAGE]
+  can_cause:
+    high-alt: [us-label-leflunomide § Elevation of Liver Enzymes]
+    hair-loss: [us-label-leflunomide § Most Common Adverse Reactions]
+    diarrhoea: [us-label-leflunomide § 6 ADVERSE REACTIONS]
+    liver-injury: [us-label-leflunomide § 5.2 Hepatotoxicity]
+    serious-infection: ['us-label-leflunomide § 5.4 Immunosuppression, Bone Marrow Suppression, and Risk of Serious Infections']
+  rules:
+  - text: Interrupt treatment when ALT rises above three times the upper limit.
+    zh: ALT 超过正常上限 3 倍时，要中断用药。
+    about: [high-alt, liver-panel]
+    source: [us-label-leflunomide § 5.2 Hepatotoxicity]
+  - text: Not in pregnancy. Pregnancy is ruled out first, and anyone who could become pregnant uses effective contraception during treatment.
+    zh: 孕期不能用。开始前要先排除妊娠；可能怀孕的人用药期间要有效避孕。
+    about: [pregnancy, pregnancy-test, harm-to-unborn-baby]
+    source: [us-label-leflunomide § 5.1 Embryo-Fetal Toxicity]
+  - text: Check ALT at least every month for six months and every 6 to 8 weeks after that.
+    zh: 前六个月至少每月查一次 ALT，之后每 6–8 周查一次。
+    about: [liver-panel, high-alt]
+    source: [us-label-leflunomide § 5.2 Hepatotoxicity]
+zoledronic-acid:
+  name: Zoledronic acid
+  zh: 唑来膦酸
+  class: bisphosphonate
+  find_by: [zoledronate, Reclast, Zometa, bisphosphonate, Aclasta, 密固达, 择泰]
+  treats:
+    osteoporosis: [us-label-zoledronic-acid § Treatment of Osteoporosis in Postmenopausal Women]
+  can_cause:
+    low-calcium: [us-label-zoledronic-acid § Hypocalcemia]
+    acute-kidney-injury: [us-label-zoledronic-acid § 5.3 Renal Impairment]
+    jaw-bone-damage: [us-label-zoledronic-acid § 5.4 Osteonecrosis of the Jaw]
+    unusual-thigh-fracture: [us-label-zoledronic-acid § 5.5 Atypical Fractures Including Femoral Fractures]
+    fever: [us-label-zoledronic-acid § 6.1 Clinical Trials Experience]
+    muscle-pain: [us-label-zoledronic-acid § 5.6 Musculoskeletal Pain]
+  rules:
+  - text: In osteoporosis, work out creatinine clearance before every infusion; do not give it below 35 mL/min.
+    zh: 用于骨质疏松时，每次输注前都要算肌酐清除率；低于 35 mL/min 不能用。
+    about: [creatinine, chronic-kidney-disease]
+    source: [us-label-zoledronic-acid § 2.7 Laboratory Testing and Oral Examination Prior to Administration]
+  - text: Low calcium is corrected first.
+    zh: 先纠正低钙血症。
+    about: [low-calcium]
+    source: [us-label-zoledronic-acid § 5.2 Hypocalcemia and Mineral Metabolism]
+  - text: The mouth is examined before the first infusion.
+    zh: 第一次输注前要检查口腔。
+    about: [jaw-bone-damage]
+    source: [us-label-zoledronic-acid § 5.4 Osteonecrosis of the Jaw]
+carbamazepine:
+  name: Carbamazepine
+  zh: 卡马西平
+  class: anticonvulsant
+  find_by: [Tegretol, 得理多, Carbatrol, Equetro, Epitol, 酰胺咪嗪, 痛惊宁]
+  treats:
+    epilepsy: [us-label-carbamazepine § Epilepsy]
+    trigeminal-neuralgia: [us-label-carbamazepine § Trigeminal Neuralgia]
+  can_cause:
+    low-sodium: [us-label-carbamazepine § ADVERSE REACTIONS]
+    dizziness: [us-label-carbamazepine § ADVERSE REACTIONS]
+    severe-skin-reaction: [us-label-carbamazepine § WARNINGS — SERIOUS DERMATOLOGIC REACTIONS AND HLA-B*1502 ALLELE]
+    aplastic-anaemia: [us-label-carbamazepine § WARNINGS — APLASTIC ANEMIA AND AGRANULOCYTOSIS]
+    sleepiness: [us-label-carbamazepine § ADVERSE REACTIONS]
+    nausea: [us-label-carbamazepine § ADVERSE REACTIONS]
+  rules:
+  - text: People whose ancestors come from places where HLA-B*15:02 is found, across broad areas of Asia, are tested for it before the first dose.
+    zh: 祖先来自携带 HLA-B*15:02 的人群（见于亚洲许多地区）的人，首次用药前要查这个基因。
+    about: [hla-b-1502-test]
+    source: [us-label-carbamazepine § WARNINGS]
+  - text: Count the blood cells before starting, and follow them closely when white cells or platelets are low.
+    zh: 开始前查血常规；白细胞或血小板偏低时要密切复查。
+    about: [blood-count, low-white-cell-count, low-platelets]
+    source: [us-label-carbamazepine § PRECAUTIONS — Laboratory Tests]
+  - text: Stop it at the first sign of a rash, unless the rash clearly has another cause.
+    zh: 一出现皮疹就要停药，除非明显是其他原因引起的。
+    about: [rash, severe-skin-reaction]
+    source: [us-label-carbamazepine § WARNINGS — Serious Dermatologic Reactions]
+topiramate:
+  name: Topiramate
+  zh: 托吡酯
+  class: anticonvulsant
+  find_by: [Topamax, Qudexy XR, Trokendi XR, 妥泰]
+  treats:
+    epilepsy: [us-label-topiramate § 1.1 Monotherapy Epilepsy]
+    chronic-migraine:
+      text: prevents attacks, but does not stop one
+      zh: 用于预防发作，不能终止正在发作的头痛
+      source: [us-label-topiramate § 1.3 Migraine]
+  can_cause:
+    kidney-stone: [us-label-topiramate § 5.15 Kidney Stones]
+    numb-hands-and-feet: [us-label-topiramate § The most common side effects of TOPAMAX include]
+    weight-loss: [us-label-topiramate § Adults 16 Years of Age and Older]
+    metabolic-acidosis: [us-label-topiramate § 5.4 Metabolic Acidosis]
+    medicine-angle-closure-glaucoma: [us-label-topiramate § 5.1 Acute Myopia and Secondary Angle Closure Glaucoma Syndrome]
+    poor-memory: [us-label-topiramate § 5.6 Cognitive/Neuropsychiatric Adverse Reactions]
+    suicidal-thoughts: [us-label-topiramate § 5.5 Suicidal Behavior and Ideation]
+  rules:
+  - text: A pregnancy test comes first for anyone who could become pregnant.
+    zh: 凡是有怀孕可能的人，用药前都要先做妊娠试验。
+    about: [pregnancy, pregnancy-test]
+    source: [uk-label-topiramate]
+  - text: Measure bicarbonate before starting and from time to time after that.
+    zh: 开始前查碳酸氢根，之后定期复查。
+    about: [serum-bicarbonate]
+    source: [us-label-topiramate § 5.4 Metabolic Acidosis]
+  - text: Anyone who can become pregnant needs reliable contraception; it can cause birth defects, and it can make hormonal contraception less reliable.
+    zh: 可能怀孕的人用药期间要可靠避孕：它可能造成胎儿畸形，也可能降低激素类避孕药的效果。
+    about: [pregnancy, harm-to-unborn-baby, combined-pill]
+    source: [us-label-topiramate § 8.3 Females and Males of Reproductive Potential]
+lithium:
+  name: Lithium
+  zh: 锂盐
+  class: mood stabiliser
+  treats:
+    bipolar-disorder: [us-label-lithium § INDICATIONS]
+  can_cause:
+    hypothyroidism: [us-label-lithium § ADVERSE REACTIONS]
+    high-calcium: [us-label-lithium § ADVERSE REACTIONS]
+    passing-a-lot-of-urine: [us-label-lithium § ADVERSE REACTIONS]
+    tremor: [us-label-lithium § ADVERSE REACTIONS]
+    lithium-poisoning: [us-label-lithium § WARNING]
+  rules:
+  - text: Measure the blood level one week after starting, then weekly until it is stable.
+    zh: 开始用药一周后测血锂浓度，之后每周测，直到稳定。
+    about: [lithium-level]
+    source: [nice-cg185, uk-label-lithium]
+  - text: Check kidney function before starting and regularly after that.
+    zh: 开始前查肾功能，之后定期复查。
+    about: [kidney-function]
+    source: [us-label-lithium § WARNINGS — Renal Effects]
+  - text: Measure the level more often together with a diuretic, an ACE inhibitor, a sartan or an anti-inflammatory painkiller; they can raise it.
+    zh: 与利尿剂、ACE 抑制剂、沙坦类或非甾体抗炎药合用时要更勤地查血锂，它们可能使血锂升高。
+    about: [lithium-level, hydrochlorothiazide, lisinopril, losartan, ibuprofen]
+    source: [us-label-lithium § Drug Interactions]
+citalopram:
+  name: Citalopram
+  zh: 西酞普兰
+  class: SSRI antidepressant
+  find_by: [Celexa, SSRI, antidepressant, 抗抑郁药, Cipramil, 喜普妙]
+  treats:
+    depression: [us-label-citalopram § 14 CLINICAL STUDIES]
+  can_cause:
+    long-qt-interval: [us-label-citalopram § 14 CLINICAL STUDIES]
+    low-sodium: [us-label-citalopram § 8.5 Geriatric Use]
+    serotonin-syndrome: [us-label-citalopram § 5.3 Serotonin Syndrome]
+    nausea: [us-label-citalopram § 6.1 Clinical Trials Experience]
+  rules:
+  - text: Not with a known long QT interval or congenital long QT syndrome.
+    zh: 已知 QT 间期延长或有先天性长 QT 综合征的人不能用。
+    about: [long-qt-interval, long-qt-syndrome]
+    source: [uk-label-citalopram]
+  - text: Watch closely for suicidal thoughts, above all in young people, in the first months and after a change of dose.
+    zh: 要密切留意自杀念头，尤其是年轻人、用药头几个月和调整剂量后。
+    about: [suicidal-thoughts]
+    source: ['us-label-citalopram § MEDICATION GUIDE — What is the most important information I should know about CELEXA?']
+  - text: Not with an MAO inhibitor, or within 14 days of one.
+    zh: 不能与单胺氧化酶抑制剂合用；停用后也要间隔 14 天。
+    about: [serotonin-syndrome]
+    source: [us-label-citalopram § 4 CONTRAINDICATIONS]
+  - text: Correct low potassium and magnesium before starting.
+    zh: 开始前先纠正低钾和低镁。
+    about: [low-potassium, low-magnesium]
+    source: [us-label-citalopram § 5.2 QT-Prolongation and Torsade de Pointes]
+  - text: No more than 40 mg a day; no more than 20 mg over the age of 60, when the liver works poorly, or together with omeprazole. Higher doses lengthen the QT interval.
+    zh: 每天不超过 40 mg；60 岁以上、肝功能不全或同时用奥美拉唑的人不超过 20 mg。剂量更高会延长 QT 间期。
+    about: [long-qt-interval, omeprazole]
+    source: [us-label-citalopram § 2 DOSAGE AND ADMINISTRATION, us-label-citalopram § 2.1 Recommended Dosage, us-label-citalopram § 12.3 Pharmacokinetics]
+bupropion:
+  name: Bupropion
+  zh: 安非他酮
+  class: antidepressant
+  find_by: [Wellbutrin, antidepressant, 抗抑郁药, Zyban, Amfebutamone, 丁氨苯丙酮, Aplenzin]
+  treats:
+    depression: [us-label-bupropion § 1.1 Major Depressive Disorder (MDD)]
+  can_cause:
+    seizure: [us-label-bupropion § 5.3 Seizure]
+    high-blood-pressure: [us-label-bupropion § 5.4 Hypertension]
+    poor-sleep: [us-label-bupropion § 6.1 Clinical Trials Experience]
+    dry-mouth: [us-label-bupropion § 6 ADVERSE REACTIONS]
+  rules:
+  - text: Not for anyone who has, or has had, anorexia nervosa or bulimia.
+    zh: 现在或过去有神经性厌食症或神经性贪食症的人禁用。
+    about: [past-eating-disorder]
+    source: [us-label-bupropion § 4 CONTRAINDICATIONS]
+  - text: Not with a seizure disorder, and not when alcohol, benzodiazepines, barbiturates or medicines for seizures are stopped suddenly.
+    zh: 有癫痫发作性疾病的人不能用；突然停酒、停苯二氮䓬类、巴比妥类或抗癫痫药时也不能用。
+    about: [seizure]
+    source: [us-label-bupropion § 5.3 Seizure]
+  - text: Watch closely for suicidal thoughts, above all in young people.
+    zh: 要密切留意自杀念头，尤其是年轻人。
+    about: [suicidal-thoughts]
+    source: ['us-label-bupropion § WARNING: SUICIDAL THOUGHTS AND BEHAVIORS', 'us-label-bupropion § 5.1 Suicidal Thoughts and Behaviors in Children, Adolescents, and Young
+        Adults']
+  - text: Ask about bipolar disorder before starting; it can set off mania.
+    zh: 开始前先问有没有双相障碍，它可能诱发躁狂。
+    about: [bipolar-disorder, past-elevated-mood]
+    source: [us-label-bupropion § 5.5 Activation of Mania/Hypomania]
+  - text: Not with an MAO inhibitor, or within 14 days of one.
+    zh: 不能与单胺氧化酶抑制剂合用，两者之间至少隔 14 天。
+    about: [high-blood-pressure]
+    source: [us-label-bupropion § 4 CONTRAINDICATIONS]
+morphine:
+  name: Morphine
+  zh: 吗啡
+  class: opioid
+  find_by: [opioid, 止痛药, MS Contin, Kadian, Oramorph, Duramorph, 美施康定]
+  can_cause:
+    constipation: [us-label-morphine § Constipation]
+    hard-to-wake:
+      text: a sign of too much; call emergency services
+      zh: 提示过量；要立即呼叫急救
+      source: [us-label-morphine § 10 OVERDOSAGE]
+    breathing-suppression: [us-label-morphine § 5.3 Life-Threatening Respiratory Depression]
+    opioid-addiction: ['us-label-morphine § 5.2 Addiction, Abuse, and Misuse']
+    nausea: [us-label-morphine § 6 ADVERSE REACTIONS]
+    low-blood-pressure: [us-label-morphine § 5.11 Severe Hypotension]
+  rules:
+  - text: The 20 mg/mL oral solution is only for adults whose body is used to opioids (at least 60 mg of oral morphine a day, or an equivalent dose of another opioid, for a
+      week or longer); make sure that milligrams and millilitres are not mixed up.
+    zh: 20 mg/mL 的口服液只用于已经耐受阿片类的成人（每天口服吗啡至少 60 mg 或等效剂量，持续一周以上）；注意不要把毫克和毫升弄混。
+    about: [hard-to-wake]
+    source: [us-label-morphine § 2.1 Dosage and Administration Overview]
+  - text: Not with alcohol; with benzodiazepines or other sedating medicines only when nothing else will do. Together they can stop the breathing.
+    zh: 不能与酒同用；只有没有其他办法时才与苯二氮䓬类等镇静药合用，合用可能使呼吸停止。
+    about: [breathing-suppression]
+    source: [us-label-morphine § 5.4 Risks from Concomitant Use with Benzodiazepines or Other CNS Depressants]
+  - text: It is meant for pain so severe that an opioid is needed and other treatment is not enough.
+    zh: 只用于严重到需要阿片类药物、其他治疗又不够的疼痛。
+    source: [us-label-morphine § 1 INDICATIONS AND USAGE]
+tizanidine:
+  name: Tizanidine
+  zh: 替扎尼定
+  class: muscle relaxant
+  find_by: [Zanaflex, muscle relaxant, Sirdalud]
+  treats:
+    spasticity: [us-label-tizanidine § 1 INDICATIONS AND USAGE]
+  can_cause:
+    sleepiness: [us-label-tizanidine § 6 ADVERSE REACTIONS]
+    dizziness: [us-label-tizanidine § 6 ADVERSE REACTIONS]
+    low-blood-pressure: [us-label-tizanidine § 5.1 Hypotension]
+    liver-injury: [us-label-tizanidine § 5.2 Liver Injury]
+    dry-mouth: [us-label-tizanidine § 6 ADVERSE REACTIONS]
+  rules:
+  - text: Not with ciprofloxacin.
+    zh: 不能与环丙沙星同用。
+    about: [ciprofloxacin]
+    source: [us-label-tizanidine § 7.1 Strong CYP1A2 Inhibitors]
+  - text: Check liver enzymes before starting and one month after the highest dose is reached.
+    zh: 开始前查肝酶，达到最大剂量一个月后再查。
+    about: [liver-panel]
+    source: [us-label-tizanidine § 5.2 Liver Injury]
+rasagiline:
+  name: Rasagiline
+  zh: 雷沙吉兰
+  class: MAO-B inhibitor
+  find_by: [Azilect]
+  treats:
+    parkinson-disease: [us-label-rasagiline § 1 INDICATIONS AND USAGE]
+  can_cause:
+    low-blood-pressure: [us-label-rasagiline § 5.6 Hypotension / Orthostatic Hypotension]
+  rules:
+  - text: Not with cyclobenzaprine, dextromethorphan or St John’s wort.
+    zh: 不能与环苯扎林、右美沙芬或圣约翰草合用。
+    about: [cyclobenzaprine]
+    source: [rasagiline-review-2012, us-label-rasagiline § 4 CONTRAINDICATIONS]
+  - text: Not recommended with an antidepressant such as an SSRI; together they can cause serotonin syndrome.
+    zh: 不建议与 SSRI 等抗抑郁药合用，合用可能引起 5-羟色胺综合征。
+    about: [citalopram, serotonin-syndrome]
+    source: [us-label-rasagiline § 5.2 Serotonin Syndrome]
+  - text: Not with pethidine, tramadol or methadone, or with another MAO inhibitor.
+    zh: 不能与哌替啶、曲马多、美沙酮或其他单胺氧化酶抑制剂合用。
+    about: [serotonin-syndrome]
+    source: [us-label-rasagiline § 4 CONTRAINDICATIONS]
+cyclobenzaprine:
+  name: Cyclobenzaprine
+  zh: 环苯扎林
+  class: muscle relaxant
+  find_by: [Flexeril, muscle relaxant, Amrix, Fexmid]
+  can_cause:
+    sleepiness: [us-label-cyclobenzaprine § 6.2 Postmarketing Experience]
+    dry-mouth: [us-label-cyclobenzaprine § 6.2 Postmarketing Experience]
+    dizziness: [us-label-cyclobenzaprine § 6.2 Postmarketing Experience]
+    constipation: [us-label-cyclobenzaprine § 6.1 Clinical Trials Experience]
+  rules:
+  - text: Not soon after a heart attack, and not with heart failure, an abnormal heart rhythm or an overactive thyroid.
+    zh: 心肌梗死后不久、有心力衰竭、心律失常或甲状腺功能亢进时不能用。
+    about: [heart-attack, heart-failure, hyperthyroidism]
+    source: [us-label-cyclobenzaprine § 4 CONTRAINDICATIONS]
+  - text: It is meant for sudden painful muscle spasm, together with rest and physiotherapy, for no more than two or three weeks.
+    zh: 只用于急性疼痛性肌肉痉挛，配合休息和物理治疗，最多用两到三周。
+    source: [us-label-cyclobenzaprine § 1 INDICATIONS AND USAGE]
+combined-pill:
+  name: Combined contraceptive pill
+  zh: 复方口服避孕药
+  class: oestrogen and progestin
+  includes: [drospirenone/ethinyl estradiol]
+  find_by: [birth control pill, contraceptive pill, the pill, 短效避孕药, 避孕药, combined oral contraceptive, combined oral contraceptive pill, COCP, 复方短效口服避孕药]
+  treats:
+    premenstrual-dysphoric-disorder:
+      text: a pill with drospirenone, for those who also want contraception
+      zh: 含屈螺酮的制剂，用于同时需要避孕的人
+      source: [us-label-combined-pill § 1 INDICATIONS AND USAGE]
+  can_cause:
+    high-blood-pressure: [us-label-combined-pill § 6.2 Postmarketing Experience]
+    high-triglycerides: [us-label-combined-pill § 6.2 Postmarketing Experience]
+    deep-vein-thrombosis: [us-label-combined-pill § 5.1 Thromboembolic Disorders and Other Vascular Problems]
+    stroke: [us-label-combined-pill § 5.1 Thromboembolic Disorders and Other Vascular Problems]
+    heart-attack: [us-label-combined-pill § 5.1 Thromboembolic Disorders and Other Vascular Problems]
+    irregular-periods: [us-label-combined-pill § 6 ADVERSE REACTIONS]
+    headache: [us-label-combined-pill § 6 ADVERSE REACTIONS]
+  rules:
+  - text: Not for anyone who has, or has had, a deep vein clot or a pulmonary embolism.
+    zh: 现在或过去有深静脉血栓、肺栓塞的人禁用。
+    about: [deep-vein-thrombosis, pulmonary-embolism]
+    source: [us-label-combined-pill § 4 CONTRAINDICATIONS]
+  - text: Not for smokers over 35; the risk of heart attack and stroke rises.
+    zh: 35 岁以上的吸烟者不能用，心梗和脑卒中的风险会升高。
+    about: [heart-attack, stroke]
+    source: ['us-label-combined-pill § WARNING: CIGARETTE SMOKING AND SERIOUS CARDIOVASCULAR EVENTS', us-label-combined-pill § 5.1 Thromboembolic Disorders and Other Vascular
+        Problems]
+heparin:
+  name: Heparin
+  zh: 肝素
+  class: anticoagulant
+  find_by: [blood thinner, anticoagulant, 抗凝药, unfractionated heparin, UFH, 普通肝素, 未分级肝素]
+  treats:
+    pulmonary-embolism: [us-label-heparin § INDICATIONS AND USAGE]
+    deep-vein-thrombosis: [us-label-heparin § 1 INDICATIONS AND USAGE]
+  can_cause:
+    heparin-induced-thrombocytopenia: [us-label-heparin § Heparin-Induced Thrombocytopenia]
+    high-potassium: [us-label-heparin]
+    serious-bleeding: [us-label-heparin § 5.2 Hemorrhage]
+  rules:
+  - text: Not for anyone who has had heparin-induced thrombocytopenia.
+    zh: 有过肝素诱导的血小板减少症的人不能用。
+    about: [heparin-induced-thrombocytopenia]
+    source: [us-label-heparin § 4 CONTRAINDICATIONS]
+  - text: Count platelets before starting and from time to time after that. When they fall below 100,000/mm³ or clots form again, stop it and look for heparin-induced thrombocytopenia.
+    zh: 开始前和用药期间都要查血小板。低于 100,000/mm³ 或再次出现血栓时，停用并排查肝素诱导的血小板减少症。
+    about: [blood-count, low-platelets, heparin-induced-thrombocytopenia]
+    source: [us-label-heparin § 5.5 Thrombocytopenia]
+ibuprofen:
+  name: Ibuprofen
+  zh: 布洛芬
+  class: NSAID
+  find_by: [Advil, Motrin, Nurofen, NSAID, painkiller, 芬必得, 止痛药, Brufen, 异丁苯丙酸]
+  treats:
+    rheumatoid-arthritis: [us-label-ibuprofen § INDICATIONS AND USAGE]
+    knee-osteoarthritis: [us-label-ibuprofen § INDICATIONS AND USAGE]
+  can_cause:
+    acute-kidney-injury: [us-label-ibuprofen § ADVERSE REACTIONS]
+    high-blood-pressure: [us-label-ibuprofen § CARDIOVASCULAR]
+    heart-failure:
+      text: can set it off or make it worse
+      zh: 可以诱发或加重
+      source: [us-label-ibuprofen § Heart Failure and Edema]
+    heart-attack: [us-label-ibuprofen § BOXED WARNING — Cardiovascular Thrombotic Events]
+    stroke: [us-label-ibuprofen § BOXED WARNING — Cardiovascular Thrombotic Events]
+    stomach-bleeding: ['us-label-ibuprofen § WARNINGS — Gastrointestinal Effects - Risk of Ulceration, Bleeding, and Perforation']
+  rules:
+  - text: Not for anyone in whom aspirin or a similar painkiller has set off asthma, hives or another allergic reaction.
+    zh: 服用阿司匹林或同类止痛药后出现过哮喘、荨麻疹或其他过敏反应的人不能用。
+    about: [asthma, hives]
+    source: [us-label-ibuprofen § CONTRAINDICATIONS]
+  - text: Not from about 30 weeks of pregnancy; between 20 and 30 weeks only briefly and in a low dose.
+    zh: 妊娠约 30 周后不能用；20–30 周之间只能短期小剂量使用。
+    about: [pregnancy]
+    source: [us-label-ibuprofen § DRUG INTERACTION — Pregnancy — Risk Summary]
+  - text: Use the lowest dose that works for the shortest time, and not around heart bypass surgery.
+    zh: 用最低有效剂量、最短时间；心脏搭桥手术前后不能用。
+    about: [heart-attack, stroke]
+    source: [us-label-ibuprofen § WARNINGS, us-label-ibuprofen § CONTRAINDICATIONS]
+biotin:
+  name: Biotin
+  zh: 生物素
+  class: supplement
+  also: [vitamin B7]
+  find_by: [D-biotin, 维生素B7]
+  rules:
+  - text: High-dose biotin can make a TSH blood test read falsely low.
+    zh: 大剂量生物素会让 TSH 检测结果假性偏低。
+    about: [tsh, low-tsh]
+    source: [biotin-interference-2025]

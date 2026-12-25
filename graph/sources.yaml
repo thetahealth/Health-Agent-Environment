@@ -1,0 +1,2162 @@
+# Public guidelines, reference pages, papers and medicine labels that the statements cite.
+aasld-fatty-liver-2023:
+  title: AASLD Practice Guidance on the clinical assessment and management of nonalcoholic fatty liver disease
+  publisher: Hepatology
+  year: 2023
+  url: https://doi.org/10.1097/HEP.0000000000000323
+aasld-haemochromatosis-2011:
+  title: 'Diagnosis and management of hemochromatosis: 2011 practice guideline by the American Association for the Study of Liver Diseases'
+  publisher: Hepatology
+  year: 2011
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3149125/
+aasm-sleep-apnoea-testing-2017:
+  title: 'Clinical Practice Guideline for Diagnostic Testing for Adult Obstructive Sleep Apnea: An American Academy of Sleep Medicine Clinical Practice Guideline'
+  publisher: J Clin Sleep Med
+  year: 2017
+  url: https://doi.org/10.5664/jcsm.6506
+acc-aha-atrial-fibrillation-2023:
+  title: '2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation: A Report of the American College of Cardiology/American Heart Association
+    Joint Committee on Clinical Practice Guidelines'
+  publisher: J Am Coll Cardiol
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11104284/
+acc-aha-peripheral-artery-disease-2024:
+  title: '2024 ACC/AHA/AACVPR/APMA/ABC/SCAI/SVM/SVN/SVS/SIR/VESS Guideline for the Management of Lower Extremity Peripheral Artery Disease: A Report of the American College
+    of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines'
+  publisher: J Am Coll Cardiol
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12728805/
+acc-aha-supraventricular-tachycardia-2015:
+  title: '2015 ACC/AHA/HRS Guideline for the Management of Adult Patients With Supraventricular Tachycardia: A Report of the American College of Cardiology/American Heart Association
+    Task Force on Clinical Practice Guidelines and the Heart Rhythm Society'
+  publisher: Circulation
+  year: 2016
+  url: https://doi.org/10.1161/CIR.0000000000000311
+acg-barrett-oesophagus-2022:
+  title: 'Diagnosis and Management of Barrett''s Esophagus: An Updated ACG Guideline'
+  publisher: Am J Gastroenterol
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10259184/
+acg-gastroparesis-2022:
+  title: 'ACG Clinical Guideline: Gastroparesis'
+  publisher: American Journal of Gastroenterology
+  year: 2022
+  url: https://doi.org/10.14309/ajg.0000000000001874
+acog-premenstrual-disorders-2023:
+  title: 'Management of Premenstrual Disorders: ACOG Clinical Practice Guideline No. 7'
+  publisher: Obstet Gynecol
+  year: 2023
+  url: https://doi.org/10.1097/AOG.0000000000005426
+acr-eular-systemic-sclerosis-2013:
+  title: '2013 Classification Criteria for Systemic Sclerosis: An American College of Rheumatology/European League Against Rheumatism Collaborative Initiative'
+  publisher: Arthritis & Rheumatism
+  year: 2013
+  url: https://doi.org/10.1002/art.38098
+acromegaly-complications-2026:
+  title: 'Consensus on acromegaly complications: an update'
+  publisher: Pituitary
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13124806/
+acromegaly-consensus-2024:
+  title: Consensus on criteria for acromegaly diagnosis and remission
+  publisher: Pituitary
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10837217/
+ada-diabetes-diagnosis-2025:
+  title: '2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes-2025'
+  publisher: Diabetes Care
+  year: 2025
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11635041/
+ada-glucose-lowering-2027:
+  title: '9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes-2027'
+  publisher: Diabetes Care
+  year: 2027
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13875164/
+ada-hospital-care-2026:
+  title: '16. Diabetes Care in the Hospital: Standards of Care in Diabetes-2026'
+  publisher: Diabetes Care
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12690180/
+afp-pyelonephritis-2020:
+  title: 'Acute Pyelonephritis in Adults: Rapid Evidence Review'
+  publisher: American Family Physician
+  year: 2020
+  url: https://www.aafp.org/pubs/afp/issues/2020/0801/p173.html
+aha-acc-hypertension-2025:
+  title: '2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults:
+    A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines'
+  publisher: Circulation
+  year: 2025
+  url: https://doi.org/10.1161/CIR.0000000000001356
+aha-blood-pressure-measurement-2019:
+  title: 'Measurement of Blood Pressure in Humans: A Scientific Statement From the American Heart Association'
+  publisher: Hypertension
+  year: 2019
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11409525/
+aha-ecg-monitoring-2017:
+  title: 'Update to Practice Standards for Electrocardiographic Monitoring in Hospital Settings: A Scientific Statement From the American Heart Association'
+  publisher: Circulation
+  year: 2017
+  url: https://doi.org/10.1161/CIR.0000000000000527
+aha-resistant-hypertension-2018:
+  title: 'Resistant Hypertension: Detection, Evaluation, and Management: A Scientific Statement From the American Heart Association'
+  publisher: Hypertension
+  year: 2018
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6530990/
+aldosteronism-sleep-apnoea-2026:
+  title: 'Primary aldosteronism and obstructive sleep apnea in hypertension: interplay, target organ damage, and clinical management'
+  publisher: Front Endocrinol (Lausanne)
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13478955/
+aldosteronism-sodium-1994:
+  title: Adjustment of the osmostat in primary aldosteronism
+  publisher: Mayo Clin Proc
+  year: 1994
+  url: https://doi.org/10.1016/s0025-6196(12)61380-9
+alzheimers-association-evaluation-2025:
+  title: 'Alzheimer''s Association clinical practice guideline for the Diagnostic Evaluation, Testing, Counseling, and Disclosure of Suspected Alzheimer''s Disease and Related
+    Disorders (DETeCD-ADRD): Executive summary of recommendations for primary care'
+  publisher: Alzheimers Dement
+  year: 2025
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12173843/
+asas-axial-spondyloarthritis-2009:
+  title: 'The development of Assessment of SpondyloArthritis international Society classification criteria for axial spondyloarthritis (part II): validation and final selection'
+  publisher: Ann Rheum Dis
+  year: 2009
+  url: https://doi.org/10.1136/ard.2009.108233
+asge-outlet-obstruction-2021:
+  title: ASGE guideline on the role of endoscopy in the management of benign and malignant gastroduodenal obstruction
+  publisher: Gastrointest Endosc
+  year: 2021
+  url: https://doi.org/10.1016/j.gie.2020.07.063
+ash-heparin-thrombocytopenia-2018:
+  title: 'American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia'
+  publisher: Blood Adv
+  year: 2018
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/
+ata-hyperthyroidism-2016:
+  title: 2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis
+  publisher: Thyroid
+  year: 2016
+  url: https://doi.org/10.1089/thy.2016.0229
+ats-ers-spirometry-2019:
+  title: Standardization of Spirometry 2019 Update. An Official American Thoracic Society and European Respiratory Society Technical Statement
+  publisher: Am J Respir Crit Care Med
+  year: 2019
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6794117/
+ats-idsa-pneumonia-2019:
+  title: Diagnosis and Treatment of Adults with Community-acquired Pneumonia. An Official Clinical Practice Guideline of the American Thoracic Society and Infectious Diseases
+    Society of America
+  publisher: Am J Respir Crit Care Med
+  year: 2019
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/
+ats-obesity-hypoventilation-2019:
+  title: Evaluation and Management of Obesity Hypoventilation Syndrome. An Official American Thoracic Society Clinical Practice Guideline
+  publisher: Am J Respir Crit Care Med
+  year: 2019
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6680300/
+ats-sarcoidosis-2020:
+  title: Diagnosis and Detection of Sarcoidosis. An Official American Thoracic Society Clinical Practice Guideline
+  publisher: Am J Respir Crit Care Med
+  year: 2020
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7159433/
+aua-microhaematuria-2025:
+  title: 'Updates to Microhematuria: AUA/SUFU Guideline (2025)'
+  publisher: J Urol
+  year: 2025
+  url: https://doi.org/10.1097/JU.0000000000004490
+aua-recurrent-uti-2025:
+  title: 'Recurrent Uncomplicated Urinary Tract Infections in Women: AUA/CUA/SUFU Guideline'
+  publisher: American Urological Association
+  year: 2025
+  url: https://www.auanet.org/documents/Guidelines/PDF/2025%20Guidelines/rUTI%20Update/rUTI%202025%20Unabridged%20Final.pdf
+biotin-interference-2025:
+  title: Biotin interference in routine clinical immunoassays
+  publisher: Pract Lab Med
+  year: 2025
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12099460/
+bsg-coeliac-disease-2014:
+  title: 'Diagnosis and management of adult coeliac disease: guidelines from the British Society of Gastroenterology'
+  publisher: Gut
+  year: 2014
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4112432/
+bsg-iron-deficiency-2021:
+  title: British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults
+  publisher: Gut
+  year: 2021
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/
+bsg-liver-blood-tests-2018:
+  title: Guidelines on the management of abnormal liver blood tests
+  publisher: Gut
+  year: 2018
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5754852/
+bsh-cobalamin-folate-2014:
+  title: Guidelines for the diagnosis and treatment of cobalamin and folate disorders
+  publisher: British Journal of Haematology
+  year: 2014
+  url: https://doi.org/10.1111/bjh.12959
+bsh-g6pd-2020:
+  title: Laboratory diagnosis of G6PD deficiency. A British Society for Haematology Guideline
+  publisher: Br J Haematol
+  year: 2020
+  url: https://doi.org/10.1111/bjh.16366
+bsr-systemic-sclerosis-2024:
+  title: The 2024 British Society for Rheumatology guideline for management of systemic sclerosis
+  publisher: Rheumatology (Oxford)
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11534099/
+ca-19-9-review-2011:
+  title: Serum CA 19-9 as a Biomarker for Pancreatic Cancer—A Comprehensive Review
+  publisher: Indian Journal of Surgical Oncology
+  year: 2011
+  url: https://doi.org/10.1007/s13193-011-0042-1
+caca-neutropenia-2026:
+  title: Chinese expert consensus on the diagnosis and treatment of chemotherapy-induced neutropenia (in Chinese)
+  publisher: China Anti-Cancer Association
+  year: 2026
+  url: https://www.hasyy.cn/Uploads/File/20260805/20260805154514817_3792ab19ab8513bd.pdf
+canmat-depression-2023:
+  title: 'Canadian Network for Mood and Anxiety Treatments (CANMAT) 2023 Update on Clinical Guidelines for Management of Major Depressive Disorder in Adults: Réseau canadien
+    pour les traitements de l''humeur et de l''anxiété (CANMAT) 2023 : Mise à jour des lignes directrices cliniques pour la prise en charge du trouble dépressif majeur chez
+    les adultes'
+  publisher: Can J Psychiatry
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11351064/
+cdc-ebv-testing:
+  title: Laboratory testing for Epstein-Barr virus
+  publisher: Centers for Disease Control and Prevention
+  year: 2024
+  url: https://www.cdc.gov/epstein-barr/php/laboratories/index.html
+cdc-hepatitis-b-2023:
+  title: 'Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations - United States, 2023'
+  publisher: MMWR Recomm Rep
+  year: 2023
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9997714/
+cdc-hepatitis-c-testing:
+  title: Clinical screening and diagnosis for hepatitis C
+  publisher: Centers for Disease Control and Prevention
+  url: https://www.cdc.gov/hepatitis-c/hcp/diagnosis-testing/index.html
+cdc-hiv-testing-2018:
+  title: Recommended laboratory HIV testing algorithm for serum or plasma specimens
+  publisher: Centers for Disease Control and Prevention
+  year: 2018
+  url: https://stacks.cdc.gov/view/cdc/50872/cdc_50872_DS1.pdf
+cdc-sexually-transmitted-infections-2021:
+  title: Sexually Transmitted Infections Treatment Guidelines, 2021
+  publisher: MMWR Recomm Rep
+  year: 2021
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8344968/
+chinese-dry-eye-2024:
+  title: Chinese expert consensus on the clinical diagnosis and treatment of dry eye (2024) (in Chinese)
+  publisher: Chinese Medical Association, Ophthalmology Branch, Cornea Group
+  year: 2024
+  url: https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/2024_zhongguoganyanlinchuangzhenliaozhuanjiagongshi2024nian.pdf
+chinese-myelodysplastic-2026:
+  title: Chinese guidelines for diagnosis and treatment of myelodysplastic neoplasms (2026) (not in English)
+  publisher: Zhonghua Xue Ye Xue Za Zhi
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13008562/
+chinese-primary-care-hypertension-2025:
+  title: National guideline for the prevention and management of hypertension in primary care, 2025 edition (in Chinese)
+  publisher: National Center for Cardiovascular Diseases, China
+  year: 2025
+  url: https://doi.org/10.3760/cma.j.cn112148-20250401-00234
+cholecystitis-fever-1996:
+  title: Presence of fever and leukocytosis in acute cholecystitis
+  publisher: Ann Emerg Med
+  year: 1996
+  url: https://doi.org/10.1016/s0196-0644(96)70025-2
+claudication-treadmill-2021:
+  title: 'Comparison of walking variations during treadmill walking test between neurogenic and vascular claudication: a crossover study'
+  publisher: Chiropr Man Therap
+  year: 2021
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8280597/
+cobalamin-neuropsychiatric-1988:
+  title: Neuropsychiatric disorders caused by cobalamin deficiency in the absence of anemia or macrocytosis
+  publisher: N Engl J Med
+  year: 1988
+  url: https://doi.org/10.1056/NEJM198806303182604
+coeliac-vitamin-d-2013:
+  title: Vitamin D Status and Concomitant Autoimmunity in Celiac Disease
+  publisher: Journal of Clinical Gastroenterology
+  year: 2013
+  url: https://doi.org/10.1097/MCG.0b013e318266f81b
+comparison-radiological-characteristics-between-2023:
+  title: 'Comparison of radiological characteristics between diffuse idiopathic skeletal hyperostosis and ankylosing spondylitis: a multicenter study'
+  publisher: Sci Rep
+  year: 2023
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9892029/
+copd-foundation-alpha-1-antitrypsin-2016:
+  title: The Diagnosis and Management of Alpha-1 Antitrypsin Deficiency in the Adult
+  publisher: Chronic Obstr Pulm Dis
+  year: 2016
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5556762/
+cppd-review-2023:
+  title: 'Diagnosis and Treatment of Calcium Pyrophosphate Deposition (CPPD) Disease: A Review'
+  publisher: Open Access Rheumatol
+  year: 2023
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10040153/
+croatian-pseudothrombocytopenia-2024:
+  title: 'National recommendations of the Croatian Chamber of Medical Biochemists and Working group for Laboratory hematology of the Croatian Society of Medical Biochemistry
+    and Laboratory Medicine: Management of samples with suspected EDTA-induced pseudothrombocytopenia'
+  publisher: Biochem Med (Zagreb)
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11493459/
+cushing-diabetes-2011:
+  title: 'Diabetes in Cushing syndrome: basic and clinical aspects'
+  publisher: Trends Endocrinol Metab
+  year: 2011
+  url: https://doi.org/10.1016/j.tem.2011.09.001
+cushing-outcomes-2026:
+  title: 'Clinical features, comorbidities, and therapeutic outcomes of Cushing syndrome: a retrospective multicenter study from Saudi Arabia'
+  publisher: Frontiers in Endocrinology
+  year: 2026
+  url: https://doi.org/10.3389/fendo.2026.1948006
+desmopressin-nocturia-2020:
+  title: 'Desmopressin treatment for nocturia caused by nocturnal polyuria: practical guidelines'
+  publisher: Cent European J Urol
+  year: 2020
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7848835/
+dggg-bacterial-vaginosis-2023:
+  title: 'Bacterial Vaginosis: Guideline of the DGGG, OEGGG and SGGG (S2k-Level, AWMF Registry No. 015/028, June 2023)'
+  publisher: Geburtshilfe Frauenheilkd
+  year: 2023
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10624544/
+diabetes-laboratory-2023:
+  title: Guidelines and Recommendations for Laboratory Analysis in the Diagnosis and Management of Diabetes Mellitus
+  publisher: Clinical Chemistry
+  year: 2023
+  url: https://doi.org/10.1093/clinchem/hvad080
+dish-mri-2025:
+  title: Distinguishing bone marrow edema patterns on MRI between spondyloarthritis and diffuse idiopathic skeletal hyperostosis
+  publisher: BMC Med Imaging
+  year: 2025
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12752042/
+eas-statin-muscle-2015:
+  title: 'Statin-associated muscle symptoms: impact on statin therapy—European Atherosclerosis Society Consensus Panel Statement on Assessment, Aetiology and Management'
+  publisher: European Heart Journal
+  year: 2015
+  url: https://doi.org/10.1093/eurheartj/ehv043
+easl-steatotic-liver-2024:
+  title: EASL-EASD-EASO Clinical Practice Guidelines on the Management of Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD)
+  publisher: Obesity Facts
+  year: 2024
+  url: https://doi.org/10.1159/000539371
+eau-urological-infections:
+  title: EAU Guidelines on Urological Infections
+  publisher: European Association of Urology
+  url: https://uroweb.org/guidelines/urological-infections/chapter/the-guideline
+eflm-nitrous-oxide-2026:
+  title: 'Addressing the silent epidemic of recreational nitrous oxide use: a position, call to action and recommendations by the EFLM Committee on Biological Markers of Nitrous
+    Oxide Abuse'
+  publisher: Clin Chem Lab Med
+  year: 2026
+  url: https://doi.org/10.1515/cclm-2025-1060
+egs-glaucoma-2025:
+  title: European Glaucoma Society - Terminology and guidelines for glaucoma, 6th Edition
+  publisher: Br J Ophthalmol
+  year: 2025
+  url: https://doi.org/10.1136/bjophthalmol-2025-egsguidelines
+eha-iron-deficiency-2024:
+  title: Recommendations for diagnosis, treatment, and prevention of iron deficiency and iron deficiency anemia
+  publisher: Hemasphere
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11247274/
+endocrine-society-adrenal-insufficiency-2016:
+  title: 'Diagnosis and Treatment of Primary Adrenal Insufficiency: An Endocrine Society Clinical Practice Guideline'
+  publisher: Journal of Clinical Endocrinology & Metabolism
+  year: 2016
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4880116/
+endocrine-society-cushing-syndrome-2008:
+  title: 'The diagnosis of Cushing''s syndrome: an Endocrine Society Clinical Practice Guideline'
+  publisher: Journal of Clinical Endocrinology & Metabolism
+  year: 2008
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2386281/
+endocrine-society-hypoglycaemia-2009:
+  title: 'Evaluation and management of adult hypoglycemic disorders: an Endocrine Society Clinical Practice Guideline'
+  publisher: Journal of Clinical Endocrinology & Metabolism
+  year: 2009
+  url: https://doi.org/10.1210/jc.2008-1410
+endocrine-society-pcos-2013:
+  title: 'Diagnosis and treatment of polycystic ovary syndrome: an Endocrine Society clinical practice guideline'
+  publisher: Journal of Clinical Endocrinology & Metabolism
+  year: 2013
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5399492/
+endocrine-society-primary-aldosteronism-2025:
+  title: 'Primary Aldosteronism: An Endocrine Society Clinical Practice Guideline'
+  publisher: The Journal of Clinical Endocrinology & Metabolism
+  year: 2025
+  url: https://doi.org/10.1210/clinem/dgaf284
+endocrine-society-testosterone-2018:
+  title: 'Testosterone Therapy in Men With Hypogonadism: An Endocrine Society Clinical Practice Guideline'
+  publisher: Journal of Clinical Endocrinology & Metabolism
+  year: 2018
+  url: https://doi.org/10.1210/jc.2018-00229
+eosinophil-disorders-2022:
+  title: Proposed refined diagnostic criteria and classification of eosinophil disorders and related syndromes
+  publisher: Allergy
+  year: 2022
+  url: https://doi.org/10.1111/all.15544
+ers-alpha-1-antitrypsin-2017:
+  title: 'European Respiratory Society statement: diagnosis and treatment of pulmonary disease in α(1)-antitrypsin deficiency'
+  publisher: Eur Respir J
+  year: 2017
+  url: https://doi.org/10.1183/13993003.00610-2017
+ers-ats-lung-function-2022:
+  title: ERS/ATS technical standard on interpretive strategies for routine lung function tests
+  publisher: Eur Respir J
+  year: 2022
+  url: https://doi.org/10.1183/13993003.01499-2021
+ers-escmid-lower-respiratory-2011:
+  title: Guidelines for the management of adult lower respiratory tract infections--full version
+  publisher: Clin Microbiol Infect
+  year: 2011
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7128977/
+ers-escmid-rapid-tests-2026:
+  title: ERS/ESCMID state-of-the-science statement on the role of rapid diagnostic tests for the diagnosis and management of community-acquired lower respiratory tract infections
+  publisher: Eur Respir J
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13419987/
+esc-atrial-fibrillation-2024:
+  title: 2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS)
+  publisher: European Heart Journal
+  year: 2024
+  url: https://doi.org/10.1093/eurheartj/ehae176
+esc-supraventricular-tachycardia-2019:
+  title: 2019 ESC Guidelines for the management of patients with supraventricular tachycardia. The Task Force for the management of patients with supraventricular tachycardia
+    of the European Society of Cardiology (ESC)
+  publisher: Eur Heart J
+  year: 2020
+  url: https://doi.org/10.1093/eurheartj/ehz467
+ese-parathyroid-2022:
+  title: 'European Expert Consensus on Practical Management of Specific Aspects of Parathyroid Disorders in Adults and in Pregnancy: Recommendations of the ESE Educational
+    Program of Parathyroid Disorders'
+  publisher: Eur J Endocrinol
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8789028/
+eshre-premature-ovarian-insufficiency-2024:
+  title: 'Evidence-based guideline: premature ovarian insufficiency'
+  publisher: Hum Reprod Open
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11631070/
+esid-definitions-2019:
+  title: 'ESID Registry: working definitions for clinical diagnosis of inborn errors of immunity'
+  publisher: European Society for Immunodeficiencies
+  year: 2019
+  url: https://esid.org/wp-content/uploads/2023/09/ESID-Clin-Crit_omim_orpha_hpo_11_2019fin.pdf
+esscd-coeliac-disease-2019:
+  title: European Society for the Study of Coeliac Disease (ESsCD) guideline for coeliac disease and other gluten-related disorders
+  publisher: United European Gastroenterol J
+  year: 2019
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6545713/
+esscd-coeliac-disease-2025:
+  title: 'European Society for the Study of Coeliac Disease 2025 Updated Guidelines on the Diagnosis and Management of Coeliac Disease in Adults. Part 1: Diagnostic Approach'
+  publisher: United European Gastroenterology Journal
+  year: 2025
+  url: https://doi.org/10.1002/ueg2.70119
+eta-subclinical-hyperthyroidism-2015:
+  title: The 2015 European Thyroid Association Guidelines on Diagnosis and Treatment of Endogenous Subclinical Hyperthyroidism
+  publisher: Eur Thyroid J
+  year: 2015
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4637513/
+eta-subclinical-hypothyroidism-2013:
+  title: '2013 ETA Guideline: Management of Subclinical Hypothyroidism'
+  publisher: Eur Thyroid J
+  year: 2013
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3923601/
+eular-acr-lupus-2019:
+  title: 2019 European League Against Rheumatism/American College of Rheumatology Classification Criteria for Systemic Lupus Erythematosus
+  publisher: Arthritis Rheumatol
+  year: 2019
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6827566/
+eular-cppd-2011:
+  title: 'European League Against Rheumatism recommendations for calcium pyrophosphate deposition. Part I: terminology and diagnosis'
+  publisher: Ann Rheum Dis
+  year: 2011
+  url: https://doi.org/10.1136/ard.2010.139105
+eviq-neutropenic-fever-2026:
+  title: 'Neutropenic fever: patient evaluation, risk assessment and immediate management'
+  publisher: Cancer Institute NSW, eviQ
+  year: 2026
+  url: https://www.eviq.org.au/clinical-resources/oncological-emergencies/123-neutropenic-fever-patient-evaluation-risk-as
+ewgsop-sarcopenia-2019:
+  title: 'Sarcopenia: revised European consensus on definition and diagnosis'
+  publisher: Age Ageing
+  year: 2019
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/
+factitious-hypoglycaemia-2022:
+  title: Munchausen syndrome with factitious hypoglycemia due to deliberate insulin analog administration and factitious hyperglycemia in a patient with hypothyroidism
+  publisher: Clin Diabetes Endocrinol
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9664635/
+febuxostat-thiopurine-2020:
+  title: 'Drug Interaction Between Febuxostat and Thiopurine Antimetabolites: A Review of the FDA Adverse Event Reporting System and Medical Literature'
+  publisher: Pharmacotherapy
+  year: 2020
+  url: https://doi.org/10.1002/phar.2362
+glim-malnutrition-2025:
+  title: 'GLIM consensus approach to diagnosis of malnutrition: A 5-year update'
+  publisher: JPEN J Parenter Enteral Nutr
+  year: 2025
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12053077/
+global-initiative-chronic-obstructive-2023:
+  title: 'Global Initiative for Chronic Obstructive Lung Disease 2023 Report: GOLD Executive Summary'
+  publisher: Am J Respir Crit Care Med
+  year: 2023
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10111975/
+gold-copd-2027:
+  title: 'Global Strategy for the Diagnosis, Management, and Prevention of COPD: 2027 report'
+  publisher: Global Initiative for Chronic Obstructive Lung Disease
+  year: 2027
+  url: https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf
+heart-failure-definition-2026:
+  title: 'AHA/ACC/ESC/WHF Expert Consensus Document: Second Universal Definition of Heart Failure (2026)'
+  publisher: Eur Heart J
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13699245/
+hrs-inherited-arrhythmia-2013:
+  title: 'HRS/EHRA/APHRS expert consensus statement on the diagnosis and management of patients with inherited primary arrhythmia syndromes: document endorsed by HRS, EHRA,
+    and APHRS in May 2013 and by ACCF, AHA, PACES, and AEPC in June 2013'
+  publisher: Heart Rhythm
+  year: 2013
+  url: https://doi.org/10.1016/j.hrthm.2013.05.014
+hypercalcaemia-review-2022:
+  title: A Review of Current Clinical Concepts in the Pathophysiology, Etiology, Diagnosis, and Management of Hypercalcemia
+  publisher: Med Sci Monit
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8889795/
+hyperglycaemic-crises-2024:
+  title: 'Hyperglycaemic crises in adults with diabetes: a consensus report'
+  publisher: Diabetologia
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/
+hyperparathyroidism-workshop-2022:
+  title: 'Evaluation and Management of Primary Hyperparathyroidism: Summary Statement and Guidelines from the Fifth International Workshop'
+  publisher: Journal of Bone and Mineral Research
+  year: 2022
+  url: https://doi.org/10.1002/jbmr.4677
+hypoparathyroidism-workshop-2022:
+  title: Evaluation and Management of Hypoparathyroidism Summary Statement and Guidelines from the Second International Workshop
+  publisher: J Bone Miner Res
+  year: 2022
+  url: https://doi.org/10.1002/jbmr.4691
+icc-myeloid-neoplasms-2022:
+  title: 'International Consensus Classification of Myeloid Neoplasms and Acute Leukemias: integrating morphologic, clinical, and genomic data'
+  publisher: Blood
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9479031/
+ichd-3-chronic-migraine:
+  title: 'International Classification of Headache Disorders, 3rd edition: 1.3 Chronic migraine'
+  publisher: International Headache Society
+  year: 2018
+  url: https://ichd-3.org/1-migraine/1-3-chronic-migraine/
+ichd-3-medication-overuse-headache:
+  title: 'International Classification of Headache Disorders, 3rd edition: 8.2 Medication-overuse headache'
+  publisher: International Headache Society
+  year: 2018
+  url: https://ichd-3.org/8-headache-attributed-to-a-substance-or-its-withdrawal/8-2-medication-overuse-headache-moh/
+idsa-asymptomatic-bacteriuria-2019:
+  title: 'Clinical Practice Guideline for the Management of Asymptomatic Bacteriuria: 2019 Update by the Infectious Diseases Society of America'
+  publisher: Clin Infect Dis
+  year: 2019
+  url: https://doi.org/10.1093/cid/ciy1121
+idsa-clostridioides-difficile-2017:
+  title: 'Clinical Practice Guidelines for Clostridium difficile Infection in Adults and Children: 2017 Update by the Infectious Diseases Society of America (IDSA) and Society
+    for Healthcare Epidemiology of America (SHEA)'
+  publisher: Clin Infect Dis
+  year: 2018
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6018983/
+iga-deficiency-coeliac-2026:
+  title: 'Immunoglobulin a Deficiency in Coeliac Disease: A Scoping Review'
+  publisher: United European Gastroenterol J
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13629466/
+immune-thrombocytopenia-consensus-2019:
+  title: Updated international consensus report on the investigation and management of primary immune thrombocytopenia
+  publisher: Blood Adv
+  year: 2019
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6880896/
+inducible-urticaria-2016:
+  title: The definition, diagnostic testing, and management of chronic inducible urticarias - The EAACI/GA(2) LEN/EDF/UNEV consensus recommendations 2016 update and revision
+  publisher: Allergy
+  year: 2016
+  url: https://doi.org/10.1111/all.12884
+insulinoma-approach-2024:
+  title: 'Approach to the Patient: Insulinoma'
+  publisher: Journal of Clinical Endocrinology & Metabolism
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10940262/
+insulinoma-consensus-2026:
+  title: Expert consensus on endoscopic diagnosis and treatment of insulinoma (2026)
+  publisher: Endosc Ultrasound
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13773406/
+insulinoma-review-2009:
+  title: Insulinoma
+  publisher: Surg Clin North Am
+  year: 2009
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3470467/
+international-pcos-2023:
+  title: Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome†
+  publisher: Hum Reprod
+  year: 2023
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10477934/
+intrinsic-factor-antibodies-2010:
+  title: Pernicious anaemia--diagnostic benefit of the detection of autoantibodies against intrinsic factor and gastric parietal cells antigen H+/K+ ATPase (not in English)
+  publisher: Epidemiol Mikrobiol Imunol
+  year: 2010
+  url: https://pubmed.ncbi.nlm.nih.gov/20925249/
+iscd-positions-2023:
+  title: Official Adult Positions
+  publisher: International Society for Clinical Densitometry
+  year: 2023
+  url: https://iscd.org/official-positions-2023/
+ispad-hypoglycaemia-2022:
+  title: 'ISPAD Clinical Practice Consensus Guidelines 2022: Assessment and management of hypoglycemia in children and adolescents with diabetes'
+  publisher: Pediatr Diabetes
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10107518/
+isth-ttp-2020:
+  title: ISTH guidelines for the diagnosis of thrombotic thrombocytopenic purpura
+  publisher: J Thromb Haemost
+  year: 2020
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8146131/
+italian-hyperparathyroidism-2024:
+  title: Italian Guidelines for the Management of Sporadic Primary Hyperparathyroidism
+  publisher: Endocr Metab Immune Disord Drug Targets
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11165713/
+italian-male-hypogonadism-2022:
+  title: 'Adult- and late-onset male hypogonadism: the clinical practice guidelines of the Italian Society of Andrology and Sexual Medicine (SIAMS) and the Italian Society
+    of Endocrinology (SIE)'
+  publisher: J Endocrinol Invest
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9415259/
+japan-pheochromocytoma-2026:
+  title: Japan Endocrine Society Clinical Practice Guideline for the Diagnosis and Management of Pheochromocytoma and Paraganglioma 2025
+  publisher: Endocr J
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12819074/
+jas-atherosclerosis-2022:
+  title: Japan Atherosclerosis Society (JAS) Guidelines for Prevention of Atherosclerotic Cardiovascular Diseases 2022
+  publisher: J Atheroscler Thromb
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11150976/
+kdigo-acute-kidney-injury-2012:
+  title: KDIGO Clinical Practice Guideline for Acute Kidney Injury
+  publisher: 'Kidney Disease: Improving Global Outcomes'
+  year: 2012
+  url: https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf
+kdigo-chronic-kidney-disease-2024:
+  title: KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease
+  publisher: 'Kidney Disease: Improving Global Outcomes'
+  year: 2024
+  url: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf
+korean-pheochromocytoma-2021:
+  title: 'Diagnosis for Pheochromocytoma and Paraganglioma: A Joint Position Statement of the Korean Pheochromocytoma and Paraganglioma Task Force'
+  publisher: Endocrinol Metab (Seoul)
+  year: 2021
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8090459/
+lada-consensus-2020:
+  title: 'Management of Latent Autoimmune Diabetes in Adults: A Consensus Statement From an International Expert Panel'
+  publisher: Diabetes
+  year: 2020
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7809717/
+lada-review-2018:
+  title: 'Latent Autoimmune Diabetes in Adults: A Review on Clinical Implications and Management'
+  publisher: Diabetes Metab J
+  year: 2018
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6300440/
+lada-score-2023:
+  title: 'Development and validation of a clinical score for identifying patients with high risk of latent autoimmune adult diabetes (LADA): The LADA primary care-protocol
+    study'
+  publisher: PLoS One
+  year: 2023
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9910627/
+lancet-hypothyroidism-2004:
+  title: Hypothyroidism
+  publisher: Lancet
+  year: 2004
+  url: https://doi.org/10.1016/s0140-6736(04)15696-1
+lancet-hypothyroidism-2017:
+  title: Hypothyroidism
+  publisher: Lancet
+  year: 2017
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6619426/
+lymphangiectasia-protocol-2025:
+  title: 'Primary intestinal lymphangiectasia: French National Diagnosis and Care Protocol (PNDS; Protocole National de Diagnostic et de Soins)'
+  publisher: Orphanet Journal of Rare Diseases
+  year: 2025
+  url: https://doi.org/10.1186/s13023-025-03657-9
+macroprolactin-screening-2021:
+  title: Antipsychotics-induced hyperprolactinemia and screening for macroprolactin
+  publisher: Biochem Med (Zagreb)
+  year: 2021
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7745162/
+medlineplus-acid-fast-bacillus-afb-tests:
+  title: Acid-Fast Bacillus (AFB) Tests
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/acid-fast-bacillus-afb-tests/
+medlineplus-aldosterone-test:
+  title: Aldosterone Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/aldosterone-test/
+medlineplus-alpha-1-antitrypsin-deficiency:
+  title: 'Alpha-1 antitrypsin deficiency: Medical Encyclopedia'
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/ency/article/000120.htm
+medlineplus-anti-mullerian-hormone-test:
+  title: Anti-Müllerian Hormone Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/anti-mullerian-hormone-test/
+medlineplus-antinuclear-antibody-test:
+  title: ANA (Antinuclear Antibody) Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/ana-antinuclear-antibody-test/
+medlineplus-bacterial-vaginosis-test:
+  title: Bacterial Vaginosis Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/bacterial-vaginosis-test/
+medlineplus-bone-density-scan:
+  title: Bone Density Scan
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/bone-density-scan/
+medlineplus-bone-marrow-tests:
+  title: Bone Marrow Tests
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/bone-marrow-tests/
+medlineplus-c-peptide-test:
+  title: C-Peptide Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/c-peptide-test/
+medlineplus-ca-19-9-test:
+  title: CA 19-9 Blood Test (Pancreatic Cancer)
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/ca-19-9-blood-test-pancreatic-cancer/
+medlineplus-catecholamine-tests:
+  title: Catecholamine Tests
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/catecholamine-tests/
+medlineplus-ccp-antibody-test:
+  title: CCP Antibody Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/ccp-antibody-test/
+medlineplus-complement-blood-test:
+  title: Complement Blood Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/complement-blood-test/
+medlineplus-coronary-heart-disease:
+  title: 'Coronary heart disease: Medical Encyclopedia'
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/ency/article/007115.htm
+medlineplus-cortisol-test:
+  title: Cortisol Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/cortisol-test/
+medlineplus-creatine-kinase:
+  title: Creatine Kinase Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/creatine-kinase/
+medlineplus-d-dimer-test:
+  title: D-Dimer Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/d-dimer-test/
+medlineplus-diabetic-ketoacidosis:
+  title: 'Diabetic ketoacidosis: Medical Encyclopedia'
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/ency/article/000320.htm
+medlineplus-ferritin-blood-test:
+  title: Ferritin Blood Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/ferritin-blood-test/
+medlineplus-fsh-test:
+  title: Follicle-Stimulating Hormone (FSH) Levels Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/follicle-stimulating-hormone-fsh-levels-test/
+medlineplus-g6pd-deficiency:
+  title: 'Glucose-6-phosphate dehydrogenase deficiency: Medical Encyclopedia'
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/ency/article/000528.htm
+medlineplus-g6pd-test:
+  title: G6PD Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/g6pd-test/
+medlineplus-genetics-alpha-1-antitrypsin:
+  title: Alpha-1 antitrypsin deficiency
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/genetics/condition/alpha-1-antitrypsin-deficiency/
+medlineplus-genetics-g6pd-deficiency:
+  title: Glucose-6-phosphate dehydrogenase deficiency
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/genetics/condition/glucose-6-phosphate-dehydrogenase-deficiency/
+medlineplus-h-pylori-tests:
+  title: Helicobacter pylori (H. pylori) Tests
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/helicobacter-pylori-h-pylori-tests/
+medlineplus-hemoglobin-a1c-hba1c-test:
+  title: Hemoglobin A1C (HbA1c) Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/
+medlineplus-hepatitis-panel:
+  title: Hepatitis Testing
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/hepatitis-panel/
+medlineplus-high-potassium:
+  title: 'High potassium level: Medical Encyclopedia'
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/ency/article/001179.htm
+medlineplus-hiv-screening-test:
+  title: HIV Screening Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/hiv-screening-test/
+medlineplus-homocysteine-test:
+  title: Homocysteine Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/homocysteine-test/
+medlineplus-hyperosmolar-syndrome:
+  title: 'Diabetic hyperglycemic hyperosmolar syndrome: Medical Encyclopedia'
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/ency/article/000304.htm
+medlineplus-immune-thrombocytopenic-purpura:
+  title: 'Immune thrombocytopenic purpura (ITP): Medical Encyclopedia'
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/ency/article/000535.htm
+medlineplus-immunoglobulins-blood-test:
+  title: Immunoglobulins Blood Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/immunoglobulins-blood-test/
+medlineplus-magnesium-blood-test:
+  title: Magnesium Blood Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/magnesium-blood-test/
+medlineplus-methylmalonic-acid-test:
+  title: Methylmalonic Acid (MMA) Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/methylmalonic-acid-mma-test/
+medlineplus-natriuretic-peptide-tests:
+  title: Natriuretic Peptide Tests (BNP, NT-proBNP)
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/natriuretic-peptide-tests-bnp-nt-probnp/
+medlineplus-parathyroid-hormone-test:
+  title: Parathyroid Hormone (PTH) Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/parathyroid-hormone-pth-test/
+medlineplus-potassium-blood-test:
+  title: Potassium Blood Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/potassium-blood-test/
+medlineplus-premenstrual-dysphoric-disorder:
+  title: Premenstrual dysphoric disorder
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/ency/article/007193.htm
+medlineplus-prolactin-levels:
+  title: Prolactin Levels
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/prolactin-levels/
+medlineplus-prolactinoma:
+  title: 'Prolactinoma: Medical Encyclopedia'
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/ency/article/000336.htm
+medlineplus-shbg-blood-test:
+  title: SHBG Blood Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/shbg-blood-test/
+medlineplus-stool-elastase:
+  title: Stool Elastase Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/stool-elastase/
+medlineplus-syphilis-tests:
+  title: Syphilis Tests
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/syphilis-tests/
+medlineplus-thrombotic-thrombocytopenic-purpura:
+  title: 'Thrombotic thrombocytopenic purpura: Medical Encyclopedia'
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/ency/article/000552.htm
+medlineplus-thyroid-antibodies:
+  title: Thyroid Antibody Tests
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/thyroid-antibodies/
+medlineplus-trichomoniasis-test:
+  title: Trichomoniasis Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/trichomoniasis-test/
+medlineplus-tsh-test:
+  title: TSH (Thyroid-stimulating hormone) Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/
+medlineplus-tuberculosis-screening:
+  title: Tuberculosis Screening
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/tuberculosis-screening/
+medlineplus-uric-acid-test:
+  title: Uric Acid Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/uric-acid-test/
+medlineplus-vitamin-d-deficiency:
+  title: Vitamin D Deficiency
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/vitaminddeficiency.html
+medlineplus-vitamin-d-test:
+  title: Vitamin D Test
+  publisher: MedlinePlus
+  url: https://medlineplus.gov/lab-tests/vitamin-d-test/
+methylmalonic-acid-1994:
+  title: Sensitivity of serum methylmalonic acid and total homocysteine determinations for diagnosing cobalamin and folate deficiencies
+  publisher: Am J Med
+  year: 1994
+  url: https://doi.org/10.1016/0002-9343(94)90149-x
+mhra-nitrofurantoin-kidney-2014:
+  title: Nitrofurantoin now contraindicated in most patients with an estimated glomerular filtration rate (eGFR) of less than 45 ml/min/1.73m2
+  publisher: Medicines and Healthcare products Regulatory Agency
+  year: 2014
+  url: https://www.gov.uk/drug-safety-update/nitrofurantoin-now-contraindicated-in-most-patients-with-an-estimated-glomerular-filtration-rate-egfr-of-less-than-45-ml-min-1-73m2
+nasem-long-covid-2024:
+  title: 'A Long COVID Definition: A Chronic, Systemic Disease State with Profound Consequences'
+  publisher: National Academies Press
+  year: 2024
+  url: https://doi.org/10.17226/27768
+nci-neutropenia:
+  title: Infection and Neutropenia during Cancer Treatment
+  publisher: National Cancer Institute
+  url: https://www.cancer.gov/about-cancer/treatment/side-effects/infection
+nci-pancreatic-cancer:
+  title: 'Pancreatic Cancer Treatment (PDQ): Health Professional Version'
+  publisher: National Cancer Institute
+  url: https://www.cancer.gov/types/pancreatic/hp/pancreatic-treatment-pdq
+nei-dry-eye:
+  title: Dry Eye
+  publisher: National Eye Institute
+  url: https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/dry-eye
+nei-glaucoma:
+  title: Glaucoma
+  publisher: National Eye Institute
+  url: https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/glaucoma
+nhlbi-anemia-vitamin-b12-deficiency-anemia:
+  title: Anemia - Vitamin B12–Deficiency Anemia
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/anemia/vitamin-b12-deficiency-anemia
+nhlbi-asthma-diagnosis:
+  title: Asthma - Diagnosis
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/asthma/diagnosis
+nhlbi-atrial-fibrillation-diagnosis:
+  title: Atrial Fibrillation - Diagnosis
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/atrial-fibrillation/diagnosis
+nhlbi-copd-diagnosis:
+  title: COPD - Diagnosis
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/copd/diagnosis
+nhlbi-coronary-heart-disease-symptoms:
+  title: 'Coronary Heart Disease: symptoms'
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/coronary-heart-disease/symptoms
+nhlbi-heart-failure-diagnosis:
+  title: Heart Failure - Diagnosis
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/heart-failure/diagnosis
+nhlbi-immune-thrombocytopenia:
+  title: Platelet Disorders - Immune Thrombocytopenia (ITP)
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/immune-thrombocytopenia
+nhlbi-iron-deficiency-anaemia:
+  title: Anemia - Iron-Deficiency Anemia
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/anemia/iron-deficiency-anemia
+nhlbi-long-qt-syndrome:
+  title: Arrhythmias - Long QT Syndrome
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/long-qt-syndrome
+nhlbi-obesity-hypoventilation-syndrome:
+  title: Overweight and Obesity - Obesity Hypoventilation Syndrome
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/obesity-hypoventilation-syndrome
+nhlbi-peripheral-artery-disease-diagnosis:
+  title: Peripheral Artery Disease - Diagnosis
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/peripheral-artery-disease/diagnosis
+nhlbi-pneumonia-diagnosis:
+  title: Pneumonia - Diagnosis
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/pneumonia/diagnosis
+nhlbi-pulmonary-embolism:
+  title: Venous Thromboembolism - Pulmonary Embolism (PE)
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/pulmonary-embolism
+nhlbi-sleep-apnea-causes:
+  title: Sleep Apnea - Causes and Risk Factors
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/sleep-apnea/causes
+nhlbi-sleep-apnea-symptoms:
+  title: 'Sleep Apnea: symptoms'
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms
+nhlbi-thrombocytopenia:
+  title: Platelet Disorders - Thrombocytopenia
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/thrombocytopenia
+nhlbi-thrombotic-thrombocytopenic-purpura:
+  title: Platelet Disorders - Thrombotic Thrombocytopenic Purpura (TTP)
+  publisher: National Heart, Lung, and Blood Institute
+  url: https://www.nhlbi.nih.gov/health/thrombotic-thrombocytopenic-purpura
+nhs-acanthosis-nigricans:
+  title: Acanthosis nigricans
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/acanthosis-nigricans/
+nhs-acute-cholecystitis:
+  title: Acute cholecystitis
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/acute-cholecystitis/
+nhs-acute-kidney-injury:
+  title: Acute kidney injury (AKI)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/acute-kidney-injury/
+nhs-acute-pancreatitis:
+  title: Acute pancreatitis
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/acute-pancreatitis/
+nhs-addisons-disease:
+  title: Addison's disease
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/addisons-disease/
+nhs-ankylosing-spondylitis:
+  title: Ankylosing spondylitis
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/ankylosing-spondylitis/
+nhs-asthma:
+  title: Asthma
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/asthma/
+nhs-atrial-fibrillation:
+  title: Atrial fibrillation
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/atrial-fibrillation/
+nhs-bladder-pain-syndrome:
+  title: Bladder pain syndrome (BPS)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/interstitial-cystitis/
+nhs-c-difficile:
+  title: Clostridioides difficile (C. diff)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/c-difficile/
+nhs-chronic-fatigue-syndrome:
+  title: Myalgic encephalomyelitis or chronic fatigue syndrome (ME/CFS)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/chronic-fatigue-syndrome-cfs/
+nhs-confusion:
+  title: Sudden confusion (delirium)
+  publisher: NHS
+  url: https://www.nhs.uk/symptoms/confusion/
+nhs-coronary-heart-disease:
+  title: Coronary heart disease
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/coronary-heart-disease/
+nhs-coronary-heart-disease-symptoms:
+  title: Symptoms of coronary heart disease
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/coronary-heart-disease/symptoms/
+nhs-cushings-syndrome:
+  title: Cushing's syndrome
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/cushings-syndrome/
+nhs-deep-vein-thrombosis:
+  title: DVT (deep vein thrombosis)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/
+nhs-dementia-symptoms:
+  title: Symptoms of dementia
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/dementia/symptoms-and-diagnosis/symptoms/
+nhs-dementia-tests:
+  title: Tests for diagnosing dementia
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/dementia/symptoms-and-diagnosis/tests/
+nhs-depression-diagnosis:
+  title: 'Diagnosis: depression in adults'
+  publisher: NHS
+  url: https://www.nhs.uk/mental-health/conditions/depression-in-adults/diagnosis/
+nhs-depression-symptoms:
+  title: 'Symptoms: depression in adults'
+  publisher: NHS
+  url: https://www.nhs.uk/mental-health/conditions/depression-in-adults/symptoms/
+nhs-diabetic-eye-screening:
+  title: Diabetic eye screening
+  publisher: NHS
+  url: https://www.nhs.uk/tests-and-treatments/diabetic-eye-screening/
+nhs-diabetic-ketoacidosis:
+  title: Diabetic ketoacidosis
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/diabetic-ketoacidosis/
+nhs-dry-eyes:
+  title: Dry eyes
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/dry-eyes/
+nhs-early-menopause:
+  title: Early or premature menopause
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/early-menopause/
+nhs-gestational-diabetes:
+  title: Gestational diabetes
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/gestational-diabetes/
+nhs-glandular-fever:
+  title: Glandular fever
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/glandular-fever/
+nhs-gout:
+  title: Gout
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/gout/
+nhs-haemochromatosis:
+  title: Haemochromatosis
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/haemochromatosis/
+nhs-haemochromatosis-symptoms:
+  title: 'Haemochromatosis: symptoms'
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/haemochromatosis/symptoms/
+nhs-heart-failure:
+  title: Heart failure
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/heart-failure/
+nhs-heartburn-and-acid-reflux:
+  title: Heartburn and acid reflux
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/heartburn-and-acid-reflux/
+nhs-hepatitis-b:
+  title: Hepatitis B
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/hepatitis-b/
+nhs-hepatitis-c:
+  title: Hepatitis C
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/hepatitis-c/
+nhs-high-blood-pressure:
+  title: High blood pressure
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/high-blood-pressure-hypertension/
+nhs-high-cholesterol:
+  title: High cholesterol
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/high-cholesterol/
+nhs-hiv:
+  title: HIV and AIDS
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/hiv-and-aids/
+nhs-iron-deficiency-anaemia:
+  title: Iron deficiency anaemia
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/iron-deficiency-anaemia/
+nhs-irritable-bowel-syndrome-diagnosis:
+  title: Getting diagnosed with IBS (irritable bowel syndrome)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/getting-diagnosed/
+nhs-irritable-bowel-syndrome-symptoms:
+  title: Symptoms of IBS (irritable bowel syndrome)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/symptoms/
+nhs-kidney-infection:
+  title: Kidney infection
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/kidney-infection/
+nhs-lactose-intolerance:
+  title: Lactose intolerance
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/lactose-intolerance/
+nhs-long-covid:
+  title: Long COVID
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/long-covid/
+nhs-long-qt-syndrome:
+  title: Long QT syndrome
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/long-qt-syndrome/
+nhs-lupus:
+  title: Lupus
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/lupus/
+nhs-malnutrition-symptoms:
+  title: 'Malnutrition: symptoms'
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/malnutrition/symptoms/
+nhs-me-cfs-symptoms:
+  title: Symptoms of myalgic encephalomyelitis or chronic fatigue syndrome (ME/CFS)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/chronic-fatigue-syndrome-cfs/symptoms/
+nhs-menopause-symptoms:
+  title: Symptoms of menopause and perimenopause
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/menopause/symptoms/
+nhs-obesity:
+  title: Overweight and obesity in adults
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/obesity/
+nhs-osteoarthritis:
+  title: Osteoarthritis
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/osteoarthritis/
+nhs-osteoarthritis-symptoms:
+  title: Symptoms of osteoarthritis
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/osteoarthritis/symptoms/
+nhs-osteoporosis:
+  title: Osteoporosis
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/osteoporosis/
+nhs-overactive-thyroid-symptoms:
+  title: Symptoms of an overactive thyroid (hyperthyroidism)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/symptoms/
+nhs-pancreatic-cancer-symptoms:
+  title: Symptoms of pancreatic cancer
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/pancreatic-cancer/symptoms/
+nhs-peripheral-arterial-disease:
+  title: Peripheral arterial disease (PAD)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/peripheral-arterial-disease-pad/
+nhs-phaeochromocytoma:
+  title: Phaeochromocytoma
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/phaeochromocytoma/
+nhs-pneumonia:
+  title: Pneumonia
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/pneumonia/
+nhs-polycystic-ovary-syndrome-symptoms:
+  title: Polyendocrine metabolic ovarian syndrome (PMOS)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/polycystic-ovary-syndrome-pcos/symptoms/
+nhs-pre-eclampsia:
+  title: Pre-eclampsia
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/pre-eclampsia/
+nhs-psoriasis:
+  title: Psoriasis
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/psoriasis/
+nhs-pulmonary-embolism:
+  title: Pulmonary embolism
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/pulmonary-embolism/
+nhs-rheumatic-fever:
+  title: Rheumatic fever
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/rheumatic-fever/
+nhs-rheumatoid-arthritis-symptoms:
+  title: 'Rheumatoid arthritis: symptoms'
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/rheumatoid-arthritis/symptoms/
+nhs-sarcoidosis:
+  title: Sarcoidosis
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/sarcoidosis/
+nhs-scleroderma:
+  title: Scleroderma
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/scleroderma/
+nhs-sinusitis:
+  title: Sinusitis (sinus infection)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+nhs-sleep-apnoea:
+  title: Sleep apnoea
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/sleep-apnoea/
+nhs-stomach-ulcer:
+  title: Stomach ulcer
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/stomach-ulcer/
+nhs-syphilis:
+  title: Syphilis
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/syphilis/
+nhs-thrush-in-men-and-women:
+  title: Thrush in men and women
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/thrush-in-men-and-women/
+nhs-tuberculosis:
+  title: Tuberculosis (TB)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/tuberculosis-tb/
+nhs-type-2-diabetes-symptoms:
+  title: Symptoms of type 2 diabetes and how it's diagnosed
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/type-2-diabetes/symptoms/
+nhs-underactive-thyroid:
+  title: Underactive thyroid (hypothyroidism)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/
+nhs-urinary-tract-infections:
+  title: Urinary tract infections (UTIs)
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/urinary-tract-infections-utis/
+nhs-vitamin-b12-or-folate-deficiency:
+  title: Vitamin B12 or folate deficiency anaemia
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/vitamin-b12-or-folate-deficiency-anaemia/
+nhs-wolff-parkinson-white-syndrome:
+  title: Wolff-Parkinson-White syndrome
+  publisher: NHS
+  url: https://www.nhs.uk/conditions/wolff-parkinson-white-syndrome/
+nia-dementia:
+  title: What Is Dementia? Symptoms, Types, and Diagnosis
+  publisher: National Institute on Aging
+  url: https://www.nia.nih.gov/health/alzheimers-and-dementia/what-dementia-symptoms-types-and-diagnosis
+nia-menopause:
+  title: What Is Menopause?
+  publisher: National Institute on Aging
+  url: https://www.nia.nih.gov/health/menopause/what-menopause
+nia-mild-cognitive-impairment:
+  title: What Is Mild Cognitive Impairment?
+  publisher: National Institute on Aging
+  url: https://www.nia.nih.gov/health/memory-loss-and-forgetfulness/what-mild-cognitive-impairment
+nice-cg150:
+  title: 'Headaches in over 12s: diagnosis and management (CG150)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/cg150
+nice-cg184:
+  title: 'Gastro-oesophageal reflux disease and dyspepsia in adults: investigation and management (CG184)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/cg184
+nice-cg185:
+  title: 'Bipolar disorder: assessment and management (CG185)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/cg185
+nice-cg61:
+  title: 'Irritable bowel syndrome in adults: diagnosis and management (CG61)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/cg61
+nice-cg95:
+  title: 'Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis (CG95)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/cg95
+nice-ng100:
+  title: 'Rheumatoid arthritis in adults: management (NG100)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng100
+nice-ng104:
+  title: Pancreatitis (NG104)
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng104
+nice-ng106:
+  title: 'NICE. Chronic heart failure in adults: diagnosis and management. NG106. 2018, updated 3 Sept 2025 (NG106)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng106
+nice-ng109:
+  title: 'Urinary tract infection (lower): antimicrobial prescribing (NG109)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng109
+nice-ng111:
+  title: 'Pyelonephritis (acute): antimicrobial prescribing (NG111)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng111
+nice-ng115:
+  title: 'Chronic obstructive pulmonary disease in over 16s: diagnosis and management (NG115)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng115
+nice-ng12:
+  title: 'Recommendations organised by site of cancer | Suspected cancer: recognition and referral | Guidance | NICE (NG12)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng12
+nice-ng132:
+  title: 'Hyperparathyroidism (primary): diagnosis, assessment and initial management (NG132)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng132
+nice-ng133:
+  title: 'Hypertension in pregnancy: diagnosis and management (NG133)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng133
+nice-ng136:
+  title: 'Hypertension in adults: diagnosis and management (NG136)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng136
+nice-ng145:
+  title: 'Thyroid disease: assessment and management (NG145)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng145
+nice-ng148:
+  title: 'Acute kidney injury: prevention, detection and management (NG148)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng148
+nice-ng158:
+  title: 'Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng158
+nice-ng17:
+  title: 'Type 1 diabetes in adults: diagnosis and management (NG17)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng17
+nice-ng188:
+  title: 'COVID-19 rapid guideline: managing the long-term effects of COVID-19 (NG188)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng188
+nice-ng196:
+  title: 'Atrial fibrillation: diagnosis and management (NG196)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng196
+nice-ng20:
+  title: 'Coeliac disease: recognition, assessment and management (NG20)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng20
+nice-ng203:
+  title: 'Chronic kidney disease: assessment and management (NG203)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng203
+nice-ng206:
+  title: 'Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management (NG206)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng206
+nice-ng219:
+  title: 'Gout: diagnosis and management (NG219)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng219
+nice-ng222:
+  title: 'Depression in adults: treatment and management (NG222)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng222
+nice-ng226:
+  title: 'Osteoarthritis in over 16s: diagnosis and management (NG226)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng226
+nice-ng23:
+  title: 'Menopause: identification and management (NG23)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng23
+nice-ng238:
+  title: 'Cardiovascular disease: risk assessment and reduction, including lipid modification (NG238)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng238
+nice-ng239:
+  title: 'Vitamin B12 deficiency in over 16s: diagnosis and management (NG239)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng239
+nice-ng245:
+  title: 'Asthma: diagnosis, monitoring and chronic asthma management (BTS, NICE, SIGN) (NG245)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng245
+nice-ng246:
+  title: Overweight and obesity management (NG246)
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng246
+nice-ng250:
+  title: 'Pneumonia: diagnosis and management (NG250)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng250
+nice-ng3:
+  title: 'Diabetes in pregnancy: management from preconception to the postnatal period (NG3)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng3
+nice-ng33:
+  title: Tuberculosis (NG33)
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng33
+nice-ng65:
+  title: 'Spondyloarthritis in over 16s: diagnosis and management (NG65)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng65
+nice-ng85:
+  title: 'Pancreatic cancer in adults: diagnosis and management (NG85)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng85
+nice-ng97:
+  title: 'Dementia: assessment, management and support for people living with dementia and their carers (NG97)'
+  publisher: National Institute for Health and Care Excellence
+  url: https://www.nice.org.uk/guidance/ng97
+nichd-preeclampsia-diagnosis:
+  title: How do health care providers diagnose preeclampsia, eclampsia, and HELLP syndrome?
+  publisher: Eunice Kennedy Shriver National Institute of Child Health and Human Development
+  url: https://www.nichd.nih.gov/health/topics/preeclampsia/conditioninfo/diagnosed
+nichd-preeclampsia-symptoms:
+  title: What are the symptoms of preeclampsia, eclampsia, & HELLP syndrome?
+  publisher: Eunice Kennedy Shriver National Institute of Child Health and Human Development
+  url: https://www.nichd.nih.gov/health/topics/preeclampsia/conditioninfo/symptoms
+nichd-primary-ovarian-insufficiency-diagnosis:
+  title: How do healthcare providers diagnose POI?
+  publisher: Eunice Kennedy Shriver National Institute of Child Health and Human Development
+  url: https://www.nichd.nih.gov/health/topics/poi/conditioninfo/diagnosed
+niddk-a1c-test:
+  title: The A1C Test & Diabetes
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test
+niddk-acromegaly:
+  title: Acromegaly
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/endocrine-diseases/acromegaly
+niddk-anemia-in-kidney-disease:
+  title: Anemia in Chronic Kidney Disease
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/kidney-disease/anemia
+niddk-barretts-esophagus-diagnosis:
+  title: Diagnosis of Barrett's Esophagus
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/barretts-esophagus/diagnosis
+niddk-barretts-esophagus-symptoms-causes:
+  title: Symptoms & Causes of Barrett's Esophagus
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/barretts-esophagus/symptoms-causes
+niddk-bladder-infection-diagnosis:
+  title: Diagnosis of Bladder Infection in Adults
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults/diagnosis
+niddk-celiac-disease-diagnosis:
+  title: Diagnosis of Celiac Disease
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/diagnosis
+niddk-celiac-disease-symptoms-causes:
+  title: Symptoms & Causes of Celiac Disease
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/symptoms-causes
+niddk-chronic-kidney-disease:
+  title: What Is Chronic Kidney Disease in Adults?
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease
+niddk-chronic-kidney-disease-causes:
+  title: Causes of Chronic Kidney Disease in Adults
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/causes
+niddk-chronic-kidney-disease-tests-diagnosis:
+  title: Chronic Kidney Disease Tests & Diagnosis
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis
+niddk-cushings-syndrome:
+  title: Cushing's Syndrome
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/endocrine-diseases/cushings-syndrome
+niddk-diabetes-symptoms-causes:
+  title: Symptoms & Causes of Diabetes
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes
+niddk-diabetes-tests-diagnosis:
+  title: Diabetes Tests & Diagnosis
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
+niddk-diabetic-kidney-disease:
+  title: Diabetic Kidney Disease
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-kidney-disease
+niddk-diagnostic-tests-thyroid:
+  title: Thyroid Tests
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diagnostic-tests/thyroid
+niddk-fatty-liver-diagnosis:
+  title: Diagnosis of NAFLD & NASH
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/diagnosis
+niddk-gallstones-symptoms-causes:
+  title: Symptoms & Causes of Gallstones
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/symptoms-causes
+niddk-gastroparesis-diagnosis:
+  title: Diagnosis of Gastroparesis
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/gastroparesis/diagnosis
+niddk-gastroparesis-symptoms-causes:
+  title: Symptoms & Causes of Gastroparesis
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/gastroparesis/symptoms-causes
+niddk-gestational-diabetes-symptoms-causes:
+  title: Symptoms & Causes of Gestational Diabetes
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/gestational/symptoms-causes
+niddk-gestational-diabetes-tests-diagnosis:
+  title: Tests & Diagnosis for Gestational Diabetes
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/gestational/tests-diagnosis
+niddk-graves-disease:
+  title: Graves’ Disease
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/endocrine-diseases/graves-disease
+niddk-hematuria:
+  title: Hematuria (Blood in the Urine)
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/urologic-diseases/hematuria-blood-urine
+niddk-hemochromatosis-diagnosis:
+  title: Diagnosis of Hemochromatosis
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/liver-disease/hemochromatosis/diagnosis
+niddk-hepatitis-b:
+  title: Hepatitis B
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/liver-disease/viral-hepatitis/hepatitis-b
+niddk-hepatitis-c:
+  title: Hepatitis C
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/liver-disease/viral-hepatitis/hepatitis-c
+niddk-hyperthyroidism:
+  title: Hyperthyroidism (Overactive Thyroid)
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/endocrine-diseases/hyperthyroidism
+niddk-indigestion-dyspepsia-diagnosis:
+  title: Diagnosis of Indigestion
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/indigestion-dyspepsia/diagnosis
+niddk-irritable-bowel-syndrome-diagnosis:
+  title: Diagnosis of Irritable Bowel Syndrome
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/irritable-bowel-syndrome/diagnosis
+niddk-kidney-stones-diagnosis:
+  title: Diagnosis of Kidney Stones
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/diagnosis
+niddk-kidney-stones-symptoms-causes:
+  title: Symptoms & Causes of Kidney Stones
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/symptoms-causes
+niddk-lactose-intolerance-diagnosis:
+  title: Diagnosis of Lactose Intolerance
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/diagnosis
+niddk-low-blood-glucose:
+  title: Low Blood Glucose (Hypoglycemia)
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+niddk-managing-diabetes:
+  title: Managing Diabetes
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes
+niddk-mineral-bone-disorder-in-kidney-disease:
+  title: Mineral & Bone Disorder in Chronic Kidney Disease
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/kidney-disease/mineral-bone-disorder
+niddk-pancreatitis-diagnosis:
+  title: Diagnosis of Pancreatitis
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis/diagnosis
+niddk-peptic-ulcers-diagnosis:
+  title: Diagnosis of Peptic Ulcers (Stomach or Duodenal Ulcers)
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/diagnosis
+niddk-peptic-ulcers-stomach-ulcers-symptoms-causes:
+  title: Symptoms & Causes of Peptic Ulcers (Stomach or Duodenal Ulcers)
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/symptoms-causes
+niddk-peripheral-neuropathy:
+  title: Peripheral Neuropathy
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/nerve-damage-diabetic-neuropathies/peripheral-neuropathy
+niddk-prediabetes:
+  title: Insulin Resistance & Prediabetes
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance
+niddk-primary-hyperparathyroidism:
+  title: Primary Hyperparathyroidism
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/endocrine-diseases/primary-hyperparathyroidism
+niddk-prolactinoma:
+  title: Prolactinoma
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/endocrine-diseases/prolactinoma
+niddk-type-1-diabetes:
+  title: Type 1 Diabetes
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes
+niddk-type-2-diabetes:
+  title: Type 2 Diabetes
+  publisher: National Institute of Diabetes and Digestive and Kidney Diseases
+  url: https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-2-diabetes
+ninds-migraine:
+  title: Migraine
+  publisher: National Institute of Neurological Disorders and Stroke
+  url: https://www.ninds.nih.gov/health-information/disorders/migraine
+nonradiographic-spondyloarthritis-2016:
+  title: 'The prevalence and clinical characteristics of nonradiographic axial spondyloarthritis among patients with inflammatory back pain in rheumatology practices: a multinational,
+    multicenter study'
+  publisher: Arthritis Res Ther
+  year: 2016
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4896040/
+palpitations-review-2022:
+  title: 'Palpitations: Evaluation and management by primary care practitioners'
+  publisher: S Afr Fam Pract (2004)
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8905373/
+pancreatic-cancer-diabetes-2008:
+  title: Prevalence and clinical profile of pancreatic cancer-associated diabetes mellitus
+  publisher: Gastroenterology
+  year: 2008
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2323514/
+pancreatic-cancer-review-2021:
+  title: 'Pancreatic Cancer: A Review'
+  publisher: JAMA
+  year: 2021
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9363152/
+pancreatogenic-diabetes-2016:
+  title: Type 3c (pancreatogenic) diabetes mellitus secondary to chronic pancreatitis and pancreatic cancer
+  publisher: The Lancet Gastroenterology & Hepatology
+  year: 2016
+  url: https://doi.org/10.1016/S2468-1253(16)30106-6
+pheochromocytoma-anxiety-2018:
+  title: 'Unusual presentation of pheochromocytoma: thirteen years of anxiety requiring psychiatric treatment'
+  publisher: Endocrinol Diabetes Metab Case Rep
+  year: 2018
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5890079/
+pneumonia-biomarkers-2020:
+  title: 'Accuracy of Biomarkers for the Diagnosis of Adult Community-acquired Pneumonia: A Meta-analysis'
+  publisher: Acad Emerg Med
+  year: 2020
+  url: https://doi.org/10.1111/acem.13889
+polish-h-pylori-2023:
+  title: Diagnostic and therapeutic recommendations on Helicobacter pylori infection. Recommendations of the Working Group of the Polish Society of Gastroenterology
+  publisher: Prz Gastroenterol
+  year: 2023
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10626381/
+primary-aldosteronism-2017:
+  title: Diagnosis and management of primary aldosteronism
+  publisher: Arch Endocrinol Metab
+  year: 2017
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10118808/
+pulmonary-embolism-misdiagnosis-2024:
+  title: Clinical manifestations and misdiagnosis factors of pulmonary embolism patients seeking treatment in cardiology
+  publisher: Medicine (Baltimore)
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11630920/
+pulmonary-sarcoidosis-differential-2021:
+  title: 'Pulmonary Sarcoidosis: Diagnosis and Differential Diagnosis'
+  publisher: Diagnostics (Basel)
+  year: 2021
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8472810/
+pyelonephritis-kidney-injury-2019:
+  title: Incidence, risk factors, and clinical outcomes of acute kidney injury associated with acute pyelonephritis in patients attending a tertiary care referral center
+  publisher: Renal Failure
+  year: 2019
+  url: https://doi.org/10.1080/0886022X.2019.1591995
+rasagiline-review-2012:
+  title: 'Adjunctive therapy in Parkinson''s disease: the role of rasagiline'
+  publisher: Neuropsychiatr Dis Treat
+  year: 2012
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3395407/
+raynaud-capillaroscopy-2024:
+  title: Capillaroscopic differences between primary Raynaud phenomenon and healthy controls indicate potential microangiopathic involvement in benign vasospasms
+  publisher: Vasc Med
+  year: 2024
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11010550/
+resistant-hypertension-causes-2011:
+  title: 'Obstructive sleep apnea: the most common secondary cause of hypertension associated with resistant hypertension'
+  publisher: Hypertension
+  year: 2011
+  url: https://doi.org/10.1161/HYPERTENSIONAHA.111.179788
+rheumatoid-arthritis-incidence-2013:
+  title: 'The incidence of rheumatoid arthritis in the UK: comparisons using the 2010 ACR/EULAR classification criteria and the 1987 ACR classification criteria. Results from
+    the Norfolk Arthritis Register'
+  publisher: Ann Rheum Dis
+  year: 2013
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3711368/
+rheumatoid-criteria-review-2013:
+  title: 'Performance of the 2010 classification criteria for rheumatoid arthritis: a systematic literature review and a meta-analysis'
+  publisher: PLoS One
+  year: 2013
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3577909/
+role-vitamin-optimization-degenerative-2019:
+  title: The Role of Vitamin B(12) in the Management and Optimization of Treatment in Patients With Degenerative Cervical Myelopathy
+  publisher: Global Spine J
+  year: 2019
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6542160/
+sarcoidosis-calcium-2019:
+  title: Sarcoidosis and calcium homeostasis disturbances-Do we know where we stand?
+  publisher: Chron Respir Dis
+  year: 2019
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6854763/
+sarcoidosis-cohort-2023:
+  title: 'A single-center rheumatology experience of sarcoidosis: observations from 70 patients'
+  publisher: Sarcoidosis Vasc Diffuse Lung Dis
+  year: 2023
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10540718/
+sarcoidosis-overview-2021:
+  title: 'Sarcoidosis: A Clinical Overview from Symptoms to Diagnosis'
+  publisher: Cells
+  year: 2021
+  url: https://doi.org/10.3390/cells10040766
+seom-pancreatic-cancer-2016:
+  title: SEOM Clinical Guideline for the treatment of pancreatic cancer (2016)
+  publisher: Clin Transl Oncol
+  year: 2016
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5138250/
+sle-classification-criteria-science-based-2022:
+  title: 'SLE classification criteria: Science-based icons or algorithmic distractions - an intellectually demanding dilemma'
+  publisher: Front Immunol
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9555175/
+smfm-growth-restriction-2020:
+  title: 'Society for Maternal-Fetal Medicine Consult Series #52: Diagnosis and management of fetal growth restriction: (Replaces Clinical Guideline Number 3, April 2012)'
+  publisher: Am J Obstet Gynecol
+  year: 2020
+  url: https://doi.org/10.1016/j.ajog.2020.05.010
+sps-methotrexate-monitoring:
+  title: Methotrexate monitoring (NHS Specialist Pharmacy Service)
+  publisher: NHS
+  url: https://www.sps.nhs.uk/monitorings/methotrexate-monitoring/
+study-coeliac-esscd-coeliac-2026:
+  title: 'European Society for the Study of Coeliac Disease (ESsCD) 2025 Updated Guidelines on the Diagnosis and Management of Coeliac Disease in Adults. Part 2: Management,
+    Follow-Up, and Complex Disease Courses'
+  publisher: United European Gastroenterol J
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13097674/
+subacute-thyroiditis-trab-2025:
+  title: The progression of TRAb-positive subacute thyroiditis and its differential diagnosis from Graves' disease
+  publisher: Front Immunol
+  year: 2025
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12757380/
+systemic-sclerosis-oesophagus-2021:
+  title: 'Esophageal Dysfunction in Systemic Sclerosis: An Update'
+  publisher: Rheumatol Ther
+  year: 2021
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8572301/
+three-e-gout-2014:
+  title: 'Multinational evidence-based recommendations for the diagnosis and management of gout: integrating systematic literature review and expert opinion of a broad panel
+    of rheumatologists in the 3e initiative'
+  publisher: Ann Rheum Dis
+  year: 2014
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3913257/
+thyroid-autoimmunity-2017:
+  title: 'Thyroid Autoimmunity: Role of Anti-thyroid Antibodies in Thyroid and Extra-Thyroidal Diseases'
+  publisher: Front Immunol
+  year: 2017
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5422478/
+thyroid-hba1c-2010:
+  title: Effects of Thyroid Hormone on A1C and Glycated Albumin Levels in Nondiabetic Subjects With Overt Hypothyroidism
+  publisher: Diabetes Care
+  year: 2010
+  url: https://doi.org/10.2337/dc10-0988
+tokyo-cholecystitis-2012:
+  title: New diagnostic criteria and severity assessment of acute cholecystitis in revised Tokyo Guidelines
+  publisher: J Hepatobiliary Pancreat Sci
+  year: 2012
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3429769/
+transplant-cytopenia-2018:
+  title: Drug-Induced Hematological Cytopenia in Kidney Transplantation and the Challenges It Poses for Kidney Transplant Physicians
+  publisher: J Transplant
+  year: 2018
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6093016/
+tsh-receptor-antibody-2012:
+  title: 'TSH receptor autoantibody immunoassay in patients with Graves'' disease: Improvement of diagnostic accuracy over different generations of methods. Systematic review
+    and meta-analysis'
+  publisher: Autoimmunity Reviews
+  year: 2012
+  url: https://doi.org/10.1016/j.autrev.2012.07.003
+ueg-breath-tests-2022:
+  title: 'European guideline on indications, performance, and clinical impact of hydrogen and methane breath tests in adult and pediatric patients: European Association for
+    Gastroenterology, Endoscopy and Nutrition, European Society of Neurogastroenterology and Motility, and European Society for Paediatric Gastroenterology Hepatology and Nutrition
+    consensus'
+  publisher: United European Gastroenterol J
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8830282/
+uk-label-citalopram:
+  title: 'Cipramil: UK summary of product characteristics'
+  publisher: electronic medicines compendium
+  url: https://www.medicines.org.uk/emc/product/992/smpc
+uk-label-desmopressin:
+  title: 'Noqdirna: UK summary of product characteristics'
+  publisher: electronic medicines compendium
+  url: https://www.medicines.org.uk/emc/product/4368/smpc
+uk-label-lithium:
+  title: 'Priadel: UK summary of product characteristics'
+  publisher: electronic medicines compendium
+  url: https://www.medicines.org.uk/emc/product/13163/smpc
+uk-label-losartan:
+  title: 'COZAAR: UK summary of product characteristics'
+  publisher: electronic medicines compendium
+  url: https://www.medicines.org.uk/emc/product/7798/smpc
+uk-label-nitrofurantoin:
+  title: 'Nitrofurantoin: UK summary of product characteristics'
+  publisher: electronic medicines compendium
+  url: https://www.medicines.org.uk/emc/product/12565/smpc
+uk-label-topiramate:
+  title: 'Topamax: UK summary of product characteristics'
+  publisher: electronic medicines compendium
+  url: https://www.medicines.org.uk/emc/product/1442/smpc
+ukhsa-urinary-infection:
+  title: 'Diagnosis of urinary tract infections: quick reference tools for primary care'
+  publisher: UK Health Security Agency
+  url: https://www.gov.uk/government/publications/urinary-tract-infection-diagnosis/diagnosis-of-urinary-tract-infections-quick-reference-tools-for-primary-care
+ukka-hyperkalaemia-2026:
+  title: 'Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults'
+  publisher: UK Kidney Association
+  year: 2026
+  url: https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf
+undifferentiated-connective-tissue-2025:
+  title: 'Evolutionary trajectory of undifferentiated connective tissue disease and impact of 2019 EULAR/ACR systemic lupus erythematosus classification criteria: insights
+    from a longitudinal study'
+  publisher: Clin Exp Med
+  year: 2025
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12045818/
+urinary-infection-host-response-1989:
+  title: Host Response in Women with Symptomatic Urinary Tract Infection
+  publisher: Scandinavian Journal of Infectious Diseases
+  year: 1989
+  url: https://doi.org/10.3109/00365548909035682
+urticaria-guideline-2026:
+  title: The International Guideline for the Definition, Classification, Diagnosis and Management of Urticaria
+  publisher: Allergy
+  year: 2026
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13466004/
+urticarial-vasculitis-2021:
+  title: Urticarial vasculitis
+  publisher: Int J Womens Dermatol
+  year: 2021
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8243153/
+us-label-amiodarone:
+  title: 'Amiodarone injection: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a28ae25-7cc4-4ac0-a2ba-7820fb93e25c
+us-label-amlodipine:
+  title: 'Norvasc: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7367289c-b0b0-466a-83e2-558e2985c29f
+us-label-amoxicillin:
+  title: 'Amoxicillin: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4fb7837e-964c-4d38-a3a5-b384b1bd6e08
+us-label-apixaban:
+  title: 'Eliquis: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0
+us-label-atorvastatin:
+  title: 'Lipitor: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65
+us-label-azathioprine:
+  title: 'Imuran: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d62b6e4-a9d4-4818-e063-6394a90aa208
+us-label-bupropion:
+  title: 'Wellbutrin XL: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a435da9d-f6e8-4ddc-897d-8cd2bf777b21
+us-label-carbamazepine:
+  title: 'Tegretol: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d409411-aa9f-4f3a-a52c-fbcb0c3ec053
+us-label-ciprofloxacin:
+  title: 'Ciprofloxacin: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=acb03e72-ce94-58c5-e053-2a95a90a683a
+us-label-citalopram:
+  title: 'Celexa: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4259d9b1-de34-43a4-85a8-41dd214e9177
+us-label-clarithromycin:
+  title: 'Clarithromycin: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=22457862-0f88-4be8-b507-1c8f264269f2
+us-label-colchicine:
+  title: 'Colchicine: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=94bee24f-d846-4344-bc42-b2eae6b433ba
+us-label-combined-pill:
+  title: 'Yaz: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=065f33e4-b587-4e66-b896-ca9ab7b7c876
+us-label-cyclobenzaprine:
+  title: 'Amrix: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3902123b-1365-ac3c-0934-afff9eeeb1bd
+us-label-dapagliflozin:
+  title: 'Farxiga: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01f90c94-71cb-4a1f-81ff-8004b850529b
+us-label-desmopressin:
+  title: 'Desmopressin Acetate: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72aeef35-c102-b628-0219-9822651887eb
+us-label-dulaglutide:
+  title: 'Trulicity: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463050bd-2b1c-40f5-b3c3-0a04bb433309
+us-label-eplerenone:
+  title: 'Inspra: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a52bedc-8e2c-4116-a296-a87770676b4a
+us-label-febuxostat:
+  title: 'Uloric: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=54de10ef-fe5f-4930-b91d-6bbb04c664bd
+us-label-glimepiride:
+  title: 'Glimepiride: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b74fbac-9e04-4927-9981-1e3dace89c6d
+us-label-glyceryl-trinitrate:
+  title: 'Nitrostat: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a52da75-d0af-4237-96c0-0b12adfa8636
+us-label-heparin:
+  title: 'Heparin Sodium Injection: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a173253-dfdc-4d9d-8dee-b9c13e6fa9f5
+us-label-hydrochlorothiazide:
+  title: 'Hydrochlorothiazide: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e2270db4-2930-4ec5-ac96-2b4542aed367
+us-label-ibuprofen:
+  title: 'Ibuprofen: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8804564c-9e1b-43c1-8b58-fd6ace645f00
+us-label-insulin-glargine:
+  title: 'Lantus: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a
+us-label-ivabradine:
+  title: 'Corlanor: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=92018a65-38f6-45f7-91d4-a34921b81d0d
+us-label-leflunomide:
+  title: 'Arava: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=320f63f2-fac3-4aee-aff8-85724e00ef52
+us-label-levothyroxine:
+  title: 'Tirosint: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a7ade79-0165-4e31-b84e-667416c00c7e
+us-label-lisinopril:
+  title: 'Zestril: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8
+us-label-lithium:
+  title: 'Lithobid: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7f5b69a-c2a1-4586-a189-1475d41387c0
+us-label-losartan:
+  title: 'Cozaar: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39
+us-label-mercaptopurine:
+  title: 'Purixan: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9fd27952-7787-47d9-b6cf-7af2dc38217b
+us-label-metformin:
+  title: 'Metformin Hydrochloride: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0230a3c3-34cf-478b-88c3-4d96e5300018
+us-label-methotrexate:
+  title: 'Methotrexate: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c09984-2b36-424f-8b27-3fd0cd4e833d
+us-label-morphine:
+  title: 'Morphine Sulfate: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=242c2512-1d49-486b-a9c3-6905f667799e
+us-label-nitrofurantoin:
+  title: 'Macrobid: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f270a9f-12a1-44d4-bc7e-873613555801
+us-label-omeprazole:
+  title: 'Omeprazole: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516170d4-4913-4577-a2d2-f5c52d1e79c6
+us-label-pacerone:
+  title: 'Pacerone (amiodarone) tablets: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c4ec9b0-13a5-49a8-b57b-b3f64e4316a7
+us-label-prednisone:
+  title: 'Prednisone: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aa0b1582-6ef3-4697-9ea6-5391e6e57853
+us-label-ramipril:
+  title: 'Ramipril: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=45707435-4fc8-457e-9ff2-02d7be9b4a6e
+us-label-rasagiline:
+  title: 'Azilect: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a40d0e73-3f9f-4b01-979d-402c9cdaeb60
+us-label-sacubitril-valsartan:
+  title: 'Entresto: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=000dc81d-ab91-450c-8eae-8eb74e72296f
+us-label-saxenda:
+  title: 'Saxenda: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3946d389-0926-4f77-a708-0acb8153b143
+us-label-semaglutide:
+  title: 'Ozempic: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=adec4fd2-6858-4c99-91d4-531f5f2a2d79
+us-label-sildenafil:
+  title: 'Viagra: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e
+us-label-simvastatin:
+  title: 'Zocor: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9
+us-label-sitagliptin:
+  title: 'Januvia: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f85a48d0-0407-4c50-b0fa-7673a160bf01
+us-label-spironolactone:
+  title: 'Aldactone: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc
+us-label-tafenoquine:
+  title: 'Arakoda: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=299e49d8-470f-4779-a010-4a1ee0e0c6cd
+us-label-testosterone-gel:
+  title: 'AndroGel: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4e8d29b-8707-4d47-e053-2a95a90aecee
+us-label-tirzepatide:
+  title: 'Mounjaro: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-cf7e355c8cc0
+us-label-tizanidine:
+  title: 'Zanaflex: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=60c27d35-7349-4fc6-86ad-70fffdbe3e08
+us-label-topiramate:
+  title: 'Topamax: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21628112-0c47-11df-95b3-498d55d89593
+us-label-trimethoprim-sulfamethoxazole:
+  title: 'Bactrim DS: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62
+us-label-victoza:
+  title: 'Victoza (liraglutide): US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+us-label-wegovy:
+  title: 'Wegovy: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b
+us-label-zepbound:
+  title: 'Zepbound: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b
+us-label-zoledronic-acid:
+  title: 'Reclast: US prescribing information'
+  publisher: DailyMed, US National Library of Medicine
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9b3737-9ce6-4a89-b76e-6aab79eba9cf
+vestibular-migraine-criteria-2022:
+  title: 'Vestibular migraine: Diagnostic criteria'
+  publisher: J Vestib Res
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9249276/
+wao-hereditary-angioedema-2025:
+  title: The 2025 WAO Guidelines for the classification, diagnosis, and treatment of hereditary angioedema, with consideration of worldwide disparities
+  publisher: World Allergy Organization Journal
+  year: 2026
+  url: https://doi.org/10.1016/j.waojou.2026.101335
+who-anaemia-cutoffs-2024:
+  title: Guideline on haemoglobin cutoffs to define anaemia in individuals and populations
+  publisher: World Health Organization
+  year: 2024
+  url: https://www.who.int/publications/i/item/9789240088542/
+who-obesity:
+  title: 'Obesity and overweight: fact sheet'
+  publisher: World Health Organization
+  url: https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight
+womenshealth-iron-deficiency-anaemia:
+  title: Iron-deficiency anemia
+  publisher: Office on Women's Health, US Department of Health and Human Services
+  url: https://womenshealth.gov/a-z-topics/iron-deficiency-anemia
+wses-cholecystitis-2020:
+  title: 2020 World Society of Emergency Surgery updated guidelines for the diagnosis and treatment of acute calculus cholecystitis
+  publisher: World J Emerg Surg
+  year: 2020
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7643471/
+wses-pancreatitis-2019:
+  title: 2019 WSES guidelines for the management of severe acute pancreatitis
+  publisher: World Journal of Emergency Surgery
+  year: 2019
+  url: https://doi.org/10.1186/s13017-019-0247-0

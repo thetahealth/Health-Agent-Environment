@@ -1,0 +1,996 @@
+# Tests, scans and examinations, and what each one is done on.
+tsh:
+  name: TSH
+  zh: 促甲状腺激素（TSH）
+  how: blood
+  also: [thyroid-stimulating hormone]
+  find_by: [thyroid test, thyroid function test, 促甲状腺激素, 甲功, 甲状腺功能, 甲状腺功能检查, thyrotropin, 促甲状腺素]
+free-t4:
+  name: Free T4
+  zh: 游离 T4
+  how: blood
+  also: [free thyroxine]
+  find_by: [T4, thyroid function test, 甲功, 甲状腺功能, 甲状腺功能检查, FT4, 游离甲状腺素]
+tpo-antibody-test:
+  name: TPO antibody test
+  zh: 甲状腺过氧化物酶抗体检测
+  how: blood
+  find_by: [thyroid antibodies, anti-TPO, 甲状腺过氧化物酶抗体, thyroid peroxidase antibody, TPO 抗体]
+tsh-receptor-antibody-test:
+  name: TSH-receptor antibody test
+  zh: TSH 受体抗体检测
+  how: blood
+  find_by: [TRAb test, thyrotropin receptor antibody test, 促甲状腺激素受体抗体]
+thyroid-uptake-scan:
+  name: Thyroid uptake scan
+  zh: 甲状腺核素摄取与显像
+  how: imaging
+  find_by: [thyroid uptake and scan]
+thyroid-ultrasound:
+  name: Thyroid ultrasound
+  zh: 甲状腺超声
+  how: imaging
+  find_by: [B 超, 甲状腺 B 超, thyroid sonography, thyroid ultrasonography, thyroid US, 甲超]
+morning-cortisol:
+  name: Morning cortisol
+  zh: 早晨血皮质醇
+  how: blood
+  find_by: [cortisol, 皮质醇, AM cortisol, early morning cortisol, 清晨皮质醇, 晨间皮质醇]
+acth-stimulation-test:
+  name: ACTH stimulation test
+  zh: ACTH 兴奋试验
+  how: blood
+  also: [short Synacthen test, cosyntropin test]
+  find_by: [cosyntropin stimulation test, adrenocorticotropic hormone stimulation test, Synacthen stimulation test, 促肾上腺皮质激素兴奋试验, ACTH 刺激试验]
+acth:
+  name: ACTH
+  zh: 促肾上腺皮质激素（ACTH）
+  how: blood
+  find_by: [adrenocorticotropic hormone, adrenocorticotropin]
+dexamethasone-suppression-test:
+  name: Dexamethasone suppression test
+  zh: 地塞米松抑制试验
+  how: blood
+urinary-free-cortisol:
+  name: 24-hour urinary free cortisol
+  zh: 24 小时尿游离皮质醇
+  how: urine
+  find_by: [24-hour UFC]
+late-night-salivary-cortisol:
+  name: Late-night salivary cortisol
+  zh: 深夜唾液皮质醇
+  how: saliva
+  find_by: [LNSC]
+aldosterone-renin-ratio:
+  name: Aldosterone-renin ratio
+  zh: 醛固酮肾素比值
+  how: blood
+  find_by: [ARR, aldosterone, renin, 醛固酮, 肾素]
+salt-loading-test:
+  name: Salt loading test
+  zh: 盐负荷试验
+  how: blood or urine
+  find_by: [sodium loading test, 钠负荷试验]
+adrenal-ct:
+  name: Adrenal CT
+  zh: 肾上腺 CT
+  how: imaging
+  find_by: [CT scan, adrenal computed tomography, CT of the adrenal glands, 肾上腺计算机断层扫描]
+metanephrines:
+  name: Metanephrines
+  zh: 甲氧基肾上腺素和甲氧基去甲肾上腺素
+  how: blood or urine
+  find_by: [fractionated metanephrines, metanephrines and normetanephrines]
+igf-1:
+  name: IGF-1
+  zh: 胰岛素样生长因子 1（IGF-1）
+  how: blood
+  find_by: [Insulin-like growth factor 1, Somatomedin C]
+growth-hormone-suppression-test:
+  name: Growth hormone suppression test
+  zh: 生长激素抑制试验
+  how: blood
+  find_by: [GH suppression test, GH抑制试验]
+pituitary-mri:
+  name: Pituitary MRI
+  zh: 垂体磁共振
+  how: imaging
+  find_by: [MRI scan, brain MRI, pituitary magnetic resonance imaging, Sellar MRI, 垂体MRI, 垂体磁共振成像]
+prolactin:
+  name: Prolactin
+  zh: 泌乳素
+  how: blood
+  find_by: [催乳素, PRL]
+macroprolactin-screen:
+  name: Macroprolactin screen
+  zh: 巨泌乳素筛查
+  how: blood
+  find_by: [macroprolactin test, 大分子泌乳素筛查]
+morning-testosterone:
+  name: Morning testosterone
+  zh: 早晨睾酮
+  how: blood
+  find_by: [AM testosterone, 晨间睾酮, 晨起睾酮]
+testosterone:
+  name: Testosterone
+  zh: 睾酮
+  how: blood
+shbg:
+  name: SHBG
+  zh: 性激素结合球蛋白
+  how: blood
+  also: [sex hormone-binding globulin]
+  find_by: [性激素结合蛋白]
+lh-and-fsh:
+  name: LH and FSH
+  zh: 黄体生成素和卵泡刺激素
+  how: blood
+  find_by: [luteinizing hormone and follicle-stimulating hormone, 促黄体生成素和卵泡刺激素]
+amh:
+  name: AMH
+  zh: 抗缪勒管激素
+  how: blood
+  also: [anti-Müllerian hormone]
+  find_by: [Müllerian-inhibiting substance, 苗勒管抑制物质, 苗勒管抑制因子]
+17-hydroxyprogesterone:
+  name: 17-hydroxyprogesterone
+  zh: 17-羟孕酮
+  how: blood
+  find_by: [17-OHP, 17α-hydroxyprogesterone, 17α-羟孕酮]
+pelvic-ultrasound:
+  name: Pelvic ultrasound
+  zh: 盆腔超声
+  how: imaging
+  find_by: [B 超, pelvic ultrasonography, pelvic sonography, pelvic US, 盆腔B超]
+obstetric-ultrasound:
+  name: Obstetric ultrasound
+  zh: 产科超声
+  how: imaging
+  find_by: [B 超, obstetric ultrasonography, obstetric sonography, OB ultrasound, prenatal ultrasound, 产科B超, 产前超声]
+pth:
+  name: Parathyroid hormone
+  zh: 甲状旁腺激素
+  how: blood
+  also: [PTH]
+  find_by: [甲状旁腺素]
+calcium:
+  name: Blood calcium
+  zh: 血钙
+  how: blood
+  find_by: [calcium, serum calcium]
+urine-calcium-24h:
+  name: 24-hour urine calcium
+  zh: 24 小时尿钙
+  how: urine
+  find_by: [24-hour urinary calcium]
+gene-test-casr:
+  name: CASR gene test
+  zh: CASR 基因检测
+  how: blood
+  find_by: [calcium-sensing receptor gene test, 钙敏感受体基因检测]
+vitamin-d:
+  name: Vitamin D (25-hydroxy)
+  zh: 25-羟维生素 D
+  how: blood
+  find_by: [25-OH vitamin D, vitamin D, 维生素 D, 25(OH)D, 25-hydroxyvitamin D, 25-羟基维生素 D]
+calcitriol:
+  name: 1,25-dihydroxyvitamin D
+  zh: 1,25-二羟维生素 D
+  how: blood
+  find_by: [calcitriol, 骨化三醇, '1,25(OH)2D', '1,25-dihydroxyvitamin D3', '1,25-dihydroxycholecalciferol', '1,25-二羟基维生素 D', '1,25-二羟维生素 D3']
+magnesium:
+  name: Magnesium
+  zh: 血镁
+  how: blood
+dxa-scan:
+  name: DXA scan
+  zh: 双能 X 线骨密度检查（DXA）
+  how: imaging
+  also: [bone density scan]
+  find_by: [DEXA scan, 骨密度, DXA, DEXA, dual-energy X-ray absorptiometry, 双能X线吸收测定法]
+fasting-glucose:
+  name: Fasting glucose
+  zh: 空腹血糖
+  how: blood
+  find_by: [blood sugar test, fasting blood sugar, 血糖, FPG, FBG, fasting plasma glucose, fasting blood glucose, 空腹血浆葡萄糖]
+glucose-tolerance-test:
+  name: Glucose tolerance test
+  zh: 葡萄糖耐量试验
+  how: blood
+  find_by: [OGTT, 糖耐量试验, oral glucose tolerance test, oral GTT, GTT, 口服葡萄糖耐量试验, 口服糖耐量试验]
+hba1c:
+  name: HbA1c
+  zh: 糖化血红蛋白
+  how: blood
+  find_by: [A1C, glycated hemoglobin, haemoglobin A1c, 糖化]
+c-peptide:
+  name: C-peptide
+  zh: C 肽
+  how: blood
+gad-antibody-test:
+  name: GAD antibody test
+  zh: GAD 抗体检测
+  how: blood
+  find_by: [GAD autoantibody test, glutamic acid decarboxylase antibody test, 谷氨酸脱羧酶抗体检测]
+glucose-insulin-c-peptide-together:
+  name: Glucose, insulin and C-peptide drawn together
+  zh: 同时抽血测血糖、胰岛素和 C 肽
+  how: blood
+  find_by: ['glucose, insulin, and C-peptide panel', 'simultaneous glucose, insulin, and C-peptide testing', 血糖胰岛素C肽联合检测]
+supervised-fast:
+  name: Supervised fast
+  zh: 监护下禁食试验
+  how: blood
+  find_by: [supervised fasting test]
+sulfonylurea-screen:
+  name: Sulfonylurea screen
+  zh: 磺脲类药物筛查
+  how: blood
+  find_by: [sulfonylurea drug screen]
+lipid-panel:
+  name: Lipid panel
+  zh: 血脂检查
+  how: blood
+  find_by: [cholesterol test, cholesterol, LDL, triglycerides, 血脂, 胆固醇, total cholesterol, HDL cholesterol, lipid profile, 血脂谱, 血脂全套]
+uric-acid:
+  name: Uric acid
+  zh: 尿酸
+  how: blood
+  find_by: [urate]
+urine-uric-acid-24h:
+  name: 24-hour urine uric acid
+  zh: 24 小时尿尿酸
+  how: urine
+  find_by: [24-hour urinary uric acid, 24-hour urine urate]
+joint-fluid-microscopy:
+  name: Joint fluid microscopy
+  zh: 关节液镜检
+  how: fluid
+  find_by: [synovial fluid microscopy, joint aspirate microscopy, 滑液镜检, 关节穿刺液镜检]
+creatine-kinase:
+  name: Creatine kinase
+  zh: 肌酸激酶
+  how: blood
+  also: [CK]
+  find_by: [creatine phosphokinase, CPK, 肌酸磷酸激酶]
+body-mass-index:
+  name: Body mass index
+  zh: 体重指数
+  how: examination
+  also: [BMI]
+  find_by: [体质指数, 身体质量指数]
+waist-measurement:
+  name: Waist measurement
+  zh: 腰围
+  how: examination
+  find_by: [waist circumference, waist girth]
+handgrip-strength:
+  name: Handgrip strength
+  zh: 握力
+  how: examination
+  find_by: [grip strength, 手握力]
+chair-stand-test:
+  name: Five-times chair stand test
+  zh: 五次起坐试验
+  how: examination
+  find_by: [five-times sit-to-stand test, five-repetition chair stand test, 5STS, 五次起立坐下试验, 五次坐立试验]
+bioimpedance:
+  name: Bioimpedance
+  zh: 生物电阻抗测量
+  how: examination
+  find_by: [bioelectrical impedance analysis, BIA, bioimpedance analysis, 生物电阻抗分析, 生物电阻抗法]
+home-blood-pressure:
+  name: Home or 24-hour blood pressure
+  zh: 家庭血压或 24 小时动态血压
+  how: readings outside the clinic
+  find_by: [blood pressure, ABPM, home blood pressure monitoring, 量血压, 动态血压]
+electrocardiogram:
+  name: ECG
+  zh: 心电图
+  how: tracing
+  also: [electrocardiogram]
+  find_by: [EKG, electrocardiography]
+echocardiogram:
+  name: Echocardiogram
+  zh: 心脏超声
+  how: imaging
+  find_by: [echo, heart ultrasound, 心脏彩超, 心超, echocardiography, cardiac ultrasound, 超声心动图]
+nt-probnp:
+  name: NT-proBNP
+  zh: N 末端 B 型利钠肽原
+  how: blood
+  find_by: [BNP, 利钠肽, N-terminal pro-B-type natriuretic peptide, N-terminal pro-BNP, N-terminal pro-brain natriuretic peptide, N末端B型利钠肽前体, 氨基末端脑钠肽前体, N末端脑钠肽前体]
+ankle-brachial-index:
+  name: Ankle-brachial index
+  zh: 踝肱指数
+  how: examination
+  find_by: [ABI, ABPI, ankle-brachial pressure index, ankle-arm index, ankle-arm blood pressure index, 踝臂指数, 踝肱血压指数]
+toe-brachial-index:
+  name: Toe-brachial index
+  zh: 趾肱指数
+  how: examination
+  find_by: [toe-brachial pressure index, toe-arm index, 趾臂指数, 趾肱血压指数]
+electrolytes:
+  name: Electrolytes
+  zh: 电解质
+  how: blood
+  find_by: [sodium, 血钠, electrolyte panel, electrolyte profile]
+potassium:
+  name: Potassium
+  zh: 血钾
+  how: blood
+  find_by: [serum potassium]
+serum-bicarbonate:
+  name: Bicarbonate
+  zh: 碳酸氢盐
+  how: blood
+  find_by: [bicarb, HCO3-, 碳酸氢根, 重碳酸盐]
+serum-osmolality:
+  name: Serum osmolality
+  zh: 血渗透压
+  how: blood
+  find_by: [血清渗透压]
+creatinine:
+  name: Creatinine
+  zh: 肌酐
+  how: blood
+  find_by: [kidney test, SCr]
+kidney-function:
+  name: Kidney function (eGFR)
+  zh: 肾功能（eGFR）
+  how: blood
+  find_by: [eGFR, GFR, kidney test, renal function, 肾功能, estimated glomerular filtration rate, estimated GFR, 估算肾小球滤过率]
+urine-albumin-creatinine-ratio:
+  name: Urine albumin-creatinine ratio
+  zh: 尿白蛋白肌酐比值
+  how: urine
+  find_by: [ACR, UACR, urine protein, 尿微量白蛋白, albumin-creatinine ratio, urine microalbumin-creatinine ratio, 尿微量白蛋白/肌酐比值, 尿ACR]
+urine-dipstick:
+  name: Urine dipstick
+  zh: 尿试纸
+  how: urine
+  find_by: [urine test, urinalysis, 尿常规, dipstick urinalysis, urine dry chemistry, 尿干化学检查]
+urine-microscopy:
+  name: Urine microscopy
+  zh: 尿沉渣镜检
+  how: urine
+  find_by: [urinalysis, 尿沉渣, microscopic urinalysis, urine sediment microscopy, 尿液镜检]
+urine-culture:
+  name: Urine culture
+  zh: 尿培养
+  how: urine
+  find_by: [urinary culture, 尿液培养]
+urine-output:
+  name: Urine output
+  zh: 尿量
+  how: urine
+  find_by: [urine volume, urinary output, 排尿量]
+kidney-ultrasound:
+  name: Kidney ultrasound
+  zh: 肾脏超声
+  how: imaging
+  find_by: [B 超, renal ultrasound, renal ultrasonography, kidney ultrasonography, renal sonography, 肾超声]
+blood-count:
+  name: Blood count
+  zh: 血常规
+  how: blood
+  find_by: [CBC, FBC, complete blood count, full blood count, MCV, complete blood cell count, full blood examination, FBE, hemogram, 全血细胞计数, 血细胞分析]
+blood-film:
+  name: Blood film
+  zh: 外周血涂片
+  how: blood
+  find_by: [blood smear, peripheral smear, 血涂片, peripheral blood film, peripheral blood smear]
+bone-marrow-examination:
+  name: Bone marrow examination
+  zh: 骨髓检查
+  how: tissue
+leukaemia-gene-tests:
+  name: Gene tests for blood cancers
+  zh: 血液肿瘤基因检测
+  how: blood or bone marrow
+  find_by: [blood cancer genetic testing, haematological malignancy genetic testing, 血液系统肿瘤基因检测]
+ferritin:
+  name: Ferritin
+  zh: 铁蛋白
+  how: blood
+  find_by: [iron test, iron studies]
+transferrin-saturation:
+  name: Transferrin saturation
+  zh: 转铁蛋白饱和度
+  how: blood
+  find_by: [TSAT, iron studies, iron saturation, 转铁饱和度]
+hfe-gene-test:
+  name: HFE gene test
+  zh: HFE 基因检测
+  how: blood
+  find_by: [HFE testing, HFE gene mutation test, HFE mutation analysis, HFE genotyping, HFE 基因突变检测, HFE 基因分型]
+vitamin-b12:
+  name: Vitamin B12
+  zh: 维生素 B12
+  how: blood
+  find_by: [B12, cobalamin, 钴胺素]
+methylmalonic-acid:
+  name: Methylmalonic acid
+  zh: 甲基丙二酸
+  how: blood
+  find_by: [methylmalonate]
+homocysteine:
+  name: Homocysteine
+  zh: 同型半胱氨酸
+  how: blood
+  find_by: [hcy, tHcy, total homocysteine, 高半胱氨酸]
+intrinsic-factor-antibody-test:
+  name: Intrinsic factor antibody test
+  zh: 内因子抗体检测
+  how: blood
+  find_by: [anti-intrinsic factor antibody test]
+g6pd-activity:
+  name: G6PD activity
+  zh: G6PD 活性
+  how: blood
+  find_by: [glucose-6-phosphate dehydrogenase activity, G6PD assay, 葡萄糖-6-磷酸脱氢酶活性]
+adamts13-activity:
+  name: ADAMTS13 activity
+  zh: ADAMTS13 活性
+  how: blood
+  find_by: [VWF-cleaving protease activity, von Willebrand factor-cleaving protease activity, 血管性血友病因子裂解蛋白酶活性]
+four-ts-score:
+  name: 4Ts score
+  zh: 4Ts 评分
+  how: score
+  find_by: [four-T score, 4T score, 4Ts, 4T评分]
+pf4-antibody-test:
+  name: PF4-heparin antibody test
+  zh: 抗 PF4-肝素抗体检测
+  how: blood
+  find_by: [anti-PF4/heparin antibody test, HIT antibody test, PF4 antibody assay, 肝素-PF4抗体检测]
+platelet-activation-test:
+  name: Platelet activation test with heparin
+  zh: 加肝素的血小板活化试验
+  how: blood
+crp:
+  name: CRP
+  zh: C 反应蛋白
+  how: blood
+  find_by: [C-reactive protein]
+esr:
+  name: ESR
+  zh: 血沉
+  how: blood
+  find_by: [erythrocyte sedimentation rate, sed rate, sedimentation rate, 红细胞沉降率]
+liver-panel:
+  name: Liver panel
+  zh: 肝功能
+  how: blood
+  find_by: [liver function test, LFT, ALT, AST, liver enzymes, 转氨酶, hepatic panel, liver function panel, hepatic function panel, liver chemistry panel, 肝功]
+fib-4:
+  name: FIB-4 score
+  zh: FIB-4 指数
+  how: worked out from age and blood tests
+  find_by: [Fibrosis-4 score, Fibrosis-4 index, FIB-4 index, FIB-4评分]
+liver-elastography:
+  name: Liver elastography
+  zh: 肝脏弹性成像
+  how: imaging
+  find_by: [hepatic elastography, 肝弹性成像, 肝脏弹性检测]
+liver-ultrasound:
+  name: Liver ultrasound
+  zh: 肝脏超声
+  how: imaging
+  find_by: [B 超, hepatic ultrasound, liver ultrasonography, hepatic ultrasonography, liver sonography, 肝脏B超, 肝B超, 肝超声]
+lipase:
+  name: Lipase
+  zh: 脂肪酶
+  how: blood
+pancreatic-ct:
+  name: Pancreatic CT
+  zh: 胰腺 CT
+  how: imaging
+  find_by: [CT scan, CT of the pancreas, Pancreas CT, pancreatic computed tomography, computed tomography of the pancreas, 胰腺计算机断层扫描]
+endoscopic-ultrasound:
+  name: Endoscopic ultrasound
+  zh: 超声内镜
+  how: imaging
+  find_by: [EUS, endoscopic ultrasonography, endosonography, echoendoscopy, endoscopic sonography, 内镜超声]
+gallbladder-ultrasound:
+  name: Gallbladder ultrasound
+  zh: 胆囊超声
+  how: imaging
+  find_by: [B 超, gallbladder ultrasonography, gallbladder sonography, 胆囊B超]
+ca-19-9:
+  name: CA 19-9
+  zh: CA 19-9
+  how: blood
+  find_by: [carbohydrate antigen 19-9, cancer antigen 19-9, 糖类抗原19-9, 糖抗原19-9, 糖链抗原19-9]
+faecal-elastase:
+  name: Faecal elastase
+  zh: 粪便弹性蛋白酶
+  how: stool
+  find_by: [faecal elastase-1, stool elastase, stool elastase-1, pancreatic elastase-1 stool test, 粪便弹性蛋白酶-1, 粪弹性蛋白酶]
+coeliac-antibody-test:
+  name: Coeliac antibody test
+  zh: 乳糜泻抗体检测
+  how: blood
+  find_by: [tTG-IgA, tissue transglutaminase, gluten test, 乳糜泻抗体, coeliac serology, 乳糜泻血清学检测]
+endomysial-antibody-test:
+  name: Endomysial antibody test
+  zh: 肌内膜抗体检测
+  how: blood
+  find_by: [Anti-endomysial antibody test, 抗肌内膜抗体检测]
+total-iga:
+  name: Total IgA
+  zh: 总 IgA
+  how: blood
+  find_by: [Total immunoglobulin A, 总免疫球蛋白A]
+immunoglobulins:
+  name: Immunoglobulins
+  zh: 免疫球蛋白
+  how: blood
+  find_by: [quantitative immunoglobulins, immunoglobulin panel, immunoglobulin quantification]
+duodenal-biopsy:
+  name: Duodenal biopsy
+  zh: 十二指肠活检
+  how: tissue
+gastroscopy:
+  name: Gastroscopy
+  zh: 胃镜
+  how: endoscopy
+  find_by: [endoscopy, upper endoscopy, EGD, upper GI endoscopy, esophagogastroduodenoscopy, upper gastrointestinal endoscopy, 上消化道内镜检查, 食管胃十二指肠镜检查]
+colonoscopy:
+  name: Colonoscopy
+  zh: 肠镜
+  how: endoscopy
+  find_by: [结肠镜, 大肠镜]
+gastric-emptying-scan:
+  name: Gastric emptying scan
+  zh: 胃排空显像
+  how: imaging
+  find_by: [gastric emptying scintigraphy, 胃排空核素显像]
+oesophageal-manometry:
+  name: Oesophageal manometry
+  zh: 食管测压
+  how: tracing
+  find_by: [esophageal motility study, 食管压力测定]
+lactose-breath-test:
+  name: Lactose breath test
+  zh: 乳糖氢呼气试验
+  how: breath
+  find_by: [lactose hydrogen breath test, lactose H2 breath test, lactose intolerance breath test, 乳糖呼气试验]
+h-pylori-stool-antigen:
+  name: Helicobacter pylori stool antigen
+  zh: 幽门螺杆菌粪便抗原
+  how: stool
+  find_by: [H. pylori stool antigen test, H. pylori fecal antigen test]
+urea-breath-test:
+  name: Urea breath test
+  zh: 尿素呼气试验
+  how: breath
+  find_by: [breath test, 碳 13 呼气试验, 幽门螺杆菌呼气试验, H. pylori urea breath test, UBT]
+h-pylori-blood-antibody:
+  name: Helicobacter pylori blood antibody test
+  zh: 幽门螺杆菌血清抗体检测
+  how: blood
+  find_by: [H. pylori serology, Helicobacter pylori serology, H. pylori antibody test, anti-H. pylori antibody test, 幽门螺杆菌血清学检查]
+c-difficile-toxin-test:
+  name: C. difficile toxin test
+  zh: 艰难梭菌毒素检测
+  how: stool
+  find_by: [C. diff toxin test, Clostridium difficile toxin test, Clostridioides difficile toxin assay]
+hepatitis-b-panel:
+  name: Hepatitis B panel
+  zh: 乙肝血清学检查
+  how: blood
+  find_by: [hepatitis B serology, HBV serology, Hep B panel, HBV panel]
+hepatitis-c-antibody:
+  name: Hepatitis C antibody test
+  zh: 丙肝抗体检测
+  how: blood
+  find_by: [HCV antibody test, anti-HCV test, HCV Ab test, 丙型肝炎抗体检测, 抗-HCV检测, HCV抗体检测]
+hepatitis-c-rna-test:
+  name: Hepatitis C RNA test
+  zh: 丙肝病毒 RNA 检测
+  how: blood
+  find_by: [HCV RNA test, 丙型肝炎病毒RNA检测]
+hiv-antigen-antibody-screen:
+  name: HIV antigen/antibody screen
+  zh: HIV 抗原抗体初筛
+  how: blood
+  find_by: [HIV Ag/Ab combo, HIV-1/2 Ag/Ab combo, fourth-generation HIV test, HIV combo test, HIV抗原抗体联合检测, 艾滋病病毒抗原抗体检测]
+hiv-antibody-differentiation:
+  name: HIV-1/HIV-2 antibody differentiation
+  zh: HIV-1/2 抗体分型检测
+  how: blood
+  find_by: [HIV-1/2 differentiation test, HIV antibody differentiation assay, HIV-1/2抗体鉴别检测]
+hiv-rna:
+  name: HIV RNA test
+  zh: HIV RNA 检测
+  how: blood
+  find_by: [艾滋病毒RNA检测]
+treponemal-antibody-test:
+  name: Treponemal antibody test
+  zh: 梅毒螺旋体抗体检测
+  how: blood
+  find_by: [Treponema pallidum antibody test, treponemal test, TP antibody test, TP抗体检测]
+rapid-plasma-reagin:
+  name: Rapid plasma reagin
+  zh: 快速血浆反应素试验
+  how: blood
+  also: [RPR]
+  find_by: [快速血浆反应素环状卡片试验]
+ebv-antibody-panel:
+  name: Epstein-Barr virus antibodies
+  zh: EB 病毒抗体
+  how: blood
+  find_by: [EBV serology, EBV antibody profile, Epstein-Barr virus antibody panel, EBV抗体检测, EB病毒血清学检测]
+tb-blood-test:
+  name: Tuberculosis blood test
+  zh: 结核感染血液检测（γ-干扰素释放试验）
+  how: blood
+  also: [IGRA]
+  find_by: [interferon-gamma release assay, γ-干扰素释放试验]
+tb-skin-test:
+  name: Tuberculin skin test
+  zh: 结核菌素皮试
+  how: examination
+  find_by: [PPD test, purified protein derivative test, 结核菌素试验, PPD试验]
+vaginal-wet-mount:
+  name: Vaginal wet mount
+  zh: 阴道分泌物湿片镜检
+  how: swab
+  find_by: [vaginal wet prep, 阴道湿片检查, 白带湿片检查]
+vaginal-ph:
+  name: Vaginal pH
+  zh: 阴道 pH
+  how: swab
+  find_by: [阴道酸碱度检测]
+vaginal-gram-stain:
+  name: Vaginal Gram stain
+  zh: 阴道分泌物革兰染色
+  how: swab
+  find_by: [Gram stain of vaginal discharge, 阴道涂片革兰染色, 白带革兰染色]
+vaginal-culture:
+  name: Vaginal yeast culture
+  zh: 阴道分泌物真菌培养
+  how: swab
+  find_by: [阴道酵母菌培养]
+trichomonas-naat:
+  name: Trichomonas NAAT
+  zh: 滴虫核酸检测
+  how: swab
+  find_by: [Trichomonas vaginalis nucleic acid amplification test, Trichomonas vaginalis NAAT, T. vaginalis NAAT, 阴道毛滴虫核酸检测, 滴虫核酸扩增检测]
+antinuclear-antibody-test:
+  name: Antinuclear antibody test
+  zh: 抗核抗体检测
+  how: blood
+  also: [ANA test]
+  find_by: [ANA, 抗核抗体, ANA screen, antinuclear factor test, 抗核抗体筛查]
+anti-dsdna-test:
+  name: Anti-dsDNA test
+  zh: 抗双链 DNA 抗体检测
+  how: blood
+  find_by: [Anti-double-stranded DNA antibody test, dsDNA antibody test, 抗dsDNA抗体检测]
+complement-c3-c4:
+  name: Complement C3 and C4
+  zh: 补体 C3 和 C4
+  how: blood
+complement-c4:
+  name: Complement C4
+  zh: 补体 C4
+  how: blood
+c1-inhibitor-test:
+  name: C1 inhibitor level and activity
+  zh: C1 抑制物含量和功能
+  how: blood
+  find_by: [C1-INH, C1 esterase inhibitor level and activity, C1酯酶抑制物含量和功能]
+hla-b27-test:
+  name: HLA-B27 test
+  zh: HLA-B27 检测
+  how: blood
+  find_by: [HLA-B27 screen, HLA-B27 typing, 人类白细胞抗原B27检测, HLA-B27筛查]
+sacroiliac-mri:
+  name: Sacroiliac joint MRI
+  zh: 骶髂关节磁共振
+  how: imaging
+  find_by: [sacroiliac joint magnetic resonance imaging, SI joint MRI, SIJ MRI, 骶髂关节磁共振成像, 骶髂关节MRI, 骶髂关节核磁共振]
+pelvic-x-ray:
+  name: Pelvic X-ray
+  zh: 骨盆 X 线
+  how: imaging
+  find_by: [pelvic radiograph, pelvic radiography, 骨盆平片, 骨盆X光, 骨盆摄片]
+nailfold-capillaroscopy:
+  name: Nailfold capillaroscopy
+  zh: 甲襞毛细血管镜检查
+  how: examination
+  find_by: [nailfold capillary microscopy, 甲襞毛细血管显微镜检查]
+cold-provocation-test:
+  name: Cold provocation test
+  zh: 冷刺激试验
+  how: examination
+  find_by: [cold challenge test, cold stress test, 冷激发试验]
+ace-level:
+  name: ACE level
+  zh: 血管紧张素转换酶检测
+  how: blood
+  find_by: [angiotensin-converting enzyme level, ACE activity, ACE 活性测定]
+chest-x-ray:
+  name: Chest X-ray
+  zh: 胸片
+  how: imaging
+  find_by: [CXR, 胸部 X 线, chest radiograph, chest radiography, 胸部平片]
+chest-ct:
+  name: Chest CT
+  zh: 胸部 CT
+  how: imaging
+  find_by: [CT scan, 肺部 CT, chest computed tomography, thoracic CT, CT thorax, 胸部计算机断层扫描]
+ct-pulmonary-angiography:
+  name: CT pulmonary angiography
+  zh: CT 肺动脉造影
+  how: imaging
+  find_by: [CTPA, CT scan, 肺动脉 CT 造影, CT pulmonary angiogram, computed tomographic pulmonary angiography, CT angiography of the pulmonary arteries, 肺动脉CT血管成像, CT肺血管造影]
+bronchoscopic-biopsy:
+  name: Bronchoscopic biopsy
+  zh: 支气管镜活检
+  how: tissue
+  find_by: [bronchoscopy with biopsy, 支气管镜下活检]
+spirometry:
+  name: Spirometry
+  zh: 肺量计检查（肺功能）
+  how: breath
+  find_by: [lung function test, breathing test, PFT, 肺功能]
+lung-volumes:
+  name: Lung volumes
+  zh: 肺容量测定
+  how: breath
+  find_by: [static lung volumes, 肺容积测定]
+exhaled-nitric-oxide:
+  name: Exhaled nitric oxide
+  zh: 呼出气一氧化氮
+  how: breath
+  find_by: [fractional exhaled nitric oxide, FeNO, 呼出气NO]
+alpha-1-antitrypsin-level:
+  name: Alpha-1 antitrypsin level
+  zh: α1-抗胰蛋白酶浓度检测
+  how: blood
+  find_by: [AAT level]
+serpina1-genotype:
+  name: SERPINA1 genotype
+  zh: SERPINA1 基因分型
+  how: blood
+  find_by: [SERPINA1 genotyping, alpha-1 antitrypsin genotyping, AAT genotyping, α1-抗胰蛋白酶基因分型]
+blood-gas:
+  name: Blood gas test
+  zh: 血气分析
+  how: blood
+  find_by: [ABG, blood gases, arterial blood gas, venous blood gas, 动脉血气, 血气]
+sleep-study:
+  name: Sleep study
+  zh: 睡眠监测
+  how: tracing
+  find_by: [polysomnography, sleep test, 睡眠呼吸监测, PSG, 多导睡眠监测, 多导睡眠图]
+mental-state-assessment:
+  name: Mental state assessment
+  zh: 精神状态评估
+  how: examination
+  find_by: [mental status examination, MSE, mental state examination, 精神状态检查]
+cognitive-test:
+  name: Cognitive test
+  zh: 认知功能测试
+  how: examination
+  find_by: [neurocognitive test]
+symptom-diary:
+  name: Symptom diary
+  zh: 症状日记
+  how: home
+  find_by: [symptom log, symptom journal, 症状日志]
+dix-hallpike-test:
+  name: Dix-Hallpike test
+  zh: 位置试验（Dix-Hallpike）
+  how: examination
+  find_by: [Dix-Hallpike maneuver]
+tear-film-breakup-time:
+  name: Tear film breakup time
+  zh: 泪膜破裂时间
+  how: examination
+  find_by: [TBUT, tear breakup time]
+eye-pressure-and-angle-examination:
+  name: Eye pressure and angle examination
+  zh: 眼压和房角检查
+  how: examination
+  find_by: [intraocular pressure and angle examination, IOP and angle examination]
+pregnancy-test:
+  name: Pregnancy test
+  zh: 妊娠试验
+  how: urine
+  find_by: [hCG, 验孕, hCG test, β-hCG test, human chorionic gonadotropin test, 怀孕测试]
+lithium-level:
+  name: Lithium level
+  zh: 血锂浓度
+  how: blood
+  find_by: [锂血药浓度]
+hla-b-1502-test:
+  name: HLA-B*15:02 test
+  zh: HLA-B*15:02 检测
+  how: blood
+  find_by: ['HLA-B*15:02 screening', 'HLA-B*15:02 genotyping', 'HLA-B*15:02 筛查']
+anti-ccp-test:
+  name: Anti-CCP test
+  zh: 抗 CCP 抗体检测
+  how: blood
+  find_by: [CCP, 抗 CCP 抗体, anti-CCP antibody test, anti-cyclic citrullinated peptide antibody test, cyclic citrullinated peptide antibody test, 抗环瓜氨酸肽抗体检测]
+mycobacterial-culture:
+  name: Tuberculosis culture
+  zh: 结核分枝杆菌培养
+  how: sputum or tissue
+  find_by: [TB culture, MTB culture, Mycobacterium tuberculosis culture, 结核菌培养, 结核杆菌培养]
+clinic-blood-pressure:
+  name: Blood pressure in the clinic
+  zh: 诊室血压
+  how: examination
+  also: [office blood pressure]
+  find_by: [blood pressure check, blood pressure measurement, 量血压, 测血压]
+peak-flow:
+  name: Peak flow
+  zh: 呼气峰流量
+  how: breath
+  also: [peak expiratory flow, PEF]
+  find_by: [peak flow meter, 峰流速, 峰流速仪]
+airway-challenge-test:
+  name: Airway challenge test
+  zh: 支气管激发试验
+  how: breath
+  also: [bronchial challenge test]
+  find_by: [methacholine challenge, bronchial provocation test, 激发试验]
+oesophageal-biopsy:
+  name: Oesophageal biopsy
+  zh: 食管活检
+  how: tissue
+  find_by: [biopsy of the oesophagus]
+phosphate:
+  name: Blood phosphate
+  zh: 血磷
+  how: blood
+  find_by: [phosphorus, serum phosphate, 无机磷]
+ct-coronary-angiography:
+  name: CT coronary angiogram
+  zh: 冠状动脉 CT 血管造影
+  how: imaging
+  also: [CT coronary angiography]
+  find_by: [CCTA, CTCA, 冠脉 CTA, 冠脉 CT]
+coronary-angiography:
+  name: Coronary angiogram
+  zh: 冠状动脉造影
+  how: imaging
+  also: [coronary angiography]
+  find_by: [invasive coronary angiography, cardiac catheterisation, 冠脉造影]
+leg-vein-ultrasound:
+  name: Ultrasound of the leg veins
+  zh: 下肢静脉超声
+  how: imaging
+  find_by: [venous Doppler, compression ultrasound, leg Doppler, 下肢静脉彩超]
+d-dimer:
+  name: D-dimer
+  zh: D-二聚体
+  how: blood
+  find_by: [D-dimer test, D二聚体]
+wells-score:
+  name: Wells score
+  zh: Wells 评分
+  how: score
+  find_by: [two-level Wells score, 威尔斯评分]
+vq-lung-scan:
+  name: Ventilation and perfusion lung scan
+  zh: 肺通气灌注扫描
+  how: imaging
+  also: [V/Q scan]
+  find_by: [ventilation-perfusion scan, VQ scan, 肺通气血流显像]
+brain-scan:
+  name: Brain scan (CT or MRI)
+  zh: 脑部 CT 或 MRI
+  how: imaging
+  also: [brain scan]
+  find_by: [brain MRI, head CT, CT head, 头颅 CT, 脑部扫描, 头颅磁共振]
+bilirubin:
+  name: Bilirubin
+  zh: 胆红素
+  how: blood
+  find_by: [total bilirubin, 总胆红素]
+haptoglobin:
+  name: Haptoglobin
+  zh: 结合珠蛋白
+  how: blood
+  find_by: [触珠蛋白]
+lactate-dehydrogenase:
+  name: Lactate dehydrogenase (LDH)
+  zh: 乳酸脱氢酶（LDH）
+  how: blood
+  also: [LDH, lactate dehydrogenase]
+  find_by: [乳酸脱氢酶]
+reticulocyte-count:
+  name: Reticulocyte count
+  zh: 网织红细胞计数
+  how: blood
+  find_by: [reticulocytes, 网织红]
+glucose-challenge-test:
+  name: Glucose challenge test
+  zh: 葡萄糖负荷筛查试验
+  how: blood
+  find_by: [50 g glucose test, GCT, 糖筛]
+vision-test:
+  name: Vision test
+  zh: 视力检查
+  how: examination
+  find_by: [visual field test, perimetry, eye test, 视野检查, 视野]
+joint-ultrasound:
+  name: Joint ultrasound
+  zh: 关节超声
+  how: imaging
+  find_by: [ultrasound of a joint, 关节 B 超]
+hepatitis-b-dna:
+  name: Hepatitis B DNA
+  zh: 乙肝病毒 DNA
+  how: blood
+  also: [HBV DNA]
+  find_by: [hepatitis B viral load, 乙肝病毒载量]
+ketones:
+  name: Ketones (blood or urine)
+  zh: 酮体（血或尿）
+  how: blood or urine
+  also: [ketone test]
+  find_by: [ketone bodies, beta-hydroxybutyrate, 血酮, 尿酮, 酮体]
+blood-glucose:
+  name: Blood glucose at any time
+  zh: 随机血糖
+  how: blood
+  also: [random glucose]
+  find_by: [blood sugar, random blood sugar, glucose test, 血糖]
+back-of-the-eye-examination:
+  name: Examination of the back of the eye
+  zh: 眼底检查
+  how: examination
+  also: [fundoscopy]
+  find_by: [ophthalmoscopy, retinal examination, diabetic eye screening, retinal photography, 糖尿病眼底筛查, 眼底照相]
+free-t3:
+  name: Free T3
+  zh: 游离 T3
+  how: blood
+  also: [FT3, free triiodothyronine]
+  find_by: [游离三碘甲状腺原氨酸]
+urinary-tract-ct:
+  name: CT of the kidneys and urinary tract
+  zh: 泌尿系统 CT
+  how: imaging
+  find_by: [CT KUB, non-contrast CT of the kidneys, 肾脏 CT, 泌尿系 CT]
+urine-protein-creatinine-ratio:
+  name: Urine protein-creatinine ratio
+  zh: 尿蛋白肌酐比
+  how: urine
+  also: [UPCR]
+  find_by: [protein-creatinine ratio, 尿蛋白/肌酐比值]
+karyotype:
+  name: Chromosome test (karyotype)
+  zh: 染色体核型分析
+  how: blood
+  also: [karyotype]
+  find_by: [chromosome analysis, 染色体检查]
+sore-swab-for-syphilis:
+  name: Swab of a sore for syphilis
+  zh: 溃疡拭子查梅毒
+  how: swab
+  find_by: [syphilis PCR, 梅毒螺旋体拭子检测]
+coombs-test:
+  name: Coombs test
+  zh: 库姆斯试验
+  how: blood
+  also: [direct antiglobulin test]
+  find_by: [DAT, 抗人球蛋白试验, 直接抗人球蛋白试验]
+tb-molecular-test:
+  name: Molecular test for tuberculosis
+  zh: 结核分枝杆菌核酸检测
+  how: sputum
+  also: [TB NAAT]
+  find_by: [GeneXpert, Xpert MTB/RIF, tuberculosis PCR, 结核核酸检测]
+foot-check:
+  name: Foot check
+  zh: 足部检查
+  how: examination
+  find_by: [diabetic foot check, foot examination, 糖尿病足检查]
